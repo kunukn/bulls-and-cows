@@ -16,6 +16,13 @@
  */
 @custom-variant big (@media (min-width: 64rem) and (min-height: 75rem));
 
+/*
+ * Step-down for the narrowest screens only (iPad Slide Over, old 320px
+ * phones, 400% zoom): tighter gaps so hard's 5-peg row fits at 320px.
+ * 360px phones and up keep the normal spacing.
+ */
+@custom-variant narrow (@media (width < 22.5rem));
+
 @theme {
   --color-peg-red: oklch(0.63 0.24 27);
   --color-peg-blue: oklch(0.62 0.19 259);

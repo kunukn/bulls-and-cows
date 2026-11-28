@@ -198,8 +198,11 @@ export function Play() {
         </div>
       )}
       <Board />
-      {/* Sticky: on short viewports the board scrolls under the controls. */}
-      <div className="dock sticky bottom-0 -mx-4">
+      {/*
+       * Sticky: on short viewports the board scrolls under the controls.
+       * The negative margin cancels Layout's inline padding (px-4 narrow:px-3).
+       */}
+      <div className="dock sticky bottom-0 -mx-4 narrow:-mx-3">
         <div className="dock-surface px-4 pt-3 pb-4">
           {isPlaying && <Palette />}
           {!isPlaying &&
