@@ -10,6 +10,7 @@ Each record states a rule as it holds today, as if it had always been decided th
 - **New rule:** add it to the record whose topic it belongs to. Start a new record only for a new topic.
 - **No history in the text:** no "Superseded", no "was off by default", no "0005 used to…". Keep a migration note only while the migration code exists.
 - **Rejected options stay** under _Alternatives considered_, so they aren't proposed again.
+- **A record describes a shipped rule.** One written before the rule is built starts with `- **Status:** Proposed`; drop that line when it ships.
 - **Numbers are stable labels**, cited in code comments as `(0004)`. If a record is merged away, renumber to close the gap and update those citations (`grep -rn "00[0-9][0-9]" src e2e`).
 
 | #                                         | Decision                                                                              |
@@ -33,7 +34,6 @@ Each record states a rule as it holds today, as if it had always been decided th
 ```markdown
 # NNNN — <decision in a few words>
 
-- **Status:** Proposed | Accepted
 - **Updated:** YYYY-MM-DD
 
 ## Context

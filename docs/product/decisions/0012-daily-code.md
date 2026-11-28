@@ -1,6 +1,5 @@
 # 0012 — One daily code, the same for everyone
 
-- **Status:** Accepted
 - **Updated:** 2026-11-28
 
 ## Context

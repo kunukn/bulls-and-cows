@@ -1,6 +1,5 @@
 # 0009 — New game and Give up share one menu
 
-- **Status:** Accepted
 - **Updated:** 2026-11-25
 
 ## Context

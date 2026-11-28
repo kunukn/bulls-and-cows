@@ -1,6 +1,5 @@
 # 0002 — Board sounds are physical, only the game's end gets music, and sound is on by default
 
-- **Status:** Accepted
 - **Updated:** 2026-11-20
 
 ## Context

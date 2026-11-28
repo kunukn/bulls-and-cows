@@ -1,6 +1,5 @@
 # 0005 — Players choose which hole a peg goes into
 
-- **Status:** Accepted
 - **Updated:** 2026-11-20
 
 ## Context

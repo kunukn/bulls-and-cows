@@ -1,6 +1,5 @@
 # 0003 — The game works offline and updates silently
 
-- **Status:** Accepted
 - **Updated:** 2026-11-20
 
 ## Context

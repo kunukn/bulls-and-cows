@@ -1,6 +1,5 @@
 # 0008 — Auto check is off by default
 
-- **Status:** Accepted
 - **Updated:** 2026-11-26
 
 ## Context

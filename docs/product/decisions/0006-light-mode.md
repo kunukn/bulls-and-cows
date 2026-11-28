@@ -1,6 +1,5 @@
 # 0006 — Light mode for the interface, and always light when printing
 
-- **Status:** Accepted
 - **Updated:** 2026-11-20
 
 ## Context

@@ -1,6 +1,5 @@
 # 0010 — High scores are optional, on by default
 
-- **Status:** Accepted
 - **Updated:** 2026-11-26
 
 ## Context

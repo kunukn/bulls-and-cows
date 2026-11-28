@@ -1,6 +1,5 @@
 # 0013 — The computer may swap the code, but the pins never lie
 
-- **Status:** Accepted
 - **Updated:** 2026-11-28
 
 ## Context

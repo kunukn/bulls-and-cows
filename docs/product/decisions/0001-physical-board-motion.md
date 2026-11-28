@@ -1,6 +1,5 @@
 # 0001 — Motion follows a physical board
 
-- **Status:** Accepted
 - **Updated:** 2026-11-24
 
 ## Context

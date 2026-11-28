@@ -1,6 +1,5 @@
 # 0004 — Peg colours and shapes work for colour-blind players
 
-- **Status:** Accepted
 - **Updated:** 2026-11-20
 
 ## Context

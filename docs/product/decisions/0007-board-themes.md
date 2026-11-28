@@ -1,6 +1,5 @@
 # 0007 — Six board themes, each clearly different
 
-- **Status:** Accepted
 - **Updated:** 2026-11-22
 
 ## Context

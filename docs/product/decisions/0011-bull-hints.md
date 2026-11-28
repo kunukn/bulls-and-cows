@@ -1,6 +1,5 @@
 # 0011 — The bull gives hints from the player's own clues
 
-- **Status:** Accepted
 - **Updated:** 2026-11-25
 
 ## Context
