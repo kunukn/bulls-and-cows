@@ -1,0 +1,11 @@
+# Research
+
+Findings that inform product decisions: simulations, measurements and comparisons. A decision record in [`../product/decisions/`](../product/decisions/README.md) states a rule; a research note records what was learned, so it can be cited when a rule is made or reopened.
+
+- **Notes are dated snapshots.** Unlike decision records, they are not rewritten when the product changes. If the findings go stale, add a new note and link to the old one.
+- **Name:** `YYYY-MM-DD-<topic>.md`.
+- **Keep the means to reproduce.** Put a script next to its note and give the command that runs it.
+
+| Note                                                                | Question                                      |
+| ------------------------------------------------------------------- | --------------------------------------------- |
+| [2026-11-28-harder-than-classic](2026-11-28-harder-than-classic.md) | How hard is a 4-peg mode with 7 or 8 colours? |
