@@ -24,6 +24,7 @@
     "prepare": "husky",
     "licenses:update": "node scripts/third-party-licenses.ts",
     "analyze": "node scripts/bundle-analysis.ts",
+    "itch:cover": "playwright install chromium && node scripts/generate-itch-cover.ts",
     "itch:zip": "node scripts/itch-zip.ts"
   },
   "dependencies": {
