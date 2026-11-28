@@ -1,12 +1,12 @@
 /*
- * Classic's row limit: how many guesses a careful player needs, with a fixed
- * code and against the Sneaky computer (0013).
+ * Classic's and Classic+'s row limits: how many guesses a careful player
+ * needs, with a fixed code and against the Sneaky computer (0013).
  *
  *   node docs/research/classic-rows.ts [fixedGames=20000] [swapGames=2000]
  *
  * The careful player opens with AABC, then always guesses a random code that
  * fits every pin so far. Scoring and swapping use the game's own `scoreGuess`
- * and `dodgeSecret`. Takes about 15 seconds.
+ * and `dodgeSecret`. Takes about a minute.
  */
 import {
   dodgeSecret,
@@ -14,14 +14,15 @@ import {
   paletteFor,
   scoreGuess,
   type Color,
+  type Difficulty,
   type ScoredRow,
 } from "../../src/features/game/logic.ts";
 
-const DIFFICULTY = "classic";
+const DIFFICULTIES: Difficulty[] = ["classic", "classicPlus"];
 const PEGS = 4;
 
-function listCodes(): Color[][] {
-  const palette = paletteFor(DIFFICULTY);
+function listCodes(difficulty: Difficulty): Color[][] {
+  const palette = paletteFor(difficulty);
   const codes: Color[][] = [];
   for (let number = 0; number < palette.length ** PEGS; number++) {
     const code: Color[] = [];
@@ -38,16 +39,20 @@ function listCodes(): Color[][] {
 
 const randomInt = (max: number) => Math.floor(Math.random() * max);
 
-function playCarefully(allCodes: Color[][], isSwap: boolean): number {
-  const palette = paletteFor(DIFFICULTY);
+function playCarefully(
+  difficulty: Difficulty,
+  allCodes: Color[][],
+  isSwap: boolean,
+): number {
+  const palette = paletteFor(difficulty);
   const opener = [palette[0], palette[0], palette[1], palette[2]];
-  let secret = generateSecret(DIFFICULTY, randomInt);
+  let secret = generateSecret(difficulty, randomInt);
   let candidates = allCodes;
   const rows: ScoredRow[] = [];
   for (;;) {
     const guess =
       rows.length === 0 ? opener : candidates[randomInt(candidates.length)];
-    if (isSwap) secret = dodgeSecret(DIFFICULTY, rows, guess, secret);
+    if (isSwap) secret = dodgeSecret(difficulty, rows, guess, secret);
 
     const pins = scoreGuess(secret, guess);
     rows.push({ pegs: guess, ...pins });
@@ -81,17 +86,23 @@ function describe(label: string, results: number[]): string {
 
 const fixedGames = Number(process.argv[2] ?? 20_000);
 const swapGames = Number(process.argv[3] ?? 2000);
-const allCodes = listCodes();
 
-process.stdout.write(
-  describe(
-    "fixed",
-    Array.from({ length: fixedGames }, () => playCarefully(allCodes, false)),
-  ),
-);
-process.stdout.write(
-  describe(
-    "swap ",
-    Array.from({ length: swapGames }, () => playCarefully(allCodes, true)),
-  ),
-);
+for (const difficulty of DIFFICULTIES) {
+  const allCodes = listCodes(difficulty);
+  process.stdout.write(
+    describe(
+      `${difficulty} fixed`,
+      Array.from({ length: fixedGames }, () =>
+        playCarefully(difficulty, allCodes, false),
+      ),
+    ),
+  );
+  process.stdout.write(
+    describe(
+      `${difficulty} swap `,
+      Array.from({ length: swapGames }, () =>
+        playCarefully(difficulty, allCodes, true),
+      ),
+    ),
+  );
+}

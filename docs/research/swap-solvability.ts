@@ -2,7 +2,7 @@
  * Swap-mode solvability: is every game winnable within the row limit even
  * when the Sneaky computer swaps the code (0013)?
  *
- *   node docs/research/swap-solvability.ts [replays=200]
+ *   node docs/research/swap-solvability.ts [replays=200] [difficulties=classic,classicPlus,hard]
  *
  * Swap mode only ever shows pins that some fixed code would also earn (the
  * pins never lie), so a strategy that beats every fixed code within N guesses
@@ -176,8 +176,11 @@ function buildStrategy(difficulty: Difficulty) {
 
 function main() {
   const replayCount = Number(process.argv[2] ?? 200);
+  const difficulties = (process.argv[3] ?? "classic,classicPlus,hard").split(
+    ",",
+  ) as Difficulty[];
   const random = createRandom(7);
-  for (const difficulty of ["classic", "hard"] as const) {
+  for (const difficulty of difficulties) {
     const { maxGuesses } = DIFFICULTIES[difficulty];
     const { codes, root, packedScore, solved } = buildStrategy(difficulty);
 
