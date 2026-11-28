@@ -29,8 +29,8 @@
     },
     "pinkBull": "Taureaux roses",
     "pinkBullDescription": "Affiche les pions bien placés en rose plutôt qu’en noir.",
-    "swapColors": "L’IA peut changer les couleurs",
-    "swapColorsDescription": "Après chaque essai, l’ordinateur peut passer à un autre code qui colle encore à tes pions. Les pions ne mentent jamais. Avant ton premier essai, ça change aussi cette partie. Après, ça attend ta prochaine partie.",
+    "swapColors": "Ordinateur rusé",
+    "swapColorsDescription": "L’ordinateur joue contre toi. Après chaque essai, il peut changer de code pour t’échapper. Mais il reste loyal : chaque code qu’il choisit colle à tous tes pions. Avant ton premier essai, ça change aussi cette partie. Après, ça attend ta prochaine partie.",
     "pegStyle": "Pions",
     "pegStyleDescription": "Les formes aident à reconnaître les couleurs. Avec les formes seules, c’est plus dur.",
     "pegStyles": {

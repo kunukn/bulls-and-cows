@@ -29,8 +29,8 @@
     },
     "pinkBull": "Banteng merah muda",
     "pinkBullDescription": "Pasak di tempat yang benar tampil merah muda, bukan hitam.",
-    "swapColors": "AI boleh menukar warna",
-    "swapColorsDescription": "Setelah tiap tebakan, komputer boleh berganti ke kode lain yang masih cocok dengan pasakmu. Pasak tidak pernah bohong. Sebelum tebakan pertamamu, ini juga berlaku di permainan ini. Setelah itu, baru berlaku di permainan berikutnya.",
+    "swapColors": "Komputer licik",
+    "swapColorsDescription": "Komputer bermain melawanmu. Setelah tiap tebakan, komputer boleh mengganti kodenya untuk mengelak darimu. Tapi tetap adil: setiap kode yang dipilihnya cocok dengan semua pasakmu. Sebelum tebakan pertamamu, ini juga berlaku di permainan ini. Setelah itu, baru berlaku di permainan berikutnya.",
     "pegStyle": "Pasak",
     "pegStyleDescription": "Bentuk membantu membedakan warna. Bermain dengan bentuk saja lebih sulit.",
     "pegStyles": {

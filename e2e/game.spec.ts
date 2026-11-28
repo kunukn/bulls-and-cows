@@ -258,7 +258,7 @@ test("the Swap badge marks a swap-mode game from the next game on", async ({
   ).toBeAttached();
 
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("switch", { name: "AI can swap colours" }).click();
+  await page.getByRole("switch", { name: "Sneaky computer" }).click();
   await page.keyboard.press("Escape");
   // A guess is checked, so the switch waits for the next game (0013).
   await expect(badge).toBeHidden();

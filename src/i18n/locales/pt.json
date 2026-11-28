@@ -29,8 +29,8 @@
     },
     "pinkBull": "Touros rosa",
     "pinkBullDescription": "Mostra os pinos no lugar certo em rosa em vez de preto.",
-    "swapColors": "A IA pode trocar as cores",
-    "swapColorsDescription": "Depois de cada palpite, o computador pode mudar para qualquer código que ainda combine com seus pinos. Os pinos nunca mentem. Antes do seu primeiro palpite, isso muda este jogo também. Depois, só vale no próximo jogo.",
+    "swapColors": "Computador espertinho",
+    "swapColorsDescription": "O computador joga contra você. Depois de cada palpite, ele pode trocar o código para escapar de você. Mas ele joga limpo: todo código que escolhe combina com todos os seus pinos. Antes do seu primeiro palpite, isso muda este jogo também. Depois, só vale no próximo jogo.",
     "pegStyle": "Pinos",
     "pegStyleDescription": "As formas ajudam a diferenciar as cores. Só com formas é mais difícil.",
     "pegStyles": {

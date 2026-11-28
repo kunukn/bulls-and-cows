@@ -29,8 +29,8 @@
     },
     "pinkBull": "粉色公牛",
     "pinkBullDescription": "位置正确的提示钉显示为粉色，而不是黑色。",
-    "swapColors": "AI 可以换颜色",
-    "swapColorsDescription": "每次猜完后，电脑可以换成另一个仍符合你所有提示钉的密码。提示钉从不说谎。第一次猜之前，本局也会生效；之后从下一局开始。",
+    "swapColors": "狡猾的电脑",
+    "swapColorsDescription": "电脑是你的对手。每次猜完后，它可以换掉密码来躲开你。但它很公平：它选的每个密码都符合你所有的提示钉。第一次猜之前，本局也会生效；之后从下一局开始。",
     "pegStyle": "棋子",
     "pegStyleDescription": "形状能帮你分清颜色。只看形状会更难。",
     "pegStyles": {

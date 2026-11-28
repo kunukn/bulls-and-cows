@@ -9,7 +9,7 @@ Once a player knows the game, a lucky early guess can win it, and the computer n
 
 ## Decision
 
-An "AI can swap colours" switch in Settings, off for new players, turns on swap mode for practice games.
+A "Sneaky computer" switch in Settings, off for new players, turns on swap mode for practice games.
 
 - **The code can change after each guess.** Before pinning a guess, the computer may switch to any code that fits every pin shown so far. Of those codes, it keeps the group that would earn the same pins and holds the most codes. Its answer tells the player as little as it can.
 - **The pins never lie.** Every code it can switch to matches every row already on the board, so the code shown at the end fits the whole board.

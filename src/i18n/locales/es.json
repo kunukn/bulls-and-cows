@@ -29,8 +29,8 @@
     },
     "pinkBull": "Toros rosas",
     "pinkBullDescription": "Muestra las fichas bien colocadas en rosa en vez de negro.",
-    "swapColors": "La IA puede cambiar colores",
-    "swapColorsDescription": "Después de cada intento, la IA puede pasar a cualquier código que aún encaje con tus fichas. Las fichas nunca mienten. Antes de tu primer intento, esto cambia también esta partida. Después, espera a la próxima.",
+    "swapColors": "IA astuta",
+    "swapColorsDescription": "La IA juega contra ti. Después de cada intento, puede cambiar su código para esquivarte. Aun así juega limpio: cada código que elige encaja con todas tus fichas. Antes de tu primer intento, esto cambia también esta partida. Después, espera a la próxima.",
     "pegStyle": "Fichas",
     "pegStyleDescription": "Las formas ayudan a distinguir los colores. Solo con formas es más difícil.",
     "pegStyles": {
