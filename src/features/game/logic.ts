@@ -41,7 +41,7 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
   hard: {
     pegs: 5,
     colors: 8,
-    maxGuesses: 12,
+    maxGuesses: 11,
     allowRepeats: true,
   },
 };

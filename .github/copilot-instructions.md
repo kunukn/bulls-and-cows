@@ -10,7 +10,7 @@ to crack it. After each guess the board shows **bulls** (black: right colour,
 right spot) and **cows** (white: right colour, wrong spot).
 
 - **Difficulties:** `easy` (4 pegs, 6 colours, no repeats), `classic` (4 pegs,
-  6 colours, repeats), `hard` (5 pegs, 8 colours, 12 guesses). Defined in
+  6 colours, repeats), `hard` (5 pegs, 8 colours, 11 guesses). Defined in
   [`src/features/game/logic.ts`](../src/features/game/logic.ts).
 - **High scores:** top 10 per difficulty in `localStorage`, ranked by fewest
   guesses, then fastest time.
