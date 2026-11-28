@@ -23,7 +23,7 @@ Bulls & Cows, in the language of the maker.
 | Difficulty | Pegs | Colours | Guesses | Repeats |
 | ---------- | ---- | ------- | ------- | ------- |
 | Easy       | 4    | 6       | 10      | No      |
-| Classic    | 4    | 6       | 9       | Yes     |
+| Classic    | 4    | 6       | 8       | Yes     |
 | Hard       | 5    | 8       | 11      | Yes     |
 
 - 📅 **Daily code** — one code a day, the same for everyone, with one try.

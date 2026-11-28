@@ -123,6 +123,6 @@ Fewer than 1.2% of fixed-code games took 1–3 guesses; not shown. An earlier ru
 
 Perfect play solves every Classic code within 5 guesses (Knuth, 1977), and the argument in [Swap mode](#swap-mode-swap-solvabilityts) carries that over to swap mode. So 9 rows is fair: a 4-guess margin over the worst case, and no careful player needed a 9th row. It makes careless play costlier but leaves a careful player's game unchanged; 8 rows is the tightest limit where no careful player lost.
 
-**The daily code uses Classic's rules**, so its limit, share score (`4/9`) and stats change too. A daily win from before the change that took 10 guesses keeps its own bar in the stats chart.
+**The daily code uses Classic's rules**, so its limit, share score (`4/8`) and stats change too. A daily win from before a change that took more guesses keeps its own bar in the stats chart.
 
-**Outcome:** Classic and the daily code moved from 10 to 9 rows.
+**Outcome:** Classic and the daily code moved from 10 to 9 rows, then to 8 the same day, to keep the daily code interesting. At 8 rows the margin over perfect play is 3 guesses. A careful player keeps 3.4 spare rows with a fixed code (the daily code never swaps) and 1.8 in swap mode, and lost no game either way. The daily code has one attempt and no hints, so a careless guess costs more there than in practice, but a careful player never needed more than 8.

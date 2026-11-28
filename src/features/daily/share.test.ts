@@ -17,7 +17,7 @@ const PEGS = DIFFICULTIES[DAILY_DIFFICULTY].pegs;
 
 test("one line per guess, bulls then cows then misses", () => {
   const text = shareText({
-    heading: "Tyr & Ko · Daily code #3 · 3/9",
+    heading: "Tyr & Ko · Daily code #3 · 3/8",
     guesses: [
       { black: 0, white: 0 },
       { black: 1, white: 2 },
@@ -33,7 +33,7 @@ test("one line per guess, bulls then cows then misses", () => {
 
   expect(text).toBe(
     [
-      "Tyr & Ko · Daily code #3 · 3/9",
+      "Tyr & Ko · Daily code #3 · 3/8",
       "",
       "◽◽◽◽ 256",
       "⚫⚪⚪◽ 2",
@@ -45,7 +45,7 @@ test("one line per guess, bulls then cows then misses", () => {
 });
 
 const RESULT = {
-  heading: "Tyr & Ko · Daily code #3 · 2/9",
+  heading: "Tyr & Ko · Daily code #3 · 2/8",
   guesses: [
     { black: 1, white: 2 },
     { black: PEGS, white: 0 },
@@ -61,7 +61,7 @@ const RESULT = {
 test("the Threads text uses text circles, as its post link breaks emoji", () => {
   expect(shareText({ ...RESULT, network: "threads" })).toBe(
     [
-      "Tyr & Ko · Daily code #3 · 2/9",
+      "Tyr & Ko · Daily code #3 · 2/8",
       "",
       "●◎◎○ 2",
       "●●●●",
@@ -93,7 +93,7 @@ test.each(SHARE_NETWORKS)(
 
 test("a loss keeps the count on its last row: the code was among those", () => {
   const text = shareText({
-    heading: "Tyr & Ko · Daily code #3 · X/9",
+    heading: "Tyr & Ko · Daily code #3 · X/8",
     guesses: [
       { black: 2, white: 1 },
       { black: PEGS - 1, white: 0 },
@@ -112,7 +112,7 @@ test("a loss keeps the count on its last row: the code was among those", () => {
 test("a streak follows the score, as a flame where emoji work", () => {
   const heading = shareText({ ...RESULT, streak: 5 }).split("\n")[0];
 
-  expect(heading).toBe("Tyr & Ko · Daily code #3 · 2/9 · 🔥5");
+  expect(heading).toBe("Tyr & Ko · Daily code #3 · 2/8 · 🔥5");
 });
 
 test("the Threads text writes the streak in words, as its link breaks emoji", () => {
@@ -123,7 +123,7 @@ test("the Threads text writes the streak in words, as its link breaks emoji", ()
     network: "threads",
   }).split("\n")[0];
 
-  expect(heading).toBe("Tyr & Ko · Daily code #3 · 2/9 · I træk 5");
+  expect(heading).toBe("Tyr & Ko · Daily code #3 · 2/8 · I træk 5");
 });
 
 test("no streak, no mention: a loss keeps the plain heading", () => {

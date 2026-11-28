@@ -52,7 +52,7 @@ const NETWORK_SYMBOLS: Partial<Record<ShareNetwork, ShareSymbols>> = {
 };
 
 export type ShareInput = {
-  /* First line, e.g. "Tyr & Ko · Daily code #18 · 4/9". */
+  /* First line, e.g. "Tyr & Ko · Daily code #18 · 4/8". */
   heading: string;
   /*
    * Feedback only, never the pegs: a shared result mustn't give the code
@@ -95,7 +95,7 @@ export function countCodesLeft(
 
 /*
  * A streak of 1 is just today's win, which the score already shows; next to
- * "2/9", "🔥1" reads like a count of games (0012).
+ * "2/8", "🔥1" reads like a count of games (0012).
  */
 const SHARED_STREAK_MIN_DAYS = 2;
 

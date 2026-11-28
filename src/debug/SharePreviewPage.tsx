@@ -96,20 +96,9 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "lost",
-    label: "Lost (X/9)",
+    label: "Lost (X/8)",
     outcome: "lost",
-    rows: [
-      "rroo",
-      "yygg",
-      "ccpp",
-      "rycg",
-      "yrcc",
-      "crcg",
-      "cyrc",
-      "ccyr",
-      "cryg",
-      "crcc",
-    ],
+    rows: ["rroo", "yygg", "ccpp", "rycg", "yrcc", "crcg", "cryg", "crcc"],
     elapsedMs: 490_000,
   },
   {
