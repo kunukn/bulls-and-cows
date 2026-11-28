@@ -23,7 +23,12 @@ type Props = {
 const COLOURFUL_PALETTE_CLASS =
   "[&>circle]:stroke-[3.5] [&>circle]:opacity-60 [&>circle:nth-of-type(1)]:fill-peg-green [&>circle:nth-of-type(1)]:stroke-peg-green [&>circle:nth-of-type(2)]:fill-peg-blue [&>circle:nth-of-type(2)]:stroke-peg-blue [&>circle:nth-of-type(3)]:fill-peg-red [&>circle:nth-of-type(3)]:stroke-peg-red [&>circle:nth-of-type(4)]:fill-peg-yellow [&>circle:nth-of-type(4)]:stroke-peg-yellow";
 
-/* Native radio group styled as a segmented control — arrow-key navigation for free. */
+/*
+ * Native radio group styled as a segmented control — arrow-key navigation for
+ * free. Four levels fit side by side down to 360px, so no scrolling, which
+ * would hide a level off-screen. Narrow screens get tighter padding, gaps and
+ * stars; a long name ("Classique+") widens its segment rather than being cut.
+ */
 export function DifficultyPicker({ value, onChange, name, legend }: Props) {
   const { t } = useTranslation();
   const isMinimalText = useSettings((state) => state.isMinimalText);
@@ -37,7 +42,7 @@ export function DifficultyPicker({ value, onChange, name, legend }: Props) {
         return (
           <label
             key={key}
-            className="group flex-1 cursor-pointer rounded-md px-2 py-1.5 text-center text-sm font-medium text-subtle transition-colors has-checked:bg-control has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
+            className="group flex-1 cursor-pointer rounded-md px-1 py-1.5 text-center text-sm font-medium text-subtle transition-colors has-checked:bg-control has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring sm:px-2"
           >
             <input
               type="radio"
@@ -57,7 +62,7 @@ export function DifficultyPicker({ value, onChange, name, legend }: Props) {
                   <Star
                     key={star}
                     aria-hidden
-                    className="size-4 fill-current"
+                    className="size-3.5 fill-current sm:size-4"
                   />
                 ))}
                 <span className="sr-only">{t(`difficulty.${key}`)}</span>
@@ -67,7 +72,7 @@ export function DifficultyPicker({ value, onChange, name, legend }: Props) {
                 {t(`difficulty.${key}`)}
                 {/* Icon + count instead of words; the words stay for screen readers + tooltip. */}
                 {/* Selected: one step lighter, since muted text fades on the lighter control fill. */}
-                <span className="flex items-center justify-center gap-2.5 text-xs font-normal text-muted-foreground group-has-checked:text-subtle">
+                <span className="flex items-center justify-center gap-1.5 text-xs font-normal text-muted-foreground group-has-checked:text-subtle sm:gap-2.5">
                   <span
                     title={t("difficulty.pegs", { pegs })}
                     className="inline-flex items-center gap-1"
