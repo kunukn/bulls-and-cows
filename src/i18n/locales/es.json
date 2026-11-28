@@ -59,6 +59,7 @@
     "legend": "Dificultad",
     "easy": "Fácil",
     "classic": "Clásico",
+    "classicPlus": "Clásico+",
     "hard": "Difícil",
     "pegs": "{{pegs}} fichas",
     "colors": "{{colors}} colores",

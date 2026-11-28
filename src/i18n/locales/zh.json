@@ -59,6 +59,7 @@
     "legend": "难度",
     "easy": "简单",
     "classic": "经典",
+    "classicPlus": "经典+",
     "hard": "困难",
     "pegs": "{{pegs}} 个位置",
     "colors": "{{colors}} 种颜色",

@@ -61,6 +61,28 @@ describe("high scores", () => {
     expect(useHighScores.getState().swapScores.classic).toEqual([]);
   });
 
+  it("gives a save from before Classic+ an empty Classic+ list", async () => {
+    localStorage.setItem(
+      "app:highscores",
+      JSON.stringify({
+        state: {
+          scores: { easy: [], classic: [entry({})], hard: [] },
+          swapScores: { easy: [], classic: [], hard: [entry({})] },
+        },
+        version: 1,
+      }),
+    );
+
+    await useHighScores.persist.rehydrate();
+
+    const { scores, swapScores } = useHighScores.getState();
+
+    expect(scores.classic).toHaveLength(1);
+    expect(scores.classicPlus).toEqual([]);
+    expect(swapScores.hard).toHaveLength(1);
+    expect(swapScores.classicPlus).toEqual([]);
+  });
+
   it("truncates to the top entries", () => {
     const { addEntry } = useHighScores.getState();
     for (let index = 0; index < MAX_ENTRIES + 3; index++) {

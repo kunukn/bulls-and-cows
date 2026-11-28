@@ -59,6 +59,7 @@
     "legend": "Sværhedsgrad",
     "easy": "Let",
     "classic": "Klassisk",
+    "classicPlus": "Klassisk+",
     "hard": "Svær",
     "pegs": "{{pegs}} pinde",
     "colors": "{{colors}} farver",

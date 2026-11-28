@@ -59,6 +59,7 @@
     "legend": "Tingkat kesulitan",
     "easy": "Mudah",
     "classic": "Klasik",
+    "classicPlus": "Klasik+",
     "hard": "Sulit",
     "pegs": "{{pegs}} pasak",
     "colors": "{{colors}} warna",

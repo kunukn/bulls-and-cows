@@ -59,6 +59,7 @@
     "legend": "むずかしさ",
     "easy": "かんたん",
     "classic": "クラシック",
+    "classicPlus": "クラシック+",
     "hard": "むずかしい",
     "pegs": "ピン{{pegs}}こ",
     "colors": "{{colors}}色",

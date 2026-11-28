@@ -59,6 +59,7 @@
     "legend": "Schwierigkeit",
     "easy": "Leicht",
     "classic": "Klassisch",
+    "classicPlus": "Klassisch+",
     "hard": "Schwer",
     "pegs": "{{pegs}} Stifte",
     "colors": "{{colors}} Farben",

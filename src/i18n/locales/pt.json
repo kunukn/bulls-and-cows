@@ -59,6 +59,7 @@
     "legend": "Dificuldade",
     "easy": "Fácil",
     "classic": "Clássico",
+    "classicPlus": "Clássico+",
     "hard": "Difícil",
     "pegs": "{{pegs}} pinos",
     "colors": "{{colors}} cores",

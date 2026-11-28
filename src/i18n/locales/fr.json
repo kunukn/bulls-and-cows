@@ -59,6 +59,7 @@
     "legend": "Difficulté",
     "easy": "Facile",
     "classic": "Classique",
+    "classicPlus": "Classique+",
     "hard": "Difficile",
     "pegs": "{{pegs}} pions",
     "colors": "{{colors}} couleurs",

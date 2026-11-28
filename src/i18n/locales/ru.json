@@ -59,6 +59,7 @@
     "legend": "Сложность",
     "easy": "Лёгкий",
     "classic": "Классика",
+    "classicPlus": "Классика+",
     "hard": "Сложный",
     "pegs": "Фишек: {{pegs}}",
     "colors": "Цветов: {{colors}}",

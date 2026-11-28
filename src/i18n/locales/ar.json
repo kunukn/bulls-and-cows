@@ -59,6 +59,7 @@
     "legend": "الصعوبة",
     "easy": "سهل",
     "classic": "كلاسيكي",
+    "classicPlus": "كلاسيكي+",
     "hard": "صعب",
     "pegs": "{{pegs}} أوتاد",
     "colors": "{{colors}} ألوان",

@@ -1,7 +1,7 @@
 /*
  * Tier order: a difficulty with N colours uses the first N. Six-colour modes
  * leave out blue, which colour-blind players confuse with purple (decision
- * 0004); Hard adds blue and pink.
+ * 0004); Classic+ adds pink, and Hard adds blue too.
  */
 export const COLORS = [
   "red",
@@ -10,13 +10,13 @@ export const COLORS = [
   "green",
   "cyan",
   "purple",
-  "blue",
   "pink",
+  "blue",
 ] as const;
 
 export type Color = (typeof COLORS)[number];
 
-export type Difficulty = "easy" | "classic" | "hard";
+export type Difficulty = "easy" | "classic" | "classicPlus" | "hard";
 
 export type DifficultyConfig = {
   pegs: number;
@@ -35,6 +35,12 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
   classic: {
     pegs: 4,
     colors: 6,
+    maxGuesses: 8,
+    allowRepeats: true,
+  },
+  classicPlus: {
+    pegs: 4,
+    colors: 7,
     maxGuesses: 8,
     allowRepeats: true,
   },

@@ -17,7 +17,12 @@ export type RunResult = Pick<HighScoreEntry, "guesses" | "elapsedMs">;
 
 type Board = Record<Difficulty, HighScoreEntry[]>;
 
-const emptyBoard = (): Board => ({ easy: [], classic: [], hard: [] });
+const emptyBoard = (): Board => ({
+  easy: [],
+  classic: [],
+  classicPlus: [],
+  hard: [],
+});
 
 /* Fewer guesses wins; ties broken by time, then by who got there first. */
 export function compareEntries(a: HighScoreEntry, b: HighScoreEntry): number {
@@ -57,7 +62,6 @@ export const useHighScores = create<HighScoresStore>()(
   persist(
     (set) => ({
       scores: emptyBoard(),
-      // Missing from saves made before swap mode; persist's merge adds it.
       swapScores: emptyBoard(),
       lastName: "",
       addEntry: (difficulty, entry, isSwapMode = false) =>
@@ -77,6 +81,23 @@ export const useHighScores = create<HighScoresStore>()(
         }),
       clear: () => set({ scores: emptyBoard(), swapScores: emptyBoard() }),
     }),
-    { name: "app:highscores", version: 1 },
+    {
+      name: "app:highscores",
+      version: 1,
+      /*
+       * A save from before swap mode has no swap board, and one from before
+       * Classic+ has no Classic+ list; fill both in with empty ones.
+       */
+      merge: (persisted, current) => {
+        const saved = persisted as Partial<HighScoresStore> | undefined;
+
+        return {
+          ...current,
+          ...saved,
+          scores: { ...emptyBoard(), ...saved?.scores },
+          swapScores: { ...emptyBoard(), ...saved?.swapScores },
+        };
+      },
+    },
   ),
 );

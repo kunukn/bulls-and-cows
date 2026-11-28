@@ -59,6 +59,7 @@
     "legend": "Kiwango",
     "easy": "Rahisi",
     "classic": "Asili",
+    "classicPlus": "Asili+",
     "hard": "Ngumu",
     "pegs": "kete {{pegs}}",
     "colors": "rangi {{colors}}",
