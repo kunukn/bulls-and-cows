@@ -4,11 +4,13 @@
 - **Scripts:**
   - [`difficulty-sim.ts`](difficulty-sim.ts): `node docs/research/difficulty-sim.ts 2000` (about 5 minutes)
   - [`swap-solvability.ts`](swap-solvability.ts): `node docs/research/swap-solvability.ts 200` (about 6 minutes)
+  - [`classic-rows.ts`](classic-rows.ts): `node docs/research/classic-rows.ts` (about 15 seconds)
 
 ## Questions
 
 1. Classic (4 pegs, 6 colours, 10 rows) can feel too easy. How hard would a 4-peg mode with 7 or 8 colours and 10 rows be, compared with Hard (5 pegs, 8 colours, 12 rows)?
 2. Can Hard drop from 12 rows to 10 and still never deal an unwinnable game, including with Sneaky computer (swap mode, [0013](../product/decisions/0013-swap-mode.md)) on?
+3. Is Classic still fair with 9 rows instead of 10? See [Classic's row limit](#classics-row-limit).
 
 ## Method
 
@@ -100,3 +102,27 @@ The exact loss rate for 8-row variants was not simulated. Add the config to `CON
 - **Fixed code:** a careful player keeps about 5.1 spare rows (11 − 5.87), down from 6.1.
 - **Swap mode:** about 3.0 spare rows for a careful player, down from 4.0.
 - **Middle tier:** findings 6–8 assumed 10 rows. At 11, Hard keeps 5.1 spare rows against 4×8's 4.6 with 10 rows, so 4×8 would still be about as hard as Hard, and 4×7 remains the better middle tier.
+
+## Classic's row limit
+
+`classic-rows.ts` plays a careful player (AABC opener, then a random code that fits every pin) with the game's own `scoreGuess` and `dodgeSecret`: 20,000 games with a fixed code, 2,000 in swap mode.
+
+| Guesses needed   | 4     | 5     | 6     | 7     | 8     | 9+  |
+| ---------------- | ----- | ----- | ----- | ----- | ----- | --- |
+| Fixed (avg 4.62) | 33.4% | 44.5% | 12.6% | 0.70% | 0     | 0   |
+| Swap (avg 6.23)  | —     | 0.85% | 75.9% | 22.8% | 0.50% | 0   |
+
+Fewer than 1.2% of fixed-code games took 1–3 guesses; not shown. An earlier run of 20,000 fixed-code games with a copy of the rules had 0.02% needing 8.
+
+| Rows | Worst case, perfect play | Careful player loses (fixed / swap) | Spare rows (fixed / swap) |
+| ---- | ------------------------ | ----------------------------------- | ------------------------- |
+| 10   | 5 of 10                  | 0 / 0                               | 5.4 / 3.8                 |
+| 9    | 5 of 9                   | 0 / 0                               | 4.4 / 2.8                 |
+| 8    | 5 of 8                   | 0 / 0                               | 3.4 / 1.8                 |
+| 7    | 5 of 7                   | ~0.02% / ~0.5%                      | 2.4 / 0.8                 |
+
+Perfect play solves every Classic code within 5 guesses (Knuth, 1977), and the argument in [Swap mode](#swap-mode-swap-solvabilityts) carries that over to swap mode. So 9 rows is fair: a 4-guess margin over the worst case, and no careful player needed a 9th row. It makes careless play costlier but leaves a careful player's game unchanged; 8 rows is the tightest limit where no careful player lost.
+
+**The daily code uses Classic's rules**, so its limit, share score (`4/9`) and stats change too. A daily win from before the change that took 10 guesses keeps its own bar in the stats chart.
+
+**Outcome:** Classic and the daily code moved from 10 to 9 rows.

@@ -32,7 +32,7 @@ const CONFIGS: Config[] = [
     pegs: 4,
     colors: 6,
     allowRepeats: true,
-    maxGuesses: 10,
+    maxGuesses: 9,
   },
   { name: "4×7", pegs: 4, colors: 7, allowRepeats: true, maxGuesses: 10 },
   { name: "4×8", pegs: 4, colors: 8, allowRepeats: true, maxGuesses: 10 },

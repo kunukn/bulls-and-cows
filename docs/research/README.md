@@ -6,6 +6,6 @@ Findings that inform product decisions: simulations, measurements and comparison
 - **Name:** `YYYY-MM-DD-<topic>.md`.
 - **Keep the means to reproduce.** Put a script next to its note and give the command that runs it.
 
-| Note                                                                            | Question                                                                                |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [2026-11-28-difficulty-and-row-limits](2026-11-28-difficulty-and-row-limits.md) | How hard is a 4-peg mode with 7 or 8 colours? Can Hard use 10 rows, swap mode included? |
+| Note                                                                            | Question                                                                                                        |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [2026-11-28-difficulty-and-row-limits](2026-11-28-difficulty-and-row-limits.md) | How hard is a 4-peg mode with 7 or 8 colours? Can Hard use 10 rows, swap mode included? Is Classic fair with 9? |
