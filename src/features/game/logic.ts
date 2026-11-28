@@ -186,7 +186,8 @@ function isSameCode(a: readonly Color[], b: readonly Color[]): boolean {
  * Swap mode (0013): the code to score `guess` against, chosen after seeing it.
  * Every code that fits the earlier pins is split by the pins this guess would
  * earn, and the largest group is kept, so the pins never lie but tell as
- * little as possible. Ties avoid the winning group, then keep `currentSecret`
+ * little as possible. Ties avoid the winning group, then avoid no pins at all
+ * (a clue that rules colours out at a glance), then keep `currentSecret`
  * where they can, then show fewer pins. Deterministic, so a guard and an
  * action asking separately agree.
  */
@@ -216,6 +217,7 @@ export function dodgeSecret(
   const rank = ({ feedback, codes }: Group) => [
     codes.length,
     feedback.black === pegs ? 0 : 1,
+    feedback.black + feedback.white === 0 ? 0 : 1,
     holdsSecret(codes) ? 1 : 0,
     -(feedback.black + feedback.white),
     -feedback.black,

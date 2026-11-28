@@ -150,6 +150,15 @@ describe("dodgeSecret", () => {
     expect(dodged).toEqual(codeOf("RGRR"));
   });
 
+  it("avoids an answer with no pins when a group of the same size exists", () => {
+    // Only RRRR and GGGG are left; RRRO scores them 3 black and no pins.
+    const rows = [...redGreenOnly, row("GGRR", "GGGG")];
+
+    const dodged = dodgeSecret("classic", rows, codeOf("RRRO"), codeOf("GGGG"));
+
+    expect(dodged).toEqual(codeOf("RRRR"));
+  });
+
   it("gives the win once the guess is the only code left", () => {
     const rows = [...redGreenOnly, row("GGGG", "RRRR")];
 
