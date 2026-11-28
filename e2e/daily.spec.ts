@@ -108,12 +108,12 @@ test("share copies the result without the code", async ({ page, context }) => {
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
 
   /*
-   * A win on the first guess: one line, every peg a bull (Classic: 4 of 10),
+   * A win on the first guess: one line, every peg a bull (Classic: 4 of 9),
    * marked very lucky (0012).
    */
   const resultText = (bull: string, veryLucky: string) =>
     [
-      `Tyr & Ko · Daily code #${number} · 1/10`,
+      `Tyr & Ko · Daily code #${number} · 1/9`,
       "",
       `${bull.repeat(4)} ${veryLucky}`,
       "",

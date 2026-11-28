@@ -96,6 +96,15 @@ describe("daily stats", () => {
     expect(distribution.reduce((sum, wins) => sum + wins, 0)).toBe(3);
   });
 
+  it("keeps a win that took more guesses than the rules now allow", () => {
+    const { maxGuesses } = DIFFICULTIES[DAILY_DIFFICULTY];
+    const { distribution } = summaryAfter({ 1: win(maxGuesses + 1) }, 1);
+
+    expect(distribution).toHaveLength(maxGuesses + 1);
+    expect(distribution[maxGuesses]).toBe(1);
+    expect(distribution.every((wins) => Number.isInteger(wins))).toBe(true);
+  });
+
   it("keeps a day's first result: one attempt per code", () => {
     const { record } = useDailyResults.getState();
     record(7, loss);

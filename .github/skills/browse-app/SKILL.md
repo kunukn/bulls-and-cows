@@ -93,8 +93,8 @@ only if this skill started it.
   the list of codes that match every feedback so far and guess the first one.
   Classic is usually solved in about 5 guesses. For multi-step play, a single
   Playwright code run is far faster than one tool call per key.
-- **Losing:** submit the same wrong row until guesses run out (10 on
-  easy/classic, 11 on hard); the secret is then revealed.
+- **Losing:** submit the same wrong row until guesses run out (10 on easy,
+  9 on classic, 11 on hard); the secret is then revealed.
 - **Give up menu:** the `Give up` button above the board opens a menu with
   `New game` and `Reveal code`. Both act at once, with no confirm step.
 - **Switching difficulty mid-game** opens an in-page dialog ("Abandon the

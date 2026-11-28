@@ -96,7 +96,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "lost",
-    label: "Lost (X/10)",
+    label: "Lost (X/9)",
     outcome: "lost",
     rows: [
       "rroo",
