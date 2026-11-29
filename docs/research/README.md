@@ -11,3 +11,4 @@ Findings that inform product decisions: simulations, measurements and comparison
 | [2026-11-28-difficulty-and-row-limits](2026-11-28-difficulty-and-row-limits.md) | How hard is a 4-peg mode with 7 or 8 colours? Can Hard use 10 rows, swap mode included? Is Classic fair with 9?                  |
 | [2026-11-29-classic-plus](2026-11-29-classic-plus.md)                           | Is Classic+ (4 pegs, 7 colours, 8 rows) always winnable, swap mode included? How tight is it?                                    |
 | [2026-11-29-four-by-eight](2026-11-29-four-by-eight.md)                         | How hard is 4 pegs with 8 colours? Is it winnable in 8 rows, swap mode included? Which row limit fits between Classic+ and Hard? |
+| [2026-11-29-hard-ten-rows](2026-11-29-hard-ten-rows.md)                         | Is Hard always winnable with 10 rows, swap mode included? How tight is it for a careful player?                                  |

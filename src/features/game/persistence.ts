@@ -141,7 +141,12 @@ function isSavedGame(value: unknown): value is SavedGame {
     context.current.length === pegs &&
     context.current.every((peg) => peg === null || palette.includes(peg)) &&
     Array.isArray(context.guesses) &&
-    context.guesses.length <= maxGuesses &&
+    /*
+     * A game still in play always has a row left. A save from before the row
+     * limit was cut could have used every row, and would load with none.
+     */
+    context.guesses.length <=
+      (saved.value === "playing" ? maxGuesses - 1 : maxGuesses) &&
     context.guesses.every(
       (guess) =>
         isColorRow(guess.pegs, pegs, palette) &&

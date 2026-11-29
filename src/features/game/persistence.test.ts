@@ -1,4 +1,5 @@
 import { createActor } from "xstate";
+import { DIFFICULTIES } from "./logic";
 import { gameMachine } from "./machine";
 import { GAME_STORAGE_KEY, loadGame, saveGame } from "./persistence";
 
@@ -180,6 +181,28 @@ describe("game persistence", () => {
           startedAt: 0,
           finishedAt: 0,
           dailyNumber: "today",
+        },
+      }),
+    ],
+    [
+      "a game in play with every row used (saved before the limit was cut)",
+      JSON.stringify({
+        version: 1,
+        value: "playing",
+        context: {
+          difficulty: "classic",
+          secret: ["red", "cyan", "green", "yellow"],
+          guesses: Array.from(
+            { length: DIFFICULTIES.classic.maxGuesses },
+            () => ({
+              pegs: ["red", "red", "red", "red"],
+              black: 1,
+              white: 0,
+            }),
+          ),
+          current: [null, null, null, null],
+          startedAt: 0,
+          finishedAt: 0,
         },
       }),
     ],

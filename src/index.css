@@ -4,14 +4,14 @@
 
 /*
  * Step-up for the game board on tablets and desktops: tall windows only, so
- * hard's 11 rows still fit a short laptop window at the default size. 40rem
+ * hard's 10 rows still fit a short laptop window at the default size. 40rem
  * wide takes in every portrait iPad (744–1032px) but no phone.
  */
 @custom-variant desk (@media (min-width: 40rem) and (min-height: 50rem));
 
 /*
  * Second step-up for tall screens such as a portrait iPad Pro 13" (1032×1376,
- * ~1290 tall in Safari): bigger pegs and a wider column, sized so hard's 11
+ * ~1290 tall in Safari): bigger pegs and a wider column, sized so hard's 10
  * rows still fit. Registered after desk so its utilities win where both match.
  */
 @custom-variant big (@media (min-width: 64rem) and (min-height: 75rem));

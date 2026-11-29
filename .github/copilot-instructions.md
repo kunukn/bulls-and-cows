@@ -11,7 +11,7 @@ right spot) and **cows** (white: right colour, wrong spot).
 
 - **Difficulties:** `easy` (4 pegs, 6 colours, no repeats), `classic` (4 pegs,
   6 colours, repeats, 8 guesses), `classicPlus` (Classic+: Classic plus pink,
-  7 colours), `hard` (5 pegs, 8 colours, 11 guesses). Defined in
+  7 colours), `hard` (5 pegs, 8 colours, 10 guesses). Defined in
   [`src/features/game/logic.ts`](../src/features/game/logic.ts).
 - **High scores:** top 10 per difficulty in `localStorage`, ranked by fewest
   guesses, then fastest time.

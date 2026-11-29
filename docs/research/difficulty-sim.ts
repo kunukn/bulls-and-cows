@@ -43,7 +43,7 @@ const CONFIGS: Config[] = [
     maxGuesses: 8,
   },
   { name: "4×8", pegs: 4, colors: 8, allowRepeats: true, maxGuesses: 10 },
-  { name: "Hard 5×8", pegs: 5, colors: 8, allowRepeats: true, maxGuesses: 11 },
+  { name: "Hard 5×8", pegs: 5, colors: 8, allowRepeats: true, maxGuesses: 10 },
 ];
 
 const SOLVERS: Solver[] = ["consistent", "greedy"];

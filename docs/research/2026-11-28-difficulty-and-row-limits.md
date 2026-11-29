@@ -96,7 +96,7 @@ The exact loss rate for 8-row variants was not simulated. Add the config to `CON
 
 ## Outcome
 
-**Hard moved from 12 to 11 rows** (`DIFFICULTIES.hard.maxGuesses` in `src/features/game/logic.ts`). The results above were measured at 12 rows; only the spare rows change.
+**Hard moved from 12 to 11 rows**, and later to 10 ([2026-11-29-hard-ten-rows](2026-11-29-hard-ten-rows.md)) (`DIFFICULTIES.hard.maxGuesses` in `src/features/game/logic.ts`). The results above were measured at 12 rows; only the spare rows change.
 
 - **Always winnable:** the worst case is 8 guesses, a 3-guess margin, swap mode included. No careful-player game in the swap run needed more than 10.
 - **Fixed code:** a careful player keeps about 5.1 spare rows (11 − 5.87), down from 6.1.
