@@ -9,10 +9,10 @@ computer picks a secret colour code; the player has a limited number of guesses
 to crack it. After each guess the board shows **bulls** (black: right colour,
 right spot) and **cows** (white: right colour, wrong spot).
 
-- **Difficulties:** `easy` (4 pegs, 6 colours, no repeats), `classic` (4 pegs,
-  6 colours, repeats, 8 guesses), `classicPlus` (Classic+: Classic plus pink,
-  7 colours), `hard` (5 pegs, 8 colours, 10 guesses). Defined in
-  [`src/features/game/logic.ts`](../src/features/game/logic.ts).
+- **Difficulties:** `easy`, `classic`, `classicPlus` (Classic+) and `hard`.
+  Pegs, colours, row limits and repeats live in `DIFFICULTIES` in
+  [`src/features/game/logic.ts`](../src/features/game/logic.ts); why each
+  row limit is what it is, in [`docs/research/`](../docs/research/README.md).
 - **High scores:** top 10 per difficulty in `localStorage`, ranked by fewest
   guesses, then fastest time.
 - **Daily code:** one code per local calendar day, the same for every player, seeded from the date (no server). Classic rules, one attempt, its own save and stats. Lives in [`src/features/daily/`](../src/features/daily/daily.ts); rules in decision 0012. Played on every site (tyrko.app, the GitHub Pages mirror, the itch.io embed), each with its own save; a shared result always links to tyrko.app (`SHARE_DAILY_URL`).
