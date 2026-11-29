@@ -2,7 +2,9 @@
  * Classic's and Classic+'s row limits: how many guesses a careful player
  * needs, with a fixed code and against the Sneaky computer (0013).
  *
- *   node docs/research/classic-rows.ts [fixedGames=20000] [swapGames=2000]
+ *   node docs/research/classic-rows.ts [fixedGames=20000] [swapGames=2000] [difficulties=classic,classicPlus]
+ *
+ * `fourByEight` (4 pegs, 8 colours; see four-by-eight.ts) is also accepted.
  *
  * The careful player opens with AABC, then always guesses a random code that
  * fits every pin so far. Scoring and swapping use the game's own `scoreGuess`
@@ -17,8 +19,8 @@ import {
   type Difficulty,
   type ScoredRow,
 } from "../../src/features/game/logic.ts";
+import "./four-by-eight.ts";
 
-const DIFFICULTIES: Difficulty[] = ["classic", "classicPlus"];
 const PEGS = 4;
 
 function listCodes(difficulty: Difficulty): Color[][] {
@@ -86,8 +88,11 @@ function describe(label: string, results: number[]): string {
 
 const fixedGames = Number(process.argv[2] ?? 20_000);
 const swapGames = Number(process.argv[3] ?? 2000);
+const difficulties = (process.argv[4] ?? "classic,classicPlus").split(
+  ",",
+) as Difficulty[];
 
-for (const difficulty of DIFFICULTIES) {
+for (const difficulty of difficulties) {
   const allCodes = listCodes(difficulty);
   process.stdout.write(
     describe(

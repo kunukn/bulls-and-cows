@@ -4,6 +4,8 @@
  *
  *   node docs/research/swap-solvability.ts [replays=200] [difficulties=classic,classicPlus,hard]
  *
+ * `fourByEight` (4 pegs, 8 colours; see four-by-eight.ts) is also accepted.
+ *
  * Swap mode only ever shows pins that some fixed code would also earn (the
  * pins never lie), so a strategy that beats every fixed code within N guesses
  * also beats the swapping computer within N. The script:
@@ -30,6 +32,7 @@ import {
   type Difficulty,
   type ScoredRow,
 } from "../../src/features/game/logic.ts";
+import "./four-by-eight.ts";
 
 type Node = { guess: number; children: Map<number, Node> };
 
