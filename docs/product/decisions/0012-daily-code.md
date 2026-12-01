@@ -34,6 +34,7 @@ The Daily code page (`/daily`) offers one code per calendar day, the same for ev
 
 - **The UTC day.** Everyone switches at the same moment, but for most players the code would change in the middle of the day.
 - **A daily code per difficulty.** More to play, but three results to compare instead of one.
+- **7 rows for the daily code.** Tighter, and a careful player still almost never loses (about 1 game in 5,000, [research](../../research/2026-11-28-difficulty-and-row-limits.md#classics-row-limit)), but real players waste guesses, and with one attempt, no hints and a streak at stake, one confused row would often cost the day.
 - **Daily as a fourth choice in the difficulty picker.** No extra row, but four segments don't fit the German and French labels at 320px.
 - **An accent colour for the daily code.** Sets it apart at a glance, but a warm accent read as an orange theme against the app's slate look.
 - **Tint the board for the daily game.** Most visible, but it would override the board theme the player picked (0007).
