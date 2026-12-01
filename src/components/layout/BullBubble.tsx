@@ -139,7 +139,12 @@ export function BullBubble(props: Props) {
       const stats = summarize(results, dailyNumber);
       setLine(
         pickDailyLine(
-          { dailyNumber, msUntilNext: msUntilNextDaily(), stats },
+          {
+            dailyNumber,
+            msUntilNext: msUntilNextDaily(),
+            stats,
+            hasGuessed: guesses.length > 0,
+          },
           line,
         ),
       );

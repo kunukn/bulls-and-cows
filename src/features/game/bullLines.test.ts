@@ -310,6 +310,7 @@ const dailySituation = (stats: DailyStats): DailySituation => ({
   dailyNumber: 3,
   msUntilNext: 5 * 3_600_000,
   stats,
+  hasGuessed: false,
 });
 
 const dailyFactsOf = (lines: BullLine[]) =>
@@ -348,6 +349,26 @@ describe("pickDailyLine (the shield bull on the daily code)", () => {
       kind: "codeCount",
       codes: 1296,
     });
+  });
+
+  it("gives the odds of a first-guess win only while that guess is to come", () => {
+    const firstGuess = {
+      kind: "firstGuess",
+      codes: consistentCodes("classic", []).length,
+    };
+    const factsWhen = (hasGuessed: boolean) =>
+      levelFactsOf(
+        allLines((randomInt) =>
+          pickDailyLine(
+            { ...dailySituation(NEW_PLAYER), hasGuessed },
+            null,
+            randomInt,
+          ),
+        ),
+      );
+
+    expect(factsWhen(false)).toContainEqual(firstGuess);
+    expect(factsWhen(true)).toEqual([]);
   });
 
   it("has no stats of yours before your first finished day", () => {

@@ -161,13 +161,15 @@ export type DailyStats = {
 };
 
 /*
- * What the daily shield bull needs to know. Never the guesses: on the daily
- * code it talks about the day, not the clues (0012).
+ * What the daily shield bull needs to know. Never the guesses, only whether
+ * there is one yet: on the daily code it talks about the day, not the clues
+ * (0012).
  */
 export type DailySituation = {
   dailyNumber: number;
   msUntilNext: number;
   stats: DailyStats;
+  hasGuessed: boolean;
 };
 
 const toStatic = (keys: readonly StaticKey[]): BullLine[] =>
@@ -378,11 +380,15 @@ function statFacts({
  * their own (0012).
  */
 export function pickDailyLine(
-  { dailyNumber, msUntilNext, stats }: DailySituation,
+  { dailyNumber, msUntilNext, stats, hasGuessed }: DailySituation,
   previous: BullLine | null,
   randomInt: RandomInt = cryptoRandomInt,
 ): BullLine {
-  const { pegs, colors } = DIFFICULTIES[DAILY_DIFFICULTY];
+  const codes = countCodes(DIFFICULTIES[DAILY_DIFFICULTY]);
+  // The odds of a first-guess win are news only while that guess is to come.
+  const firstGuess: LevelFact[] = hasGuessed
+    ? []
+    : [{ kind: "firstGuess", codes }];
   const groups = [
     toStatic(CALM_KEYS),
     [
@@ -395,7 +401,8 @@ export function pickDailyLine(
     ],
     [
       ...toStatic(FACT_KEYS),
-      ...toDailyLines([{ kind: "codeCount", codes: colors ** pegs }]),
+      ...toDailyLines([{ kind: "codeCount", codes }]),
+      ...toLevelLines(firstGuess),
     ],
   ];
   const yours = toDailyLines(statFacts(stats));

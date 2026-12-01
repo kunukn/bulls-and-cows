@@ -135,6 +135,11 @@ const DAILY_SHIELD_GROUPS: Group[] = [
     ],
   },
   {
+    title: "Facts, empty board",
+    when: "Before the first guess",
+    lines: toLevelLines([{ kind: "firstGuess", codes: 1296 }]),
+  },
+  {
     title: "Your stats",
     when: "After a finished daily code",
     lines: toDailyLines([
