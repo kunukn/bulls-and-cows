@@ -1,7 +1,8 @@
 import { paths } from "@/app/paths";
 import { ACTION_BUTTON_CLASS } from "@/components/actionButton";
 import { dailyDate, dailyNumber } from "@/features/daily/daily";
-import { useShownDailyResults } from "@/features/daily/store";
+import { DailyStats } from "@/features/daily/components/DailyStats";
+import { summarize, useShownDailyResults } from "@/features/daily/store";
 import { useSettings } from "@/features/game/store/settings";
 import { getIntlLocale } from "@/i18n/languages";
 import { cn } from "@/utils/cn";
@@ -12,8 +13,9 @@ import { Link } from "react-router";
 import { HeaderLabel } from "./HeaderLabel";
 
 /*
- * Every daily code finished in this browser, newest first (0012). A day that
- * was skipped or left unfinished has no result, so it has no row.
+ * Every daily code finished in this browser, newest first, under the stats
+ * they add up to (0012). A day that was skipped or left unfinished has no
+ * result, so it has no row.
  */
 export function DailyHistory() {
   const { t, i18n } = useTranslation();
@@ -27,6 +29,13 @@ export function DailyHistory() {
 
   return (
     <>
+      {/* All zeros say nothing; the empty row below explains instead. */}
+      {days.length > 0 && (
+        <div className="rounded-2xl bg-card p-3">
+          <DailyStats summary={summarize(results, today)} />
+        </div>
+      )}
+
       <table className="w-full overflow-hidden rounded-2xl bg-card text-start text-sm">
         <thead className="bg-secondary/60 text-xs tracking-wide text-subtle uppercase">
           <tr>

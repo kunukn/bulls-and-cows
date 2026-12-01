@@ -226,6 +226,8 @@ test("a finished daily code is listed under High scores", async ({ page }) => {
   await expect(row.getByRole("cell").first()).toHaveText(String(number));
   await expect(row.getByRole("cell").nth(2)).toHaveText("1");
   await expect(row).toHaveAttribute("aria-current", "date");
+  // The stats the list adds up to, there before and after the day's game.
+  await expect(page.getByRole("main")).toContainText(/Played\s*1/);
   await expect(
     page.getByRole("link", { name: "Play today's code" }),
   ).toBeHidden();

@@ -76,8 +76,33 @@ it("marks today's row and stops offering today's code once it's finished", () =>
   ).not.toBeInTheDocument();
 });
 
-it("explains an empty list", () => {
+it("sums the listed days up as stats", () => {
+  const today = dailyNumber();
+  // Two wins in a row up to yesterday, after a loss and a skipped day.
+  record(today - 4, { isWon: false, guesses: 8, elapsedMs: 200_000 });
+  record(today - 2, { isWon: true, guesses: 4, elapsedMs: 50_000 });
+  record(today - 1, { isWon: true, guesses: 5, elapsedMs: 60_000 });
+
+  renderHistory();
+
+  // Each name with its number, paired the way a screen reader meets them.
+  const names = screen.getAllByRole("term").map((term) => term.textContent);
+  const values = screen
+    .getAllByRole("definition")
+    .map((definition) => definition.textContent);
+  expect(
+    Object.fromEntries(names.map((name, index) => [name, values[index]])),
+  ).toEqual({
+    Played: "3",
+    "Win rate": "67%",
+    Streak: "2",
+    "Best streak": "2",
+  });
+});
+
+it("explains an empty list instead of showing empty stats", () => {
   renderHistory();
 
   expect(screen.getByText(/No daily codes yet/)).toBeInTheDocument();
+  expect(screen.queryByText("Played")).not.toBeInTheDocument();
 });
