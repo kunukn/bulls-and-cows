@@ -1,10 +1,4 @@
-import {
-  consistentCodes,
-  isScoredLike,
-  type Difficulty,
-  type Feedback,
-  type ScoredRow,
-} from "@/features/game/logic";
+import type { Feedback } from "@/features/game/logic";
 
 export const SHARE_NETWORKS = ["x", "threads", "bluesky"] as const;
 
@@ -82,23 +76,6 @@ export type ShareInput = {
   // The site the text is for; left out for the share sheet and clipboard.
   network?: ShareNetwork;
 };
-
-/*
- * How many codes still fit the pins after each guess (0012). It follows from
- * the pins alone, so sharing it gives nothing away that the circles don't.
- */
-export function countCodesLeft(
-  difficulty: Difficulty,
-  guesses: readonly ScoredRow[],
-): number[] {
-  let codes = consistentCodes(difficulty, []);
-
-  return guesses.map((guess) => {
-    codes = codes.filter((code) => isScoredLike(code, guess));
-
-    return codes.length;
-  });
-}
 
 /*
  * A streak of 1 is just today's win, which the score already shows; next to

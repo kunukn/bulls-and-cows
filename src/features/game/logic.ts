@@ -174,6 +174,24 @@ export function consistentCodes(
   return codes;
 }
 
+/*
+ * How many codes still fit the pins after each guess: shared with a daily
+ * result (0012), beside a finished practice board (0014). It follows from the
+ * pins alone, so it gives nothing away that they don't.
+ */
+export function countCodesLeft(
+  difficulty: Difficulty,
+  guesses: readonly ScoredRow[],
+): number[] {
+  let codes = consistentCodes(difficulty, []);
+
+  return guesses.map((guess) => {
+    codes = codes.filter((code) => isScoredLike(code, guess));
+
+    return codes.length;
+  });
+}
+
 type Group = { feedback: Feedback; codes: Color[][] };
 
 function isRankedHigher(a: readonly number[], b: readonly number[]): boolean {

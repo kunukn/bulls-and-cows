@@ -1,15 +1,5 @@
-import {
-  composeUrl,
-  countCodesLeft,
-  SHARE_NETWORKS,
-  shareText,
-} from "@/features/daily/share";
-import {
-  DIFFICULTIES,
-  paletteFor,
-  scoreGuess,
-  type Color,
-} from "@/features/game/logic";
+import { composeUrl, SHARE_NETWORKS, shareText } from "@/features/daily/share";
+import { DIFFICULTIES } from "@/features/game/logic";
 import { expect, test } from "vitest";
 import { DAILY_DIFFICULTY } from "./daily";
 
@@ -197,38 +187,4 @@ test("a first-guess win gets a unicorn: every code still fit", () => {
 test("the Threads text writes either luck in words, as its link breaks emoji", () => {
   expect(secondGuessWin(5, "threads")).toBe("●●●● Lucky");
   expect(secondGuessWin(312, "threads")).toBe("●●●● Lucky");
-});
-
-const PALETTE = paletteFor(DAILY_DIFFICULTY);
-
-function scoredAgainst(secret: readonly Color[], guesses: Color[][]) {
-  return guesses.map((pegs) => ({ pegs, ...scoreGuess(secret, pegs) }));
-}
-
-test("codes left after a miss: every code without the colours guessed", () => {
-  const [first, second, ...others] = PALETTE;
-  const secret = Array.from({ length: PEGS }, () => others[0]);
-  const rows = scoredAgainst(secret, [
-    Array.from({ length: PEGS }, () => first),
-    Array.from({ length: PEGS }, () => second),
-  ]);
-
-  // Each slot can still hold any colour not ruled out.
-  expect(countCodesLeft(DAILY_DIFFICULTY, rows)).toEqual([
-    (PALETTE.length - 1) ** PEGS,
-    (PALETTE.length - 2) ** PEGS,
-  ]);
-});
-
-test("codes left only shrink, down to the secret alone on a win", () => {
-  const secret = PALETTE.slice(0, PEGS);
-  const rows = scoredAgainst(secret, [
-    PALETTE.slice(1, PEGS + 1),
-    [...secret].reverse(),
-    secret,
-  ]);
-  const counts = countCodesLeft(DAILY_DIFFICULTY, rows);
-
-  expect(counts).toEqual(counts.toSorted((a, b) => b - a));
-  expect(counts.at(-1)).toBe(1);
 });

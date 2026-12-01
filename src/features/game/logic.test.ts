@@ -1,5 +1,6 @@
 import {
   consistentCodes,
+  countCodesLeft,
   DIFFICULTIES,
   dodgeSecret,
   generateSecret,
@@ -165,5 +166,45 @@ describe("dodgeSecret", () => {
     const dodged = dodgeSecret("classic", rows, codeOf("RRRR"), codeOf("RRRR"));
 
     expect(dodged).toEqual(codeOf("RRRR"));
+  });
+});
+
+describe("countCodesLeft", () => {
+  const { pegs } = DIFFICULTIES.classic;
+  const palette = paletteFor("classic");
+
+  function scoredAgainst(secret: readonly Color[], guesses: Color[][]) {
+    return guesses.map((guess) => ({
+      pegs: guess,
+      ...scoreGuess(secret, guess),
+    }));
+  }
+
+  test("after a miss: every code without the colours guessed", () => {
+    const [first, second, ...others] = palette;
+    const secret = Array.from({ length: pegs }, () => others[0]);
+    const rows = scoredAgainst(secret, [
+      Array.from({ length: pegs }, () => first),
+      Array.from({ length: pegs }, () => second),
+    ]);
+
+    // Each slot can still hold any colour not ruled out.
+    expect(countCodesLeft("classic", rows)).toEqual([
+      (palette.length - 1) ** pegs,
+      (palette.length - 2) ** pegs,
+    ]);
+  });
+
+  test("only shrinks, down to the secret alone on a win", () => {
+    const secret = palette.slice(0, pegs);
+    const rows = scoredAgainst(secret, [
+      palette.slice(1, pegs + 1),
+      [...secret].reverse(),
+      secret,
+    ]);
+    const counts = countCodesLeft("classic", rows);
+
+    expect(counts).toEqual(counts.toSorted((a, b) => b - a));
+    expect(counts.at(-1)).toBe(1);
   });
 });

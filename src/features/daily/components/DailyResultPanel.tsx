@@ -11,7 +11,6 @@ import { ThreadsIcon } from "@/components/icons/ThreadsIcon";
 import { XIcon } from "@/components/icons/XIcon";
 import {
   composeUrl,
-  countCodesLeft,
   shareText,
   type ShareInput,
   type ShareNetwork,
@@ -20,7 +19,7 @@ import { summarize, useShownDailyResults } from "@/features/daily/store";
 import { DailyDistribution } from "./DailyDistribution";
 import { DailyStats } from "./DailyStats";
 import { OutcomeMessage } from "@/features/game/components/ResultPanel";
-import { DIFFICULTIES } from "@/features/game/logic";
+import { countCodesLeft, DIFFICULTIES } from "@/features/game/logic";
 import { elapsedMs } from "@/features/game/machine";
 import {
   useGameActorRef,
