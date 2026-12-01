@@ -113,7 +113,7 @@ test("share copies the result without the code", async ({ page, context }) => {
    */
   const resultText = (bull: string, veryLucky: string) =>
     [
-      `Tyr & Ko · Daily code #${number} · 1/8`,
+      `tyrko ${number} 1/8`,
       "",
       `${bull.repeat(4)} ${veryLucky}`,
       "",
@@ -172,6 +172,36 @@ test("a new day brings a new code and the streak carries on", async ({
   await winDaily(page);
   await expect(stats).toContainText(/Streak\s*2/);
   await expect(stats).toContainText(/Played\s*2/);
+});
+
+test("a board left open for days shares the streak of its own day", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(DAY);
+  await openDaily(page);
+  await winDaily(page);
+  await page.clock.setFixedTime(JUST_AFTER_MIDNIGHT);
+  await page.getByRole("button", { name: "Play today's code" }).click();
+  const sharedNumber = await readDailyNumber(page);
+  await winDaily(page);
+
+  /*
+   * Two midnights later, with the page still open: today and yesterday are
+   * unplayed, so the streak now is 0, but it was 2 on the shared day.
+   */
+  const twoDaysLater = new Date(JUST_AFTER_MIDNIGHT);
+  twoDaysLater.setDate(twoDaysLater.getDate() + 2);
+  await page.clock.setFixedTime(twoDaysLater);
+  const stats = page.getByRole("main");
+  await expect(stats).toContainText(/Streak\s*0/);
+
+  const href = await page
+    .getByRole("link", { name: "Post on X" })
+    .getAttribute("href");
+  const firstLine = new URL(href ?? "").searchParams
+    .get("text")
+    ?.split("\n")[0];
+  expect(firstLine).toBe(`tyrko ${sharedNumber} 1/8 · 🔥2`);
 });
 
 test("the Daily code switch hides the way in but keeps the page", async ({

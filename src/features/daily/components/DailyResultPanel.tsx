@@ -191,15 +191,21 @@ export function DailyResultPanel() {
   const isNextReady =
     context.dailyNumber !== null && today > context.dailyNumber;
   const summary = summarize(results, today);
+  const sharedDay = context.dailyNumber ?? today;
+  /*
+   * The streak as it stood on the shared day: a board left open past the
+   * next midnight would otherwise share a streak broken since.
+   */
+  const sharedStreak = summarize(results, sharedDay).currentStreak;
   const guesses = context.guesses.length;
   const { pegs, maxGuesses } = DIFFICULTIES[DAILY_DIFFICULTY];
   const shareInput: ShareInput = {
-    dailyNumber: context.dailyNumber ?? today,
+    dailyNumber: sharedDay,
     maxGuesses,
     guesses: context.guesses,
     codesLeft,
     pegs,
-    streak: summary.currentStreak,
+    streak: sharedStreak,
     streakLabel: t("daily.streak"),
     luckyLabel: t("daily.shareLucky"),
     url: SHARE_DAILY_URL,
