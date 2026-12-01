@@ -1,6 +1,6 @@
 # 0011 — The bull gives hints from the player's own clues
 
-- **Updated:** 2026-11-25
+- **Updated:** 2026-12-01
 
 ## Context
 
@@ -11,7 +11,7 @@ The bull mark in the header was decoration. Players stuck mid-game had no help b
 There are two bulls with separate jobs, so they never say the same thing. Each opens a speech bubble with a random line, and each further click says something new. A small × in the bubble's corner closes it, for touch screens, which have no Esc.
 
 - **The header bull chats.** Jokes, and after a game a word on the win or loss. It never helps with the game.
-- **The shield bull helps.** While playing, a bull is moulded into the end of the code shield. Before the first guess it gives general tips. After that it only says facts that follow from the player's own clues:
+- **The shield bull helps.** While playing, a bull is moulded into the end of the code shield. Before the first guess it gives general tips and facts about the level: how many codes it has, the chance of a first-guess win, how many guesses careful play takes, how often a code repeats a colour, and the player's own best win on it. Numbers that only hold for a fixed code are left out in swap mode (0013). After that it only says facts that follow from the player's own clues:
   - colours that are in or out, and how many pegs of a colour: exactly, at least, or no more than one;
   - whether a colour repeats. On Easy, where no colour ever repeats, it says so as a reminder of the rule, but only while the row being built or the last guess doubles a colour: players do that to test a colour;
   - slots: settled, a shortlist of two or three colours, or a colour ruled out, and where to look for a colour that's in;
@@ -52,4 +52,5 @@ There are two bulls with separate jobs, so they never say the same thing. Each o
 - What the player has seen lives in a non-persisted store keyed by the game (`src/features/game/store/hintsSeen.ts`), so a reload shows the marker again if there's anything to tell.
 - Facts are exact for the codes that are left, so a hint is never wrong. A property test checks every hint against the real secret over seeded games on each difficulty (`hints.test.ts`).
 - "Your row fits your clues" makes the bull a checker: a patient player can test pegs one at a time. That's accepted, because it only confirms what the clues already prove.
+- The level's code counts are worked out from `DIFFICULTIES`. The careful-play averages and the "always within" limits are simulated ([research](../../research/README.md)) and typed into `bullLines.ts`, so they need a rerun when a level's pegs, colours or repeats change.
 - Line choice and its fairness rules live in `src/features/game/bullLines.ts`: `pickChatLine` for the header bull, `pickHintLine` for the shield bull, `pickDailyLine` for the shield bull on the daily code. The bubble is `src/components/layout/BullBubble.tsx`, and `e2e/game.spec.ts` covers the click flow.

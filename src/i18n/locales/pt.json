@@ -284,6 +284,15 @@
       "perfectAverage": "Jogando perfeitamente, um código do Clássico leva uns 4,3 palpites em média.",
       "codeCount": "O Clássico tem {{codes, number}} códigos possíveis."
     },
+    "level": {
+      "codeCount": "Este nível tem {{codes, number}} códigos possíveis.",
+      "firstGuess": "Sua chance de acertar o código no primeiro palpite é de 1 em {{codes, number}}.",
+      "carefulAverage": "Tente só códigos que combinem com suas pistas e você vai precisar de uns {{guesses, number(maximumFractionDigits: 1)}} palpites em média. Você tem {{rows, number}}.",
+      "repeatShare": "Cerca de {{share, number(style: percent)}} dos códigos deste nível repetem alguma cor.",
+      "alwaysWithin": "Jogando bem, dá para descobrir qualquer código deste nível em {{guesses, number}} palpites ou menos.",
+      "sureColors": "Escolha quatro cores diferentes: pelo menos duas estão no código.",
+      "yourBest": "Seu melhor jogo neste nível: {{result}}"
+    },
     "stats": {
       "wins": "Códigos do dia vencidos: {{won, number}} de {{played, number}}.",
       "averageWin": "Média de palpites por vitória no código do dia: {{guesses, number(maximumFractionDigits: 1)}}.",

@@ -1,5 +1,5 @@
 import { dailyGameInput } from "@/features/daily/daily";
-import { TIP_KEYS } from "@/features/game/bullLines";
+import { TIP_KEYS, type BullLine } from "@/features/game/bullLines";
 import { paletteFor } from "@/features/game/logic";
 import type { gameMachine } from "@/features/game/machine";
 import {
@@ -7,10 +7,10 @@ import {
   useGameActorRef,
 } from "@/features/game/machine-context";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { i18n } from "@/i18n";
+import { i18n, loadLanguage } from "@/i18n";
 import { MemoryRouter } from "react-router";
 import type { ActorRefFrom } from "xstate";
-import { BullBubble } from "./BullBubble";
+import { BullBubble, BullLineText } from "./BullBubble";
 
 type GameActor = ActorRefFrom<typeof gameMachine>;
 
@@ -79,5 +79,36 @@ describe("shield bull bubble on the daily code", () => {
     const tips = TIP_KEYS.map((key) => i18n.t(key));
     const bubble = screen.getByRole("dialog", { name: "Tyr says" });
     expect(tips).not.toContain(bubble.textContent);
+  });
+});
+
+describe("level facts in the bubble", () => {
+  afterEach(async () => {
+    await i18n.changeLanguage("en");
+  });
+
+  const textOf = (fact: Extract<BullLine, { kind: "level" }>["fact"]) =>
+    render(<BullLineText line={{ kind: "level", fact }} />).container
+      .textContent;
+
+  it("writes numbers the English way in English", () => {
+    expect(textOf({ kind: "codeCount", codes: 32768 })).toContain("32,768");
+    expect(textOf({ kind: "repeatShare", share: 0.722 })).toContain("72%");
+  });
+
+  it("writes numbers the Danish way in Danish", async () => {
+    await loadLanguage("da");
+    await i18n.changeLanguage("da");
+
+    expect(textOf({ kind: "codeCount", codes: 32768 })).toContain("32.768");
+    expect(
+      textOf({ kind: "carefulAverage", guesses: 4.6, maxGuesses: 8 }),
+    ).toContain("4,6");
+  });
+
+  it("says your best win in the win line's own words", () => {
+    expect(textOf({ kind: "yourBest", guesses: 4, elapsedMs: 42_000 })).toBe(
+      "Your best on this level: Cracked in 4 guesses · 0:42",
+    );
   });
 });

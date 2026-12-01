@@ -284,6 +284,15 @@
       "perfectAverage": "En jouant parfaitement, un code Classique demande environ 4,3 essais en moyenne.",
       "codeCount": "Le Classique compte {{codes, number}} codes possibles."
     },
+    "level": {
+      "codeCount": "Ce niveau compte {{codes, number}} codes possibles.",
+      "firstGuess": "Tu as 1 chance sur {{codes, number}} de trouver le code au premier essai.",
+      "carefulAverage": "Essaie seulement des codes qui collent à tes indices : il te faudra environ {{guesses, number(maximumFractionDigits: 1)}} essais en moyenne. Tu en as {{rows, number}}.",
+      "repeatShare": "Dans environ {{share, number(style: percent)}} des codes de ce niveau, une couleur revient plusieurs fois.",
+      "alwaysWithin": "En jouant bien, on peut trouver n'importe quel code de ce niveau en {{guesses, number}} essais ou moins.",
+      "sureColors": "Choisis quatre couleurs différentes : au moins deux sont dans le code.",
+      "yourBest": "Ton record à ce niveau : {{result}}"
+    },
     "stats": {
       "wins": "Codes du jour gagnés : {{won, number}} sur {{played, number}}.",
       "averageWin": "Essais par victoire du jour, en moyenne : {{guesses, number(maximumFractionDigits: 1)}}.",

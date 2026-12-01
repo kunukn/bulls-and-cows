@@ -6,10 +6,12 @@ import {
   FACT_KEYS,
   LOST_KEYS,
   QUIP_KEYS,
+  SURE_COLORS_KEY,
   TIP_KEYS,
   WON_KEYS,
   type BullLine,
   type DailyFact,
+  type LevelFact,
 } from "@/features/game/bullLines";
 import { isRowHint, type Hint } from "@/features/game/hints";
 import { LANGUAGES } from "@/i18n/languages";
@@ -54,6 +56,9 @@ const toHintLines = (hints: Hint[]): BullLine[] =>
 const toDailyLines = (facts: DailyFact[]): BullLine[] =>
   facts.map((fact) => ({ kind: "daily", fact }));
 
+const toLevelLines = (facts: LevelFact[]): BullLine[] =>
+  facts.map((fact) => ({ kind: "level", fact }));
+
 const QUIPS: Group = {
   title: "Quips",
   when: "Always",
@@ -71,6 +76,23 @@ const DAILY_HEADER_GROUPS: Group[] = [QUIPS];
 
 const PRACTICE_SHIELD_GROUPS: Group[] = [
   { title: "Tips", when: "Before the first guess", lines: toStatic(TIP_KEYS) },
+  // Sample numbers: the real ones come from the level and the player's scores.
+  {
+    title: "Level facts",
+    when: "Before the first guess",
+    lines: [
+      ...toLevelLines([
+        { kind: "codeCount", codes: 32768 },
+        { kind: "firstGuess", codes: 32768 },
+        { kind: "carefulAverage", guesses: 4.6, maxGuesses: 8 },
+        { kind: "repeatShare", share: 0.72 },
+        { kind: "alwaysWithin", guesses: 6 },
+        { kind: "yourBest", guesses: 4, elapsedMs: 42_000 },
+        { kind: "yourBest", guesses: 1, elapsedMs: 9_000 },
+      ]),
+      ...toStatic([SURE_COLORS_KEY, ...FACT_KEYS]),
+    ],
+  },
   {
     title: "No clues yet",
     when: "No deductions",
@@ -139,6 +161,8 @@ function keyOf(line: BullLine): string {
   if (line.kind === "noClues") return "bull.noClues";
 
   if (line.kind === "daily") return DAILY_FACT_KEYS[line.fact.kind];
+
+  if (line.kind === "level") return `bull.level.${line.fact.kind}`;
 
   return `bull.hints.${line.hint.kind}`;
 }

@@ -284,6 +284,15 @@
       "perfectAverage": "Med perfekt spil tager en klassisk kode omkring 4,3 forsøg i snit.",
       "codeCount": "Klassisk har {{codes, number}} mulige koder."
     },
+    "level": {
+      "codeCount": "Denne sværhedsgrad har {{codes, number}} mulige koder.",
+      "firstGuess": "Chancen for at knække koden i første forsøg er 1 ud af {{codes, number}}.",
+      "carefulAverage": "Prøv kun koder, der passer med dine spor, så bruger du omkring {{guesses, number(maximumFractionDigits: 1)}} forsøg i snit. Du har {{rows, number}}.",
+      "repeatShare": "Omkring {{share, number(style: percent)}} af koderne på denne sværhedsgrad har en farve med flere gange.",
+      "alwaysWithin": "Spillet godt kan enhver kode på denne sværhedsgrad knækkes på højst {{guesses, number}} forsøg.",
+      "sureColors": "Vælg fire forskellige farver, så er mindst to af dem med i koden.",
+      "yourBest": "Dit bedste på denne sværhedsgrad: {{result}}"
+    },
     "stats": {
       "wins": "Vundne dagskoder: {{won, number}} af {{played, number}}.",
       "averageWin": "Forsøg pr. vundet dagskode i snit: {{guesses, number(maximumFractionDigits: 1)}}.",

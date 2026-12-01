@@ -306,6 +306,15 @@
       "perfectAverage": "При идеальной игре код «Классики» разгадывается в среднем за 4,3 попытки.",
       "codeCount": "В «Классике» возможных кодов: {{codes, number}}."
     },
+    "level": {
+      "codeCount": "Возможных кодов на этом уровне: {{codes, number}}.",
+      "firstGuess": "Шанс разгадать код с первой попытки: 1 из {{codes, number}}.",
+      "carefulAverage": "Пробуй только коды, которые подходят к твоим уликам. Тогда в среднем понадобится попыток: примерно {{guesses, number(maximumFractionDigits: 1)}}. Всего их у тебя {{rows, number}}.",
+      "repeatShare": "Примерно в {{share, number(style: percent)}} кодов на этом уровне какой-то цвет повторяется.",
+      "alwaysWithin": "При хорошей игре на любой код этого уровня хватит попыток: {{guesses, number}}.",
+      "sureColors": "Выбери четыре разных цвета: хотя бы два из них точно есть в коде.",
+      "yourBest": "Твой лучший результат на этом уровне: {{result}}"
+    },
     "stats": {
       "wins": "Разгадано кодов дня: {{won, number}} из {{played, number}}.",
       "averageWin": "В среднем попыток на победу в коде дня: {{guesses, number(maximumFractionDigits: 1)}}.",

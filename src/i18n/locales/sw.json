@@ -284,6 +284,15 @@
       "perfectAverage": "Ukicheza bila kosa, msimbo wa Asili huchukua wastani wa majaribio 4.3 hivi.",
       "codeCount": "Asili ina misimbo {{codes, number}} inayowezekana."
     },
+    "level": {
+      "codeCount": "Kiwango hiki kina misimbo {{codes, number}} inayowezekana.",
+      "firstGuess": "Nafasi yako ya kufumbua msimbo kwa jaribio la kwanza ni 1 kati ya {{codes, number}}.",
+      "carefulAverage": "Jaribu tu misimbo inayolingana na dalili zako, na utahitaji wastani wa majaribio {{guesses, number(maximumFractionDigits: 1)}} hivi. Una majaribio {{rows, number}}.",
+      "repeatShare": "Karibu {{share, number(style: percent)}} ya misimbo ya kiwango hiki ina rangi inayotokea zaidi ya mara moja.",
+      "alwaysWithin": "Ukicheza vizuri, msimbo wowote wa kiwango hiki unaweza kufumbuliwa kwa majaribio {{guesses, number}} au pungufu.",
+      "sureColors": "Chagua rangi nne tofauti: angalau mbili kati yake zimo kwenye msimbo.",
+      "yourBest": "Mchezo wako bora kwenye kiwango hiki: {{result}}"
+    },
     "stats": {
       "wins": "Misimbo ya kila siku uliyoshinda: {{won, number}} kati ya {{played, number}}.",
       "averageWin": "Wastani wa majaribio kwa kila ushindi: {{guesses, number(maximumFractionDigits: 1)}}.",

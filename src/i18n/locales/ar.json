@@ -328,6 +328,15 @@
       "perfectAverage": "باللعب المثالي يحتاج الرمز الكلاسيكي إلى نحو 4.3 محاولات في المتوسط.",
       "codeCount": "عدد الرموز الممكنة في الكلاسيكي: {{codes, number}}."
     },
+    "level": {
+      "codeCount": "عدد الرموز الممكنة في هذا المستوى: {{codes, number}}.",
+      "firstGuess": "فرصتك في كسر الرمز من أول محاولة هي 1 من {{codes, number}}.",
+      "carefulAverage": "جرّب فقط الرموز التي تناسب أدلتك، وستحتاج في المتوسط إلى نحو {{guesses, number(maximumFractionDigits: 1)}} محاولات. لديك {{rows, number}}.",
+      "repeatShare": "في نحو {{share, number(style: percent)}} من رموز هذا المستوى يتكرر لون واحد على الأقل.",
+      "alwaysWithin": "باللعب الجيد يمكن كسر أي رمز في هذا المستوى في {{guesses, number}} محاولات أو أقل.",
+      "sureColors": "اختر أربعة ألوان مختلفة: اثنان منها على الأقل في الرمز.",
+      "yourBest": "أفضل نتيجة لك في هذا المستوى: {{result}}"
+    },
     "stats": {
       "wins": "رموز اليوم التي ربحتها: {{won, number}} من {{played, number}}.",
       "averageWin": "متوسط المحاولات لكل فوز: {{guesses, number(maximumFractionDigits: 1)}}.",

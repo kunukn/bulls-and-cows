@@ -273,6 +273,15 @@
       "perfectAverage": "Dengan permainan sempurna, kode Klasik butuh rata-rata sekitar 4,3 tebakan.",
       "codeCount": "Klasik punya {{codes, number}} kemungkinan kode."
     },
+    "level": {
+      "codeCount": "Tingkat ini punya {{codes, number}} kemungkinan kode.",
+      "firstGuess": "Peluang memecahkan kode pada tebakan pertama adalah 1 banding {{codes, number}}.",
+      "carefulAverage": "Coba hanya kode yang cocok dengan petunjukmu, dan rata-rata kamu butuh sekitar {{guesses, number(maximumFractionDigits: 1)}} tebakan. Kamu punya {{rows, number}}.",
+      "repeatShare": "Sekitar {{share, number(style: percent)}} kode di tingkat ini punya warna yang berulang.",
+      "alwaysWithin": "Kalau bermain dengan baik, kode apa pun di tingkat ini bisa dipecahkan dalam paling banyak {{guesses, number}} tebakan.",
+      "sureColors": "Pilih empat warna berbeda: paling sedikit dua di antaranya ada di kode.",
+      "yourBest": "Rekormu di tingkat ini: {{result}}"
+    },
     "stats": {
       "wins": "Kode harian dimenangkan: {{won, number}} dari {{played, number}}.",
       "averageWin": "Rata-rata tebakan per kemenangan harian: {{guesses, number(maximumFractionDigits: 1)}}.",

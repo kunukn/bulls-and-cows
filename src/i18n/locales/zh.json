@@ -273,6 +273,15 @@
       "perfectAverage": "如果每一步都完美，经典密码平均大约要猜 4.3 次。",
       "codeCount": "经典模式共有 {{codes, number}} 种可能的密码。"
     },
+    "level": {
+      "codeCount": "这个模式共有 {{codes, number}} 种可能的密码。",
+      "firstGuess": "第一次就猜中密码的机会是 {{codes, number}} 分之一。",
+      "carefulAverage": "只试符合线索的密码，平均大约要猜 {{guesses, number(maximumFractionDigits: 1)}} 次。你有 {{rows, number}} 次机会。",
+      "repeatShare": "这个模式里大约 {{share, number(style: percent)}} 的密码有重复的颜色。",
+      "alwaysWithin": "玩得好的话，这个模式的任何密码都能在 {{guesses, number}} 次以内猜出。",
+      "sureColors": "选四种不同的颜色，其中至少有两种在密码里。",
+      "yourBest": "你在这个模式的最好成绩：{{result}}"
+    },
     "stats": {
       "wins": "赢下的每日密码：{{won, number}} / {{played, number}}。",
       "averageWin": "每次赢下每日密码平均用了 {{guesses, number(maximumFractionDigits: 1)}} 次。",

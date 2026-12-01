@@ -5,6 +5,7 @@ import {
   DIFFICULTIES,
   type Color,
   type Difficulty,
+  type DifficultyConfig,
   type RandomInt,
 } from "./logic";
 import type { Guess } from "./machine";
@@ -83,6 +84,12 @@ export const FACT_KEYS = [
 /* Only true where colours can repeat, so Easy never hears it. */
 const REPEATS_TIP_KEY = "bull.tips.doubles";
 
+/*
+ * Easy only: its code uses four of six colours, and so does a row of four
+ * different colours, so the two share at least two.
+ */
+export const SURE_COLORS_KEY = "bull.level.sureColors";
+
 type StaticKey =
   | (typeof QUIP_KEYS)[number]
   | (typeof TIP_KEYS)[number]
@@ -90,7 +97,8 @@ type StaticKey =
   | (typeof LOST_KEYS)[number]
   | (typeof CALM_KEYS)[number]
   | (typeof DAILY_KEYS)[number]
-  | (typeof FACT_KEYS)[number];
+  | (typeof FACT_KEYS)[number]
+  | typeof SURE_COLORS_KEY;
 
 /* Daily lines worked out at click time: they carry what they say. */
 export type DailyFact =
@@ -102,10 +110,24 @@ export type DailyFact =
   | { kind: "averageWin"; guesses: number }
   | { kind: "bestStreak"; days: number };
 
+/*
+ * Facts about the level in play, said before the first guess. They carry
+ * their numbers, so the bubble formats them in the player's language.
+ */
+export type LevelFact =
+  | { kind: "codeCount"; codes: number }
+  | { kind: "firstGuess"; codes: number }
+  | { kind: "carefulAverage"; guesses: number; maxGuesses: number }
+  /* The share of codes that use a colour more than once, from 0 to 1. */
+  | { kind: "repeatShare"; share: number }
+  | { kind: "alwaysWithin"; guesses: number }
+  | { kind: "yourBest"; guesses: number; elapsedMs: number };
+
 export type BullLine =
   | { kind: "static"; key: StaticKey }
   | { kind: "hint"; hint: Hint }
   | { kind: "daily"; fact: DailyFact }
+  | { kind: "level"; fact: LevelFact }
   | { kind: "noClues" };
 
 type GameStatus = "playing" | "won" | "lost";
@@ -121,6 +143,9 @@ export type HintSituation = {
   difficulty: Difficulty;
   guesses: readonly Guess[];
   current: readonly (Color | null)[];
+  isSwapMode: boolean;
+  /* The player's best win on this level and play mode, if they have one. */
+  best: { guesses: number; elapsedMs: number } | null;
 };
 
 /*
@@ -153,6 +178,9 @@ const toHintLines = (hints: readonly Hint[]): BullLine[] =>
 
 const toDailyLines = (facts: readonly DailyFact[]): BullLine[] =>
   facts.map((fact) => ({ kind: "daily", fact }));
+
+const toLevelLines = (facts: readonly LevelFact[]): BullLine[] =>
+  facts.map((fact) => ({ kind: "level", fact }));
 
 /*
  * A daily fact is the same line whatever its numbers: the countdown differs
@@ -198,13 +226,92 @@ export function pickChatLine(
 }
 
 /*
- * The shield bull: general tips before the first guess, then deductions.
- * A fact about the row being built comes first and then alternates with
- * board facts: it's the one the player can act on right now, and would
- * otherwise be one voice among a dozen kinds.
+ * Average guesses of a player who only tries codes that fit the clues, with a
+ * fixed code. Simulated, not derived from DIFFICULTIES: rerun
+ * docs/research/difficulty-sim.ts when a level's pegs, colours or repeats
+ * change (docs/research/2026-11-28-difficulty-and-row-limits.md).
+ */
+const CAREFUL_AVERAGE: Record<Difficulty, number> = {
+  easy: 4.2,
+  classic: 4.6,
+  classicPlus: 5,
+  hard: 5.9,
+};
+
+/*
+ * One strategy cracks every code of the level within this many guesses, swap
+ * mode included (docs/research/2026-11-29-classic-plus.md and
+ * 2026-11-29-hard-ten-rows.md). Classic has Knuth's line instead, and Easy
+ * has no such result yet.
+ */
+const ALWAYS_WITHIN: Partial<Record<Difficulty, number>> = {
+  classicPlus: 6,
+  hard: 8,
+};
+
+/* How many codes a level has, without listing them. */
+function countCodes({ pegs, colors, allowRepeats }: DifficultyConfig): number {
+  if (allowRepeats) return colors ** pegs;
+
+  let codes = 1;
+  for (let slot = 0; slot < pegs; slot++) codes *= colors - slot;
+
+  return codes;
+}
+
+/*
+ * What there is to know about a level before playing it. The first-guess
+ * chance and both averages are for a fixed code: in swap mode the computer
+ * never lets the first guess win, and careful play takes more guesses (0013).
+ */
+function levelLines({
+  difficulty,
+  isSwapMode,
+  best,
+}: Pick<HintSituation, "difficulty" | "isSwapMode" | "best">): BullLine[] {
+  const config = DIFFICULTIES[difficulty];
+  const codes = countCodes(config);
+  const facts: LevelFact[] = [{ kind: "codeCount", codes }];
+  const keys: StaticKey[] = [];
+
+  if (!isSwapMode) {
+    facts.push(
+      { kind: "firstGuess", codes },
+      {
+        kind: "carefulAverage",
+        guesses: CAREFUL_AVERAGE[difficulty],
+        maxGuesses: config.maxGuesses,
+      },
+    );
+  }
+
+  if (config.allowRepeats) {
+    const withoutRepeats = countCodes({ ...config, allowRepeats: false });
+    facts.push({ kind: "repeatShare", share: 1 - withoutRepeats / codes });
+  }
+
+  const alwaysWithin = ALWAYS_WITHIN[difficulty];
+  if (alwaysWithin) facts.push({ kind: "alwaysWithin", guesses: alwaysWithin });
+
+  if (difficulty === "easy") keys.push(SURE_COLORS_KEY);
+  if (difficulty === "classic") {
+    keys.push("bull.facts.knuth");
+    if (!isSwapMode) keys.push("bull.facts.perfectAverage");
+  }
+
+  if (best) facts.push({ kind: "yourBest", ...best });
+
+  return [...toLevelLines(facts), ...toStatic(keys)];
+}
+
+/*
+ * The shield bull: general tips and facts about the level before the first
+ * guess, then deductions. A fact about the row being built comes first and
+ * then alternates with board facts: it's the one the player can act on right
+ * now, and would otherwise be one voice among a dozen kinds.
  */
 export function pickHintLine(
-  { difficulty, guesses, current }: HintSituation,
+  { difficulty, guesses, current, isSwapMode, best }: HintSituation,
   previous: BullLine | null,
   randomInt: RandomInt = cryptoRandomInt,
 ): BullLine {
@@ -214,7 +321,11 @@ export function pickHintLine(
       (key) => allowRepeats || key !== REPEATS_TIP_KEY,
     );
 
-    return pickFrom([toStatic(tipKeys)], previous, randomInt);
+    return pickFrom(
+      [toStatic(tipKeys), levelLines({ difficulty, isSwapMode, best })],
+      previous,
+      randomInt,
+    );
   }
 
   const hints = deduceHints(difficulty, guesses, current);

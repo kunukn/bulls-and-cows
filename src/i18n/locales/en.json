@@ -284,6 +284,15 @@
       "perfectAverage": "With perfect play, a Classic code takes about 4.3 guesses on average.",
       "codeCount": "Classic has {{codes, number}} possible codes."
     },
+    "level": {
+      "codeCount": "This level has {{codes, number}} possible codes.",
+      "firstGuess": "Your chance of cracking the code on the first guess is 1 in {{codes, number}}.",
+      "carefulAverage": "Only try codes that fit your clues, and you'll need about {{guesses, number(maximumFractionDigits: 1)}} guesses on average. You get {{rows, number}}.",
+      "repeatShare": "About {{share, number(style: percent)}} of the codes on this level use a colour more than once.",
+      "alwaysWithin": "Played well, every code on this level can be cracked in {{guesses, number}} guesses or fewer.",
+      "sureColors": "Pick four different colours, and at least two of them are in the code.",
+      "yourBest": "Your best on this level: {{result}}"
+    },
     "stats": {
       "wins": "Daily codes won: {{won, number}} of {{played, number}}.",
       "averageWin": "Average guesses per daily win: {{guesses, number(maximumFractionDigits: 1)}}.",

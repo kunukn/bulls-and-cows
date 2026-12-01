@@ -273,6 +273,15 @@
       "perfectAverage": "かんぺきにあそぶと、「クラシック」のコードはへいきん4.3回くらいでとけるよ。",
       "codeCount": "「クラシック」のコードはぜんぶで{{codes, number}}通り。"
     },
+    "level": {
+      "codeCount": "このレベルのコードはぜんぶで{{codes, number}}通り。",
+      "firstGuess": "1回目でコードをあてるかくりつは、{{codes, number}}分の1だよ。",
+      "carefulAverage": "手がかりにあうコードだけためすと、へいきん{{guesses, number(maximumFractionDigits: 1)}}回くらいでとけるよ。予想は{{rows, number}}回できる。",
+      "repeatShare": "このレベルのコードの{{share, number(style: percent)}}くらいは、同じ色が2こ以上入っているよ。",
+      "alwaysWithin": "うまくあそべば、このレベルのコードはどれも{{guesses, number}}回までにとけるよ。",
+      "sureColors": "ちがう色を4つえらぶと、そのうち2つ以上はかならずコードに入っているよ。",
+      "yourBest": "このレベルのベスト：{{result}}"
+    },
     "stats": {
       "wins": "デイリーコードの勝ち：{{played, number}}回中{{won, number}}回。",
       "averageWin": "勝ったデイリーコードの予想は、へいきん{{guesses, number(maximumFractionDigits: 1)}}回。",

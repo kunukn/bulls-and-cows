@@ -284,6 +284,15 @@
       "perfectAverage": "बिल्कुल सही खेल से क्लासिक कोड औसतन करीब 4.3 कोशिशों में खुलता है।",
       "codeCount": "क्लासिक में {{codes, number}} कोड हो सकते हैं।"
     },
+    "level": {
+      "codeCount": "इस लेवल में {{codes, number}} कोड हो सकते हैं।",
+      "firstGuess": "पहली ही कोशिश में कोड तोड़ने की संभावना {{codes, number}} में से 1 है।",
+      "carefulAverage": "सिर्फ़ वही कोड आज़माओ जो तुम्हारे सुरागों से मेल खाते हों, तो औसतन करीब {{guesses, number(maximumFractionDigits: 1)}} कोशिशें लगेंगी। तुम्हारे पास {{rows, number}} हैं।",
+      "repeatShare": "इस लेवल के करीब {{share, number(style: percent)}} कोड में कोई रंग एक से ज़्यादा बार है।",
+      "alwaysWithin": "अच्छा खेलो तो इस लेवल का कोई भी कोड {{guesses, number}} या कम कोशिशों में तोड़ा जा सकता है।",
+      "sureColors": "चार अलग-अलग रंग चुनो: उनमें से कम से कम दो कोड में ज़रूर हैं।",
+      "yourBest": "इस लेवल पर तुम्हारा सबसे अच्छा खेल: {{result}}"
+    },
     "stats": {
       "wins": "जीते हुए आज के कोड: {{played, number}} में से {{won, number}}।",
       "averageWin": "हर जीत में औसतन कोशिशें: {{guesses, number(maximumFractionDigits: 1)}}।",

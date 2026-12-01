@@ -3,12 +3,22 @@ import {
   pickChatLine,
   pickDailyLine,
   pickHintLine,
+  SURE_COLORS_KEY,
   type BullLine,
   type DailySituation,
   type DailyStats,
   type HintSituation,
 } from "./bullLines";
-import { paletteFor, type Color, type RandomInt } from "./logic";
+import {
+  consistentCodes,
+  DIFFICULTIES,
+  DIFFICULTY_KEYS,
+  paletteFor,
+  scoreGuess,
+  type Color,
+  type Difficulty,
+  type RandomInt,
+} from "./logic";
 import type { Guess } from "./machine";
 
 const [a, b, c, d] = paletteFor("classic");
@@ -24,6 +34,8 @@ const hintSituation = (overrides: Partial<HintSituation>): HintSituation => ({
   difficulty: "classic",
   guesses: [],
   current: emptyRow,
+  isSwapMode: false,
+  best: null,
   ...overrides,
 });
 
@@ -92,24 +104,15 @@ describe("pickChatLine (the header bull)", () => {
 });
 
 describe("pickHintLine (the shield bull)", () => {
-  it("gives general tips before the first guess, never small talk", () => {
+  it("gives tips and level facts before the first guess, never small talk", () => {
     const keys = keysOf(
       allLines((randomInt) => pickHintLine(hintSituation({}), null, randomInt)),
     );
 
-    expect(keys.every((key) => key.startsWith("bull.tips."))).toBe(true);
-  });
-
-  it("doesn't warn about doubles on Easy, where no colour repeats", () => {
-    const tipsOn = (difficulty: "easy" | "hard") =>
-      keysOf(
-        allLines((randomInt) =>
-          pickHintLine(hintSituation({ difficulty }), null, randomInt),
-        ),
-      );
-
-    expect(tipsOn("easy")).not.toContain("bull.tips.doubles");
-    expect(tipsOn("hard")).toContain("bull.tips.doubles");
+    expect(keys.some((key) => key.startsWith("bull.tips."))).toBe(true);
+    expect(keys).toContain("level");
+    expect(keys.some((key) => key.startsWith("bull.quips."))).toBe(false);
+    expect(keys).not.toContain("hint");
   });
 
   it("gives only deductions once the clues settle something", () => {
@@ -164,6 +167,135 @@ describe("pickHintLine (the shield bull)", () => {
     expect(kindOf(first)).toBe("rowSlotWrong");
     expect(kindOf(second)).not.toMatch(/^row/);
     expect(kindOf(third)).toBe("rowSlotWrong");
+  });
+});
+
+/* Every line the shield bull could say before the first guess. */
+const openingLines = (overrides: Partial<HintSituation>) =>
+  allLines((randomInt) =>
+    pickHintLine(hintSituation(overrides), null, randomInt),
+  );
+
+const levelFactsOf = (lines: BullLine[]) =>
+  lines.flatMap((line) => (line.kind === "level" ? [line.fact] : []));
+
+const hasRepeat = (code: readonly Color[]) => new Set(code).size < code.length;
+
+describe("pickHintLine before the first guess (facts about the level)", () => {
+  it.each(DIFFICULTY_KEYS)(
+    "counts the codes %s really has, and the odds of a first-guess win",
+    (difficulty) => {
+      const codes = consistentCodes(difficulty, []).length;
+      const facts = levelFactsOf(openingLines({ difficulty }));
+
+      expect(facts).toContainEqual({ kind: "codeCount", codes });
+      expect(facts).toContainEqual({ kind: "firstGuess", codes });
+    },
+  );
+
+  it.each(DIFFICULTY_KEYS.filter((key) => DIFFICULTIES[key].allowRepeats))(
+    "says how often a %s code really repeats a colour",
+    (difficulty) => {
+      const codes = consistentCodes(difficulty, []);
+      const share = codes.filter(hasRepeat).length / codes.length;
+      const said = levelFactsOf(openingLines({ difficulty })).find(
+        (fact) => fact.kind === "repeatShare",
+      );
+
+      expect(said?.share).toBeCloseTo(share);
+    },
+  );
+
+  it("has no share of repeating codes on Easy, where none repeats", () => {
+    const kinds = levelFactsOf(openingLines({ difficulty: "easy" })).map(
+      (fact) => fact.kind,
+    );
+
+    expect(kinds).not.toContain("repeatShare");
+  });
+
+  it("doesn't warn about doubles on Easy, where no colour repeats", () => {
+    const doubles = "bull.tips.doubles";
+
+    expect(keysOf(openingLines({ difficulty: "easy" }))).not.toContain(doubles);
+    expect(keysOf(openingLines({ difficulty: "hard" }))).toContain(doubles);
+  });
+
+  it("promises two colours from four different ones on Easy, and it's true", () => {
+    // Every Easy code is also a row of four different colours.
+    const codes = consistentCodes("easy", []);
+    let fewestShared = Infinity;
+    for (const code of codes) {
+      for (const row of codes) {
+        const { black, white } = scoreGuess(code, row);
+        fewestShared = Math.min(fewestShared, black + white);
+      }
+    }
+
+    expect(fewestShared).toBe(2);
+    expect(keysOf(openingLines({ difficulty: "easy" }))).toContain(
+      SURE_COLORS_KEY,
+    );
+  });
+
+  it.each(["classic", "classicPlus", "hard"] satisfies Difficulty[])(
+    "keeps the two-colours promise off %s, where a code can miss a whole row",
+    (difficulty) => {
+      expect(keysOf(openingLines({ difficulty }))).not.toContain(
+        SURE_COLORS_KEY,
+      );
+    },
+  );
+
+  it("tells careful play needs fewer guesses than the level gives", () => {
+    for (const difficulty of DIFFICULTY_KEYS) {
+      const { maxGuesses } = DIFFICULTIES[difficulty];
+      const average = levelFactsOf(openingLines({ difficulty })).find(
+        (fact) => fact.kind === "carefulAverage",
+      );
+
+      expect(average?.maxGuesses).toBe(maxGuesses);
+      expect(average?.guesses).toBeLessThan(maxGuesses);
+    }
+  });
+
+  it("drops the fixed-code numbers in swap mode: the first guess never wins there", () => {
+    for (const difficulty of DIFFICULTY_KEYS) {
+      const lines = openingLines({ difficulty, isSwapMode: true });
+      const kinds = levelFactsOf(lines).map((fact) => fact.kind);
+
+      expect(kinds).toContain("codeCount");
+      expect(kinds).not.toContain("firstGuess");
+      expect(kinds).not.toContain("carefulAverage");
+      expect(keysOf(lines)).not.toContain("bull.facts.perfectAverage");
+    }
+  });
+
+  it("brings up your best win on the level only once you have one", () => {
+    const best = { guesses: 4, elapsedMs: 42_000 };
+
+    expect(levelFactsOf(openingLines({ best }))).toContainEqual({
+      kind: "yourBest",
+      ...best,
+    });
+    expect(
+      levelFactsOf(openingLines({})).map((fact) => fact.kind),
+    ).not.toContain("yourBest");
+  });
+
+  it("stops talking about the level once a guess is scored", () => {
+    const lines = allLines((randomInt) =>
+      pickHintLine(
+        hintSituation({
+          guesses: [fourCows],
+          best: { guesses: 4, elapsedMs: 1 },
+        }),
+        null,
+        randomInt,
+      ),
+    );
+
+    expect(lines.every((line) => line.kind === "hint")).toBe(true);
   });
 });
 

@@ -284,6 +284,15 @@
       "perfectAverage": "Jugando perfecto, un código de Clásico lleva unos 4,3 intentos en promedio.",
       "codeCount": "Clásico tiene {{codes, number}} códigos posibles."
     },
+    "level": {
+      "codeCount": "Este nivel tiene {{codes, number}} códigos posibles.",
+      "firstGuess": "Tienes 1 posibilidad entre {{codes, number}} de descifrar el código al primer intento.",
+      "carefulAverage": "Prueba solo códigos que encajen con tus pistas y necesitarás unos {{guesses, number(maximumFractionDigits: 1)}} intentos en promedio. Tienes {{rows, number}}.",
+      "repeatShare": "Cerca del {{share, number(style: percent)}} de los códigos de este nivel repiten algún color.",
+      "alwaysWithin": "Jugando bien, cualquier código de este nivel se puede descifrar en {{guesses, number}} intentos o menos.",
+      "sureColors": "Elige cuatro colores distintos: al menos dos están en el código.",
+      "yourBest": "Tu mejor partida en este nivel: {{result}}"
+    },
     "stats": {
       "wins": "Códigos del día ganados: {{won, number}} de {{played, number}}.",
       "averageWin": "Intentos por victoria diaria, en promedio: {{guesses, number(maximumFractionDigits: 1)}}.",

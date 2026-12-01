@@ -284,6 +284,15 @@
       "perfectAverage": "নিখুঁত খেললে একটা ক্লাসিক কোড ভাঙতে গড়ে প্রায় 4.3 অনুমান লাগে।",
       "codeCount": "ক্লাসিক লেভেলে মোট {{codes, number}}টি কোড হতে পারে।"
     },
+    "level": {
+      "codeCount": "এই লেভেলে মোট {{codes, number}}টি কোড হতে পারে।",
+      "firstGuess": "প্রথম অনুমানেই কোড ভাঙার সম্ভাবনা {{codes, number}}টির মধ্যে 1টি।",
+      "carefulAverage": "শুধু সেই কোডই দাও যা তোমার সূত্রের সঙ্গে মেলে, তাহলে গড়ে প্রায় {{guesses, number(maximumFractionDigits: 1)}}টি অনুমান লাগবে। তোমার আছে {{rows, number}}টি।",
+      "repeatShare": "এই লেভেলের প্রায় {{share, number(style: percent)}} কোডে কোনো রং একবারের বেশি আছে।",
+      "alwaysWithin": "ভালো খেললে এই লেভেলের যেকোনো কোড {{guesses, number}} বা তার কম অনুমানে ভাঙা যায়।",
+      "sureColors": "চারটি আলাদা রং বেছে নাও: তার মধ্যে অন্তত দুটি কোডে আছেই।",
+      "yourBest": "এই লেভেলে তোমার সেরা খেলা: {{result}}"
+    },
     "stats": {
       "wins": "আজকের কোড জিতেছ: {{played, number}}টির মধ্যে {{won, number}}টি।",
       "averageWin": "প্রতি জয়ে গড় অনুমান: {{guesses, number(maximumFractionDigits: 1)}}।",

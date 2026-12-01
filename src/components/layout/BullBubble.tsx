@@ -16,6 +16,7 @@ import {
   pickHintLine,
   type BullLine,
   type DailyFact,
+  type LevelFact,
 } from "@/features/game/bullLines";
 import { newsworthyHintKeys } from "@/features/game/hints";
 import { DIFFICULTIES, type Color } from "@/features/game/logic";
@@ -24,8 +25,10 @@ import {
   useGameSelector,
 } from "@/features/game/machine-context";
 import { useHintsSeen } from "@/features/game/store/hintsSeen";
+import { boardKey, useHighScores } from "@/features/highscores/store";
 import { getIntlLocale } from "@/i18n/languages";
 import { cn } from "@/utils/cn";
+import { formatDuration } from "@/utils/format";
 import { XIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -117,7 +120,7 @@ export function BullBubble(props: Props) {
     event.preventDefault();
     // Read at click time: the bubble doesn't need to re-render on every peg.
     const snapshot = actor.getSnapshot();
-    const { difficulty, guesses, current, startedAt, dailyNumber } =
+    const { difficulty, guesses, current, startedAt, dailyNumber, isSwapMode } =
       snapshot.context;
     setIsOpen(true);
 
@@ -144,7 +147,12 @@ export function BullBubble(props: Props) {
       return;
     }
 
-    setLine(pickHintLine({ difficulty, guesses, current }, line));
+    // Lists are kept sorted, best first. Swap-mode wins have their own (0013).
+    const scores = useHighScores.getState()[boardKey(isSwapMode)];
+    const best = scores[difficulty].at(0) ?? null;
+    setLine(
+      pickHintLine({ difficulty, guesses, current, isSwapMode, best }, line),
+    );
     // Asking the hint bull counts as having seen what there is.
     markSeen(startedAt, newsworthyHintKeys(difficulty, guesses));
   }
@@ -247,6 +255,8 @@ export function BullLineText({ line }: { line: BullLine }) {
   if (line.kind === "noClues") return t("bull.noClues");
 
   if (line.kind === "daily") return <DailyFactText fact={line.fact} />;
+
+  if (line.kind === "level") return <LevelFactText fact={line.fact} />;
 
   const { hint } = line;
   switch (hint.kind) {
@@ -380,5 +390,42 @@ function DailyFactText({ fact }: { fact: DailyFact }) {
 
     case "bestStreak":
       return t("bull.stats.bestStreak", { days: fact.days });
+  }
+}
+
+/*
+ * Numbers go in raw: `{{x, number}}` in the strings formats them with `Intl`
+ * in the player's language, so 32768 reads "32,768" or "32.768".
+ */
+function LevelFactText({ fact }: { fact: LevelFact }) {
+  const { t } = useTranslation();
+
+  switch (fact.kind) {
+    case "codeCount":
+      return t("bull.level.codeCount", { codes: fact.codes });
+
+    case "firstGuess":
+      return t("bull.level.firstGuess", { codes: fact.codes });
+
+    case "carefulAverage":
+      return t("bull.level.carefulAverage", {
+        guesses: fact.guesses,
+        rows: fact.maxGuesses,
+      });
+
+    case "repeatShare":
+      return t("bull.level.repeatShare", { share: fact.share });
+
+    case "alwaysWithin":
+      return t("bull.level.alwaysWithin", { guesses: fact.guesses });
+
+    case "yourBest":
+      return t("bull.level.yourBest", {
+        // The win line's own words, which already have every plural form.
+        result: t("result.won", {
+          count: fact.guesses,
+          time: formatDuration(fact.elapsedMs),
+        }),
+      });
   }
 }

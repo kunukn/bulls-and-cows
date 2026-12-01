@@ -284,6 +284,15 @@
       "perfectAverage": "Mit perfektem Spiel braucht ein klassischer Code im Schnitt etwa 4,3 Versuche.",
       "codeCount": "Bei Klassisch gibt es {{codes, number}} mögliche Codes."
     },
+    "level": {
+      "codeCount": "Auf dieser Stufe gibt es {{codes, number}} mögliche Codes.",
+      "firstGuess": "Die Chance, den Code beim ersten Versuch zu knacken, ist 1 zu {{codes, number}}.",
+      "carefulAverage": "Probier nur Codes, die zu deinen Hinweisen passen. Dann brauchst du im Schnitt etwa {{guesses, number(maximumFractionDigits: 1)}} Versuche. Du hast {{rows, number}}.",
+      "repeatShare": "Bei etwa {{share, number(style: percent)}} der Codes auf dieser Stufe kommt eine Farbe mehrfach vor.",
+      "alwaysWithin": "Gut gespielt lässt sich jeder Code auf dieser Stufe in höchstens {{guesses, number}} Versuchen knacken.",
+      "sureColors": "Wähle vier verschiedene Farben: Mindestens zwei davon sind im Code.",
+      "yourBest": "Dein bestes Spiel auf dieser Stufe: {{result}}"
+    },
     "stats": {
       "wins": "Gewonnene Tagescodes: {{won, number}} von {{played, number}}.",
       "averageWin": "Versuche pro gewonnenem Tagescode im Schnitt: {{guesses, number(maximumFractionDigits: 1)}}.",
