@@ -310,6 +310,25 @@ export function SettingsSheet() {
           </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
+              <label htmlFor="settings-pink-bull" className="font-medium">
+                {t("common.pinkBull")}
+              </label>
+              <Switch
+                id="settings-pink-bull"
+                checked={isPinkBull}
+                onCheckedChange={setPinkBull}
+                aria-describedby="settings-pink-bull-description"
+              />
+            </div>
+            <p
+              id="settings-pink-bull-description"
+              className="text-sm text-muted-foreground"
+            >
+              {t("common.pinkBullDescription")}
+            </p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
               <label htmlFor="settings-game-review" className="font-medium">
                 {t("common.gameReview")}
               </label>
@@ -344,25 +363,6 @@ export function SettingsSheet() {
               className="text-sm text-muted-foreground"
             >
               {t("common.dailyDescription")}
-            </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-3">
-              <label htmlFor="settings-pink-bull" className="font-medium">
-                {t("common.pinkBull")}
-              </label>
-              <Switch
-                id="settings-pink-bull"
-                checked={isPinkBull}
-                onCheckedChange={setPinkBull}
-                aria-describedby="settings-pink-bull-description"
-              />
-            </div>
-            <p
-              id="settings-pink-bull-description"
-              className="text-sm text-muted-foreground"
-            >
-              {t("common.pinkBullDescription")}
             </p>
           </div>
         </div>

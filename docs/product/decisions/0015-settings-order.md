@@ -13,7 +13,7 @@ Settings are ordered by how many players will change them, with **Board theme** 
 - **First, Language**, since the rest has to be readable.
 - **Then what most players meet:** Appearance, Pegs, Sound, Minimal text, Auto check, High scores, Game hints.
 - **Board theme**, the board's look, which most players try.
-- **Below it, extras for players who go looking:** Show timer, Sneaky computer (0013), Game review (0014), Daily code (0012), Pink bulls. The Daily code switch is here because it only hides the way in: it's on for new players, and few turn it off.
+- **Below it, extras for players who go looking:** Show timer, Sneaky computer (0013), Pink bulls, Game review (0014), Daily code (0012). The Daily code switch is here because it only hides the way in: it's on for new players, and few turn it off.
 - **A new setting goes below Board theme** unless most players will want to change it. Within a half, place it next to the setting it's most like.
 
 ## Alternatives considered
