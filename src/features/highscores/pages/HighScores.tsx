@@ -1,5 +1,6 @@
 import { paths } from "@/app/paths";
 import { DifficultyPicker } from "@/components/DifficultyPicker";
+import { useShownDailyResults } from "@/features/daily/store";
 import { DIFFICULTY_KEYS, type Difficulty } from "@/features/game/logic";
 import {
   useGameActorRef,
@@ -21,35 +22,30 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
+import { DailyHistory } from "../components/DailyHistory";
+import { HeaderLabel } from "../components/HeaderLabel";
 import { boardKey, useHighScores } from "../store";
 
 const BOARD_MODES = ["normal", "swap"] as const;
 
 type BoardMode = (typeof BOARD_MODES)[number];
 
+/* Practice games rank on the high score lists; daily codes keep a history. */
+const SCORE_VIEWS = ["practice", "daily"] as const;
+
+type ScoreView = (typeof SCORE_VIEWS)[number];
+
+const VIEW_ICONS: Record<ScoreView, LucideIcon> = {
+  practice: Trophy,
+  daily: CalendarDays,
+};
+
 function isDifficulty(value: string | null): value is Difficulty {
   return DIFFICULTY_KEYS.includes(value as Difficulty);
 }
 
-type HeaderLabelProps = {
-  label: string;
-  icon: LucideIcon;
-  isMinimalText: boolean;
-};
-
-/* Column header: the word, or an icon with the word kept for screen readers. */
-function HeaderLabel({ label, icon: Icon, isMinimalText }: HeaderLabelProps) {
-  if (!isMinimalText) return label;
-
-  return (
-    <span title={label} className="inline-flex">
-      <Icon aria-hidden className="size-4" />
-      <span className="sr-only">{label}</span>
-    </span>
-  );
-}
-
-export function HighScores() {
+/* The top 10 lists for practice games, per difficulty and game type. */
+function PracticeScores() {
   const { t, i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const fallback = useSettings((state) => state.difficulty);
@@ -106,20 +102,7 @@ export function HighScores() {
   }
 
   return (
-    <div className="flex flex-col gap-4 pb-8">
-      {/*
-       * The active trophy tab already says where you are. min-h-9 matches
-       * DailyLink's height on Play so the picker doesn't jump between pages.
-       */}
-      <h2
-        className={
-          isMinimalText
-            ? "sr-only"
-            : "flex min-h-9 items-center text-xl font-bold"
-        }
-      >
-        {t("highScores.title")}
-      </h2>
+    <>
       <DifficultyPicker
         name="highscore-difficulty"
         legend={t("highScores.showFor")}
@@ -268,6 +251,89 @@ export function HighScores() {
           {t("highScores.clear")}
         </span>
       </button>
+    </>
+  );
+}
+
+export function HighScores() {
+  const { t } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const view: ScoreView =
+    searchParams.get("view") === "daily" ? "daily" : "practice";
+  const isMinimalText = useSettings((state) => state.isMinimalText);
+  const isDailyEnabled = useSettings((state) => state.isDailyEnabled);
+  const hasDailyResults = Object.keys(useShownDailyResults()).length > 0;
+  // The daily list only matters to players who play the daily code, or did.
+  const isViewPickerShown =
+    isDailyEnabled || hasDailyResults || view === "daily";
+  const labels: Record<ScoreView, string> = {
+    practice: t("highScores.title"),
+    daily: t("daily.title"),
+  };
+
+  // Keeps the difficulty and game type, so coming back shows the same list.
+  function showView(next: ScoreView) {
+    setSearchParams(
+      (previous) => {
+        const params = new URLSearchParams(previous);
+        if (next === "daily") params.set("view", next);
+        else params.delete("view");
+
+        return params;
+      },
+      { replace: true },
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4 pb-8">
+      {/*
+       * The active trophy tab already says where you are, and so does the
+       * view picker's first choice. min-h-9 matches DailyLink's height on
+       * Play so the difficulty picker doesn't jump between pages.
+       */}
+      <h2
+        className={
+          isMinimalText || isViewPickerShown
+            ? "sr-only"
+            : "flex min-h-9 items-center text-xl font-bold"
+        }
+      >
+        {t("highScores.title")}
+      </h2>
+      {isViewPickerShown && (
+        <fieldset>
+          <legend className="sr-only">{t("highScores.viewLegend")}</legend>
+          {/* Native radio group; 36px tall, the heading's and DailyLink's height. */}
+          <div className="flex rounded-lg bg-card p-1">
+            {SCORE_VIEWS.map((option) => {
+              const Icon = VIEW_ICONS[option];
+
+              return (
+                <label
+                  key={option}
+                  title={isMinimalText ? labels[option] : undefined}
+                  className="flex flex-1 cursor-pointer items-center justify-center rounded-md px-2 py-1 text-center text-sm font-medium text-subtle transition-colors has-checked:bg-control has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
+                >
+                  <input
+                    type="radio"
+                    name="highscore-view"
+                    value={option}
+                    checked={view === option}
+                    onChange={() => showView(option)}
+                    className="sr-only"
+                  />
+                  {isMinimalText && <Icon aria-hidden className="size-5" />}
+                  <span className={isMinimalText ? "sr-only" : undefined}>
+                    {labels[option]}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
+      {view === "daily" ? <DailyHistory /> : <PracticeScores />}
     </div>
   );
 }

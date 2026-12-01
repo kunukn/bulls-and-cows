@@ -163,7 +163,9 @@
   "highScores": {
     "title": "排行榜",
     "showFor": "显示排行榜",
+    "viewLegend": "选择列表",
     "empty": "还没有成绩。赢一局就能上榜。",
+    "dailyEmpty": "还没有每日密码的成绩。完成今天的密码，就会出现在这里。",
     "rank": "#",
     "name": "名字",
     "guesses": "猜测次数",

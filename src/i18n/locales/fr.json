@@ -171,7 +171,9 @@
   "highScores": {
     "title": "Meilleurs scores",
     "showFor": "Voir les scores pour",
+    "viewLegend": "Choisis une liste",
     "empty": "Pas encore de scores. Gagne une partie pour entrer au tableau.",
+    "dailyEmpty": "Pas encore de code du jour. Termine celui d'aujourd'hui pour le voir ici.",
     "rank": "#",
     "name": "Nom",
     "guesses": "Essais",

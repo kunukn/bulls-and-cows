@@ -171,7 +171,9 @@
   "highScores": {
     "title": "High scores",
     "showFor": "Show high scores for",
+    "viewLegend": "Choose a list",
     "empty": "No scores yet. Win a game to get on the board.",
+    "dailyEmpty": "No daily codes yet. Finish today's code to see it here.",
     "rank": "#",
     "name": "Name",
     "guesses": "Guesses",

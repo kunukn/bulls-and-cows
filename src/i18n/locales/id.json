@@ -163,7 +163,9 @@
   "highScores": {
     "title": "Skor tertinggi",
     "showFor": "Tampilkan skor tertinggi untuk",
+    "viewLegend": "Pilih daftar",
     "empty": "Belum ada skor. Menangkan satu permainan untuk masuk daftar.",
+    "dailyEmpty": "Belum ada kode harian. Selesaikan kode hari ini agar muncul di sini.",
     "rank": "#",
     "name": "Nama",
     "guesses": "Tebakan",

@@ -171,7 +171,9 @@
   "highScores": {
     "title": "Bestenliste",
     "showFor": "Bestenliste zeigen für",
+    "viewLegend": "Liste wählen",
     "empty": "Noch keine Einträge. Gewinne ein Spiel, um auf die Liste zu kommen.",
+    "dailyEmpty": "Noch keine Tagescodes. Spiel den heutigen Code zu Ende, dann steht er hier.",
     "rank": "#",
     "name": "Name",
     "guesses": "Versuche",

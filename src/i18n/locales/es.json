@@ -171,7 +171,9 @@
   "highScores": {
     "title": "Récords",
     "showFor": "Ver los récords de",
+    "viewLegend": "Elige una lista",
     "empty": "Aún no hay récords. Gana una partida para entrar en la lista.",
+    "dailyEmpty": "Aún no hay códigos del día. Termina el de hoy para verlo aquí.",
     "rank": "#",
     "name": "Nombre",
     "guesses": "Intentos",

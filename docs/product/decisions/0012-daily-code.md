@@ -1,6 +1,6 @@
 # 0012 — One daily code, the same for everyone
 
-- **Updated:** 2026-11-28
+- **Updated:** 2026-12-01
 
 ## Context
 
@@ -16,6 +16,7 @@ The Daily code page (`/daily`) offers one code per calendar day, the same for ev
 - **One attempt, and no way to give up.** There is no New game and no Reveal code: everyone gets the same code, and a one-tap reveal would let anyone spoil it for others in seconds. The code shows only once the game is over, won or out of guesses. A player who wants out leaves the board unfinished. The finished board stays until the player starts the next day's code.
 - **Its own save.** A daily game never replaces a practice game in progress, and a practice game never replaces the daily one.
 - **Stats, not high scores.** Played, win rate, streak, best streak and wins by number of guesses, kept in the browser. A daily win doesn't ask for a name (0010).
+- **Finished days are listed on the High scores page.** A second list there, Daily code, shows every day finished in this browser, newest first: the day's number, its date, the guesses it took (`X` for a loss) and the time. Today's row is marked, and while today's code isn't finished a button leads to it. Only finished days get a row, since a skipped day has no result to show. The list never shows a day's code or guesses, and nothing on it can be cleared: Clear all scores belongs to the high score lists. The choice between the two lists takes the page heading's place, and shows when the Daily code switch is on or a day has been finished.
 - **A streak is days won in a row.** An unplayed today doesn't end it; a missed day or a loss does.
 - **A finished day can be shared.** Share sends the day's number, the score (`4/8`, or `X/8` for a loss) and one line per guess of black (bull), white (cow) and empty (miss) circles, then a link to the daily page. It never includes the colours. Bulls come first, then cows, because the feedback pegs say how many, not which slot. After the circles each line gives the number of codes still possible (`⚫⚪◽◽ 208`), so a reader sees which guess did the work and whether the win was worked out or lucky. The number follows from the pins alone, so it gives nothing away. The winning row has none, since it's always 1; a lost game's last row keeps it. A lucky win gets a mark on its winning row instead: 🍀 when 5 or more codes were still possible before it (a 1-in-5 chance or worse, about 1 win in 9), 🦄 from 25 (1 in 25 or worse, about 1 win in 50, and every first-guess win). Good play usually ends with 1 or 2 left, so both stay rare: worth sharing when they come. From a streak of 2 days, the first line ends with it (`· 🔥5`). A streak of 1 is only today's win, which the score already says, and `2/8 · 🔥1` reads like a count of games; the daily header still shows it from one win, where its label explains it. It opens the device's share sheet, or copies the text where there is none.
 - **One tap to X, Threads and Bluesky.** These are where players share most, so each gets its own button in a row under the chart, showing the site's logo and name. The button opens the site's post box with the same text filled in, in a new tab or the site's app. Threads' post link turns every emoji into "�", so its text uses ● bull, ◎ cow and ○ miss instead: text shapes that come through and stay one width, so the rows still line up. Its streak and luck are translated words instead of the flame, clover and unicorn (`· Streak 5`, `●●●● Lucky` for either kind of luck). Nothing is posted until the player confirms there. Share stays beside Practice game for everywhere else.
@@ -38,6 +39,9 @@ The Daily code page (`/daily`) offers one code per calendar day, the same for ev
 - **Tint the board for the daily game.** Most visible, but it would override the board theme the player picked (0007).
 - **A header icon.** The header has room for four icons at 320px, and it has four.
 - **One save shared with practice.** Less code, but starting either game would throw away the other, and the finished daily board is what keeps the day to one attempt.
+- **Daily as a fifth choice in the High scores difficulty picker.** One control instead of two, but four levels already fill the row at 320px, and a daily list has no difficulty or game type to pick.
+- **The list of finished days on the daily page.** Next to the stats it adds up to, but they show only once today's code is over, and a long list would push the board or the share buttons off the screen.
+- **A row for every day, skipped ones too.** Shows what broke a streak, but most rows would be empty for a player who drops in now and then.
 - **Daily wins on the high score lists.** One list fewer to explain, but the name prompt would sit on top of the stats, which are the daily game's own score.
 - **The daily code on www.tyrko.app only.** Mirrors linking there keeps one attempt and one streak per player, but it sends players away from the site they chose. Inside the itch.io embed the link would load the main site in the game frame, where browsers keep its storage apart from a visit to www.tyrko.app, so it wouldn't prevent a second attempt anyway.
 - **A shared link to the site it was played on.** Needs no constant, but a mirror's link advertises the copy, and an embed's own address isn't a page anyone can open.
@@ -65,8 +69,9 @@ The Daily code page (`/daily`) offers one code per calendar day, the same for ev
 
 - Changing the first day, the generator, `generateSecret` or Classic's palette changes codes players are comparing. `src/features/daily/daily.test.ts` pins four days and fails when that happens.
 - The post links are each site's documented compose URL (`composeUrl` in `src/features/daily/share.ts`). If a site moves its URL, only that table changes. Logos come from Simple Icons (CC0) and are drawn in the text colour.
+- The list of finished days holds a result per day, not the board: an earlier day can't be replayed or shared again.
 - Stats live in one browser: clearing site data clears them, and they don't follow the player to another device.
 - A day that was started but never finished counts as missed.
 - The shared link is `SHARE_DAILY_URL` in `src/features/daily/daily.ts`. If the main site moves, change it there.
 - Daily bull lines are picked by `pickDailyLine` in `src/features/game/bullLines.ts`. The averages in its facts are published results for Classic (Knuth 1977; Koyama and Lai 1993), not measured in the app.
-- Guarded by the tests in `src/features/daily/`, `pickDailyLine` in `src/features/game/bullLines.test.ts`, the daily cases in `src/features/game/machine.test.ts`, the daily default in `src/features/game/store/settings.test.ts`, and `e2e/daily.spec.ts`.
+- Guarded by the tests in `src/features/daily/`, `pickDailyLine` in `src/features/game/bullLines.test.ts`, the daily cases in `src/features/game/machine.test.ts`, the daily default in `src/features/game/store/settings.test.ts`, `src/features/highscores/components/DailyHistory.test.tsx`, and `e2e/daily.spec.ts`.

@@ -188,8 +188,55 @@ test("the Daily code switch hides the way in but keeps the page", async ({
   await expect(dailyLink).toBeHidden();
   await page.getByRole("button", { name: "How it works" }).click();
   await expect(page.getByRole("heading", { name: "Daily code" })).toBeHidden();
+  await page.keyboard.press("Escape");
+
+  // With no daily code played, High scores has no daily list to offer either.
+  await page.getByRole("link", { name: "High scores" }).click();
+  await expect(
+    page.getByRole("heading", { name: "High scores" }),
+  ).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Daily code" })).toHaveCount(0);
 
   // A shared link still opens the day's code.
   await page.goto("/daily");
   await expect(page.getByRole("heading", { name: /Daily code/ })).toBeVisible();
+});
+
+test("a finished daily code is listed under High scores", async ({ page }) => {
+  await page.clock.setFixedTime(DAY);
+  await openDaily(page);
+  const number = await readDailyNumber(page);
+
+  // Before the day is finished the list is empty and points at today's code.
+  await page.getByRole("link", { name: "High scores" }).click();
+  const views = page.getByRole("group", { name: "Choose a list" });
+  // The radio input is visually hidden; click its label like a player would.
+  await views.getByText("Daily code", { exact: true }).click();
+  await expect(page.getByText(/No daily codes yet/)).toBeVisible();
+  await page.getByRole("link", { name: "Play today's code" }).click();
+  await expect(page).toHaveURL((url) => url.pathname === "/daily");
+
+  await winDaily(page);
+  await expect(page.getByText(/Cracked in 1 guess/)).toBeVisible();
+  await page.getByRole("link", { name: "High scores" }).click();
+  await views.getByText("Daily code", { exact: true }).click();
+
+  // DAY's date, with the day's number and the single guess it took.
+  const row = page.getByRole("row", { name: /Dec 10, 2026/ });
+  await expect(row.getByRole("cell").first()).toHaveText(String(number));
+  await expect(row.getByRole("cell").nth(2)).toHaveText("1");
+  await expect(row).toHaveAttribute("aria-current", "date");
+  await expect(
+    page.getByRole("link", { name: "Play today's code" }),
+  ).toBeHidden();
+  // One attempt a day: the list offers no way to wipe it and start over.
+  await expect(page.getByRole("button", { name: /Clear/ })).toBeHidden();
+
+  // The choice is in the address, so a reload keeps the daily list.
+  await page.reload();
+  await expect(row).toBeVisible();
+
+  await views.getByText("High scores", { exact: true }).click();
+  await expect(row).toBeHidden();
+  await expect(page.getByRole("button", { name: /Clear/ })).toBeVisible();
 });

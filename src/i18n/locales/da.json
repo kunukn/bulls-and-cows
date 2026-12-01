@@ -171,7 +171,9 @@
   "highScores": {
     "title": "Topliste",
     "showFor": "Vis topliste for",
+    "viewLegend": "Vælg liste",
     "empty": "Ingen scores endnu. Vind et spil for at komme på listen.",
+    "dailyEmpty": "Ingen koder endnu. Spil dagens kode færdig, så kommer den her.",
     "rank": "#",
     "name": "Navn",
     "guesses": "Gæt",

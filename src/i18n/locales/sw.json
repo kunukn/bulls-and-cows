@@ -171,7 +171,9 @@
   "highScores": {
     "title": "Alama bora",
     "showFor": "Onyesha alama bora za",
+    "viewLegend": "Chagua orodha",
     "empty": "Bado hakuna alama. Shinda mchezo ili uingie kwenye orodha.",
+    "dailyEmpty": "Bado hakuna msimbo. Maliza msimbo wa leo ili uonekane hapa.",
     "rank": "#",
     "name": "Jina",
     "guesses": "Majaribio",

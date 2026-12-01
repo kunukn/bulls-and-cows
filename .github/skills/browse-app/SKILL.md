@@ -51,6 +51,7 @@ Only the GitHub Pages mirror uses hash URLs (`/#/highscores`).
 | Game        | `http://localhost:5180/`                                   |
 | Daily code  | `http://localhost:5180/daily`                              |
 | High scores | `http://localhost:5180/highscores?difficulty=<difficulty>` |
+| Daily list  | `http://localhost:5180/highscores?view=daily`              |
 
 `<difficulty>` is `easy`, `classic` or `hard`. Without a URL, default to the
 game page. Unknown routes redirect to the game.

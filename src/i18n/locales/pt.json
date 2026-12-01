@@ -171,7 +171,9 @@
   "highScores": {
     "title": "Recordes",
     "showFor": "Mostrar recordes de",
+    "viewLegend": "Escolha uma lista",
     "empty": "Nenhuma pontuação ainda. Vença um jogo para entrar na lista.",
+    "dailyEmpty": "Nenhum código do dia ainda. Termine o de hoje para vê-lo aqui.",
     "rank": "#",
     "name": "Nome",
     "guesses": "Palpites",
