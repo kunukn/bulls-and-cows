@@ -17,6 +17,7 @@ import {
   type ShareNetwork,
 } from "@/features/daily/share";
 import { summarize, useShownDailyResults } from "@/features/daily/store";
+import { DailyStats } from "./DailyStats";
 import { OutcomeMessage } from "@/features/game/components/ResultPanel";
 import { DIFFICULTIES } from "@/features/game/logic";
 import { elapsedMs } from "@/features/game/machine";
@@ -29,18 +30,7 @@ import { getIntlLocale } from "@/i18n/languages";
 import { ACTION_BUTTON_CLASS } from "@/components/actionButton";
 import { cn } from "@/utils/cn";
 import { formatCountdown } from "@/utils/format";
-import {
-  Award,
-  CalendarCheck,
-  CalendarDays,
-  Check,
-  Flame,
-  Gamepad2,
-  Hourglass,
-  Share2,
-  Trophy,
-  type LucideIcon,
-} from "lucide-react";
+import { CalendarDays, Check, Gamepad2, Hourglass, Share2 } from "lucide-react";
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -172,32 +162,6 @@ function PostLinks({ shareInput, isMinimalText }: PostLinksProps) {
   );
 }
 
-type StatProps = {
-  label: string;
-  value: string;
-  icon: LucideIcon;
-  isMinimalText: boolean;
-};
-
-/* One number with its name; minimal text swaps the name for an icon. */
-function Stat({ label, value, icon: Icon, isMinimalText }: StatProps) {
-  return (
-    // Reversed for the eye, number first; justify-end keeps the numbers level.
-    <div className="flex flex-col-reverse items-center justify-end gap-0.5">
-      <dt
-        title={isMinimalText ? label : undefined}
-        className="text-xs leading-tight text-balance text-muted-foreground"
-      >
-        {isMinimalText && <Icon aria-hidden className="size-4" />}
-        <span className={isMinimalText ? "sr-only" : undefined}>{label}</span>
-      </dt>
-      <dd className="text-xl leading-tight font-semibold tabular-nums">
-        {value}
-      </dd>
-    </div>
-  );
-}
-
 type DistributionProps = {
   /* Wins per guess count: index 0 is a win on the first guess. */
   distribution: number[];
@@ -317,10 +281,6 @@ export function DailyResultPanel() {
     luckyLabel: t("daily.shareLucky"),
     url: SHARE_DAILY_URL,
   };
-  const percentFormat = new Intl.NumberFormat(getIntlLocale(i18n.language), {
-    style: "percent",
-  });
-  const winRate = summary.played === 0 ? 0 : summary.won / summary.played;
   const countdown = formatCountdown(msUntilNextDaily(now));
   // Icon-only buttons keep their name for screen readers and as a tooltip.
   const labelClass = isMinimalText ? "sr-only" : undefined;
@@ -338,32 +298,7 @@ export function DailyResultPanel() {
         />
       </div>
 
-      <dl className="grid w-full grid-cols-4 gap-2">
-        <Stat
-          label={t("daily.played")}
-          value={numberFormat.format(summary.played)}
-          icon={CalendarCheck}
-          isMinimalText={isMinimalText}
-        />
-        <Stat
-          label={t("daily.winRate")}
-          value={percentFormat.format(winRate)}
-          icon={Trophy}
-          isMinimalText={isMinimalText}
-        />
-        <Stat
-          label={t("daily.streak")}
-          value={numberFormat.format(summary.currentStreak)}
-          icon={Flame}
-          isMinimalText={isMinimalText}
-        />
-        <Stat
-          label={t("daily.bestStreak")}
-          value={numberFormat.format(summary.bestStreak)}
-          icon={Award}
-          isMinimalText={isMinimalText}
-        />
-      </dl>
+      <DailyStats summary={summary} />
 
       <Distribution
         distribution={summary.distribution}
