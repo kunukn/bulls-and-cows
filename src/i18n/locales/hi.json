@@ -165,7 +165,6 @@
     "share": "शेयर करो",
     "copied": "कॉपी हो गया",
     "postOn": "{{network}} पर पोस्ट करो",
-    "shareHeading": "{{app}} · आज का कोड #{{number, number}} · {{score}}",
     "shareLucky": "क्या किस्मत!"
   },
   "highScores": {

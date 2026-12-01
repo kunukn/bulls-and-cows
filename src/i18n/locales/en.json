@@ -165,7 +165,6 @@
     "share": "Share",
     "copied": "Copied",
     "postOn": "Post on {{network}}",
-    "shareHeading": "{{app}} · Daily code #{{number, number}} · {{score}}",
     "shareLucky": "Lucky"
   },
   "highScores": {

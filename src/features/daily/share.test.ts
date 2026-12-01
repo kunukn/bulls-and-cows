@@ -13,11 +13,12 @@ import {
 import { expect, test } from "vitest";
 import { DAILY_DIFFICULTY } from "./daily";
 
-const PEGS = DIFFICULTIES[DAILY_DIFFICULTY].pegs;
+const { pegs: PEGS, maxGuesses: MAX } = DIFFICULTIES[DAILY_DIFFICULTY];
 
 test("one line per guess, bulls then cows then misses", () => {
   const text = shareText({
-    heading: "Tyr & Ko · Daily code #3 · 3/8",
+    dailyNumber: 3,
+    maxGuesses: MAX,
     guesses: [
       { black: 0, white: 0 },
       { black: 1, white: 2 },
@@ -33,7 +34,7 @@ test("one line per guess, bulls then cows then misses", () => {
 
   expect(text).toBe(
     [
-      "Tyr & Ko · Daily code #3 · 3/8",
+      `tyrko 3 3/${MAX}`,
       "",
       "◽◽◽◽ 256",
       "⚫⚪⚪◽ 2",
@@ -45,7 +46,8 @@ test("one line per guess, bulls then cows then misses", () => {
 });
 
 const RESULT = {
-  heading: "Tyr & Ko · Daily code #3 · 2/8",
+  dailyNumber: 3,
+  maxGuesses: MAX,
   guesses: [
     { black: 1, white: 2 },
     { black: PEGS, white: 0 },
@@ -61,7 +63,7 @@ const RESULT = {
 test("the Threads text uses text circles, as its post link breaks emoji", () => {
   expect(shareText({ ...RESULT, network: "threads" })).toBe(
     [
-      "Tyr & Ko · Daily code #3 · 2/8",
+      `tyrko 3 2/${MAX}`,
       "",
       "●◎◎○ 2",
       "●●●●",
@@ -93,7 +95,8 @@ test.each(SHARE_NETWORKS)(
 
 test("a loss keeps the count on its last row: the code was among those", () => {
   const text = shareText({
-    heading: "Tyr & Ko · Daily code #3 · X/8",
+    dailyNumber: 3,
+    maxGuesses: MAX,
     guesses: [
       { black: 2, white: 1 },
       { black: PEGS - 1, white: 0 },
@@ -109,10 +112,26 @@ test("a loss keeps the count on its last row: the code was among those", () => {
   expect(text.split("\n").slice(2, 4)).toEqual(["⚫⚫⚪◽ 20", "⚫⚫⚫◽ 3"]);
 });
 
+test("a loss scores X, not the guesses it took", () => {
+  const text = shareText({
+    ...RESULT,
+    guesses: [{ black: PEGS - 1, white: 0 }],
+    codesLeft: [3],
+  });
+
+  expect(text.split("\n")[0]).toBe(`tyrko 3 X/${MAX}`);
+});
+
+test("the day number is never grouped: tyrko 1,234 would split the search", () => {
+  const text = shareText({ ...RESULT, dailyNumber: 1234 });
+
+  expect(text.split("\n")[0]).toBe(`tyrko 1234 2/${MAX}`);
+});
+
 test("a streak follows the score, as a flame where emoji work", () => {
   const heading = shareText({ ...RESULT, streak: 5 }).split("\n")[0];
 
-  expect(heading).toBe("Tyr & Ko · Daily code #3 · 2/8 · 🔥5");
+  expect(heading).toBe(`tyrko 3 2/${MAX} · 🔥5`);
 });
 
 test("the Threads text writes the streak in words, as its link breaks emoji", () => {
@@ -123,19 +142,19 @@ test("the Threads text writes the streak in words, as its link breaks emoji", ()
     network: "threads",
   }).split("\n")[0];
 
-  expect(heading).toBe("Tyr & Ko · Daily code #3 · 2/8 · I træk 5");
+  expect(heading).toBe(`tyrko 3 2/${MAX} · I træk 5`);
 });
 
-test("no streak, no mention: a loss keeps the plain heading", () => {
-  expect(shareText(RESULT).split("\n")[0]).toBe(RESULT.heading);
+test("no streak, no mention: the first line is name, day and score", () => {
+  expect(shareText(RESULT).split("\n")[0]).toBe(`tyrko 3 2/${MAX}`);
 });
 
 test("a 1-day streak isn't shared: 🔥1 beside the score reads like a game count", () => {
   expect(shareText({ ...RESULT, streak: 1 }).split("\n")[0]).toBe(
-    RESULT.heading,
+    `tyrko 3 2/${MAX}`,
   );
   expect(shareText({ ...RESULT, streak: 2 }).split("\n")[0]).toBe(
-    `${RESULT.heading} · 🔥2`,
+    `tyrko 3 2/${MAX} · 🔥2`,
   );
 });
 

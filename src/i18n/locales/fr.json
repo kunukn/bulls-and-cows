@@ -165,7 +165,6 @@
     "share": "Partager",
     "copied": "Copié",
     "postOn": "Publier sur {{network}}",
-    "shareHeading": "{{app}} · Code du jour n° {{number, number}} · {{score}}",
     "shareLucky": "Coup de chance"
   },
   "highScores": {

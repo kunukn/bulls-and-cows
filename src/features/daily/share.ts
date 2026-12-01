@@ -51,9 +51,16 @@ const NETWORK_SYMBOLS: Partial<Record<ShareNetwork, ShareSymbols>> = {
   threads: TEXT_SYMBOLS,
 };
 
+/*
+ * The search term that opens every shared result, as "Wordle" did (0012).
+ * One lowercase word like the domain: "Tyr & Ko" splits into two short
+ * words in a search.
+ */
+const SHARE_NAME = "tyrko";
+
 export type ShareInput = {
-  /* First line, e.g. "Tyr & Ko · Daily code #18 · 4/8". */
-  heading: string;
+  dailyNumber: number;
+  maxGuesses: number;
   /*
    * Feedback only, never the pegs: a shared result mustn't give the code
    * away (0012).
@@ -62,7 +69,7 @@ export type ShareInput = {
   // Codes still possible after each guess, from countCodesLeft.
   codesLeft: readonly number[];
   pegs: number;
-  // Days won in a row; added to the heading from SHARED_STREAK_MIN_DAYS.
+  // Days won in a row; added to the first line from SHARED_STREAK_MIN_DAYS.
   streak: number;
   // The translated word for it, e.g. "Streak", where emoji can't go.
   streakLabel: string;
@@ -133,7 +140,8 @@ function luckMark(
  * letters to set their direction, and an arrow wouldn't mirror in Arabic.
  */
 export function shareText({
-  heading,
+  dailyNumber,
+  maxGuesses,
   guesses,
   codesLeft,
   pegs,
@@ -146,6 +154,14 @@ export function shareText({
   const symbols = (network && NETWORK_SYMBOLS[network]) ?? EMOJI_SYMBOLS;
   const { bull, cow, miss } = symbols;
   const streakText = `${symbols.streak ?? `${streakLabel} `}${streak}`;
+  const isWon = guesses.at(-1)?.black === pegs;
+  // "X" for a loss, as in other daily games; a loss has no guess count.
+  const score = `${isWon ? guesses.length : "X"}/${maxGuesses}`;
+  /*
+   * The same in every language, with plain digits: a translated line or
+   * "1,234" would split the search for a day's results.
+   */
+  const heading = `${SHARE_NAME} ${dailyNumber} ${score}`;
   const fullHeading =
     streak >= SHARED_STREAK_MIN_DAYS ? `${heading} · ${streakText}` : heading;
   const lines = guesses.map(({ black, white }, index) => {

@@ -27,7 +27,6 @@ import {
   useGameSelector,
 } from "@/features/game/machine-context";
 import { useSettings } from "@/features/game/store/settings";
-import { getIntlLocale } from "@/i18n/languages";
 import { ACTION_BUTTON_CLASS } from "@/components/actionButton";
 import { cn } from "@/utils/cn";
 import { formatCountdown } from "@/utils/format";
@@ -165,7 +164,7 @@ function PostLinks({ shareInput, isMinimalText }: PostLinksProps) {
 
 /* Shown in place of the palette once the daily game is over (0012). */
 export function DailyResultPanel() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const actor = useGameActorRef();
   const isWon = useGameSelector((snapshot) => snapshot.matches("won"));
   const context = useGameSelector((snapshot) => snapshot.context);
@@ -194,15 +193,9 @@ export function DailyResultPanel() {
   const summary = summarize(results, today);
   const guesses = context.guesses.length;
   const { pegs, maxGuesses } = DIFFICULTIES[DAILY_DIFFICULTY];
-  const numberFormat = new Intl.NumberFormat(getIntlLocale(i18n.language));
-  // "X" for a loss, as in other daily games; a loss has no guess count to show.
-  const score = `${isWon ? numberFormat.format(guesses) : "X"}/${numberFormat.format(maxGuesses)}`;
   const shareInput: ShareInput = {
-    heading: t("daily.shareHeading", {
-      app: t("app.title"),
-      number: context.dailyNumber ?? today,
-      score,
-    }),
+    dailyNumber: context.dailyNumber ?? today,
+    maxGuesses,
     guesses: context.guesses,
     codesLeft,
     pegs,
