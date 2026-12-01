@@ -53,8 +53,8 @@ Only the GitHub Pages mirror uses hash URLs (`/#/highscores`).
 | High scores | `http://localhost:5180/highscores?difficulty=<difficulty>` |
 | Daily list  | `http://localhost:5180/highscores?view=daily`              |
 
-`<difficulty>` is `easy`, `classic` or `hard`. Without a URL, default to the
-game page. Unknown routes redirect to the game.
+`<difficulty>` is `easy`, `classic`, `classicPlus` or `hard`. Without a URL,
+default to the game page. Unknown routes redirect to the game.
 
 Deployed build (only if the user asks for it): `https://www.tyrko.app/` (Vercel).
 Mirror: `https://kunukn.github.io/bulls-and-cows/` (GitHub Pages).
@@ -81,11 +81,13 @@ only if this skill started it.
 
 - **Input:** number keys add a colour, in the palette's left-to-right order.
   Easy and Classic have 6 colours: `1` red, `2` orange, `3` yellow, `4` green,
-  `5` cyan, `6` purple. Hard has 8: `1` red, `2` orange, `3` yellow, `4` green,
-  `5` cyan, `6` blue, `7` purple, `8` pink. Each palette button's name states
-  its key (`Add cyan (key 5)`), so read the snapshot when unsure. `←`/`→` move
-  the target slot, `Backspace` undoes, `Enter` checks the row. Clicking palette
-  buttons works too; clicking a filled peg in the active row clears it.
+  `5` cyan, `6` purple. Classic+ adds `7` pink. Hard has 8: `1` red, `2` orange,
+  `3` yellow, `4` green, `5` cyan, `6` blue, `7` purple, `8` pink. Each palette
+  button's name states its key (`Add cyan (key 5)`), so read the snapshot when
+  unsure; `paletteFor()` in `src/features/game/logic.ts` sets the order.
+  `←`/`→` move the target slot, `Backspace` undoes, `Enter` checks the row.
+  Clicking palette buttons works too; clicking a filled peg in the active row
+  clears it.
 - **Reading feedback:** each scored row has screen-reader text such as
   `2 bulls, 1 cow` or `No matches`. Read it from the snapshot rather than
   counting dots in a screenshot.
@@ -94,8 +96,9 @@ only if this skill started it.
   the list of codes that match every feedback so far and guess the first one.
   Classic is usually solved in about 5 guesses. For multi-step play, a single
   Playwright code run is far faster than one tool call per key.
-- **Losing:** submit the same wrong row until guesses run out (10 on easy,
-  8 on classic, 11 on hard); the secret is then revealed.
+- **Losing:** submit the same wrong row until the board's numbered rows run
+  out; the secret is then revealed. The row count per level is `maxGuesses` in
+  `DIFFICULTIES` (`src/features/game/logic.ts`).
 - **Give up menu:** the `Give up` button above the board opens a menu with
   `New game` and `Reveal code`. Both act at once, with no confirm step.
 - **Switching difficulty mid-game** opens an in-page dialog ("Abandon the
@@ -115,10 +118,10 @@ only if this skill started it.
 calendar day, Classic rules. The `Daily code #N` row on the game page links to
 it and shows whether today's code is solved.
 
-- **One attempt per day.** The `Give up` menu holds only `Reveal code`, and
-  there is no `New game`. Winning, losing or revealing the code uses up the day
-  for this browser profile, so say so before finishing a daily game the user
-  didn't ask you to finish.
+- **One attempt per day.** The daily page has no `Give up` menu: no `New game`
+  and no `Reveal code`. Winning or losing uses up the day for this browser
+  profile, so say so before finishing a daily game the user didn't ask you to
+  finish.
 - **After the game** the panel shows stats (played, win rate, streak, best
   streak), a small chart of wins by number of guesses, a countdown to the next
   code, and a `Practice game` link back to the game page.
@@ -136,10 +139,14 @@ it and shows whether today's code is solved.
   `context.dailyNumber`
 - `app:daily`: daily results per day number,
   `{ results: { [number]: { isWon, guesses, elapsedMs } } }`
-- `app:highscores`: `{ scores: { easy, classic, hard }, lastName }`,
-  top 10 per difficulty, ranked by fewest guesses then fastest time
+- `app:highscores`: `{ scores, swapScores, lastName }`. `scores` and
+  `swapScores` (swap-mode wins) each hold a top 10 per difficulty (`easy`,
+  `classic`, `classicPlus`, `hard`), ranked by fewest guesses then fastest time
 - `app:settings`: every Settings choice, plus the last chosen difficulty
 - `app:language`: the interface language
+
+`app:daily`, `app:highscores` and `app:settings` are Zustand `persist` stores:
+their data sits under `state`, beside a `version`.
 
 Read them with the evaluate tool. Only clear or modify them if the user asks.
 
