@@ -100,6 +100,18 @@ describe("pickHintLine (the shield bull)", () => {
     expect(keys.every((key) => key.startsWith("bull.tips."))).toBe(true);
   });
 
+  it("doesn't warn about doubles on Easy, where no colour repeats", () => {
+    const tipsOn = (difficulty: "easy" | "hard") =>
+      keysOf(
+        allLines((randomInt) =>
+          pickHintLine(hintSituation({ difficulty }), null, randomInt),
+        ),
+      );
+
+    expect(tipsOn("easy")).not.toContain("bull.tips.doubles");
+    expect(tipsOn("hard")).toContain("bull.tips.doubles");
+  });
+
   it("gives only deductions once the clues settle something", () => {
     const lines = allLines((randomInt) =>
       pickHintLine(hintSituation({ guesses: [fourCows] }), null, randomInt),

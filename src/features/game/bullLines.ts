@@ -80,6 +80,9 @@ export const FACT_KEYS = [
   "bull.facts.perfectAverage",
 ] as const;
 
+/* Only true where colours can repeat, so Easy never hears it. */
+const REPEATS_TIP_KEY = "bull.tips.doubles";
+
 type StaticKey =
   | (typeof QUIP_KEYS)[number]
   | (typeof TIP_KEYS)[number]
@@ -206,7 +209,12 @@ export function pickHintLine(
   randomInt: RandomInt = cryptoRandomInt,
 ): BullLine {
   if (guesses.length === 0) {
-    return pickFrom([toStatic(TIP_KEYS)], previous, randomInt);
+    const { allowRepeats } = DIFFICULTIES[difficulty];
+    const tipKeys = TIP_KEYS.filter(
+      (key) => allowRepeats || key !== REPEATS_TIP_KEY,
+    );
+
+    return pickFrom([toStatic(tipKeys)], previous, randomInt);
   }
 
   const hints = deduceHints(difficulty, guesses, current);

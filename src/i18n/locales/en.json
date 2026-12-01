@@ -221,7 +221,7 @@
       "keepColors": "Keep the colours you know, and move them to new spots.",
       "oneChange": "Change one thing at a time to see what it does.",
       "fitClues": "Only try codes that fit all your clues so far.",
-      "doubles": "In Classic and Hard, colours can repeat. Watch out for doubles!",
+      "doubles": "Colours can repeat on this level. Watch out for doubles!",
       "countPegs": "Bulls plus cows tells you how many of your colours are in the code.",
       "newColor": "Stuck? Try a colour you haven't used yet."
     },
