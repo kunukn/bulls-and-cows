@@ -31,6 +31,10 @@ test("swap mode is off for new players (0013)", () => {
   expect(useSettings.getState().isSwapEnabled).toBe(false);
 });
 
+test("game review is off for new players (0014)", () => {
+  expect(useSettings.getState().isGameReviewEnabled).toBe(false);
+});
+
 test("switching to light updates <html>", () => {
   useSettings.getState().setColorScheme("light");
 

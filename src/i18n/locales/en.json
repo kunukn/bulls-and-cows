@@ -29,6 +29,8 @@
     },
     "pinkBull": "Pink bulls",
     "pinkBullDescription": "Show right-spot pegs in pink instead of black.",
+    "gameReview": "Game review",
+    "gameReviewDescription": "After a practice game, marks how each guess used your clues. Wide screens also show the codes left.",
     "swapColors": "Sneaky computer",
     "swapColorsDescription": "The computer plays against you. After each guess, it may switch its code to dodge you. It still plays fair: every code it picks fits all your pegs. Before your first guess, this changes the current game too; after that, it waits for your next game.",
     "pegStyle": "Pegs",
@@ -136,6 +138,9 @@
     "noRepeats": "no colour twice"
   },
   "result": {
+    "reviewFit": "Fit your clues",
+    "reviewMissed": "Missed a clue",
+    "reviewWasted": "Nothing new",
     "won_one": "Cracked in {{count}} guess · {{time}}",
     "won_other": "Cracked in {{count}} guesses · {{time}}",
     "lost": "Out of guesses — code revealed above",

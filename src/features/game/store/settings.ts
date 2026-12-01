@@ -44,6 +44,9 @@ type SettingsStore = {
   /* The computer may swap the code after each guess, never lying (0013). */
   isSwapEnabled: boolean;
   setSwapEnabled: (isSwapEnabled: boolean) => void;
+  /* Marks and counts on a finished practice board; off by default (0014). */
+  isGameReviewEnabled: boolean;
+  setGameReviewEnabled: (isGameReviewEnabled: boolean) => void;
   pegStyle: PegStyle;
   setPegStyle: (pegStyle: PegStyle) => void;
   /* App interface only; board themes and printing ignore it (0006). */
@@ -79,6 +82,9 @@ export const useSettings = create<SettingsStore>()(
       setPinkBull: (isPinkBull) => set({ isPinkBull }),
       isSwapEnabled: false,
       setSwapEnabled: (isSwapEnabled) => set({ isSwapEnabled }),
+      isGameReviewEnabled: false,
+      setGameReviewEnabled: (isGameReviewEnabled) =>
+        set({ isGameReviewEnabled }),
       pegStyle: "color",
       setPegStyle: (pegStyle) => set({ pegStyle }),
       colorScheme: "dark",

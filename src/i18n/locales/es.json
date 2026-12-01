@@ -29,6 +29,8 @@
     },
     "pinkBull": "Toros rosas",
     "pinkBullDescription": "Muestra las fichas bien colocadas en rosa en vez de negro.",
+    "gameReview": "Repaso de la partida",
+    "gameReviewDescription": "Tras una partida de práctica, muestra cómo usó tus pistas cada intento. En pantallas anchas, también los códigos restantes.",
     "swapColors": "IA astuta",
     "swapColorsDescription": "La IA juega contra ti. Después de cada intento, puede cambiar su código para esquivarte. Aun así juega limpio: cada código que elige encaja con todas tus fichas. Antes de tu primer intento, esto cambia también esta partida. Después, espera a la próxima.",
     "pegStyle": "Fichas",
@@ -136,6 +138,9 @@
     "noRepeats": "sin colores repetidos"
   },
   "result": {
+    "reviewFit": "Encaja con tus pistas",
+    "reviewMissed": "Se saltó una pista",
+    "reviewWasted": "Nada nuevo",
     "won_one": "Descifrado en {{count}} intento · {{time}}",
     "won_other": "Descifrado en {{count}} intentos · {{time}}",
     "lost": "Ya no quedan intentos. El código está arriba.",

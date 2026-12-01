@@ -19,7 +19,7 @@ type Props = {
   hasShieldBull: boolean;
   hasNewHint: boolean;
   isDaily: boolean;
-  // Every code the level allows, once a practice game is over (0014).
+  // Every code the level allows, in a practice game's review (0014).
   codesLeft?: number | null;
 };
 

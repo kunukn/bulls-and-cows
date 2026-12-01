@@ -50,6 +50,10 @@ export function SettingsSheet() {
   const setSwapEnabled = useSettings((state) => state.setSwapEnabled);
   const isPinkBull = useSettings((state) => state.isPinkBull);
   const setPinkBull = useSettings((state) => state.setPinkBull);
+  const isGameReviewEnabled = useSettings((state) => state.isGameReviewEnabled);
+  const setGameReviewEnabled = useSettings(
+    (state) => state.setGameReviewEnabled,
+  );
   const pegStyle = useSettings((state) => state.pegStyle);
   const setPegStyle = useSettings((state) => state.setPegStyle);
   const colorScheme = useSettings((state) => state.colorScheme);
@@ -342,6 +346,25 @@ export function SettingsSheet() {
             value={boardTheme}
             onChange={setBoardTheme}
           />
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor="settings-game-review" className="font-medium">
+                {t("common.gameReview")}
+              </label>
+              <Switch
+                id="settings-game-review"
+                checked={isGameReviewEnabled}
+                onCheckedChange={setGameReviewEnabled}
+                aria-describedby="settings-game-review-description"
+              />
+            </div>
+            <p
+              id="settings-game-review-description"
+              className="text-sm text-muted-foreground"
+            >
+              {t("common.gameReviewDescription")}
+            </p>
+          </div>
         </div>
 
         <SheetFooter className="items-end gap-3 text-xs text-muted-foreground">

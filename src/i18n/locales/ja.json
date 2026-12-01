@@ -29,6 +29,8 @@
     },
     "pinkBull": "ピンクのおうし",
     "pinkBullDescription": "場所も正しいピンを、黒のかわりにピンクで出すよ。",
+    "gameReview": "ふりかえり",
+    "gameReviewDescription": "練習ゲームのあと、予想ごとに手がかりをうまく使えたかを出すよ。広い画面では、のこりのコードの数も出るよ。",
     "swapColors": "いじわるコンピューター",
     "swapColorsDescription": "コンピューターはきみの相手だよ。予想のたびに、コードをかえてにげるかも。でもルールは守るよ。えらぶコードは、いつもきみのピンにぜんぶあうよ。さいしょの予想の前なら、このゲームにもきくよ。そのあとは次のゲームから。",
     "pegStyle": "ピン",
@@ -129,6 +131,9 @@
     "noRepeats": "同じ色なし"
   },
   "result": {
+    "reviewFit": "手がかりにあう",
+    "reviewMissed": "手がかりを見のがした",
+    "reviewWasted": "新しい手がかりなし",
     "won_other": "{{count}}回でとけた · {{time}}",
     "lost": "予想はここまで。コードは上にあるよ",
     "yourName": "きみの名前",

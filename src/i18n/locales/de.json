@@ -29,6 +29,8 @@
     },
     "pinkBull": "Pinke Bullen",
     "pinkBullDescription": "Zeigt Stifte an der richtigen Stelle pink statt schwarz.",
+    "gameReview": "Spielrückblick",
+    "gameReviewDescription": "Zeigt nach einem Übungsspiel, wie jeder Tipp deine Hinweise genutzt hat. Auf breiten Bildschirmen auch, wie viele Codes übrig waren.",
     "swapColors": "Gerissener Computer",
     "swapColorsDescription": "Der Computer spielt gegen dich. Nach jedem Versuch darf er seinen Code wechseln, um dir auszuweichen. Er bleibt aber fair: Jeder Code, den er wählt, passt zu all deinen Stiften. Vor deinem ersten Versuch gilt es auch für dieses Spiel. Danach erst ab deinem nächsten Spiel.",
     "pegStyle": "Stifte",
@@ -136,6 +138,9 @@
     "noRepeats": "keine Farbe doppelt"
   },
   "result": {
+    "reviewFit": "Passte zu deinen Hinweisen",
+    "reviewMissed": "Hinweis übersehen",
+    "reviewWasted": "Nichts Neues",
     "won_one": "Geknackt mit {{count}} Versuch · {{time}}",
     "won_other": "Geknackt mit {{count}} Versuchen · {{time}}",
     "lost": "Keine Versuche mehr – der Code steht oben",

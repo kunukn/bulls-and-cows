@@ -4,8 +4,19 @@ import {
   useGameSelector,
 } from "@/features/game/machine-context";
 import { DIFFICULTIES } from "@/features/game/logic";
+import {
+  countVerdicts,
+  GUESS_VERDICTS,
+  type GameReview,
+} from "@/features/game/gameReview";
 import { elapsedMs } from "@/features/game/machine";
 import { useSettings } from "@/features/game/store/settings";
+import { useGameReview } from "@/features/game/useGameReview";
+import {
+  VERDICT_LABEL_KEYS,
+  VerdictMark,
+} from "@/features/game/components/VerdictMark";
+import { getIntlLocale } from "@/i18n/languages";
 import {
   boardKey,
   qualifies,
@@ -70,6 +81,43 @@ export function OutcomeMessage({
   );
 }
 
+type ReviewSummaryProps = {
+  review: GameReview;
+  isMinimalText: boolean;
+};
+
+/*
+ * How many guesses got each game review mark (0014), on any screen width.
+ * Each item names its mark, so the line is also the board marks' legend.
+ */
+function ReviewSummary({ review, isMinimalText }: ReviewSummaryProps) {
+  const { t, i18n } = useTranslation();
+  const counts = countVerdicts(review);
+  const numberFormat = new Intl.NumberFormat(getIntlLocale(i18n.language));
+  const shown = GUESS_VERDICTS.filter((verdict) => counts[verdict] > 0);
+
+  if (shown.length === 0) return null;
+
+  return (
+    <ul
+      aria-label={t("common.gameReview")}
+      className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground"
+    >
+      {shown.map((verdict) => (
+        <li key={verdict} className="flex items-center gap-1.5">
+          <VerdictMark verdict={verdict} />
+          <span className={isMinimalText ? "sr-only" : undefined}>
+            {t(VERDICT_LABEL_KEYS[verdict])}
+          </span>
+          <span className="font-semibold text-foreground tabular-nums">
+            {numberFormat.format(counts[verdict])}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ResultPanel() {
   const { t } = useTranslation();
   const actor = useGameActorRef();
@@ -83,6 +131,7 @@ export function ResultPanel() {
   const addEntry = useHighScores((state) => state.addEntry);
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const isHighScoresEnabled = useSettings((state) => state.isHighScoresEnabled);
+  const review = useGameReview();
   const [name, setName] = useState(lastName);
   /*
    * Saving records the score at once, but the route changes a frame later.
@@ -138,6 +187,9 @@ export function ResultPanel() {
         elapsedMs={run.elapsedMs}
         isMinimalText={isMinimalText}
       />
+      {review && (
+        <ReviewSummary review={review} isMinimalText={isMinimalText} />
+      )}
 
       {canRecord && (
         <form

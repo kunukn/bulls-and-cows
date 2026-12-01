@@ -29,6 +29,8 @@
     },
     "pinkBull": "Banteng merah muda",
     "pinkBullDescription": "Pasak di tempat yang benar tampil merah muda, bukan hitam.",
+    "gameReview": "Ulasan permainan",
+    "gameReviewDescription": "Setelah permainan latihan, menunjukkan bagaimana tiap tebakan memakai petunjukmu. Di layar lebar, sisa kode juga tampil.",
     "swapColors": "Komputer licik",
     "swapColorsDescription": "Komputer bermain melawanmu. Setelah tiap tebakan, komputer boleh mengganti kodenya untuk mengelak darimu. Tapi tetap adil: setiap kode yang dipilihnya cocok dengan semua pasakmu. Sebelum tebakan pertamamu, ini juga berlaku di permainan ini. Setelah itu, baru berlaku di permainan berikutnya.",
     "pegStyle": "Pasak",
@@ -129,6 +131,9 @@
     "noRepeats": "tanpa warna berulang"
   },
   "result": {
+    "reviewFit": "Cocok dengan petunjukmu",
+    "reviewMissed": "Melewatkan petunjuk",
+    "reviewWasted": "Tidak ada yang baru",
     "won_other": "Terpecahkan dalam {{count}} tebakan · {{time}}",
     "lost": "Tebakan habis — kode ditampilkan di atas",
     "yourName": "Namamu",

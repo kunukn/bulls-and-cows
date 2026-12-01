@@ -29,6 +29,8 @@
     },
     "pinkBull": "Lyserøde tyre",
     "pinkBullDescription": "Vis pinde på rigtig plads i lyserød i stedet for sort.",
+    "gameReview": "Spilgennemgang",
+    "gameReviewDescription": "Efter et øvespil kan du se, hvordan hvert gæt brugte dine spor. På brede skærme ser du også, hvor mange koder der er tilbage.",
     "swapColors": "Snedig computer",
     "swapColorsDescription": "Computeren spiller imod dig. Efter hvert gæt må den skifte sin kode for at undvige dig. Den spiller stadig fair: Hver kode, den vælger, passer med alle dine pinde. Før dit første gæt gælder det også dette spil. Derefter først fra dit næste spil.",
     "pegStyle": "Pinde",
@@ -136,6 +138,9 @@
     "noRepeats": "ingen farve to gange"
   },
   "result": {
+    "reviewFit": "Passede med dine spor",
+    "reviewMissed": "Overså et spor",
+    "reviewWasted": "Intet nyt",
     "won_one": "Knækket på {{count}} gæt · {{time}}",
     "won_other": "Knækket på {{count}} gæt · {{time}}",
     "lost": "Ikke flere gæt — koden er vist øverst",

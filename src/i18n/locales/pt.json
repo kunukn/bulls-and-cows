@@ -29,6 +29,8 @@
     },
     "pinkBull": "Touros rosa",
     "pinkBullDescription": "Mostra os pinos no lugar certo em rosa em vez de preto.",
+    "gameReview": "Revisão do jogo",
+    "gameReviewDescription": "Depois de um jogo de treino, mostra como cada palpite usou suas pistas. Em telas largas, mostra também os códigos restantes.",
     "swapColors": "Computador espertinho",
     "swapColorsDescription": "O computador joga contra você. Depois de cada palpite, ele pode trocar o código para escapar de você. Mas ele joga limpo: todo código que escolhe combina com todos os seus pinos. Antes do seu primeiro palpite, isso muda este jogo também. Depois, só vale no próximo jogo.",
     "pegStyle": "Pinos",
@@ -136,6 +138,9 @@
     "noRepeats": "sem cor repetida"
   },
   "result": {
+    "reviewFit": "Combina com suas pistas",
+    "reviewMissed": "Ignorou uma pista",
+    "reviewWasted": "Nada de novo",
     "won_one": "Acertou em {{count}} palpite · {{time}}",
     "won_other": "Acertou em {{count}} palpites · {{time}}",
     "lost": "Acabaram os palpites — veja o código acima",

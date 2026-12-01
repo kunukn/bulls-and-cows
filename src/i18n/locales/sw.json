@@ -29,6 +29,8 @@
     },
     "pinkBull": "Mafahali wa pinki",
     "pinkBullDescription": "Onyesha kete za nafasi sahihi kwa pinki badala ya nyeusi.",
+    "gameReview": "Mapitio ya mchezo",
+    "gameReviewDescription": "Baada ya mchezo wa mazoezi, inaonyesha jinsi kila jaribio lilivyotumia dalili zako. Kwenye skrini pana, inaonyesha pia misimbo iliyobaki.",
     "swapColors": "Kompyuta mjanja",
     "swapColorsDescription": "Kompyuta inacheza dhidi yako. Baada ya kila jaribio, inaweza kubadili msimbo wake ili ikukwepe. Bado inacheza kwa haki: kila msimbo inaouchagua unalingana na kete zako zote. Kabla ya jaribio lako la kwanza, hubadilisha mchezo huu pia. Baada ya hapo, husubiri mchezo wako unaofuata.",
     "pegStyle": "Kete",
@@ -136,6 +138,9 @@
     "noRepeats": "hakuna rangi mara mbili"
   },
   "result": {
+    "reviewFit": "Inalingana na dalili zako",
+    "reviewMissed": "Ilikosa dalili",
+    "reviewWasted": "Hakuna jipya",
     "won_one": "Umefumbua kwa jaribio {{count}} · {{time}}",
     "won_other": "Umefumbua kwa majaribio {{count}} · {{time}}",
     "lost": "Majaribio yameisha — msimbo umeonyeshwa juu",

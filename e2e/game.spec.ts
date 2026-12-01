@@ -119,7 +119,7 @@ test("game menu restarts without revealing the code", async ({ page }) => {
   await expect(page.getByLabel("Secret code (hidden)")).toBeVisible();
 });
 
-test("a finished practice board notes the codes left, where there's room", async ({
+test("Game review marks a finished practice game, and counts codes where there's room", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 600, height: 900 });
@@ -140,20 +140,33 @@ test("a finished practice board notes the codes left, where there's room", async
   }
 
   const board = page.getByLabel("Board");
-  // Easy allows 6 × 5 × 4 × 3 codes: the note beside the secret row.
+  // Easy allows 6 × 5 × 4 × 3 codes: the count beside the secret row.
   const startNote = board.getByText("360", { exact: true });
   // The second guess repeats the first, so it ruled nothing out (0014).
   const wastedNote = board.getByText(/^= \d+$/);
+  const secondRow = board.getByRole("listitem").nth(1);
+  const summary = page.getByRole("list", { name: "Game review" });
   await expect(startNote).toBeHidden();
 
   await page.getByRole("button", { name: "Give up" }).click();
   await page.getByRole("menuitem", { name: "Reveal code" }).click();
+  // Off for new players: the switch at the bottom of Settings turns it on.
+  await expect(page.getByLabel("Secret code (hidden)")).toBeHidden();
+  await expect(summary).toBeHidden();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("switch", { name: "Game review" }).click();
+  await page.keyboard.press("Escape");
   await expect(startNote).toBeVisible();
   await expect(wastedNote).toBeVisible();
+  await expect(secondRow).toContainText("Nothing new");
+  await expect(summary).toContainText(/Fit your clues\s*1/);
+  await expect(summary).toContainText(/Nothing new\s*1/);
 
-  // Narrower, the margin can't fit "32,768", so no level shows notes.
+  // Narrower, the margin can't fit "32,768": the marks and summary stay.
   await page.setViewportSize({ width: 599, height: 900 });
   await expect(startNote).toBeHidden();
+  await expect(secondRow).toContainText("Nothing new");
+  await expect(summary).toBeVisible();
 });
 
 test("high scores offer a new game only once the game is over", async ({

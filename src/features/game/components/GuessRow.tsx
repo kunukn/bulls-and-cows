@@ -1,4 +1,4 @@
-import type { CodesLeftNote } from "@/features/game/codesLeft";
+import type { RowReview } from "@/features/game/gameReview";
 import type { Color } from "@/features/game/logic";
 import type { Guess } from "@/features/game/machine";
 import { cn } from "@/utils/cn";
@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { CodesLeft } from "./CodesLeft";
 import { FeedbackPegs, feedbackRevealMs } from "./FeedbackPegs";
 import { Peg, pickInsertAnimation } from "./Peg";
+import { VERDICT_LABEL_KEYS, VerdictMark } from "./VerdictMark";
 
 const SHIMMER_STAGGER_MS = 80;
 import { NUMBER_COLUMN, PEGS_COLUMN, ROW_LAYOUT } from "./rowLayout";
@@ -24,8 +25,8 @@ type Props = {
   target?: number | null;
   onSelectSlot?: (index: number) => void;
   onClearSlot?: (index: number) => void;
-  // In the margin once a practice game is over (0014).
-  codesLeft?: CodesLeftNote | null;
+  // Its game review once a practice game is over (0014).
+  review?: RowReview | null;
   ref?: React.Ref<HTMLLIElement>;
 };
 
@@ -39,7 +40,7 @@ export function GuessRow({
   target = null,
   onSelectSlot,
   onClearSlot,
-  codesLeft = null,
+  review = null,
   ref,
 }: Props) {
   const { t } = useTranslation();
@@ -148,7 +149,25 @@ export function GuessRow({
         isAnimated={isJustScored}
         className={cn("justify-items-center", isUpcoming && "opacity-60")}
       />
-      {codesLeft && <CodesLeft {...codesLeft} />}
+      {review && (
+        <>
+          {/* In the row's padding, before its number: fits a 320px screen. */}
+          <VerdictMark
+            verdict={review.verdict}
+            title={t(VERDICT_LABEL_KEYS[review.verdict])}
+            className="absolute start-0 top-1/2 -translate-y-1/2"
+          />
+          <span className="sr-only">
+            {t(VERDICT_LABEL_KEYS[review.verdict])}
+          </span>
+          {review.codesLeft !== null && (
+            <CodesLeft
+              count={review.codesLeft}
+              isWasted={review.verdict === "wasted"}
+            />
+          )}
+        </>
+      )}
     </li>
   );
 }

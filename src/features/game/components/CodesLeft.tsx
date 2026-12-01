@@ -1,16 +1,21 @@
-import type { CodesLeftNote } from "@/features/game/codesLeft";
 import { getIntlLocale } from "@/i18n/languages";
 import { cn } from "@/utils/cn";
 import { useTranslation } from "react-i18next";
 
+type Props = {
+  count: number;
+  // The guess ruled nothing out, so the count above it stands.
+  isWasted: boolean;
+};
+
 /*
- * Codes still possible, in the page margin beside a row of a finished
- * practice board (0014). Its row must be `relative`. Only where the margin
+ * Codes still possible, in the page margin beside a row of a reviewed
+ * practice game (0014). Its row must be `relative`. Only where the margin
  * has room for "32,768": from 600px, the narrowest layout's board is 416px
  * wide, leaving 92px a side. A margin note, so screen readers skip it; the
  * bull's hints say the same during play.
  */
-export function CodesLeft({ count, isWasted }: CodesLeftNote) {
+export function CodesLeft({ count, isWasted }: Props) {
   const { i18n } = useTranslation();
   const numberFormat = new Intl.NumberFormat(getIntlLocale(i18n.language));
 
