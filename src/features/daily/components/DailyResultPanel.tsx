@@ -17,6 +17,7 @@ import {
   type ShareNetwork,
 } from "@/features/daily/share";
 import { summarize, useShownDailyResults } from "@/features/daily/store";
+import { DailyDistribution } from "./DailyDistribution";
 import { DailyStats } from "./DailyStats";
 import { OutcomeMessage } from "@/features/game/components/ResultPanel";
 import { DIFFICULTIES } from "@/features/game/logic";
@@ -162,77 +163,6 @@ function PostLinks({ shareInput, isMinimalText }: PostLinksProps) {
   );
 }
 
-type DistributionProps = {
-  /* Wins per guess count: index 0 is a win on the first guess. */
-  distribution: number[];
-  /* Guess count of the game on the board, when it was won. */
-  highlightedGuesses: number | null;
-  isMinimalText: boolean;
-};
-
-/* Column chart of wins by guess count; the game just won stands out. */
-function Distribution({
-  distribution,
-  highlightedGuesses,
-  isMinimalText,
-}: DistributionProps) {
-  const { t, i18n } = useTranslation();
-  const numberFormat = new Intl.NumberFormat(getIntlLocale(i18n.language));
-  const mostWins = Math.max(...distribution, 1);
-  const caption = t("daily.distribution");
-
-  return (
-    <figure className="flex w-full flex-col gap-1">
-      <figcaption
-        className={isMinimalText ? "sr-only" : "text-xs text-muted-foreground"}
-      >
-        {caption}
-      </figcaption>
-      <ol
-        aria-label={caption}
-        title={isMinimalText ? caption : undefined}
-        className="flex h-12 items-stretch"
-      >
-        {distribution.map((wins, index) => {
-          const guesses = index + 1;
-          const isHighlighted = guesses === highlightedGuesses;
-          const reading = `${numberFormat.format(guesses)}: ${numberFormat.format(wins)}`;
-
-          return (
-            <li
-              key={index}
-              title={reading}
-              className="flex flex-1 flex-col justify-end gap-0.5"
-            >
-              <span className="sr-only">{reading}</span>
-              {/* An empty column keeps a sliver, so the row reads as a baseline. */}
-              <span
-                aria-hidden
-                style={{ height: `${(wins / mostWins) * 100}%` }}
-                className={cn(
-                  "mx-1 min-h-0.5 rounded-t-sm",
-                  isHighlighted ? "bg-foreground" : "bg-faint",
-                )}
-              />
-              <span
-                aria-hidden
-                className={cn(
-                  "text-[0.625rem] leading-none tabular-nums",
-                  isHighlighted
-                    ? "font-semibold text-foreground"
-                    : "text-muted-foreground",
-                )}
-              >
-                {numberFormat.format(guesses)}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-    </figure>
-  );
-}
-
 /* Shown in place of the palette once the daily game is over (0012). */
 export function DailyResultPanel() {
   const { t, i18n } = useTranslation();
@@ -300,10 +230,9 @@ export function DailyResultPanel() {
 
       <DailyStats summary={summary} />
 
-      <Distribution
+      <DailyDistribution
         distribution={summary.distribution}
         highlightedGuesses={isWon ? guesses : null}
-        isMinimalText={isMinimalText}
       />
 
       <PostLinks shareInput={shareInput} isMinimalText={isMinimalText} />
