@@ -1,8 +1,10 @@
+import type { CodesLeftNote } from "@/features/game/codesLeft";
 import type { Color } from "@/features/game/logic";
 import type { Guess } from "@/features/game/machine";
 import { cn } from "@/utils/cn";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { CodesLeft } from "./CodesLeft";
 import { FeedbackPegs, feedbackRevealMs } from "./FeedbackPegs";
 import { Peg, pickInsertAnimation } from "./Peg";
 
@@ -22,6 +24,8 @@ type Props = {
   target?: number | null;
   onSelectSlot?: (index: number) => void;
   onClearSlot?: (index: number) => void;
+  // In the margin once a practice game is over (0014).
+  codesLeft?: CodesLeftNote | null;
   ref?: React.Ref<HTMLLIElement>;
 };
 
@@ -35,6 +39,7 @@ export function GuessRow({
   target = null,
   onSelectSlot,
   onClearSlot,
+  codesLeft = null,
   ref,
 }: Props) {
   const { t } = useTranslation();
@@ -48,7 +53,7 @@ export function GuessRow({
       className={cn(
         // scroll-mb: the gap Board keeps between the active row and the sticky palette.
         ROW_LAYOUT,
-        "scroll-mb-40 rounded-lg py-1",
+        "relative scroll-mb-40 rounded-lg py-1",
         isActive && "bg-board-active shadow-board-glow ring-2 ring-board-ring",
       )}
     >
@@ -143,6 +148,7 @@ export function GuessRow({
         isAnimated={isJustScored}
         className={cn("justify-items-center", isUpcoming && "opacity-60")}
       />
+      {codesLeft && <CodesLeft {...codesLeft} />}
     </li>
   );
 }

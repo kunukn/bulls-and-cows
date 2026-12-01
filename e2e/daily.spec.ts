@@ -54,6 +54,10 @@ test("the daily code gets one attempt and leaves practice alone", async ({
   const outcome = page.getByText(/Cracked in 1 guess/);
   await expect(outcome).toBeVisible();
   await expect(page.getByText(/Next code in/)).toBeVisible();
+  // The codes-left notes are for practice; the share carries them here (0014).
+  await expect(
+    page.getByLabel("Board").getByText("1,296", { exact: true }),
+  ).toBeHidden();
   // No second attempt once it's over either, and no high-score prompt.
   await expect(page.getByRole("button", { name: "New game" })).toBeHidden();
   await expect(page.getByRole("textbox", { name: "Your name" })).toBeHidden();

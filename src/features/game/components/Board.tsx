@@ -1,3 +1,4 @@
+import { codesLeftNotes } from "@/features/game/codesLeft";
 import { DIFFICULTIES } from "@/features/game/logic";
 import {
   useGameActorRef,
@@ -6,6 +7,7 @@ import {
 import { useSettings } from "@/features/game/store/settings";
 import { useGameSounds } from "@/features/game/useGameSounds";
 import { useHasNewHint } from "@/features/game/useHasNewHint";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/cn";
 import { GuessRow } from "./GuessRow";
@@ -45,6 +47,16 @@ export function Board() {
   // The daily bull never reads the clues (0012), so it has no news to flag.
   const isDaily = dailyNumber !== null;
   const hasNewHint = useHasNewHint(hasShieldBull && !isDaily);
+  // Practice only: a daily result shares the same counts instead (0014).
+  const hasCodesLeft = !isPlaying && !isDaily;
+  /*
+   * Expensive compute: Hard filters 32,768 codes, so once per finished game
+   * rather than on every render.
+   */
+  const notes = useMemo(
+    () => (hasCodesLeft ? codesLeftNotes(difficulty, guesses, isWon) : null),
+    [hasCodesLeft, difficulty, guesses, isWon],
+  );
 
   return (
     <section
@@ -59,6 +71,7 @@ export function Board() {
         hasShieldBull={hasShieldBull}
         hasNewHint={hasNewHint}
         isDaily={isDaily}
+        codesLeft={notes?.start}
       />
       {/*
        * Hidden (not removed) after the first guess so the rows don't shift up.
@@ -98,6 +111,7 @@ export function Board() {
               onClearSlot={(slot) =>
                 actor.send({ type: "CLEAR_SLOT", index: slot })
               }
+              codesLeft={notes?.rows[index]}
             />
           );
         })}

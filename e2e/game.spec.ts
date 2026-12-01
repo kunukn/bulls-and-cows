@@ -119,6 +119,43 @@ test("game menu restarts without revealing the code", async ({ page }) => {
   await expect(page.getByLabel("Secret code (hidden)")).toBeVisible();
 });
 
+test("a finished practice board notes the codes left, where there's room", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 600, height: 900 });
+  await page.goto("/");
+  // The game is saved on its first event; a new game writes one with its secret.
+  await page.getByRole("button", { name: "Give up" }).click();
+  await page.getByRole("menuitem", { name: "New game" }).click();
+  const secret = await page.evaluate<string[]>(
+    () => JSON.parse(localStorage.getItem("app:game") ?? "{}").context.secret,
+  );
+  // Easy never repeats, so the code rotated by one can't win.
+  const rotated = [...secret.slice(1), secret[0]];
+  for (let row = 0; row < 2; row++) {
+    for (const color of rotated) {
+      await page.getByRole("button", { name: `Add ${color}` }).click();
+    }
+    await page.getByRole("button", { name: "Check" }).click();
+  }
+
+  const board = page.getByLabel("Board");
+  // Easy allows 6 × 5 × 4 × 3 codes: the note beside the secret row.
+  const startNote = board.getByText("360", { exact: true });
+  // The second guess repeats the first, so it ruled nothing out (0014).
+  const wastedNote = board.getByText(/^= \d+$/);
+  await expect(startNote).toBeHidden();
+
+  await page.getByRole("button", { name: "Give up" }).click();
+  await page.getByRole("menuitem", { name: "Reveal code" }).click();
+  await expect(startNote).toBeVisible();
+  await expect(wastedNote).toBeVisible();
+
+  // Narrower, the margin can't fit "32,768", so no level shows notes.
+  await page.setViewportSize({ width: 599, height: 900 });
+  await expect(startNote).toBeHidden();
+});
+
 test("high scores offer a new game only once the game is over", async ({
   page,
 }) => {

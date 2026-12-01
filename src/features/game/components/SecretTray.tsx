@@ -8,6 +8,7 @@ import {
   PEGS_COLUMN,
   ROW_LAYOUT,
 } from "./rowLayout";
+import { CodesLeft } from "./CodesLeft";
 import { Peg } from "./Peg";
 import { SecretShield } from "./SecretShield";
 
@@ -18,6 +19,8 @@ type Props = {
   hasShieldBull: boolean;
   hasNewHint: boolean;
   isDaily: boolean;
+  // Every code the level allows, once a practice game is over (0014).
+  codesLeft?: number | null;
 };
 
 /** The secret code's tray at the top of the board, under its shield. */
@@ -28,6 +31,7 @@ export function SecretTray({
   hasShieldBull,
   hasNewHint,
   isDaily,
+  codesLeft = null,
 }: Props) {
   const { t } = useTranslation();
 
@@ -67,6 +71,7 @@ export function SecretTray({
         hasNewHint={hasNewHint}
         isDaily={isDaily}
       />
+      {codesLeft !== null && <CodesLeft count={codesLeft} isWasted={false} />}
     </div>
   );
 }
