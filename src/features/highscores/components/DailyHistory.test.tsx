@@ -76,7 +76,7 @@ it("marks today's row and stops offering today's code once it's finished", () =>
   ).not.toBeInTheDocument();
 });
 
-it("sums the listed days up as stats", () => {
+it("sums the listed days up as stats and a chart of wins", () => {
   const today = dailyNumber();
   // Two wins in a row up to yesterday, after a loss and a skipped day.
   record(today - 4, { isWon: false, guesses: 8, elapsedMs: 200_000 });
@@ -98,6 +98,14 @@ it("sums the listed days up as stats", () => {
     Streak: "2",
     "Best streak": "2",
   });
+
+  // One win each in 4 and 5 guesses; the loss after 8 guesses is no win in 8.
+  const chart = within(
+    screen.getByRole("list", { name: "Wins by number of guesses" }),
+  );
+  expect(chart.getByText("4: 1")).toBeInTheDocument();
+  expect(chart.getByText("5: 1")).toBeInTheDocument();
+  expect(chart.getByText("8: 0")).toBeInTheDocument();
 });
 
 it("explains an empty list instead of showing empty stats", () => {

@@ -1,6 +1,7 @@
 import { paths } from "@/app/paths";
 import { ACTION_BUTTON_CLASS } from "@/components/actionButton";
 import { dailyDate, dailyNumber } from "@/features/daily/daily";
+import { DailyDistribution } from "@/features/daily/components/DailyDistribution";
 import { DailyStats } from "@/features/daily/components/DailyStats";
 import { summarize, useShownDailyResults } from "@/features/daily/store";
 import { useSettings } from "@/features/game/store/settings";
@@ -26,13 +27,20 @@ export function DailyHistory() {
     .map(Number)
     .toSorted((a, b) => b - a);
   const numberFormat = new Intl.NumberFormat(getIntlLocale(i18n.language));
+  const summary = summarize(results, today);
+  const todayResult = results[today];
 
   return (
     <>
       {/* All zeros say nothing; the empty row below explains instead. */}
       {days.length > 0 && (
-        <div className="rounded-2xl bg-card p-3">
-          <DailyStats summary={summarize(results, today)} />
+        <div className="flex flex-col gap-3 rounded-2xl bg-card p-3 text-center">
+          <DailyStats summary={summary} />
+          {/* Today's win stands out, as its row does below. */}
+          <DailyDistribution
+            distribution={summary.distribution}
+            highlightedGuesses={todayResult?.isWon ? todayResult.guesses : null}
+          />
         </div>
       )}
 
@@ -122,7 +130,7 @@ export function DailyHistory() {
         </tbody>
       </table>
 
-      {!results[today] && (
+      {!todayResult && (
         <Link
           to={paths.daily}
           title={isMinimalText ? t("daily.playToday") : undefined}
