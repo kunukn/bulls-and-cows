@@ -24,9 +24,9 @@ import { useTranslation } from "react-i18next";
 const REPO_URL = "https://github.com/kunukn/bulls-and-cows";
 
 /*
- * App settings in a side drawer (shadcn Sheet), modelled on
- * singing-experience's SettingsPanel: one stacked section per setting, so
- * future options (e.g. a sound toggle) slot in below Language.
+ * App settings in a side drawer (shadcn Sheet), one stacked section per
+ * setting. Ordered from what most players change to what few do, with
+ * Board theme between the two halves (0015).
  */
 export function SettingsSheet() {
   const { t } = useTranslation();
@@ -190,25 +190,6 @@ export function SettingsSheet() {
           </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
-              <label htmlFor="settings-daily" className="font-medium">
-                {t("daily.title")}
-              </label>
-              <Switch
-                id="settings-daily"
-                checked={isDailyEnabled}
-                onCheckedChange={setDailyEnabled}
-                aria-describedby="settings-daily-description"
-              />
-            </div>
-            <p
-              id="settings-daily-description"
-              className="text-sm text-muted-foreground"
-            >
-              {t("common.dailyDescription")}
-            </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-3">
               <label htmlFor="settings-minimal-text" className="font-medium">
                 {t("common.minimalText")}
               </label>
@@ -243,25 +224,6 @@ export function SettingsSheet() {
               className="text-sm text-muted-foreground"
             >
               {t("common.autoSubmitDescription")}
-            </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-3">
-              <label htmlFor="settings-timer" className="font-medium">
-                {t("common.showTimer")}
-              </label>
-              <Switch
-                id="settings-timer"
-                checked={isTimerVisible}
-                onCheckedChange={setTimerVisible}
-                aria-describedby="settings-timer-description"
-              />
-            </div>
-            <p
-              id="settings-timer-description"
-              className="text-sm text-muted-foreground"
-            >
-              {t("common.showTimerDescription")}
             </p>
           </div>
           <div className="flex flex-col gap-2">
@@ -302,6 +264,31 @@ export function SettingsSheet() {
               {t("common.hintsDescription")}
             </p>
           </div>
+          <BoardThemePicker
+            name="settings-board-theme"
+            legend={t("common.boardTheme")}
+            value={boardTheme}
+            onChange={setBoardTheme}
+          />
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor="settings-timer" className="font-medium">
+                {t("common.showTimer")}
+              </label>
+              <Switch
+                id="settings-timer"
+                checked={isTimerVisible}
+                onCheckedChange={setTimerVisible}
+                aria-describedby="settings-timer-description"
+              />
+            </div>
+            <p
+              id="settings-timer-description"
+              className="text-sm text-muted-foreground"
+            >
+              {t("common.showTimerDescription")}
+            </p>
+          </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
               <label htmlFor="settings-swap" className="font-medium">
@@ -323,31 +310,6 @@ export function SettingsSheet() {
           </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
-              <label htmlFor="settings-pink-bull" className="font-medium">
-                {t("common.pinkBull")}
-              </label>
-              <Switch
-                id="settings-pink-bull"
-                checked={isPinkBull}
-                onCheckedChange={setPinkBull}
-                aria-describedby="settings-pink-bull-description"
-              />
-            </div>
-            <p
-              id="settings-pink-bull-description"
-              className="text-sm text-muted-foreground"
-            >
-              {t("common.pinkBullDescription")}
-            </p>
-          </div>
-          <BoardThemePicker
-            name="settings-board-theme"
-            legend={t("common.boardTheme")}
-            value={boardTheme}
-            onChange={setBoardTheme}
-          />
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-3">
               <label htmlFor="settings-game-review" className="font-medium">
                 {t("common.gameReview")}
               </label>
@@ -363,6 +325,44 @@ export function SettingsSheet() {
               className="text-sm text-muted-foreground"
             >
               {t("common.gameReviewDescription")}
+            </p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor="settings-daily" className="font-medium">
+                {t("daily.title")}
+              </label>
+              <Switch
+                id="settings-daily"
+                checked={isDailyEnabled}
+                onCheckedChange={setDailyEnabled}
+                aria-describedby="settings-daily-description"
+              />
+            </div>
+            <p
+              id="settings-daily-description"
+              className="text-sm text-muted-foreground"
+            >
+              {t("common.dailyDescription")}
+            </p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor="settings-pink-bull" className="font-medium">
+                {t("common.pinkBull")}
+              </label>
+              <Switch
+                id="settings-pink-bull"
+                checked={isPinkBull}
+                onCheckedChange={setPinkBull}
+                aria-describedby="settings-pink-bull-description"
+              />
+            </div>
+            <p
+              id="settings-pink-bull-description"
+              className="text-sm text-muted-foreground"
+            >
+              {t("common.pinkBullDescription")}
             </p>
           </div>
         </div>
