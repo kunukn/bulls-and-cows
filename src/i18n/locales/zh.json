@@ -176,7 +176,7 @@
     "time": "用时",
     "date": "日期",
     "clear": "清除所有成绩",
-    "clearConfirm": "删除所有难度的成绩？",
+    "clearConfirm": "删除所有难度的成绩和统计？",
     "modeLegend": "游戏类型",
     "modes": {
       "normal": "普通",

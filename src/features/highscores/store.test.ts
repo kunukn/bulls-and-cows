@@ -1,8 +1,10 @@
+import { DIFFICULTIES } from "@/features/game/logic";
 import {
   MAX_ENTRIES,
   qualifies,
   useHighScores,
   type HighScoreEntry,
+  type PracticeResult,
 } from "./store";
 
 function entry(overrides: Partial<HighScoreEntry>): HighScoreEntry {
@@ -16,8 +18,16 @@ function entry(overrides: Partial<HighScoreEntry>): HighScoreEntry {
   };
 }
 
+let nextGameId = 1;
+
+/* A finished game, each with its own id, as `finishedAt` gives in the app. */
+function game(isWon: boolean, guesses: number): PracticeResult {
+  return { id: nextGameId++, isWon, guesses };
+}
+
 beforeEach(() => {
-  useHighScores.getState().clear();
+  localStorage.clear();
+  useHighScores.setState(useHighScores.getInitialState(), true);
 });
 
 describe("high scores", () => {
@@ -112,5 +122,103 @@ describe("high scores", () => {
     expect(qualifies(full, { guesses: 5, elapsedMs: 59_000 })).toBe(true);
     expect(qualifies(full, { guesses: 5, elapsedMs: 60_000 })).toBe(false);
     expect(qualifies(full, { guesses: 6, elapsedMs: 1 })).toBe(false);
+  });
+});
+
+describe("practice stats (0016)", () => {
+  it("counts wins and losses, and wins by number of guesses", () => {
+    const { recordGame } = useHighScores.getState();
+    recordGame("classic", game(true, 4));
+    recordGame("classic", game(false, 8));
+    recordGame("classic", game(true, 3));
+    recordGame("classic", game(true, 4));
+
+    const stats = useHighScores.getState().stats.classic;
+
+    expect(stats.played).toBe(4);
+    expect(stats.won).toBe(3);
+    expect(stats.distribution.slice(0, 5)).toEqual([0, 0, 1, 2, 0]);
+  });
+
+  it("gives every guess count up to the row limit a bar", () => {
+    useHighScores.getState().recordGame("hard", game(true, 2));
+
+    expect(useHighScores.getState().stats.hard.distribution).toHaveLength(
+      DIFFICULTIES.hard.maxGuesses,
+    );
+  });
+
+  it("counts a loss that used no rows, as a give-up on a blank board", () => {
+    useHighScores.getState().recordGame("easy", game(false, 0));
+
+    const stats = useHighScores.getState().stats.easy;
+
+    expect(stats.played).toBe(1);
+    expect(stats.won).toBe(0);
+  });
+
+  it("ends the streak on a loss and keeps the best one", () => {
+    const { recordGame } = useHighScores.getState();
+    recordGame("easy", game(true, 5));
+    recordGame("easy", game(true, 5));
+    recordGame("easy", game(false, 10));
+    recordGame("easy", game(true, 5));
+
+    const stats = useHighScores.getState().stats.easy;
+
+    expect(stats.currentStreak).toBe(1);
+    expect(stats.bestStreak).toBe(2);
+  });
+
+  it("counts a game once, however often it is reported", () => {
+    const { recordGame } = useHighScores.getState();
+    const finished = game(true, 5);
+    recordGame("classic", finished);
+    recordGame("classic", finished);
+
+    expect(useHighScores.getState().stats.classic.played).toBe(1);
+  });
+
+  it("keeps difficulties and swap mode apart", () => {
+    const { recordGame } = useHighScores.getState();
+    recordGame("hard", game(true, 6));
+    recordGame("classic", game(true, 6), true);
+
+    const { stats, swapStats } = useHighScores.getState();
+
+    expect(stats.hard.played).toBe(1);
+    expect(stats.classic.played).toBe(0);
+    expect(swapStats.classic.played).toBe(1);
+    expect(swapStats.hard.played).toBe(0);
+  });
+
+  it("clears with the scores, without counting the shown game again", () => {
+    const { recordGame, clear } = useHighScores.getState();
+    const finished = game(true, 5);
+    recordGame("classic", finished);
+    clear();
+    recordGame("classic", finished);
+
+    expect(useHighScores.getState().stats.classic.played).toBe(0);
+  });
+
+  it("gives a save from before practice stats empty stats", async () => {
+    localStorage.setItem(
+      "app:highscores",
+      JSON.stringify({
+        state: {
+          scores: { easy: [], classic: [entry({})], classicPlus: [], hard: [] },
+        },
+        version: 1,
+      }),
+    );
+
+    await useHighScores.persist.rehydrate();
+
+    const { scores, stats, swapStats } = useHighScores.getState();
+
+    expect(scores.classic).toHaveLength(1);
+    expect(stats.classic.played).toBe(0);
+    expect(swapStats.hard.played).toBe(0);
   });
 });

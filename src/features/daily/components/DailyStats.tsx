@@ -38,10 +38,12 @@ function Stat({ label, value, icon: Icon, isMinimalText }: StatProps) {
 
 type Props = {
   summary: DailySummary;
+  /* Practice stats count games, not days (0016). */
+  playedIcon?: LucideIcon;
 };
 
 /* Played, win rate, streak and best streak, side by side (0012). */
-export function DailyStats({ summary }: Props) {
+export function DailyStats({ summary, playedIcon = CalendarCheck }: Props) {
   const { t, i18n } = useTranslation();
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const locale = getIntlLocale(i18n.language);
@@ -54,7 +56,7 @@ export function DailyStats({ summary }: Props) {
       <Stat
         label={t("daily.played")}
         value={numberFormat.format(summary.played)}
-        icon={CalendarCheck}
+        icon={playedIcon}
         isMinimalText={isMinimalText}
       />
       <Stat

@@ -184,7 +184,7 @@
     "time": "Tempo",
     "date": "Data",
     "clear": "Apagar todos os recordes",
-    "clearConfirm": "Apagar os recordes de todas as dificuldades?",
+    "clearConfirm": "Apagar os recordes e as estatísticas de todas as dificuldades?",
     "modeLegend": "Tipo de jogo",
     "modes": {
       "normal": "Normal",

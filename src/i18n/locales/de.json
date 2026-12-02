@@ -184,7 +184,7 @@
     "time": "Zeit",
     "date": "Datum",
     "clear": "Alle löschen",
-    "clearConfirm": "Alle Einträge für jede Schwierigkeit löschen?",
+    "clearConfirm": "Alle Einträge und Statistiken für jede Schwierigkeit löschen?",
     "modeLegend": "Spielart",
     "modes": {
       "normal": "Normal",

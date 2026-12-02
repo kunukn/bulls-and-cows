@@ -30,6 +30,7 @@ Each record states a rule as it holds today, as if it had always been decided th
 | [0013](0013-swap-mode.md)                 | The computer may swap the code, but the pins never lie                                |
 | [0014](0014-game-review.md)               | A finished practice game can be reviewed                                              |
 | [0015](0015-settings-order.md)            | Settings run from what most players change to what few do                             |
+| [0016](0016-practice-stats.md)            | Practice games keep stats beside the high scores                                      |
 
 ## Template
 

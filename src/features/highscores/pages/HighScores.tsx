@@ -8,11 +8,14 @@ import {
 } from "@/features/game/machine-context";
 import { useSettings } from "@/features/game/store/settings";
 import { ACTION_BUTTON_CLASS } from "@/components/actionButton";
+import { DailyDistribution } from "@/features/daily/components/DailyDistribution";
+import { DailyStats } from "@/features/daily/components/DailyStats";
 import { cn } from "@/utils/cn";
 import { formatDate, formatDuration } from "@/utils/format";
 import {
   CalendarDays,
   Clock,
+  Gamepad2,
   RotateCcw,
   Rows4,
   Trash2,
@@ -24,7 +27,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 import { DailyHistory } from "../components/DailyHistory";
 import { HeaderLabel } from "../components/HeaderLabel";
-import { boardKey, useHighScores } from "../store";
+import { boardKey, statsKey, useHighScores } from "../store";
 
 const BOARD_MODES = ["normal", "swap"] as const;
 
@@ -56,6 +59,9 @@ function PracticeScores() {
   const entries = useHighScores(
     (state) => state[boardKey(mode === "swap")][difficulty],
   );
+  const stats = useHighScores(
+    (state) => state[statsKey(mode === "swap")][difficulty],
+  );
   const isSwapEnabled = useSettings((state) => state.isSwapEnabled);
   const hasSwapScores = useHighScores((state) =>
     DIFFICULTY_KEYS.some((key) => state.swapScores[key].length > 0),
@@ -76,6 +82,14 @@ function PracticeScores() {
   // A score's id is its game's start time, so this marks the run just saved.
   const currentGameId = useGameSelector(
     (snapshot) => snapshot.context.startedAt,
+  );
+  // The win on the board stands out in the chart, as today's does (0012).
+  const wonGuesses = useGameSelector((snapshot) =>
+    snapshot.matches("won") &&
+    snapshot.context.difficulty === difficulty &&
+    snapshot.context.isSwapMode === (mode === "swap")
+      ? snapshot.context.guesses.length
+      : null,
   );
 
   function showBoard(next: { difficulty?: Difficulty; mode?: BoardMode }) {
@@ -132,6 +146,17 @@ function PracticeScores() {
             ))}
           </div>
         </fieldset>
+      )}
+
+      {/* All zeros say nothing, as on the daily list. */}
+      {stats.played > 0 && (
+        <div className="flex flex-col gap-3 rounded-2xl bg-card p-3 text-center">
+          <DailyStats summary={stats} playedIcon={Gamepad2} />
+          <DailyDistribution
+            distribution={stats.distribution}
+            highlightedGuesses={wonGuesses}
+          />
+        </div>
       )}
 
       <table className="w-full overflow-hidden rounded-2xl bg-card text-start text-sm">

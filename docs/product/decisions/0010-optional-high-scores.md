@@ -1,6 +1,6 @@
 # 0010 — High scores are optional, on by default
 
-- **Updated:** 2026-11-26
+- **Updated:** 2026-12-02
 
 ## Context
 
@@ -8,7 +8,7 @@ A win that makes the top 10 asks for a name and, once saved, opens the High scor
 
 ## Decision
 
-A High scores switch in Settings, on for new players, controls the name prompt. When it is off, a win is not recorded and nothing asks for a name. The trophy link, the High scores page and the scores already saved stay as they are. A daily code win never asks for a name, whatever the switch says; the daily game keeps its own stats (0012). Swap-mode wins go on their own lists (0013).
+A High scores switch in Settings, on for new players, controls the name prompt. When it is off, a win doesn't go on the high score list and nothing asks for a name; it still counts in the practice stats (0016). The trophy link, the High scores page and the scores already saved stay as they are. A daily code win never asks for a name, whatever the switch says; the daily game keeps its own stats (0012). Swap-mode wins go on their own lists (0013).
 
 While the name field holds a name, Save score is the only prominent button: starting a new game is a plain text button that says the score won't be saved. With the field empty it is the usual green New game button, because nothing on screen looks about to be saved. Both are as tall as Save score, so typing a name never moves the panel.
 
@@ -25,7 +25,7 @@ While the name field holds a name, Save score is the only prominent button: star
 
 ## Consequences
 
-- A win made while the switch is off is never recorded; turning it on later doesn't bring it back, unless that won game is still on screen.
+- A win made while the switch is off never goes on a list; turning it on later doesn't bring it back, unless that won game is still on screen.
 - The clock keeps running either way, because the win line still shows the time.
 - Picking another difficulty on a finished game, or New game on the High scores page, still drops an unsaved score without saying so.
 - Guarded by `src/features/game/store/settings.test.ts`, and by the high scores switch test and the typed-name test in `e2e/game.spec.ts`.

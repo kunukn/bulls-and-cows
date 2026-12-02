@@ -190,6 +190,36 @@ test("high scores offer a new game only once the game is over", async ({
   await expect(page.getByLabel("Secret code (hidden)")).toBeVisible();
 });
 
+test("High scores counts every finished practice game, once (0016)", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "High scores" }).click();
+  const main = page.getByRole("main");
+  // All zeros say nothing, so a new player sees no stats.
+  await expect(main).not.toContainText(/Played/);
+
+  await page.getByRole("link", { name: "Play" }).click();
+  // A win counts without a saved name, and a give-up counts as a loss.
+  await winNewGame(page);
+  await page.getByRole("button", { name: "New game" }).click();
+  await page.getByRole("button", { name: "Give up" }).click();
+  await page.getByRole("menuitem", { name: "Reveal code" }).click();
+  await page.getByRole("link", { name: "High scores" }).click();
+
+  await expect(main).toContainText(/Played\s*2/);
+  await expect(main).toContainText(/Win rate\s*50%/);
+  await expect(main).toContainText(/Best streak\s*1/);
+
+  // The lost game is still on the board after a reload, and isn't recounted.
+  await page.reload();
+  await expect(main).toContainText(/Played\s*2/);
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Clear all scores" }).click();
+  await expect(main).not.toContainText(/Played/);
+});
+
 test("the High scores switch turns the name prompt off and on", async ({
   page,
 }) => {

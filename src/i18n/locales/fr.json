@@ -184,7 +184,7 @@
     "time": "Temps",
     "date": "Date",
     "clear": "Tout effacer",
-    "clearConfirm": "Effacer les scores de toutes les difficultés ?",
+    "clearConfirm": "Effacer les scores et les statistiques de toutes les difficultés ?",
     "modeLegend": "Type de partie",
     "modes": {
       "normal": "Normal",

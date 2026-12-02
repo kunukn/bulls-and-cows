@@ -30,7 +30,8 @@ Bulls & Cows, in the language of the maker.
 - 📅 **Daily code** — one code a day, the same for everyone, with one try.
   Streaks and stats are stored locally in your browser.
 - 🏆 **High scores** — top 10 per difficulty, ranked by fewest guesses, then
-  fastest time. Stored locally in your browser.
+  fastest time, with stats for every finished game. Stored locally in your
+  browser.
 - 🌍 **14 languages** — English, 简体中文, हिन्दी, Español, العربية (right-to-left), Français, বাংলা, Português, Русский, Bahasa Indonesia, Deutsch, 日本語, Kiswahili, Dansk.
 - ⌨️ **Keyboard support** — `1`–`8` add a colour, `Backspace` undoes, `Enter`
   checks the row.

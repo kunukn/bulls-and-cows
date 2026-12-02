@@ -184,7 +184,7 @@
     "time": "Tiempo",
     "date": "Fecha",
     "clear": "Borrar todos los récords",
-    "clearConfirm": "¿Borrar los récords de todos los niveles?",
+    "clearConfirm": "¿Borrar los récords y las estadísticas de todos los niveles?",
     "modeLegend": "Tipo de partida",
     "modes": {
       "normal": "Normal",

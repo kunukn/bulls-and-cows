@@ -176,7 +176,7 @@
     "time": "Waktu",
     "date": "Tanggal",
     "clear": "Hapus semua skor",
-    "clearConfirm": "Hapus semua skor tertinggi di semua tingkat kesulitan?",
+    "clearConfirm": "Hapus semua skor tertinggi dan statistik di semua tingkat kesulitan?",
     "modeLegend": "Jenis permainan",
     "modes": {
       "normal": "Biasa",

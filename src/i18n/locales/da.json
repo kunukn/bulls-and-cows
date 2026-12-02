@@ -184,7 +184,7 @@
     "time": "Tid",
     "date": "Dato",
     "clear": "Ryd alle scores",
-    "clearConfirm": "Slet alle scores for alle sværhedsgrader?",
+    "clearConfirm": "Slet alle scores og al statistik for alle sværhedsgrader?",
     "modeLegend": "Spiltype",
     "modes": {
       "normal": "Normal",

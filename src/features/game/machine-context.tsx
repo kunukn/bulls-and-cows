@@ -1,5 +1,7 @@
+import { useHighScores } from "@/features/highscores/store";
 import { createActorContext } from "@xstate/react";
 import { useEffect } from "react";
+import type { SnapshotFrom } from "xstate";
 import { gameMachine } from "./machine";
 import { loadGame, saveGame } from "./persistence";
 import { useSettings } from "./store/settings";
@@ -41,12 +43,34 @@ function GamePersister() {
   const actorRef = useGameActorRef();
 
   useEffect(() => {
-    const subscription = actorRef.subscribe(saveGame);
+    const subscription = actorRef.subscribe((snapshot) => {
+      saveGame(snapshot);
+      recordPracticeGame(snapshot);
+    });
 
     return () => subscription.unsubscribe();
   }, [actorRef]);
 
   return null;
+}
+
+/*
+ * Counts a finished practice game in the stats, win or loss, whatever the
+ * High scores switch says (0016). A game in progress is ignored.
+ */
+function recordPracticeGame(snapshot: SnapshotFrom<typeof gameMachine>) {
+  const { context } = snapshot;
+  if (context.dailyNumber !== null || snapshot.matches("playing")) return;
+
+  useHighScores.getState().recordGame(
+    context.difficulty,
+    {
+      id: context.finishedAt,
+      isWon: snapshot.matches("won"),
+      guesses: context.guesses.length,
+    },
+    context.isSwapMode,
+  );
 }
 
 /*

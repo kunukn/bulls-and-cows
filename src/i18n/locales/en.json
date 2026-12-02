@@ -184,7 +184,7 @@
     "time": "Time",
     "date": "Date",
     "clear": "Clear all scores",
-    "clearConfirm": "Delete all high scores for every difficulty?",
+    "clearConfirm": "Delete all high scores and stats for every difficulty?",
     "modeLegend": "Game type",
     "modes": {
       "normal": "Normal",
