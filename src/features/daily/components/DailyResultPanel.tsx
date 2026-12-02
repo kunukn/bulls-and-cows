@@ -226,6 +226,25 @@ export function DailyResultPanel() {
         />
       </div>
 
+      {/*
+       * Once the next code is out, playing it is the next step, so it leads
+       * the panel; sharing the finished day stays one tap away below (0012).
+       */}
+      {isNextReady && (
+        <button
+          type="button"
+          onClick={() => actor.send(nextDailyEvent(today))}
+          title={isMinimalText ? t("daily.playToday") : undefined}
+          className={cn(
+            ACTION_BUTTON_CLASS,
+            "w-full bg-emerald-600 px-4 py-3 text-base font-semibold text-white hover:bg-emerald-500",
+          )}
+        >
+          {isMinimalText && <CalendarDays aria-hidden className="size-5" />}
+          <span className={labelClass}>{t("daily.playToday")}</span>
+        </button>
+      )}
+
       <DailyStats summary={summary} />
 
       <DailyDistribution
@@ -236,20 +255,7 @@ export function DailyResultPanel() {
       <PostLinks shareInput={shareInput} isMinimalText={isMinimalText} />
 
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
-        {isNextReady ? (
-          <button
-            type="button"
-            onClick={() => actor.send(nextDailyEvent(today))}
-            title={isMinimalText ? t("daily.playToday") : undefined}
-            className={cn(
-              ACTION_BUTTON_CLASS,
-              "bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-500",
-            )}
-          >
-            {isMinimalText && <CalendarDays aria-hidden className="size-5" />}
-            <span className={labelClass}>{t("daily.playToday")}</span>
-          </button>
-        ) : (
+        {!isNextReady && (
           <p
             role="timer"
             title={
