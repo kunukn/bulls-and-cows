@@ -28,10 +28,24 @@ Bulls & Cows, in the language of the maker.
 | Hard       | 5    | 8       | 10      | Yes     |
 
 - 📅 **Daily code** — one code a day, the same for everyone, with one try.
-  Streaks and stats are stored locally in your browser.
+  Its own streaks and stats, and a spoiler-free result grid to share.
 - 🏆 **High scores** — top 10 per difficulty, ranked by fewest guesses, then
-  fastest time, with stats for every finished game. Stored locally in your
-  browser.
+  fastest time. Turn off the name prompt in Settings if you only want to play.
+- 📊 **Stats** — every finished practice game counts, saved score or not:
+  played, win rate, current and best streak, and a chart of wins by number of
+  guesses. Kept per difficulty, with Sneaky computer games apart.
+- 🐂 **Hints** — Tyr, the bull on the code shield, points out what your clues
+  prove so far: colours in or out, settled slots, repeats.
+- 🔍 **Game review** — after a practice game, marks each guess by whether it
+  fit your clues, missed one or told you nothing new. Wide screens also show
+  how many codes were still possible.
+- 😈 **Sneaky computer** — the computer may switch its code after each guess
+  to dodge you. It plays fair: every code it picks fits all your pegs.
+- 🎨 **Make it yours** — six board themes, dark or light mode, pegs by colour,
+  shape or both (colour-blind friendly), pink bulls, minimal text, sound,
+  auto check and an optional timer.
+- 📴 **Works offline** — installable app; scores and settings are stored
+  locally in your browser.
 - 🌍 **14 languages** — English, 简体中文, हिन्दी, Español, العربية (right-to-left), Français, বাংলা, Português, Русский, Bahasa Indonesia, Deutsch, 日本語, Kiswahili, Dansk.
 - ⌨️ **Keyboard support** — `1`–`8` add a colour, `Backspace` undoes, `Enter`
   checks the row.
