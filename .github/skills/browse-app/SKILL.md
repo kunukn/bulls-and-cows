@@ -104,9 +104,10 @@ only if this skill started it.
 - **Switching difficulty mid-game** opens an in-page dialog ("Abandon the
   current game?") once a peg has been placed. Click its `Abandon` or `Cancel`
   button; the browser dialog tool doesn't apply.
-- **Winning** shows a name field, autofocused and prefilled with the last name
-  used, if the run makes the top 10 and the High scores setting is on. Saving
-  navigates to the high-score page.
+- **Winning** shows a name field, prefilled with the last name used, if the
+  run makes the top 10 and the High scores setting is on. It is autofocused
+  except on touch screens (`pointer: coarse`). Saving navigates to the
+  high-score page.
 - **Clearing high scores** opens a native `confirm()`. Handle it with the
   dialog tool, or the page blocks.
 - **A reload keeps the current game**: it is saved to `localStorage` on every

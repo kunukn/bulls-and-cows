@@ -27,7 +27,7 @@ renderers.
 
 ## Stack
 
-React 19 + TypeScript + Vite. Styling: Tailwind CSS 4 (peg colours and the shadcn/ui semantic tokens are defined in `src/index.css`; the app is dark-only). UI kit: [shadcn/ui](https://ui.shadcn.com) on Radix UI, copied into `src/components/ui/` (configured by `components.json`). Icons: `lucide-react`. i18n: i18next + react-i18next. State: XState (game flow) and Zustand with `persist` (settings, high scores) — pick whichever fits rather than introducing a third pattern.
+React 19 + TypeScript + Vite. Styling: Tailwind CSS 4 (peg colours and the shadcn/ui semantic tokens are defined in `src/index.css` as `light-dark()` pairs; dark by default, with a Light appearance setting, decision 0006). UI kit: [shadcn/ui](https://ui.shadcn.com) on Radix UI, copied into `src/components/ui/` (configured by `components.json`). Icons: `lucide-react`. i18n: i18next + react-i18next. State: XState (game flow) and Zustand with `persist` (settings, high scores) — pick whichever fits rather than introducing a third pattern.
 
 ## Commands
 
@@ -104,28 +104,9 @@ Dev-only `code-inspector-plugin`, off by default. Put `VITE_CODE_INSPECTOR=1` in
 
 ### Response Style
 
-Be succinct. Every response should deliver maximum substance with minimum words.
-
-- **Lead with the answer** — state the solution or key point first, then explain only if necessary
-- **Drop filler** — remove words like "just", "really", "basically", "simply", "obviously", "of course"
-- **No pleasantries** — skip "Sure!", "Great question!", "I'd be happy to help!", "Let me explain..."
-- **No hedging** — avoid "I think", "It might be", "Perhaps you could" when you are confident
-- **Short sentences** — prefer concise, direct phrasing over long-winded explanations
-- **No repetition** — state things once; do not rephrase the same point in different words
-- **Show, don't tell** — prefer a code snippet over a paragraph describing what the code would look like
-- **Proper English** — maintain correct grammar and complete sentences; this is not shorthand or telegraphic
-
-Example:
-
-```text
-// ❌ Verbose
-"Sure! I'd be happy to help with that. The issue you're experiencing is most likely
-caused by your authentication middleware not properly validating the token expiry.
-Let me take a look at the code and suggest a fix for you."
-
-// ✅ Succinct
-"Bug is in the auth middleware — token expiry check uses `<` instead of `<=`. Here's the fix:"
-```
+Lead with the answer, then explain only what the reader needs. Write short,
+complete sentences, state each point once, and prefer a code snippet over a
+paragraph describing code. When you are confident, say so plainly.
 
 ### TypeScript Rules
 
@@ -165,7 +146,7 @@ type UserPreferences = Pick<UserProfile, "id" | "name">;
 
 ### Routing
 
-**CRITICAL**: Always import from `react-router`, **NEVER** from `react-router-dom`. The latest version of React Router requires imports from `react-router` only.
+Import from `react-router`, not `react-router-dom`: React Router ships everything from `react-router`, and `react-router-dom` isn't a dependency here.
 
 ```typescript
 // ✅ Correct
@@ -218,7 +199,7 @@ Example:
 
 ### Bug Discovery Logging
 
-**CRITICAL**: Don't silently ignore bugs and don't silently fix them either. If you notice a bug that is **out of scope** for the current task — UI glitch, logic error, perf issue, a11y defect, broken type, stale doc, anything — append an entry to [BUGS.md](../BUGS.md) at the repo root instead of expanding the diff.
+Don't silently ignore bugs and don't silently fix them either. If you notice an **out-of-scope** bug with a concrete cost (something a user sees or loses, a latent hazard with a named trigger, dead code, or tooling friction every developer pays), append an entry to [BUGS.md](../BUGS.md) at the repo root instead of expanding the diff. Mention smaller issues (accessibility polish, cosmetics, speculation) in one line of the end-of-turn summary instead.
 
 In-scope bugs (the thing you were asked to fix or are clearly inside the change you're making) are still fixed normally.
 
@@ -239,7 +220,7 @@ After logging, mention the entry in your end-of-turn summary so the user knows i
 
 ### Code Verification
 
-After completing all code changes, run `pnpm check` as the final step. Do not consider the task complete until the build passes. Fix any errors before finishing.
+After completing all code changes, run `pnpm check` (typecheck + lint) as the final step, and fix any errors before finishing.
 
 ```bash
 pnpm check
@@ -247,36 +228,9 @@ pnpm check
 
 ### Commit Message Format
 
-Follow the Conventional Commits specification.
-
-**Format**: `<type>[optional scope]: <description>`
-
-**Types**:
-
-- `feat:` — A new feature (MINOR version)
-- `fix:` — A bug fix (PATCH version)
-- `docs:` — Documentation only changes
-- `style:` — Code style changes (formatting, etc.)
-- `refactor:` — Code change that neither fixes a bug nor adds a feature
-- `perf:` — Performance improvement
-- `test:` — Adding or correcting tests
-- `chore:` — Build process or tooling changes
-
-**Breaking Changes**: Must be indicated with `!` after the type/scope or in the footer.
-
-**Examples**:
-
-```text
-feat(grid): add keyboard navigation
-fix(timer): stop countdown when round ends
-docs: update README with setup instructions
-refactor(components): extract reusable card component
-chore!: drop support for Node 18
-```
-
-**Commit Body** (optional): provide additional context — explain why the change was made, reference related issues.
-
-**Commit Footer** (optional): reference issues/tickets, indicate breaking changes.
+Conventional Commits: `<type>[(scope)][!]: <description>`, `!` for breaking
+changes. Types in use: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`,
+`test`, `chore`. Use the body for the why.
 
 ## Quick Reference Checklist
 
@@ -289,7 +243,7 @@ chore!: drop support for Node 18
 - ✅ Follow Conventional Commits for commit messages
 - ✅ Work on `main` by default; feature branches only when asked
 - ✅ Run `pnpm format` after edits
-- ✅ Run `pnpm check` as the final step to verify no type errors
+- ✅ Run `pnpm check` (typecheck + lint) as the final step
 - ✅ Add a blank line after single-line `return` statements
 - ✅ Annotate every `useMemo` / `useCallback` with its rationale
 - ✅ Use `/* */` for multiline comments, `//` for single-line only
