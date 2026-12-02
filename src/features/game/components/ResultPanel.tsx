@@ -33,6 +33,16 @@ import { useNavigate } from "react-router";
 /* Sizes the name field as well as limiting it, so the field shows its limit. */
 const NAME_MAX_LENGTH = 24;
 
+/*
+ * Focus the name field on a win only where typing needs no on-screen
+ * keyboard. On touch screens the keyboard would cover the result, and iOS
+ * Safari draws the caret of a field focused by code where the field was
+ * before the keyboard scrolled the sticky dock, until the player taps it.
+ */
+function shouldAutoFocusName() {
+  return !window.matchMedia("(pointer: coarse)").matches;
+}
+
 type OutcomeMessageProps = {
   isWon: boolean;
   /* Lost with guesses left, i.e. the player gave up. */
@@ -214,7 +224,7 @@ export function ResultPanel() {
             // oxlint-disable-next-line jsx-a11y/autocomplete-valid -- `nickname` is a valid HTML token; the rule's list lacks it
             autoComplete="nickname"
             // oxlint-disable-next-line jsx-a11y/no-autofocus -- focus follows the player's own winning move, so it isn't a surprise
-            autoFocus
+            autoFocus={shouldAutoFocusName()}
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder={isMinimalText ? undefined : t("result.yourName")}

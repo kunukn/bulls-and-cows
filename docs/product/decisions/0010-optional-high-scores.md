@@ -12,6 +12,8 @@ A High scores switch in Settings, on for new players, controls the name prompt. 
 
 While the name field holds a name, Save score is the only prominent button: starting a new game is a plain text button that says the score won't be saved. With the field empty it is the usual green New game button, because nothing on screen looks about to be saved. Both are as tall as Save score, so typing a name never moves the panel.
 
+The name field takes focus on a win only when the main pointer is fine (mouse or trackpad). On touch screens the player taps it: the on-screen keyboard would cover the result, and iOS Safari drew the caret of a field focused by code outside the field once the keyboard had moved the sticky dock.
+
 ## Alternatives considered
 
 - **Collapse the form behind a Save score button.** Needs no setting, but adds a tap to every win for players who do want their scores.
@@ -22,6 +24,7 @@ While the name field holds a name, Save score is the only prominent button: star
 - **New game also saves the name in the field.** Matches that expectation, but saves a prefilled name nobody confirmed, and the only way to skip is to empty the field.
 - **Confirm before starting a game with an unsaved score.** Nothing is lost by accident, but every player who skips on purpose pays an extra tap.
 - **Also hide the trophy link when off.** Leaves the header nav with a single link and makes earlier scores unreachable.
+- **Focus the name field on touch screens too.** Saves a tap, but the keyboard pops up over the result, and iOS Safari left the caret blinking above the field until it was tapped.
 
 ## Consequences
 
