@@ -60,7 +60,7 @@ export function DailyHeader({ number }: Props) {
         <Link
           to={paths.play}
           title={isMinimalText ? practiceLabel : undefined}
-          className="flex items-center gap-1 rounded-sm font-medium text-subtle transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          className="relative flex items-center gap-1 rounded-sm font-medium text-subtle transition-colors after:absolute after:-inset-x-3 after:-inset-y-3.5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
         >
           <ArrowLeft aria-hidden className="size-4 rtl:-scale-x-100" />
           <span className={isMinimalText ? "sr-only" : undefined}>
