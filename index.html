@@ -117,6 +117,12 @@
     </script>
   </head>
   <body>
+    <!-- Stops iOS 26+ blurring the top of the installed Home Screen app: WebKit
+         paints a solid status bar when a hit test just below the top centre
+         lands on a fixed, near full-width element with a background colour.
+         In the HTML, not the React app, so it is there on first paint. Styled
+         in src/index.css. -->
+    <div id="status-bar-fill" aria-hidden="true"></div>
     <noscript>
       <h1>Tyr & Ko</h1>
       <p>
