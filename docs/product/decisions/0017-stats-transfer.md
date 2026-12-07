@@ -18,7 +18,7 @@ Stats live in one browser (0012, 0016). A player with a phone and a laptop has t
   - High score lists: both in one, each run once (by its id), cut back to the best ten.
   - Practice stats are running totals (0016), which can't be added up without counting a game twice, so per difficulty the device with more games played wins.
 - **No question first.** Import only adds, so there's nothing to confirm. A line beside the links says "Stats imported", or "Not a stats file" when it isn't one.
-- **A file format built to grow.** The file has its own shape, not a copy of localStorage, so a store can change how it saves without old files going stale. It's objects with named fields all the way down: a section per feature, days keyed by number, list entries with ids. A new field or section is just added, and an app that doesn't know it ignores it. `version` changes only when a field changes meaning; a file from a newer version is refused rather than half read, and an invalid day or entry is dropped while the rest imports.
+- **A file format built to grow.** The file has its own shape, not a copy of localStorage, so a store can change how it saves without old files going stale. It's objects with named fields all the way down: a section per feature, days keyed by number, list entries with ids. A new field or section is just added, and an app that doesn't know it ignores it. `version` changes only when a field changes meaning; a file from a newer version is refused rather than half read. So is one missing a section, or with a section of the wrong type, so a file that would add nothing never says "Stats imported". Inside a section, an invalid day or entry is dropped while the rest imports.
 
 ## Alternatives considered
 
@@ -32,4 +32,4 @@ Stats live in one browser (0012, 0016). A player with a phone and a laptop has t
 
 - The format lives in `src/features/highscores/transfer.ts`; the links in `src/features/highscores/components/StatsTransfer.tsx`.
 - A new stats feature should add its own section to the file, with a reader that skips what's invalid.
-- Guarded by `src/features/highscores/transfer.test.ts`: the file's shape, merging each kind of stat, importing twice, and broken or newer files.
+- Guarded by `src/features/highscores/transfer.test.ts` (the file's shape, merging each kind of stat, importing twice, and broken or newer files) and `src/features/highscores/components/StatsTransfer.test.tsx` (what the player is told, and that a refused file changes nothing).

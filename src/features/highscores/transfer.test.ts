@@ -255,6 +255,25 @@ describe("reading a file", () => {
     ).toBeNull();
   });
 
+  it("refuses a file that's missing a section or has one of the wrong type", () => {
+    const valid = JSON.parse(JSON.stringify(exportStats()));
+    const broken = [
+      { kind: valid.kind, version: valid.version },
+      { ...valid, daily: undefined },
+      { ...valid, daily: "every day" },
+      { ...valid, daily: { results: [] } },
+      { ...valid, practice: undefined },
+      { ...valid, practice: { ...valid.practice, stats: "many" } },
+      { ...valid, practice: { ...valid.practice, swapScores: undefined } },
+    ];
+
+    for (const file of broken) {
+      expect(parseStatsFile(JSON.stringify(file))).toBeNull();
+    }
+    // The file they were all made from is fine.
+    expect(parseStatsFile(JSON.stringify(valid))).not.toBeNull();
+  });
+
   it("ignores sections and fields it doesn't know, so a newer file still imports", () => {
     const file = JSON.parse(
       fileFromOtherDevice(() => {
@@ -292,7 +311,9 @@ describe("reading a file", () => {
             { id: 2, name: "Bob", guesses: -1, elapsedMs: 9_000 },
           ],
         },
+        swapScores: {},
         stats: { classic: { played: "many" } },
+        swapStats: {},
       },
     });
 

@@ -39,6 +39,13 @@ type Practice = {
   swapStats: StatsBoard;
 };
 
+const PRACTICE_SECTIONS = [
+  "scores",
+  "swapScores",
+  "stats",
+  "swapStats",
+] as const satisfies (keyof Practice)[];
+
 export type StatsFile = {
   kind: typeof FILE_KIND;
   version: number;
@@ -183,8 +190,20 @@ export function parseStatsFile(text: string): ParsedStats | null {
     return null;
   }
 
-  const daily = isRecord(data.daily) ? data.daily : {};
-  const practice = isRecord(data.practice) ? data.practice : {};
+  /*
+   * Every section an export writes must be there as an object, so a file
+   * that would import nothing is refused instead of reported as imported.
+   * Inside a section a broken day or entry is only dropped.
+   */
+  const { daily, practice } = data;
+  if (!isRecord(daily) || !isRecord(daily.results)) return null;
+
+  if (
+    !isRecord(practice) ||
+    !PRACTICE_SECTIONS.every((section) => isRecord(practice[section]))
+  ) {
+    return null;
+  }
 
   return {
     daily: readDaily(daily.results),
