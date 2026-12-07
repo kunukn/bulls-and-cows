@@ -45,7 +45,8 @@ Bulls & Cows, in the language of the maker.
   shape or both (colour-blind friendly), pink bulls, minimal text, sound,
   auto check and an optional timer.
 - 📴 **Works offline** — installable app; scores and settings are stored
-  locally in your browser.
+  locally in your browser. Export your stats to a file and import them on
+  another device; they merge with what's already there.
 - 🌍 **14 languages** — English, 简体中文, हिन्दी, Español, العربية (right-to-left), Français, বাংলা, Português, Русский, Bahasa Indonesia, Deutsch, 日本語, Kiswahili, Dansk.
 - ⌨️ **Keyboard support** — `1`–`8` add a colour, `Backspace` undoes, `Enter`
   checks the row.
