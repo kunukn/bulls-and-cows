@@ -34,6 +34,15 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugDailyHistory} className={linkClass}>
+            Daily history
+          </Link>
+          <span className="text-sm text-subtle">
+            The High scores daily list for a made-up player with hundreds of
+            days played, to try the month folds.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           {/*
            * A full page load, not a <Link>: main.tsx checks for the flag only
            * at startup. It matches anywhere in the URL, so this works with

@@ -57,6 +57,15 @@ const routes: RouteObject[] = [
           return { Component: SharePreviewPage };
         },
       },
+      {
+        path: paths.debugDailyHistory,
+        HydrateFallback: () => null,
+        lazy: async () => {
+          const { DailyHistoryPage } = await import("@/debug/DailyHistoryPage");
+
+          return { Component: DailyHistoryPage };
+        },
+      },
       { path: "*", element: <Navigate to={paths.play} replace /> },
     ],
   },
