@@ -153,7 +153,7 @@
   },
   "daily": {
     "title": "Dagens kode",
-    "numbered": "Dagens kode #{{number, number}}",
+    "numbered": "Dagens kode {{number, number}}",
     "description": "Én kode om dagen, den samme for alle. Klassiske regler, ét forsøg.",
     "solved": "Løst",
     "notSolved": "Ikke løst",

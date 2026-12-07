@@ -10,10 +10,10 @@ async function openDaily(page: Page) {
   await expect(page).toHaveURL((url) => url.pathname === "/daily");
 }
 
-/* "Daily code #18" → 18 */
+/* "Daily code 18" → 18 */
 async function readDailyNumber(page: Page): Promise<number> {
   const heading = page.getByRole("heading", { name: "Daily code" });
-  const [, number] = /#(\d+)/.exec(await heading.innerText()) ?? [];
+  const [, number] = /(\d+)/.exec(await heading.innerText()) ?? [];
 
   return Number(number);
 }

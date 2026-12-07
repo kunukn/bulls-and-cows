@@ -153,7 +153,7 @@
   },
   "daily": {
     "title": "आज का कोड",
-    "numbered": "आज का कोड #{{number, number}}",
+    "numbered": "आज का कोड {{number, number}}",
     "description": "हर दिन एक कोड, सबके लिए एक जैसा। क्लासिक नियम, एक ही मौका।",
     "solved": "हल हो गया",
     "notSolved": "हल नहीं हुआ",

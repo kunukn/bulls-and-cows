@@ -153,7 +153,7 @@
   },
   "daily": {
     "title": "Tagescode",
-    "numbered": "Tagescode #{{number, number}}",
+    "numbered": "Tagescode {{number, number}}",
     "description": "Ein Code pro Tag, für alle derselbe. Klassische Regeln, ein Versuch.",
     "solved": "Gelöst",
     "notSolved": "Nicht gelöst",

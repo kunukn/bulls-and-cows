@@ -145,7 +145,7 @@
   },
   "daily": {
     "title": "每日密码",
-    "numbered": "每日密码 #{{number, number}}",
+    "numbered": "每日密码 {{number, number}}",
     "description": "每天一个密码，所有人都一样。经典规则，只有一次机会。",
     "solved": "已破解",
     "notSolved": "未破解",

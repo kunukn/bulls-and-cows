@@ -145,7 +145,7 @@
   },
   "daily": {
     "title": "デイリーコード",
-    "numbered": "デイリーコード #{{number, number}}",
+    "numbered": "デイリーコード {{number, number}}",
     "description": "1日1つ、みんな同じコード。クラシックのルールで、チャンスは1回。",
     "solved": "とけた",
     "notSolved": "とけなかった",

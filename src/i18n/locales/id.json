@@ -145,7 +145,7 @@
   },
   "daily": {
     "title": "Kode harian",
-    "numbered": "Kode harian #{{number, number}}",
+    "numbered": "Kode harian {{number, number}}",
     "description": "Satu kode per hari, sama untuk semua orang. Aturan Klasik, satu kesempatan.",
     "solved": "Terpecahkan",
     "notSolved": "Tidak terpecahkan",

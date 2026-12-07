@@ -153,7 +153,7 @@
   },
   "daily": {
     "title": "Code du jour",
-    "numbered": "Code du jour n° {{number, number}}",
+    "numbered": "Code du jour {{number, number}}",
     "description": "Un code par jour, le même pour tout le monde. Règles classiques, un seul essai.",
     "solved": "Trouvé",
     "notSolved": "Pas trouvé",

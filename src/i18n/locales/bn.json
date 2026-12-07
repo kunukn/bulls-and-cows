@@ -153,7 +153,7 @@
   },
   "daily": {
     "title": "আজকের কোড",
-    "numbered": "আজকের কোড #{{number, number}}",
+    "numbered": "আজকের কোড {{number, number}}",
     "description": "রোজ একটি কোড, সবার জন্য একই। ক্লাসিক নিয়ম, একবারই সুযোগ।",
     "solved": "সমাধান হয়েছে",
     "notSolved": "সমাধান হয়নি",

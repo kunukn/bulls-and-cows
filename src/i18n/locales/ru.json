@@ -169,7 +169,7 @@
   },
   "daily": {
     "title": "Код дня",
-    "numbered": "Код дня №{{number, number}}",
+    "numbered": "Код дня {{number, number}}",
     "description": "Один код в день, одинаковый для всех. Правила «Классика», один шанс.",
     "solved": "Разгадан",
     "notSolved": "Не разгадан",

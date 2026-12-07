@@ -47,7 +47,7 @@ The Daily code page (`/daily`) offers one code per calendar day, the same for ev
 - **The daily code on www.tyrko.app only.** Mirrors linking there keeps one attempt and one streak per player, but it sends players away from the site they chose. Inside the itch.io embed the link would load the main site in the game frame, where browsers keep its storage apart from a visit to www.tyrko.app, so it wouldn't prevent a second attempt anyway.
 - **A shared link to the site it was played on.** Needs no constant, but a mirror's link advertises the copy, and an embed's own address isn't a page anyone can open.
 - **A code the player can't work out.** Needs a server. The code follows from the date and the source, and changing the device clock or clearing site data allows another go. That is fine for a friendly game.
-- **A translated first line** (`Tyr & Ko · Daily code #9 · 4/8`). Says what the post is in the player's language, but results in different languages don't match one search, and the link card under the post already explains the game.
+- **A translated first line** (`Tyr & Ko · Daily code 9 · 4/8`). Says what the post is in the player's language, but results in different languages don't match one search, and the link card under the post already explains the game.
 - **A hashtag in the shared result** (`#tyrko`, `#puzzle`, `#mastermind`). Tappable, but `tyrko` is searchable as a plain word, broad tags bury the post, and Mastermind is a trademark.
 - **Coloured squares in the shared result.** Familiar from word games, but they read as one square per slot, which the feedback pegs don't mean.
 - **Bull and cow emoji in the shared result.** On theme, but wider than the circles, and harder to read at a glance.
