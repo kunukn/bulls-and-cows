@@ -186,6 +186,12 @@
     "date": "Tarehe",
     "clear": "Futa alama zote",
     "clearConfirm": "Futa alama zote bora na takwimu za kila kiwango?",
+    "export": "Hamisha",
+    "exportTitle": "Hifadhi takwimu zako kwenye faili kwa kifaa kingine",
+    "import": "Leta",
+    "importTitle": "Ongeza takwimu kutoka faili la kifaa kingine",
+    "imported": "Takwimu zimeletwa",
+    "importFailed": "Hili si faili la takwimu",
     "modeLegend": "Aina ya mchezo",
     "modes": {
       "normal": "Kawaida",

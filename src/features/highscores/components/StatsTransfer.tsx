@@ -1,0 +1,94 @@
+import { useSettings } from "@/features/game/store/settings";
+import { cn } from "@/utils/cn";
+import { Download, Upload } from "lucide-react";
+import { useRef, useState, type ChangeEvent } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  exportStats,
+  importStats,
+  parseStatsFile,
+  statsFileName,
+} from "../transfer";
+
+/* As quiet as Clear all scores: few players move between devices (0017). */
+const LINK_CLASS =
+  "text-sm text-muted-foreground underline-offset-2 hover:text-foreground";
+
+type Status = "imported" | "importFailed" | null;
+
+/* Export and Import for moving stats to another device, as a file (0017). */
+export function StatsTransfer() {
+  const { t } = useTranslation();
+  const isMinimalText = useSettings((state) => state.isMinimalText);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState<Status>(null);
+  const linkClass = cn(
+    LINK_CLASS,
+    isMinimalText ? "rounded-md p-2" : "hover:underline",
+  );
+
+  function handleExport() {
+    const json = JSON.stringify(exportStats());
+    const url = URL.createObjectURL(
+      new Blob([json], { type: "application/json" }),
+    );
+    // A native download: the browser saves it, or offers Files on iOS.
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = statsFileName();
+    link.click();
+    URL.revokeObjectURL(url);
+    setStatus(null);
+  }
+
+  async function handleFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    // Lets the same file be picked again after a change.
+    event.target.value = "";
+    if (!file) return;
+
+    const parsed = parseStatsFile(await file.text());
+    if (parsed) importStats(parsed);
+    setStatus(parsed ? "imported" : "importFailed");
+  }
+
+  return (
+    <div className="flex items-center gap-3">
+      <button
+        type="button"
+        onClick={handleExport}
+        title={t("highScores.exportTitle")}
+        className={linkClass}
+      >
+        {isMinimalText && <Download aria-hidden className="size-5" />}
+        <span className={isMinimalText ? "sr-only" : undefined}>
+          {t("highScores.export")}
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={() => fileInput.current?.click()}
+        title={t("highScores.importTitle")}
+        className={linkClass}
+      >
+        {isMinimalText && <Upload aria-hidden className="size-5" />}
+        <span className={isMinimalText ? "sr-only" : undefined}>
+          {t("highScores.import")}
+        </span>
+      </button>
+      <input
+        ref={fileInput}
+        type="file"
+        accept="application/json,.json"
+        tabIndex={-1}
+        aria-hidden
+        onChange={handleFile}
+        className="hidden"
+      />
+      {/* <output> is a status region: the result is read out when it changes. */}
+      <output className="text-sm text-muted-foreground">
+        {status && t(`highScores.${status}`)}
+      </output>
+    </div>
+  );
+}

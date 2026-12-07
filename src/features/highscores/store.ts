@@ -15,7 +15,7 @@ export type HighScoreEntry = {
 
 export type RunResult = Pick<HighScoreEntry, "guesses" | "elapsedMs">;
 
-type Board = Record<Difficulty, HighScoreEntry[]>;
+export type Board = Record<Difficulty, HighScoreEntry[]>;
 
 const emptyBoard = (): Board => ({
   easy: [],
@@ -42,7 +42,7 @@ export type PracticeResult = {
   guesses: number;
 };
 
-type StatsBoard = Record<Difficulty, PracticeStats>;
+export type StatsBoard = Record<Difficulty, PracticeStats>;
 
 function emptyStats(difficulty: Difficulty): PracticeStats {
   return {

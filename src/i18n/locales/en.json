@@ -186,6 +186,12 @@
     "date": "Date",
     "clear": "Clear all scores",
     "clearConfirm": "Delete all high scores and stats for every difficulty?",
+    "export": "Export",
+    "exportTitle": "Save your stats to a file for another device",
+    "import": "Import",
+    "importTitle": "Add stats from another device's file",
+    "imported": "Stats imported",
+    "importFailed": "Not a stats file",
     "modeLegend": "Game type",
     "modes": {
       "normal": "Normal",

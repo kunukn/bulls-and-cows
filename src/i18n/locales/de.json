@@ -186,6 +186,12 @@
     "date": "Datum",
     "clear": "Alle löschen",
     "clearConfirm": "Alle Einträge und Statistiken für jede Schwierigkeit löschen?",
+    "export": "Exportieren",
+    "exportTitle": "Speichere deine Statistik in einer Datei für ein anderes Gerät",
+    "import": "Importieren",
+    "importTitle": "Füge Statistik aus der Datei eines anderen Geräts hinzu",
+    "imported": "Statistik importiert",
+    "importFailed": "Keine Statistikdatei",
     "modeLegend": "Spielart",
     "modes": {
       "normal": "Normal",

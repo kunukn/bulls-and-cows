@@ -186,6 +186,12 @@
     "date": "Dato",
     "clear": "Ryd alle scores",
     "clearConfirm": "Slet alle scores og al statistik for alle sværhedsgrader?",
+    "export": "Eksportér",
+    "exportTitle": "Gem din statistik i en fil til en anden enhed",
+    "import": "Importér",
+    "importTitle": "Tilføj statistik fra en anden enheds fil",
+    "imported": "Statistik importeret",
+    "importFailed": "Ikke en statistikfil",
     "modeLegend": "Spiltype",
     "modes": {
       "normal": "Normal",

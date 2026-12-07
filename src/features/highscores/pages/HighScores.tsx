@@ -27,6 +27,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 import { DailyHistory } from "../components/DailyHistory";
 import { HeaderLabel } from "../components/HeaderLabel";
+import { StatsTransfer } from "../components/StatsTransfer";
 import { boardKey, statsKey, useHighScores } from "../store";
 
 const BOARD_MODES = ["normal", "swap"] as const;
@@ -68,7 +69,6 @@ function PracticeScores() {
   );
   // Swap-mode lists only matter to players who use it, or did (0013).
   const isModePickerShown = isSwapEnabled || hasSwapScores || mode === "swap";
-  const clear = useHighScores((state) => state.clear);
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const actor = useGameActorRef();
   const navigate = useNavigate();
@@ -101,10 +101,6 @@ function PracticeScores() {
       },
       { replace: true },
     );
-  }
-
-  function handleClear() {
-    if (window.confirm(t("highScores.clearConfirm"))) clear();
   }
 
   function handlePlayAgain() {
@@ -261,21 +257,6 @@ function PracticeScores() {
           </span>
         </button>
       )}
-
-      <button
-        type="button"
-        onClick={handleClear}
-        title={isMinimalText ? t("highScores.clear") : undefined}
-        className={cn(
-          "self-end text-sm text-muted-foreground underline-offset-2 hover:text-destructive",
-          isMinimalText ? "rounded-md p-2" : "hover:underline",
-        )}
-      >
-        {isMinimalText && <Trash2 aria-hidden className="size-5" />}
-        <span className={isMinimalText ? "sr-only" : undefined}>
-          {t("highScores.clear")}
-        </span>
-      </button>
     </>
   );
 }
@@ -359,6 +340,40 @@ export function HighScores() {
         </fieldset>
       )}
       {view === "daily" ? <DailyHistory /> : <PracticeScores />}
+      {/* Quiet tools at the foot: few players need them. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3">
+        <StatsTransfer />
+        {/* Clearing belongs to the high score lists, not the daily list (0012). */}
+        {view === "practice" && <ClearScoresButton />}
+      </div>
     </div>
+  );
+}
+
+/* Wipes every practice list and its stats, after asking (0016). */
+function ClearScoresButton() {
+  const { t } = useTranslation();
+  const clear = useHighScores((state) => state.clear);
+  const isMinimalText = useSettings((state) => state.isMinimalText);
+
+  function handleClear() {
+    if (window.confirm(t("highScores.clearConfirm"))) clear();
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleClear}
+      title={isMinimalText ? t("highScores.clear") : undefined}
+      className={cn(
+        "ms-auto text-sm text-muted-foreground underline-offset-2 hover:text-destructive",
+        isMinimalText ? "rounded-md p-2" : "hover:underline",
+      )}
+    >
+      {isMinimalText && <Trash2 aria-hidden className="size-5" />}
+      <span className={isMinimalText ? "sr-only" : undefined}>
+        {t("highScores.clear")}
+      </span>
+    </button>
   );
 }

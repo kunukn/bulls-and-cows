@@ -178,6 +178,12 @@
     "date": "日づけ",
     "clear": "スコアをぜんぶけす",
     "clearConfirm": "ぜんぶのむずかしさのハイスコアとせいせきをけす？",
+    "export": "エクスポート",
+    "exportTitle": "別の端末で使うために記録をファイルに保存しよう",
+    "import": "インポート",
+    "importTitle": "別の端末のファイルから記録を追加しよう",
+    "imported": "記録を取り込んだよ",
+    "importFailed": "記録のファイルじゃないよ",
     "modeLegend": "ゲームのタイプ",
     "modes": {
       "normal": "ふつう",

@@ -178,6 +178,12 @@
     "date": "Tanggal",
     "clear": "Hapus semua skor",
     "clearConfirm": "Hapus semua skor tertinggi dan statistik di semua tingkat kesulitan?",
+    "export": "Ekspor",
+    "exportTitle": "Simpan statistikmu ke file untuk perangkat lain",
+    "import": "Impor",
+    "importTitle": "Tambahkan statistik dari file perangkat lain",
+    "imported": "Statistik diimpor",
+    "importFailed": "Bukan file statistik",
     "modeLegend": "Jenis permainan",
     "modes": {
       "normal": "Biasa",

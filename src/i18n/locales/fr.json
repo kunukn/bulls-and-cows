@@ -186,6 +186,12 @@
     "date": "Date",
     "clear": "Tout effacer",
     "clearConfirm": "Effacer les scores et les statistiques de toutes les difficultés ?",
+    "export": "Exporter",
+    "exportTitle": "Enregistre tes stats dans un fichier pour un autre appareil",
+    "import": "Importer",
+    "importTitle": "Ajoute les stats du fichier d'un autre appareil",
+    "imported": "Stats importées",
+    "importFailed": "Ce n'est pas un fichier de stats",
     "modeLegend": "Type de partie",
     "modes": {
       "normal": "Normal",

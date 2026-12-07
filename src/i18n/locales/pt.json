@@ -186,6 +186,12 @@
     "date": "Data",
     "clear": "Apagar todos os recordes",
     "clearConfirm": "Apagar os recordes e as estatísticas de todas as dificuldades?",
+    "export": "Exportar",
+    "exportTitle": "Salve suas estatísticas em um arquivo para outro aparelho",
+    "import": "Importar",
+    "importTitle": "Adicione estatísticas do arquivo de outro aparelho",
+    "imported": "Estatísticas importadas",
+    "importFailed": "Não é um arquivo de estatísticas",
     "modeLegend": "Tipo de jogo",
     "modes": {
       "normal": "Normal",

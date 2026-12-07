@@ -186,6 +186,12 @@
     "date": "Fecha",
     "clear": "Borrar todos los récords",
     "clearConfirm": "¿Borrar los récords y las estadísticas de todos los niveles?",
+    "export": "Exportar",
+    "exportTitle": "Guarda tus estadísticas en un archivo para otro dispositivo",
+    "import": "Importar",
+    "importTitle": "Añade estadísticas del archivo de otro dispositivo",
+    "imported": "Estadísticas importadas",
+    "importFailed": "No es un archivo de estadísticas",
     "modeLegend": "Tipo de partida",
     "modes": {
       "normal": "Normal",
