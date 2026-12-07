@@ -14,9 +14,9 @@ type Props = {
 
 /*
  * Names the day's code where the practice page has its difficulties, at the
- * picker's height so the board doesn't jump. "1 try", the streak and a way
- * back set it apart from the practice page; the board itself shows the pegs
- * and colours (0012).
+ * picker's height so the board doesn't jump. A background a step off the
+ * cards, "1 try", the streak and a way back set it apart from the practice
+ * page; the board itself shows the pegs and colours (0012).
  */
 export function DailyHeader({ number }: Props) {
   const { t, i18n } = useTranslation();
@@ -29,7 +29,7 @@ export function DailyHeader({ number }: Props) {
   const practiceLabel = t("daily.backToPractice");
 
   return (
-    <header className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5 rounded-lg bg-card px-3 py-2.5 ring-1 ring-border">
+    <header className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5 rounded-lg bg-secondary px-3 py-2.5 ring-1 ring-border">
       <CalendarDays aria-hidden className="row-span-2 size-5" />
       <h2
         className="text-sm leading-5 font-semibold"
@@ -68,7 +68,7 @@ export function DailyHeader({ number }: Props) {
           </span>
         </Link>
       </div>
-      <p className="col-span-2 flex flex-wrap items-center gap-x-1.5 text-xs leading-4 text-muted-foreground">
+      <p className="col-span-2 flex flex-wrap items-center gap-x-1.5 text-xs leading-4 text-subtle">
         <span>{date}</span>
         {!isMinimalText && (
           <>
