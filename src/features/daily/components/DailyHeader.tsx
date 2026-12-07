@@ -4,7 +4,8 @@ import { summarize, useShownDailyResults } from "@/features/daily/store";
 import { useSettings } from "@/features/game/store/settings";
 import { getIntlLocale } from "@/i18n/languages";
 import { formatDate } from "@/utils/format";
-import { ArrowLeft, CalendarDays, Flame } from "lucide-react";
+import { DailyCalendarIcon } from "@/features/daily/components/DailyCalendarIcon";
+import { ArrowLeft, Flame } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
@@ -30,7 +31,7 @@ export function DailyHeader({ number }: Props) {
 
   return (
     <header className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5 rounded-lg bg-secondary px-3 py-2.5 ring-1 ring-border">
-      <CalendarDays aria-hidden className="row-span-2 size-5" />
+      <DailyCalendarIcon className="row-span-2 size-5" />
       <h2
         className="text-sm leading-5 font-semibold"
         title={isMinimalText ? title : undefined}
