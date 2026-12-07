@@ -39,18 +39,26 @@ export function DailyDistribution({ distribution, highlightedGuesses }: Props) {
             <li
               key={index}
               title={reading}
-              className="flex flex-1 flex-col justify-end gap-0.5"
+              className="flex flex-1 flex-col gap-0.5"
             >
               <span className="sr-only">{reading}</span>
-              {/* An empty column keeps a sliver, so the row reads as a baseline. */}
-              <span
-                aria-hidden
-                style={{ height: `${(wins / mostWins) * 100}%` }}
-                className={cn(
-                  "mx-1 min-h-0.5 rounded-t-sm",
-                  isHighlighted ? "bg-foreground" : "bg-faint",
-                )}
-              />
+              {/*
+               * The bar's percentage is of the space above the label, so
+               * the tallest bars don't all clip to the same height. An empty
+               * column keeps a sliver, so the row reads as a baseline; the
+               * highlighted win keeps a visible bar however rare it is.
+               */}
+              <span aria-hidden className="relative flex-1">
+                <span
+                  style={{ height: `${(wins / mostWins) * 100}%` }}
+                  className={cn(
+                    "absolute inset-x-1 bottom-0 rounded-t-sm",
+                    isHighlighted
+                      ? "min-h-2 bg-foreground"
+                      : "min-h-0.5 bg-faint",
+                  )}
+                />
+              </span>
               <span
                 aria-hidden
                 className={cn(
