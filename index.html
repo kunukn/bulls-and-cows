@@ -117,13 +117,19 @@
         "browserRequirements": "Requires JavaScript. Works offline after the first visit."
       }
     </script>
-    <script type="module" crossorigin src="/bulls-and-cows/assets/index-D1xf2wcC.js"></script>
+    <script type="module" crossorigin src="/bulls-and-cows/assets/index-Cn30eUy4.js"></script>
     <link rel="modulepreload" crossorigin href="/bulls-and-cows/assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="/bulls-and-cows/assets/react-DCTAcUCH.js">
     <link rel="modulepreload" crossorigin href="/bulls-and-cows/assets/vendor-B51sBm8w.js">
-    <link rel="stylesheet" crossorigin href="/bulls-and-cows/assets/index-Bu3UQbEL.css">
+    <link rel="stylesheet" crossorigin href="/bulls-and-cows/assets/index-Bx7teNJe.css">
   <link rel="manifest" href="/bulls-and-cows/manifest.webmanifest"></head>
   <body>
+    <!-- Stops iOS 26+ blurring the top of the installed Home Screen app: WebKit
+         paints a solid status bar when a hit test just below the top centre
+         lands on a fixed, near full-width element with a background colour.
+         In the HTML, not the React app, so it is there on first paint. Styled
+         in src/index.css. -->
+    <div id="status-bar-fill" aria-hidden="true"></div>
     <noscript>
       <h1>Tyr & Ko</h1>
       <p>
