@@ -170,7 +170,8 @@
     "share": "Share",
     "copied": "Copied",
     "postOn": "Post on {{network}}",
-    "shareLucky": "Lucky"
+    "shareLucky": "Lucky",
+    "monthSummary": "{{won, number}} of {{played, number}} solved"
   },
   "highScores": {
     "title": "High scores",

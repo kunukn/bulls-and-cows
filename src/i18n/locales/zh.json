@@ -162,7 +162,8 @@
     "share": "分享",
     "copied": "已复制",
     "postOn": "发到 {{network}}",
-    "shareLucky": "运气真好"
+    "shareLucky": "运气真好",
+    "monthSummary": "已破解 {{won, number}}/{{played, number}}"
   },
   "highScores": {
     "title": "排行榜",

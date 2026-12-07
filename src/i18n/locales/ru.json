@@ -186,7 +186,8 @@
     "share": "Поделиться",
     "copied": "Скопировано",
     "postOn": "Опубликовать в {{network}}",
-    "shareLucky": "Повезло"
+    "shareLucky": "Повезло",
+    "monthSummary": "Разгадано: {{won, number}} из {{played, number}}"
   },
   "highScores": {
     "title": "Рекорды",

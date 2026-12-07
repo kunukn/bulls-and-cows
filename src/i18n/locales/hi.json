@@ -170,7 +170,8 @@
     "share": "शेयर करो",
     "copied": "कॉपी हो गया",
     "postOn": "{{network}} पर पोस्ट करो",
-    "shareLucky": "क्या किस्मत!"
+    "shareLucky": "क्या किस्मत!",
+    "monthSummary": "{{played, number}} में से {{won, number}} हल"
   },
   "highScores": {
     "title": "हाई स्कोर",

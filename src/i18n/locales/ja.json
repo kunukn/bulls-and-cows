@@ -162,7 +162,8 @@
     "share": "シェア",
     "copied": "コピーしたよ",
     "postOn": "{{network}}にとうこう",
-    "shareLucky": "ラッキー"
+    "shareLucky": "ラッキー",
+    "monthSummary": "{{played, number}}回中{{won, number}}回とけた"
   },
   "highScores": {
     "title": "ハイスコア",

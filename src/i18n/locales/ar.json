@@ -202,7 +202,8 @@
     "share": "شارك",
     "copied": "تم النسخ",
     "postOn": "انشر على {{network}}",
-    "shareLucky": "ضربة حظ"
+    "shareLucky": "ضربة حظ",
+    "monthSummary": "تم حل {{won, number}} من {{played, number}}"
   },
   "highScores": {
     "title": "أفضل النتائج",

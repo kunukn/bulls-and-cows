@@ -170,7 +170,8 @@
     "share": "শেয়ার করো",
     "copied": "কপি হয়েছে",
     "postOn": "{{network}}-এ পোস্ট করো",
-    "shareLucky": "ভাগ্য ভালো"
+    "shareLucky": "ভাগ্য ভালো",
+    "monthSummary": "{{played, number}}টির মধ্যে {{won, number}}টি সমাধান"
   },
   "highScores": {
     "title": "হাই স্কোর",

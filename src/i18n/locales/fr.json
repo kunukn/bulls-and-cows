@@ -170,7 +170,8 @@
     "share": "Partager",
     "copied": "Copié",
     "postOn": "Publier sur {{network}}",
-    "shareLucky": "Coup de chance"
+    "shareLucky": "Coup de chance",
+    "monthSummary": "{{won, number}} sur {{played, number}} trouvés"
   },
   "highScores": {
     "title": "Meilleurs scores",

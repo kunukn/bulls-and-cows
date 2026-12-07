@@ -170,7 +170,8 @@
     "share": "Compartir",
     "copied": "Copiado",
     "postOn": "Publicar en {{network}}",
-    "shareLucky": "¡Qué suerte!"
+    "shareLucky": "¡Qué suerte!",
+    "monthSummary": "{{won, number}} de {{played, number}} resueltos"
   },
   "highScores": {
     "title": "Récords",

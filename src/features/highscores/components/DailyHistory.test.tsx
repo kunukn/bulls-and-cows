@@ -15,9 +15,11 @@ function renderHistory() {
   );
 }
 
-/* The table's rows without its heading row. */
+/* The result rows, without heading rows: a row of cells is a finished day. */
 function resultRows(): HTMLElement[] {
-  return screen.getAllByRole("row").slice(1);
+  return screen
+    .getAllByRole("row")
+    .filter((row) => within(row).queryAllByRole("cell").length > 0);
 }
 
 beforeEach(() => {
@@ -27,8 +29,9 @@ beforeEach(() => {
 });
 
 it("lists finished days newest first, each with its own date", () => {
+  // All in November 2026, so the list isn't folded into months.
   record(1, { isWon: true, guesses: 5, elapsedMs: 83_400 });
-  record(12, { isWon: true, guesses: 3, elapsedMs: 61_000 });
+  record(8, { isWon: true, guesses: 3, elapsedMs: 61_000 });
   record(3, { isWon: true, guesses: 4, elapsedMs: 45_000 });
 
   renderHistory();
@@ -36,12 +39,47 @@ it("lists finished days newest first, each with its own date", () => {
   const firstCells = resultRows().map(
     (row) => within(row).getAllByRole("cell")[0].textContent,
   );
-  expect(firstCells).toEqual(["12", "3", "1"]);
+  expect(firstCells).toEqual(["8", "3", "1"]);
   // Daily #1 is 23 November 2026 (0012), so #3 is two days later.
   const third = within(resultRows()[1]);
   expect(third.getByText("Nov 25, 2026")).toBeInTheDocument();
   expect(third.getByText("4")).toBeInTheDocument();
   expect(third.getByText("0:45")).toBeInTheDocument();
+});
+
+it("folds the days by month once there's more than one, the newest two open", () => {
+  // Daily #1 is 23 November 2026 (0012): #9 is 1 December, #40 is 1 January.
+  record(1, { isWon: true, guesses: 5, elapsedMs: 83_400 });
+  record(9, { isWon: true, guesses: 4, elapsedMs: 61_000 });
+  record(10, { isWon: true, guesses: 6, elapsedMs: 45_000 });
+  record(40, { isWon: false, guesses: 8, elapsedMs: 90_000 });
+
+  renderHistory();
+
+  const months = screen.getAllByRole("group");
+  expect(months.map((month) => month.hasAttribute("open"))).toEqual([
+    true,
+    true,
+    false,
+  ]);
+  const [january, december, november] = months.map((month) => within(month));
+  expect(january.getByText("January 2027")).toBeInTheDocument();
+  expect(january.getByText("0 of 1 solved")).toBeInTheDocument();
+  expect(december.getByText("2 of 2 solved")).toBeInTheDocument();
+  // Inside a month the year is already said.
+  expect(december.getByText("Dec 1")).toBeInTheDocument();
+  expect(november.getByText("November 2026")).toBeInTheDocument();
+  expect(november.getByText("1 of 1 solved")).toBeInTheDocument();
+});
+
+it("keeps one plain list while every day is in the same month", () => {
+  record(1, { isWon: true, guesses: 5, elapsedMs: 83_400 });
+  record(8, { isWon: true, guesses: 3, elapsedMs: 61_000 });
+
+  renderHistory();
+
+  expect(screen.queryByRole("group")).not.toBeInTheDocument();
+  expect(resultRows()).toHaveLength(2);
 });
 
 it("says a lost day wasn't solved instead of counting its guesses", () => {

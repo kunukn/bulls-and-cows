@@ -22,6 +22,14 @@ export function formatCountdown(ms: number): string {
   return `${hours}:${minutes}:${seconds}`;
 }
 
+/* Day and month in the UI language, e.g. "Nov 18" / "18. Nov.". */
+export function formatShortDate(epochMs: number, language: string): string {
+  return new Intl.DateTimeFormat(getIntlLocale(language), {
+    month: "short",
+    day: "numeric",
+  }).format(epochMs);
+}
+
 /* Medium date in the UI language, e.g. "18 Nov 2026" / "18. Nov. 2026". */
 export function formatDate(epochMs: number, language: string): string {
   return new Intl.DateTimeFormat(getIntlLocale(language), {

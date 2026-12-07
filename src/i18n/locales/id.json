@@ -162,7 +162,8 @@
     "share": "Bagikan",
     "copied": "Tersalin",
     "postOn": "Bagikan di {{network}}",
-    "shareLucky": "Beruntung"
+    "shareLucky": "Beruntung",
+    "monthSummary": "{{won, number}} dari {{played, number}} terpecahkan"
   },
   "highScores": {
     "title": "Skor tertinggi",

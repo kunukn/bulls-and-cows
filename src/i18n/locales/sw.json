@@ -170,7 +170,8 @@
     "share": "Shiriki",
     "copied": "Imenakiliwa",
     "postOn": "Chapisha kwenye {{network}}",
-    "shareLucky": "Una bahati"
+    "shareLucky": "Una bahati",
+    "monthSummary": "Umefumbua {{won, number}} kati ya {{played, number}}"
   },
   "highScores": {
     "title": "Alama bora",
