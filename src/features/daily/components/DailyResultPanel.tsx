@@ -162,6 +162,82 @@ function PostLinks({ shareInput, isMinimalText }: PostLinksProps) {
   );
 }
 
+type NextDailyCountdownProps = {
+  now: Date;
+};
+
+/* Time left until the next code, from a clock the panel ticks every second. */
+export function NextDailyCountdown({ now }: NextDailyCountdownProps) {
+  const { t } = useTranslation();
+  const isMinimalText = useSettings((state) => state.isMinimalText);
+  const countdown = formatCountdown(msUntilNextDaily(now));
+
+  return (
+    <p
+      role="timer"
+      title={isMinimalText ? t("daily.nextIn", { time: countdown }) : undefined}
+      className="flex items-center gap-1.5 text-sm text-muted-foreground tabular-nums"
+    >
+      {isMinimalText ? (
+        <>
+          <Hourglass aria-hidden className="size-4" />
+          <span aria-hidden>{countdown}</span>
+          <span className="sr-only">
+            {t("daily.nextIn", { time: countdown })}
+          </span>
+        </>
+      ) : (
+        t("daily.nextIn", { time: countdown })
+      )}
+    </p>
+  );
+}
+
+type PlayTodayButtonProps = {
+  onClick: () => void;
+};
+
+/* Leads a finished day's panel once the next code is out (0012). */
+export function PlayTodayButton({ onClick }: PlayTodayButtonProps) {
+  const { t } = useTranslation();
+  const isMinimalText = useSettings((state) => state.isMinimalText);
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={isMinimalText ? t("daily.playToday") : undefined}
+      className={cn(
+        ACTION_BUTTON_CLASS,
+        "w-full bg-emerald-600 px-4 py-3 text-base font-semibold text-white hover:bg-emerald-500",
+      )}
+    >
+      {isMinimalText && <CalendarDays aria-hidden className="size-5" />}
+      <span className={isMinimalText ? "sr-only" : undefined}>
+        {t("daily.playToday")}
+      </span>
+    </button>
+  );
+}
+
+export function PracticeLink() {
+  const { t } = useTranslation();
+  const isMinimalText = useSettings((state) => state.isMinimalText);
+
+  return (
+    <Link
+      to={paths.play}
+      title={isMinimalText ? t("daily.practice") : undefined}
+      className={SECONDARY_BUTTON_CLASS}
+    >
+      {isMinimalText && <Gamepad2 aria-hidden className="size-5" />}
+      <span className={isMinimalText ? "sr-only" : undefined}>
+        {t("daily.practice")}
+      </span>
+    </Link>
+  );
+}
+
 /* Shown in place of the palette once the daily game is over (0012). */
 export function DailyResultPanel() {
   const { t } = useTranslation();
@@ -212,9 +288,6 @@ export function DailyResultPanel() {
     luckyLabel: t("daily.shareLucky"),
     url: SHARE_DAILY_URL,
   };
-  const countdown = formatCountdown(msUntilNextDaily(now));
-  // Icon-only buttons keep their name for screen readers and as a tooltip.
-  const labelClass = isMinimalText ? "sr-only" : undefined;
 
   return (
     <section className="flex flex-col items-center gap-3 rounded-2xl bg-card p-4 text-center">
@@ -234,18 +307,7 @@ export function DailyResultPanel() {
        * the panel; sharing the finished day stays one tap away below (0012).
        */}
       {isNextReady && (
-        <button
-          type="button"
-          onClick={() => actor.send(nextDailyEvent(today))}
-          title={isMinimalText ? t("daily.playToday") : undefined}
-          className={cn(
-            ACTION_BUTTON_CLASS,
-            "w-full bg-emerald-600 px-4 py-3 text-base font-semibold text-white hover:bg-emerald-500",
-          )}
-        >
-          {isMinimalText && <CalendarDays aria-hidden className="size-5" />}
-          <span className={labelClass}>{t("daily.playToday")}</span>
-        </button>
+        <PlayTodayButton onClick={() => actor.send(nextDailyEvent(today))} />
       )}
 
       <DailyStats summary={summary} />
@@ -258,40 +320,13 @@ export function DailyResultPanel() {
       <PostLinks shareInput={shareInput} isMinimalText={isMinimalText} />
 
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
-        {!isNextReady && (
-          <p
-            role="timer"
-            title={
-              isMinimalText ? t("daily.nextIn", { time: countdown }) : undefined
-            }
-            className="flex items-center gap-1.5 text-sm text-muted-foreground tabular-nums"
-          >
-            {isMinimalText ? (
-              <>
-                <Hourglass aria-hidden className="size-4" />
-                <span aria-hidden>{countdown}</span>
-                <span className="sr-only">
-                  {t("daily.nextIn", { time: countdown })}
-                </span>
-              </>
-            ) : (
-              t("daily.nextIn", { time: countdown })
-            )}
-          </p>
-        )}
+        {!isNextReady && <NextDailyCountdown now={now} />}
         <div className="ms-auto flex gap-2">
           <ShareButton
             text={shareText(shareInput)}
             isMinimalText={isMinimalText}
           />
-          <Link
-            to={paths.play}
-            title={isMinimalText ? t("daily.practice") : undefined}
-            className={SECONDARY_BUTTON_CLASS}
-          >
-            {isMinimalText && <Gamepad2 aria-hidden className="size-5" />}
-            <span className={labelClass}>{t("daily.practice")}</span>
-          </Link>
+          <PracticeLink />
         </div>
       </div>
     </section>
