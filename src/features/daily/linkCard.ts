@@ -7,6 +7,12 @@
 export const DAILY_LINK_CARD = {
   title: "Can you crack today's code?",
   /*
+   * For X only (twitter:description): its small card may be dropped without
+   * one, and it doesn't show it. Other sites get no description, as theirs
+   * would show under the title.
+   */
+  xDescription: "One colour code a day, the same for everyone.",
+  /*
    * A small bull on a full navy square, from `pnpm icons`: X draws the square
    * at a fixed size, so the margin is what keeps the card light.
    */

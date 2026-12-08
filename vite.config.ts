@@ -159,15 +159,18 @@ function dailyCardPage(isEnabled: boolean): PluginOption {
         ["og:image:alt", "content", DAILY_CARD.imageAlt],
         ["twitter:card", "content", "summary"],
         ["twitter:title", "content", DAILY_CARD.title],
+        ["twitter:description", "content", DAILY_CARD.xDescription],
         ["twitter:image", "content", DAILY_CARD.image],
         ["twitter:image:alt", "content", DAILY_CARD.imageAlt],
       ];
       let html = page.source;
       for (const [key, attribute, value] of tags)
         html = setTagAttribute(html, key, attribute, value);
-      // The title is the whole card; a description would only add words.
-      for (const key of ["og:description", "twitter:description"])
-        html = removeTag(html, key);
+      /*
+       * The title is the whole card. Other sites show og:description under
+       * it, so it goes; X keeps its own, which its card doesn't show.
+       */
+      html = removeTag(html, "og:description");
 
       this.emitFile({
         type: "asset",
