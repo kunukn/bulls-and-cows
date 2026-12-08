@@ -5,6 +5,7 @@ import path from "path";
 import { defineConfig, loadEnv, type PluginOption } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { paths } from "./src/app/paths.ts";
+import { DAILY_LINK_CARD } from "./src/features/daily/linkCard.ts";
 
 const SITE_ORIGIN = "https://www.tyrko.app";
 
@@ -84,25 +85,63 @@ function sitemap(isEnabled: boolean): PluginOption {
 }
 
 /*
- * Every Open Graph and Twitter card tag, with the comment heading each group.
- * Tags are multi-line after formatting, so match up to the closing "/>".
+ * The /daily card's tags (0012): a summary card, X's smallest with an image,
+ * whose title is the whole message.
  */
-const LINK_CARD_TAG =
-  /[ \t]*(?:<!-- (?:Open Graph|Twitter Card) -->|<meta\s+(?:property|name)="(?:og|twitter):[^"]*"[^>]*\/>)\n/g;
+const DAILY_CARD = {
+  ...DAILY_LINK_CARD,
+  url: `${SITE_ORIGIN}${paths.daily}`,
+  image: `${SITE_ORIGIN}${DAILY_LINK_CARD.imagePath}`,
+  imageSize: String(DAILY_LINK_CARD.imageSize),
+};
+
+function escapeAttribute(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+}
 
 /*
- * daily/index.html: the app's page without link-card tags, so the link every
- * shared daily result ends with stays a plain link instead of unfurling into
- * the homepage's large promo card (0012). Link crawlers don't run the app, so
- * they read whatever file the URL is served from; vercel.json serves this one
- * for /daily. History routing builds only, as the shared link always goes to
- * www.tyrko.app.
+ * The meta or link tag picked out by its property, name or rel, e.g. the meta
+ * whose property is og:url. Tags span lines after formatting.
  */
-function dailyLinkPage(isEnabled: boolean): PluginOption {
+function tagPattern(key: string): string {
+  return `<(?:meta|link)\\s+(?:property|name|rel)="${key}"\\s+`;
+}
+
+/*
+ * Sets one attribute of a tag. Throws when the tag is missing, so an edit to
+ * index.html fails the build instead of quietly shipping the large card.
+ */
+function setTagAttribute(
+  html: string,
+  key: string,
+  attribute: "content" | "href",
+  value: string,
+): string {
+  const pattern = new RegExp(`(${tagPattern(key)}${attribute}=")[^"]*(")`);
+  if (!pattern.test(html)) throw new Error(`index.html has no ${key} tag`);
+
+  return html.replace(pattern, `$1${escapeAttribute(value)}$2`);
+}
+
+// Removes a whole tag and its line. Throws when the tag is missing.
+function removeTag(html: string, key: string): string {
+  const pattern = new RegExp(`[ \\t]*${tagPattern(key)}[^>]*\\/>\\n`);
+  if (!pattern.test(html)) throw new Error(`index.html has no ${key} tag`);
+
+  return html.replace(pattern, "");
+}
+
+/*
+ * daily/index.html: the app's page with the /daily card tags. Link crawlers
+ * don't run the app, so they read whatever file the URL is served from;
+ * vercel.json serves this one for /daily. History routing builds only, as the
+ * shared link always goes to www.tyrko.app.
+ */
+function dailyCardPage(isEnabled: boolean): PluginOption {
   if (!isEnabled) return null;
 
   return {
-    name: "daily-link-page",
+    name: "daily-card-page",
     apply: "build",
     enforce: "post",
     generateBundle(_options, bundle) {
@@ -110,20 +149,25 @@ function dailyLinkPage(isEnabled: boolean): PluginOption {
       if (page?.type !== "asset" || typeof page.source !== "string")
         throw new Error("index.html is missing from the bundle");
 
-      const canonical =
-        '<link rel="canonical" href="https://www.tyrko.app/" />';
-      if (!page.source.includes(canonical))
-        throw new Error("index.html has no canonical link to replace");
-
-      const html = page.source
-        .replace(LINK_CARD_TAG, "")
-        .replace(
-          canonical,
-          `<link rel="canonical" href="${SITE_ORIGIN}${paths.daily}" />`,
-        );
-      // A tag left over would bring a card back; fail the build instead.
-      if (/(?:property|name)="(?:og|twitter):/.test(html))
-        throw new Error("daily/index.html still has a link-card tag");
+      const tags: [string, "content" | "href", string][] = [
+        ["canonical", "href", DAILY_CARD.url],
+        ["og:url", "content", DAILY_CARD.url],
+        ["og:title", "content", DAILY_CARD.title],
+        ["og:image", "content", DAILY_CARD.image],
+        ["og:image:width", "content", DAILY_CARD.imageSize],
+        ["og:image:height", "content", DAILY_CARD.imageSize],
+        ["og:image:alt", "content", DAILY_CARD.imageAlt],
+        ["twitter:card", "content", "summary"],
+        ["twitter:title", "content", DAILY_CARD.title],
+        ["twitter:image", "content", DAILY_CARD.image],
+        ["twitter:image:alt", "content", DAILY_CARD.imageAlt],
+      ];
+      let html = page.source;
+      for (const [key, attribute, value] of tags)
+        html = setTagAttribute(html, key, attribute, value);
+      // The title is the whole card; a description would only add words.
+      for (const key of ["og:description", "twitter:description"])
+        html = removeTag(html, key);
 
       this.emitFile({
         type: "asset",
@@ -235,7 +279,7 @@ export default defineConfig(async ({ command, mode }) => {
       await codeInspector(isCodeInspectorEnabled),
       robotsNoindex(process.env.VITE_ROBOTS_NOINDEX === "1"),
       sitemap(historyRoutingFlag === "1"),
-      dailyLinkPage(historyRoutingFlag === "1"),
+      dailyCardPage(historyRoutingFlag === "1"),
       tailwindcss(),
       react(),
       /*
@@ -279,10 +323,14 @@ export default defineConfig(async ({ command, mode }) => {
         workbox: {
           globPatterns: ["**/*.{js,css,html,svg,png,wav,mp3}"],
           /*
-           * Link-preview card and the card-free /daily page are for crawlers;
+           * Link-preview cards and the /daily card page are for crawlers;
            * offline, every route opens index.html.
            */
-          globIgnores: ["social-preview.png", "daily/index.html"],
+          globIgnores: [
+            "social-preview.png",
+            "daily-card.png",
+            "daily/index.html",
+          ],
         },
       }),
     ],

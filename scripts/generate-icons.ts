@@ -1,6 +1,6 @@
 /*
- * Regenerates the favicon, apple-touch-icon and PWA icons from the brand mark
- * in src/components/icons/bullMark.ts. Needs ImageMagick 7 (`magick`).
+ * Regenerates the favicon, apple-touch-icon, PWA icons and the /daily link-card
+ * image from the brand mark in src/components/icons/bullMark.ts. Needs ImageMagick 7 (`magick`).
  *
  *   pnpm icons
  */
@@ -28,6 +28,12 @@ const SQUARE: Tile = { cornerRadius: 0, markSize: 26 };
  * the width, so the whole mark (horn tips included) has to fit inside it.
  */
 const MASKABLE: Tile = { cornerRadius: 0, markSize: 20 };
+
+/*
+ * The /daily link card (0012). X draws the square at a fixed size, so a small
+ * mark with plenty of navy around it is what makes the card feel light.
+ */
+const LINK_CARD: Tile = { cornerRadius: 0, markSize: 12 };
 
 function tileSvg({ cornerRadius, markSize }: Tile): string {
   const offset = (32 - markSize) / 2;
@@ -63,6 +69,7 @@ const pngs: [Tile, number, string][] = [
   [ROUNDED, 192, "public/icons/pwa-192x192.png"],
   [ROUNDED, 512, "public/icons/pwa-512x512.png"],
   [MASKABLE, 512, "public/icons/pwa-512x512-maskable.png"],
+  [LINK_CARD, 512, "public/daily-card.png"],
 ];
 for (const [tile, size, output] of pngs) {
   writePng(tile, size, output);
