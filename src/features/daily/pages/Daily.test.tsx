@@ -1,7 +1,7 @@
 import { dailyNumber } from "@/features/daily/daily";
 import { useDailyResults } from "@/features/daily/store";
 import { useSettings } from "@/features/game/store/settings";
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { Daily } from "./Daily";
 
@@ -12,6 +12,10 @@ function renderDaily() {
     </MemoryRouter>,
   );
 }
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 beforeEach(() => {
   localStorage.clear();
@@ -28,7 +32,7 @@ it("shows an imported day as done instead of dealing its code again", () => {
   renderDaily();
 
   expect(screen.getByText(/Cracked in 6 guesses/)).toBeInTheDocument();
-  expect(screen.getByText(/another browser/)).toBeInTheDocument();
+  expect(screen.getByText(/isn't saved in this browser/)).toBeInTheDocument();
   expect(screen.getByRole("timer")).toHaveTextContent(/Next code in/);
   expect(screen.queryByRole("region", { name: "Board" })).toBeNull();
 });
@@ -39,5 +43,26 @@ it("deals today's code when it hasn't been played", () => {
   renderDaily();
 
   expect(screen.getByRole("region", { name: "Board" })).toBeInTheDocument();
-  expect(screen.queryByText(/another browser/)).toBeNull();
+  expect(screen.queryByText(/isn't saved in this browser/)).toBeNull();
+});
+
+/* A file from a device a timezone ahead can hold tomorrow's code too. */
+it("keeps the next code done at midnight when it was imported as well", () => {
+  vi.useFakeTimers({ now: new Date(2026, 11, 8, 23, 59, 58) });
+  // The board's sounds need an AudioContext, which jsdom lacks.
+  useSettings.setState({ isSoundEnabled: false });
+  const today = dailyNumber();
+  const { record } = useDailyResults.getState();
+  record(today, { isWon: true, guesses: 5, elapsedMs: 90_000 });
+  record(today + 1, { isWon: true, guesses: 4, elapsedMs: 60_000 });
+  renderDaily();
+
+  act(() => vi.advanceTimersByTime(3000));
+  fireEvent.click(screen.getByRole("button", { name: "Play today's code" }));
+
+  expect(
+    screen.getByRole("heading", { name: `Daily code ${today + 1}` }),
+  ).toBeInTheDocument();
+  expect(screen.getByText(/Cracked in 4 guesses/)).toBeInTheDocument();
+  expect(screen.queryByRole("region", { name: "Board" })).toBeNull();
 });
