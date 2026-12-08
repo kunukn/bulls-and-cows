@@ -157,7 +157,7 @@
     "description": "Én kode om dagen, den samme for alle. Klassiske koder, færre rækker, ét forsøg.",
     "solved": "Løst",
     "notSolved": "Ikke løst",
-    "playedElsewhere": "Du har spillet denne kode i en anden browser, så dens plade er ikke her.",
+    "playedElsewhere": "Pladen til denne kode er ikke gemt i denne browser.",
     "played": "Spillet",
     "winRate": "Vundet",
     "streak": "I træk",

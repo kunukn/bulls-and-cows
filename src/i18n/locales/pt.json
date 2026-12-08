@@ -157,7 +157,7 @@
     "description": "Um código por dia, igual para todo mundo. Códigos do Clássico, menos linhas, uma tentativa.",
     "solved": "Resolvido",
     "notSolved": "Não resolvido",
-    "playedElsewhere": "Você jogou este código em outro navegador, então o tabuleiro dele não está aqui.",
+    "playedElsewhere": "O tabuleiro deste código não está salvo neste navegador.",
     "played": "Jogos",
     "winRate": "Vitórias",
     "streak": "Sequência",

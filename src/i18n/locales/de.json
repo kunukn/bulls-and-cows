@@ -157,7 +157,7 @@
     "description": "Ein Code pro Tag, für alle derselbe. Klassische Codes, weniger Reihen, ein Versuch.",
     "solved": "Gelöst",
     "notSolved": "Nicht gelöst",
-    "playedElsewhere": "Du hast diesen Code in einem anderen Browser gespielt, darum ist sein Brett nicht hier.",
+    "playedElsewhere": "Das Brett für diesen Code ist nicht in diesem Browser gespeichert.",
     "played": "Gespielt",
     "winRate": "Gewonnen",
     "streak": "Serie",

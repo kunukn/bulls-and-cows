@@ -18,10 +18,10 @@ type Props = {
 };
 
 /*
- * A daily code finished in another browser and brought here by Import, which
- * carries results, not boards (0017). Shown in place of the board, so the
- * day reads as done and isn't dealt again (0012). The finished panel minus
- * sharing, which needs the guesses.
+ * A daily code with a result but no board here: brought by Import, which
+ * carries results, not boards (0017), or left by a lost save. Shown in place
+ * of the board, so the day reads as done and isn't dealt again (0012). The
+ * finished panel minus sharing, which needs the guesses.
  */
 export function DailyDoneElsewhere({ number, onPlayNext }: Props) {
   const { t } = useTranslation();

@@ -30,10 +30,10 @@ export function loadDailyGame(today: number): GameSnapshot | undefined {
 }
 
 /*
- * Today has a result but no finished board in this browser: Import brings a
- * day's result, not its board (0017), so the code was played somewhere else
- * and must not be dealt again (0012). A board started here and left
- * unfinished doesn't count: the day's one try is already used.
+ * Today has a result but no finished board in this browser, so the code must
+ * not be dealt again (0012). Mostly a day brought by Import, which carries
+ * results, not boards (0017); also a finished board whose save was lost. A
+ * board started here and left unfinished doesn't count: the try is used.
  */
 export function isPlayedElsewhere(today: number): boolean {
   if (!useDailyResults.getState().results[today]) return false;
