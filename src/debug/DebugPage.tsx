@@ -30,7 +30,8 @@ export function DebugPage() {
           </Link>
           <span className="text-sm text-subtle">
             A finished daily game with made-up guesses, to try Share, X, Threads
-            and Bluesky without using up today's code.
+            and Bluesky without using up today's code, and how the link card
+            looks on X.
           </span>
         </li>
         <li className="flex flex-col gap-0.5">

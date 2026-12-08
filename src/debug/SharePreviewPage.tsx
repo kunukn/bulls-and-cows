@@ -8,6 +8,7 @@ import { gameMachine } from "@/features/game/machine";
 import { GameActorProvider } from "@/features/game/machine-context";
 import { Play } from "@/features/game/pages/Play";
 import { useEffect, useState } from "react";
+import { LinkCardPreview } from "./LinkCardPreview";
 
 /*
  * Developer page, unlinked: a finished daily game with made-up guesses, so
@@ -290,6 +291,8 @@ export function SharePreviewPage() {
           <Play />
         </GameActorProvider>
       </DailyResultsOverride>
+
+      <LinkCardPreview />
     </div>
   );
 }
