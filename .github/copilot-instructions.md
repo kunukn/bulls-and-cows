@@ -19,7 +19,7 @@ right spot) and **cows** (white: right colour, wrong spot).
   0016). Export and Import at the page foot move all stats between devices as
   a JSON file, merged on import (`src/features/highscores/transfer.ts`;
   decision 0017).
-- **Daily code:** one code per local calendar day, the same for every player, seeded from the date (no server). Classic rules, one attempt, its own save and stats. Lives in [`src/features/daily/`](../src/features/daily/daily.ts); rules in decision 0012. Played on every site (tyrko.app, the GitHub Pages mirror, the itch.io embed), each with its own save; a shared result always links to tyrko.app (`SHARE_DAILY_URL`).
+- **Daily code:** one code per local calendar day, the same for every player, seeded from the date (no server). Classic codes with 7 rows (`DAILY_MAX_GUESSES`), one attempt, its own save and stats. Lives in [`src/features/daily/`](../src/features/daily/daily.ts); rules in decision 0012. Played on every site (tyrko.app, the GitHub Pages mirror, the itch.io embed), each with its own save; a shared result always links to tyrko.app (`SHARE_DAILY_URL`).
 - **Pages:** game (`/`), daily code (`/daily`) and high scores (`/highscores`; `?view=daily` lists the finished daily codes). History routing (`createBrowserRouter`); the GitHub Pages mirror builds with hash routing (`VITE_USE_HISTORY_ROUTING=0` in `deploy.yml`) because it has no SPA fallback.
 
 Pure rules (secret generation, scoring) live in `logic.ts`. The XState machine

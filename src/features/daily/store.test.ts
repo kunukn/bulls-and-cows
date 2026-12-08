@@ -1,5 +1,4 @@
-import { DIFFICULTIES } from "@/features/game/logic";
-import { DAILY_DIFFICULTY } from "./daily";
+import { DAILY_MAX_GUESSES } from "./daily";
 import { summarize, useDailyResults, type DailyResult } from "./store";
 
 const win = (guesses = 4): DailyResult => ({
@@ -10,7 +9,7 @@ const win = (guesses = 4): DailyResult => ({
 
 const loss: DailyResult = {
   isWon: false,
-  guesses: DIFFICULTIES[DAILY_DIFFICULTY].maxGuesses,
+  guesses: DAILY_MAX_GUESSES,
   elapsedMs: 60_000,
 };
 
@@ -87,9 +86,7 @@ describe("daily stats", () => {
       4,
     );
 
-    expect(distribution).toHaveLength(
-      DIFFICULTIES[DAILY_DIFFICULTY].maxGuesses,
-    );
+    expect(distribution).toHaveLength(DAILY_MAX_GUESSES);
     // Index 0 is a first-guess win.
     expect(distribution[2]).toBe(2);
     expect(distribution[4]).toBe(1);
@@ -97,11 +94,10 @@ describe("daily stats", () => {
   });
 
   it("keeps a win that took more guesses than the rules now allow", () => {
-    const { maxGuesses } = DIFFICULTIES[DAILY_DIFFICULTY];
-    const { distribution } = summaryAfter({ 1: win(maxGuesses + 1) }, 1);
+    const { distribution } = summaryAfter({ 1: win(DAILY_MAX_GUESSES + 1) }, 1);
 
-    expect(distribution).toHaveLength(maxGuesses + 1);
-    expect(distribution[maxGuesses]).toBe(1);
+    expect(distribution).toHaveLength(DAILY_MAX_GUESSES + 1);
+    expect(distribution[DAILY_MAX_GUESSES]).toBe(1);
     expect(distribution.every((wins) => Number.isInteger(wins))).toBe(true);
   });
 

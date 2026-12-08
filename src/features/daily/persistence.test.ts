@@ -1,9 +1,10 @@
-import { DIFFICULTIES, paletteFor, type Color } from "@/features/game/logic";
+import { paletteFor, type Color } from "@/features/game/logic";
 import { gameMachine } from "@/features/game/machine";
 import { GAME_STORAGE_KEY, loadGame } from "@/features/game/persistence";
 import { createActor } from "xstate";
 import {
   DAILY_DIFFICULTY,
+  DAILY_MAX_GUESSES,
   dailyGameInput,
   dailySecret,
   nextDailyEvent,
@@ -129,12 +130,13 @@ describe("daily results", () => {
 
   it("records running out of guesses as a loss", () => {
     const actor = startDailyGame();
-    const { maxGuesses } = DIFFICULTIES[DAILY_DIFFICULTY];
-    for (let row = 0; row < maxGuesses; row++) guess(actor, wrongGuess());
+    for (let row = 0; row < DAILY_MAX_GUESSES; row++) {
+      guess(actor, wrongGuess());
+    }
 
     expect(useDailyResults.getState().results[TODAY]).toMatchObject({
       isWon: false,
-      guesses: maxGuesses,
+      guesses: DAILY_MAX_GUESSES,
     });
   });
 

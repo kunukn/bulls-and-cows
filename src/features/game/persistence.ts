@@ -6,7 +6,12 @@ import {
   type Color,
   type Difficulty,
 } from "./logic";
-import { gameMachine, nextEmptySlot, type GameContext } from "./machine";
+import {
+  gameMachine,
+  maxGuessesFor,
+  nextEmptySlot,
+  type GameContext,
+} from "./machine";
 
 export const GAME_STORAGE_KEY = "app:game";
 /* Bump when the saved shape changes; older saves are discarded, not migrated. */
@@ -134,6 +139,10 @@ function isSavedGame(value: unknown): value is SavedGame {
    * that game could never be won.
    */
   const palette = paletteFor(difficulty);
+  const rowLimit = maxGuessesFor({
+    difficulty,
+    dailyNumber: context.dailyNumber ?? null,
+  });
 
   return (
     isColorRow(context.secret, pegs, palette) &&
@@ -143,10 +152,12 @@ function isSavedGame(value: unknown): value is SavedGame {
     Array.isArray(context.guesses) &&
     /*
      * A game still in play always has a row left. A save from before the row
-     * limit was cut could have used every row, and would load with none.
+     * limit was cut could have used every row, and would load with none. A
+     * finished daily board from before the daily code had fewer rows than
+     * its difficulty still loads: it is what keeps that day to one attempt.
      */
     context.guesses.length <=
-      (saved.value === "playing" ? maxGuesses - 1 : maxGuesses) &&
+      (saved.value === "playing" ? rowLimit - 1 : maxGuesses) &&
     context.guesses.every(
       (guess) =>
         isColorRow(guess.pegs, pegs, palette) &&

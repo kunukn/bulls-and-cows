@@ -1,3 +1,4 @@
+import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
 import { and, assign, emit, enqueueActions, raise, setup } from "xstate";
 import {
   cryptoRandomInt,
@@ -66,6 +67,15 @@ export type GameEmitted =
   | { type: "scored"; black: number; white: number }
   /* Entering won or lost, including giving up. Not on a restored snapshot. */
   | { type: "gameOver"; isWon: boolean };
+
+/* Rows the game has: the daily code's own limit, or its difficulty's (0012). */
+export function maxGuessesFor(
+  context: Pick<GameContext, "difficulty" | "dailyNumber">,
+): number {
+  return context.dailyNumber === null
+    ? DIFFICULTIES[context.difficulty].maxGuesses
+    : DAILY_MAX_GUESSES;
+}
 
 /* Lets the last peg's insert animation land before the row is checked. */
 export const AUTO_SUBMIT_DELAY_MS = 250;
@@ -162,7 +172,7 @@ export const gameMachine = setup({
         DIFFICULTIES[context.difficulty].pegs,
     isLastGuess: ({ context }) =>
       isComplete(context.current) &&
-      context.guesses.length + 1 >= DIFFICULTIES[context.difficulty].maxGuesses,
+      context.guesses.length + 1 >= maxGuessesFor(context),
   },
   actions: {
     // Runs before the removal, while the slot still holds the peg.

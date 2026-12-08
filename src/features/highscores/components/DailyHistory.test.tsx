@@ -52,7 +52,7 @@ it("folds the days by month once there's more than one, the newest two open", ()
   record(1, { isWon: true, guesses: 5, elapsedMs: 83_400 });
   record(9, { isWon: true, guesses: 4, elapsedMs: 61_000 });
   record(10, { isWon: true, guesses: 6, elapsedMs: 45_000 });
-  record(40, { isWon: false, guesses: 8, elapsedMs: 90_000 });
+  record(40, { isWon: false, guesses: 7, elapsedMs: 90_000 });
 
   renderHistory();
 
@@ -83,7 +83,7 @@ it("keeps one plain list while every day is in the same month", () => {
 });
 
 it("says a lost day wasn't solved instead of counting its guesses", () => {
-  record(2, { isWon: false, guesses: 8, elapsedMs: 120_000 });
+  record(2, { isWon: false, guesses: 7, elapsedMs: 120_000 });
 
   renderHistory();
 
@@ -103,7 +103,7 @@ it("offers today's code until it has been finished", () => {
 
 it("marks today's row and stops offering today's code once it's finished", () => {
   record(dailyNumber() - 1, { isWon: true, guesses: 4, elapsedMs: 50_000 });
-  record(dailyNumber(), { isWon: false, guesses: 8, elapsedMs: 70_000 });
+  record(dailyNumber(), { isWon: false, guesses: 7, elapsedMs: 70_000 });
   renderHistory();
 
   const [today, yesterday] = resultRows();
@@ -117,7 +117,7 @@ it("marks today's row and stops offering today's code once it's finished", () =>
 it("sums the listed days up as stats and a chart of wins", () => {
   const today = dailyNumber();
   // Two wins in a row up to yesterday, after a loss and a skipped day.
-  record(today - 4, { isWon: false, guesses: 8, elapsedMs: 200_000 });
+  record(today - 4, { isWon: false, guesses: 7, elapsedMs: 200_000 });
   record(today - 2, { isWon: true, guesses: 4, elapsedMs: 50_000 });
   record(today - 1, { isWon: true, guesses: 5, elapsedMs: 60_000 });
 
@@ -137,13 +137,13 @@ it("sums the listed days up as stats and a chart of wins", () => {
     "Best streak": "2",
   });
 
-  // One win each in 4 and 5 guesses; the loss after 8 guesses is no win in 8.
+  // One win each in 4 and 5 guesses; the loss after 7 guesses is no win in 7.
   const chart = within(
     screen.getByRole("list", { name: "Wins by number of guesses" }),
   );
   expect(chart.getByText("4: 1")).toBeInTheDocument();
   expect(chart.getByText("5: 1")).toBeInTheDocument();
-  expect(chart.getByText("8: 0")).toBeInTheDocument();
+  expect(chart.getByText("7: 0")).toBeInTheDocument();
 });
 
 it("explains an empty list instead of showing empty stats", () => {

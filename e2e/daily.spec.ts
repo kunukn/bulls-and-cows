@@ -120,7 +120,7 @@ test("share copies the result without the code", async ({ page, context }) => {
    */
   const resultText = (bull: string, veryLucky: string) =>
     [
-      `tyrko ${number} 1/8`,
+      `tyrko ${number} 1/7`,
       "",
       `${bull.repeat(4)} ${veryLucky}`,
       "",
@@ -208,7 +208,7 @@ test("a board left open for days shares the streak of its own day", async ({
   const firstLine = new URL(href ?? "").searchParams
     .get("text")
     ?.split("\n")[0];
-  expect(firstLine).toBe(`tyrko ${sharedNumber} 1/8 · 🔥2`);
+  expect(firstLine).toBe(`tyrko ${sharedNumber} 1/7 · 🔥2`);
 });
 
 test("the Daily code switch hides the way in but keeps the page", async ({

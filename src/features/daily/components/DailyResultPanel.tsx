@@ -1,6 +1,7 @@
 import { paths } from "@/app/paths";
 import {
   DAILY_DIFFICULTY,
+  DAILY_MAX_GUESSES,
   dailyNumber,
   msUntilNextDaily,
   nextDailyEvent,
@@ -197,7 +198,9 @@ export function DailyResultPanel() {
    */
   const sharedStreak = summarize(results, sharedDay).currentStreak;
   const guesses = context.guesses.length;
-  const { pegs, maxGuesses } = DIFFICULTIES[DAILY_DIFFICULTY];
+  const { pegs } = DIFFICULTIES[DAILY_DIFFICULTY];
+  // A board finished when the daily code had more rows keeps its own limit.
+  const maxGuesses = Math.max(DAILY_MAX_GUESSES, guesses);
   const shareInput: ShareInput = {
     dailyNumber: sharedDay,
     maxGuesses,

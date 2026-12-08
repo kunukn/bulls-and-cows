@@ -10,6 +10,12 @@ import type { GameEvent, GameInput } from "@/features/game/machine";
 export const DAILY_DIFFICULTY: Difficulty = "classic";
 
 /*
+ * The daily code gets fewer rows than practice Classic, so it is a real test
+ * with one attempt; a careful player still almost never runs out (0012).
+ */
+export const DAILY_MAX_GUESSES = 7;
+
+/*
  * Where a shared result links, whichever site it was played on: the main
  * site, never a mirror or an embed's own address (0012).
  */

@@ -1,3 +1,4 @@
+import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
 import { createActor } from "xstate";
 import { consistentCodes, DIFFICULTIES, paletteFor, type Color } from "./logic";
 import { AUTO_SUBMIT_DELAY_MS, gameMachine, type GameEmitted } from "./machine";
@@ -335,6 +336,19 @@ describe("gameMachine", () => {
 
     expect(actor.getSnapshot().value).toBe("lost");
     expect(actor.getSnapshot().context.guesses).toHaveLength(maxGuesses);
+  });
+
+  it("ends a daily game at the daily row limit, not Classic's", () => {
+    const actor = createActor(gameMachine, {
+      input: { difficulty: "classic", dailyNumber: 1, randomInt: () => 0 },
+    }).start();
+    for (let turn = 0; turn < DAILY_MAX_GUESSES; turn++) {
+      guess(actor, ["cyan", "cyan", "cyan", "cyan"]);
+    }
+
+    expect(DAILY_MAX_GUESSES).toBeLessThan(DIFFICULTIES.classic.maxGuesses);
+    expect(actor.getSnapshot().value).toBe("lost");
+    expect(actor.getSnapshot().context.guesses).toHaveLength(DAILY_MAX_GUESSES);
   });
 
   it("wins on the last guess instead of losing", () => {

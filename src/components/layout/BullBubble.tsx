@@ -8,7 +8,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { DAILY_DIFFICULTY, msUntilNextDaily } from "@/features/daily/daily";
+import {
+  DAILY_DIFFICULTY,
+  DAILY_MAX_GUESSES,
+  msUntilNextDaily,
+} from "@/features/daily/daily";
 import { summarize, useDailyResults } from "@/features/daily/store";
 import {
   pickChatLine,
@@ -376,11 +380,11 @@ function DailyFactText({ fact }: { fact: DailyFact }) {
       return t("bull.daily.seed", { number: fact.dailyNumber });
 
     case "rules": {
-      const { pegs, colors, maxGuesses } = DIFFICULTIES[DAILY_DIFFICULTY];
+      const { pegs, colors } = DIFFICULTIES[DAILY_DIFFICULTY];
 
       return t("bull.daily.rules", {
         details: t("difficulty.details", { pegs, colors }),
-        guesses: maxGuesses,
+        guesses: DAILY_MAX_GUESSES,
       });
     }
 

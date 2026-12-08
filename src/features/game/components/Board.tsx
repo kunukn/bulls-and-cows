@@ -1,4 +1,5 @@
 import { DIFFICULTIES } from "@/features/game/logic";
+import { maxGuessesFor } from "@/features/game/machine";
 import {
   useGameActorRef,
   useGameSelector,
@@ -30,7 +31,12 @@ export function Board() {
     useGameSelector((snapshot) => snapshot.context);
   const isPlaying = useGameSelector((snapshot) => snapshot.matches("playing"));
   const isWon = useGameSelector((snapshot) => snapshot.matches("won"));
-  const { maxGuesses, pegs, allowRepeats } = DIFFICULTIES[difficulty];
+  const { pegs, allowRepeats } = DIFFICULTIES[difficulty];
+  // A finished board saved under a higher row limit keeps all its rows.
+  const rowCount = Math.max(
+    maxGuessesFor({ difficulty, dailyNumber }),
+    guesses.length,
+  );
   const activeRowRef = useActiveRow(guesses.length);
   const boardTheme = useSettings((state) => state.boardTheme);
   const isHintsEnabled = useSettings((state) => state.isHintsEnabled);
@@ -78,7 +84,7 @@ export function Board() {
         </p>
       )}
       <ol className="flex flex-col gap-1">
-        {Array.from({ length: maxGuesses }, (_, index) => {
+        {Array.from({ length: rowCount }, (_, index) => {
           const guess = guesses[index];
           const isActive = isPlaying && index === guesses.length;
 

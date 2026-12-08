@@ -1,9 +1,10 @@
 import { composeUrl, SHARE_NETWORKS, shareText } from "@/features/daily/share";
 import { DIFFICULTIES } from "@/features/game/logic";
 import { expect, test } from "vitest";
-import { DAILY_DIFFICULTY } from "./daily";
+import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "./daily";
 
-const { pegs: PEGS, maxGuesses: MAX } = DIFFICULTIES[DAILY_DIFFICULTY];
+const { pegs: PEGS } = DIFFICULTIES[DAILY_DIFFICULTY];
+const MAX = DAILY_MAX_GUESSES;
 
 test("one line per guess, bulls then cows then misses", () => {
   const text = shareText({

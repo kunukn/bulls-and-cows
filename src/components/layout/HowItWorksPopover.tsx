@@ -7,7 +7,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { DAILY_DIFFICULTY } from "@/features/daily/daily";
+import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "@/features/daily/daily";
 import { DIFFICULTIES, DIFFICULTY_KEYS } from "@/features/game/logic";
 import type { Difficulty } from "@/features/game/logic";
 import { useSettings } from "@/features/game/store/settings";
@@ -52,12 +52,15 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
   const hasHintStep =
     useSettings((state) => state.isHintsEnabled) && !isDailyPage;
 
-  const formatRules = (difficulty: Difficulty) => {
+  const formatRules = (
+    difficulty: Difficulty,
+    maxGuesses = DIFFICULTIES[difficulty].maxGuesses,
+  ) => {
     const config = DIFFICULTIES[difficulty];
 
     return [
       t("difficulty.details", { pegs: config.pegs, colors: config.colors }),
-      t("help.guesses", { count: config.maxGuesses }),
+      t("help.guesses", { count: maxGuesses }),
       config.allowRepeats ? t("help.repeats") : t("help.noRepeats"),
     ].join(" · ");
   };
@@ -93,7 +96,7 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
             <h3 className="mb-1 font-semibold">{t("daily.title")}</h3>
             <p>{t("daily.description")}</p>
             <p className="text-muted-foreground">
-              {formatRules(DAILY_DIFFICULTY)}
+              {formatRules(DAILY_DIFFICULTY, DAILY_MAX_GUESSES)}
             </p>
           </section>
         )}

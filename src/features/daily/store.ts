@@ -1,8 +1,7 @@
-import { DIFFICULTIES } from "@/features/game/logic";
 import { createContext, useContext } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { DAILY_DIFFICULTY } from "./daily";
+import { DAILY_MAX_GUESSES } from "./daily";
 
 export type DailyResult = {
   isWon: boolean;
@@ -28,16 +27,14 @@ export type DailySummary = {
  * counters, so a streak can never disagree with the days behind it.
  */
 export function summarize(results: DailyResults, today: number): DailySummary {
-  const distribution: number[] = Array(
-    DIFFICULTIES[DAILY_DIFFICULTY].maxGuesses,
-  ).fill(0);
+  const distribution: number[] = Array(DAILY_MAX_GUESSES).fill(0);
   const wonDays: number[] = [];
 
   for (const [day, result] of Object.entries(results)) {
     if (!result.isWon) continue;
 
     wonDays.push(Number(day));
-    // A win from when Classic had more rows keeps its own bar.
+    // A win from when the daily code had more rows keeps its own bar.
     while (distribution.length < result.guesses) distribution.push(0);
     distribution[result.guesses - 1]++;
   }

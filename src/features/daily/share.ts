@@ -79,7 +79,7 @@ export type ShareInput = {
 
 /*
  * A streak of 1 is just today's win, which the score already shows; next to
- * "2/8", "🔥1" reads like a count of games (0012).
+ * "2/7", "🔥1" reads like a count of games (0012).
  */
 const SHARED_STREAK_MIN_DAYS = 2;
 

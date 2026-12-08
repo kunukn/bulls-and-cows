@@ -1,3 +1,4 @@
+import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
 import { createActor } from "xstate";
 import { DIFFICULTIES } from "./logic";
 import { gameMachine } from "./machine";
@@ -134,6 +135,33 @@ describe("game persistence", () => {
     expect(loadGame()?.value).toBe("won");
   });
 
+  it("keeps a finished daily board from when the daily code had more rows", () => {
+    const lostOnRow = DIFFICULTIES.classic.maxGuesses;
+    localStorage.setItem(
+      GAME_STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        value: "lost",
+        context: {
+          difficulty: "classic",
+          secret: ["red", "cyan", "green", "yellow"],
+          guesses: Array.from({ length: lostOnRow }, () => ({
+            pegs: ["red", "red", "red", "red"],
+            black: 1,
+            white: 0,
+          })),
+          current: [null, null, null, null],
+          startedAt: 1,
+          finishedAt: 2,
+          dailyNumber: 3,
+        },
+      }),
+    );
+
+    expect(lostOnRow).toBeGreaterThan(DAILY_MAX_GUESSES);
+    expect(loadGame()?.context.guesses).toHaveLength(lostOnRow);
+  });
+
   it.each([
     ["nothing saved", null],
     ["invalid JSON", "{"],
@@ -203,6 +231,26 @@ describe("game persistence", () => {
           current: [null, null, null, null],
           startedAt: 0,
           finishedAt: 0,
+        },
+      }),
+    ],
+    [
+      "a daily game in play with every daily row used",
+      JSON.stringify({
+        version: 1,
+        value: "playing",
+        context: {
+          difficulty: "classic",
+          secret: ["red", "cyan", "green", "yellow"],
+          guesses: Array.from({ length: DAILY_MAX_GUESSES }, () => ({
+            pegs: ["red", "red", "red", "red"],
+            black: 1,
+            white: 0,
+          })),
+          current: [null, null, null, null],
+          startedAt: 0,
+          finishedAt: 0,
+          dailyNumber: 3,
         },
       }),
     ],

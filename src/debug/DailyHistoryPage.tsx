@@ -1,6 +1,6 @@
 import {
   dailyNumber,
-  DAILY_DIFFICULTY,
+  DAILY_MAX_GUESSES,
   seededRandomInt,
 } from "@/features/daily/daily";
 import {
@@ -8,7 +8,6 @@ import {
   type DailyResults,
 } from "@/features/daily/store";
 import { DailyHistory } from "@/features/highscores/components/DailyHistory";
-import { DIFFICULTIES } from "@/features/game/logic";
 import { useSearchParams } from "react-router";
 
 /*
@@ -23,7 +22,7 @@ const MAX_DAYS = 2000;
 const DAY_PRESETS = [5, 40, 100, 365, 750];
 
 /* Out of 100: most wins take 4 or 5 guesses, as for a practised player. */
-const GUESS_WEIGHTS = [1, 3, 12, 30, 30, 16, 6, 2];
+const GUESS_WEIGHTS = [1, 3, 12, 30, 30, 16, 8];
 const WIN_PERCENT = 90;
 
 /*
@@ -31,7 +30,7 @@ const WIN_PERCENT = 90;
  * Seeded from the day, so a reload or another count keeps each day's result.
  */
 function madeUpResults(days: number, isTodayFinished: boolean): DailyResults {
-  const { maxGuesses } = DIFFICULTIES[DAILY_DIFFICULTY];
+  const maxGuesses = DAILY_MAX_GUESSES;
   const lastDay = isTodayFinished ? dailyNumber() : dailyNumber() - 1;
   const results: DailyResults = {};
   for (let day = lastDay - days + 1; day <= lastDay; day++) {
