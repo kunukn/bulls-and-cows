@@ -29,6 +29,22 @@ export function loadDailyGame(today: number): GameSnapshot | undefined {
   return dailyNumber === today || isYesterdayFinished ? snapshot : undefined;
 }
 
+/*
+ * Today has a result but no finished board in this browser: Import brings a
+ * day's result, not its board (0017), so the code was played somewhere else
+ * and must not be dealt again (0012). A board started here and left
+ * unfinished doesn't count: the day's one try is already used.
+ */
+export function isPlayedElsewhere(today: number): boolean {
+  if (!useDailyResults.getState().results[today]) return false;
+
+  const snapshot = loadGame(DAILY_GAME_STORAGE_KEY);
+  const isFinishedHere =
+    snapshot?.context.dailyNumber === today && !snapshot.matches("playing");
+
+  return !isFinishedHere;
+}
+
 /* Adds a finished daily game to the stats; a game in progress is ignored. */
 export function recordDailyResult(snapshot: GameSnapshot): void {
   const { dailyNumber, guesses } = snapshot.context;

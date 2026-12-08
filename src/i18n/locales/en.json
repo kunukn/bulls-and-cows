@@ -157,6 +157,7 @@
     "description": "One code a day, the same for everyone. Classic codes, fewer rows, one try.",
     "solved": "Solved",
     "notSolved": "Not solved",
+    "playedElsewhere": "You played this code in another browser, so its board isn't here.",
     "played": "Played",
     "winRate": "Win rate",
     "streak": "Streak",

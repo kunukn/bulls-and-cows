@@ -9,7 +9,12 @@ import {
   dailySecret,
   nextDailyEvent,
 } from "./daily";
-import { loadDailyGame, recordDailyResult, saveDailyGame } from "./persistence";
+import {
+  isPlayedElsewhere,
+  loadDailyGame,
+  recordDailyResult,
+  saveDailyGame,
+} from "./persistence";
 import { useDailyResults } from "./store";
 
 const TODAY = 5;
@@ -144,5 +149,42 @@ describe("daily results", () => {
     startDailyGame().send({ type: "GIVE_UP" });
 
     expect(useDailyResults.getState().results[TODAY]?.isWon).toBe(false);
+  });
+});
+
+/* Import brings a day's result but never its board (0017). */
+describe("a day played elsewhere", () => {
+  const IMPORTED = { isWon: true, guesses: 4, elapsedMs: 60_000 };
+
+  it("is today's result with no board for it here", () => {
+    useDailyResults.getState().record(TODAY, IMPORTED);
+
+    expect(isPlayedElsewhere(TODAY)).toBe(true);
+  });
+
+  it("is today's imported result over a board started here and left", () => {
+    guess(startDailyGame(), wrongGuess());
+    useDailyResults.getState().record(TODAY, IMPORTED);
+
+    expect(isPlayedElsewhere(TODAY)).toBe(true);
+  });
+
+  it("isn't a day finished on this browser's board", () => {
+    guess(startDailyGame(), dailySecret(TODAY));
+
+    expect(isPlayedElsewhere(TODAY)).toBe(false);
+  });
+
+  it("isn't a day without a result", () => {
+    guess(startDailyGame(), wrongGuess());
+
+    expect(isPlayedElsewhere(TODAY)).toBe(false);
+  });
+
+  it("is still today's imported result when yesterday's board is kept to share", () => {
+    guess(startDailyGame(TODAY - 1), dailySecret(TODAY - 1));
+    useDailyResults.getState().record(TODAY, IMPORTED);
+
+    expect(isPlayedElsewhere(TODAY)).toBe(true);
   });
 });

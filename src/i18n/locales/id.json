@@ -149,6 +149,7 @@
     "description": "Satu kode per hari, sama untuk semua orang. Kode Klasik, baris lebih sedikit, satu kesempatan.",
     "solved": "Terpecahkan",
     "notSolved": "Tidak terpecahkan",
+    "playedElsewhere": "Kamu sudah memainkan kode ini di browser lain, jadi papannya tidak ada di sini.",
     "played": "Dimainkan",
     "winRate": "Menang",
     "streak": "Beruntun",

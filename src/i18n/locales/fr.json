@@ -157,6 +157,7 @@
     "description": "Un code par jour, le même pour tout le monde. Codes classiques, moins de lignes, un seul essai.",
     "solved": "Trouvé",
     "notSolved": "Pas trouvé",
+    "playedElsewhere": "Tu as joué ce code dans un autre navigateur, donc sa grille n'est pas ici.",
     "played": "Parties",
     "winRate": "Victoires",
     "streak": "Série",

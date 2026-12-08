@@ -149,6 +149,7 @@
     "description": "每天一个密码，所有人都一样。经典密码，行数更少，只有一次机会。",
     "solved": "已破解",
     "notSolved": "未破解",
+    "playedElsewhere": "你在另一个浏览器里玩过这个密码，所以这里没有它的棋盘。",
     "played": "已玩",
     "winRate": "胜率",
     "streak": "连胜",
