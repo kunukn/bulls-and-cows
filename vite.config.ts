@@ -5,6 +5,7 @@ import path from "path";
 import { defineConfig, loadEnv, type PluginOption } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { paths } from "./src/app/paths.ts";
+import { DAILY_LINK_CARD } from "./src/features/daily/linkCard.ts";
 
 const SITE_ORIGIN = "https://www.tyrko.app";
 
@@ -78,6 +79,87 @@ function sitemap(isEnabled: boolean): PluginOption {
         type: "asset",
         fileName: "sitemap.xml",
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      });
+    },
+  };
+}
+
+/*
+ * Link-card tags for /daily, the link every shared daily result ends with
+ * (0012). The page index.html carries a large promo card; under every result
+ * post it reads as an ad, so /daily gets a small square card instead.
+ */
+const DAILY_CARD = {
+  ...DAILY_LINK_CARD,
+  url: `${SITE_ORIGIN}${paths.daily}`,
+  image: `${SITE_ORIGIN}${DAILY_LINK_CARD.imagePath}`,
+  imageSize: String(DAILY_LINK_CARD.imageSize),
+};
+
+function escapeAttribute(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+}
+
+/*
+ * Sets one attribute in a tag picked out by another, e.g. the content of the
+ * meta whose property is og:url. Throws when the tag is missing, so an edit to
+ * index.html fails the build instead of quietly shipping the large card.
+ */
+function setTagAttribute(
+  html: string,
+  key: string,
+  attribute: "content" | "href",
+  value: string,
+): string {
+  const pattern = new RegExp(
+    `(<(?:meta|link)\\s+(?:property|name|rel)="${key}"\\s+${attribute}=")[^"]*(")`,
+  );
+  if (!pattern.test(html)) throw new Error(`index.html has no ${key} tag`);
+
+  return html.replace(pattern, `$1${escapeAttribute(value)}$2`);
+}
+
+/*
+ * daily/index.html: the app's page with the /daily card tags. Link crawlers
+ * don't run the app, so they read whatever file the URL is served from;
+ * vercel.json serves this one for /daily. History routing builds only, as the
+ * shared link always goes to www.tyrko.app.
+ */
+function dailyCardPage(isEnabled: boolean): PluginOption {
+  if (!isEnabled) return null;
+
+  return {
+    name: "daily-card-page",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_options, bundle) {
+      const page = bundle["index.html"];
+      if (page?.type !== "asset" || typeof page.source !== "string")
+        throw new Error("index.html is missing from the bundle");
+
+      const tags: [string, "content" | "href", string][] = [
+        ["canonical", "href", DAILY_CARD.url],
+        ["og:url", "content", DAILY_CARD.url],
+        ["og:title", "content", DAILY_CARD.title],
+        ["og:description", "content", DAILY_CARD.description],
+        ["og:image", "content", DAILY_CARD.image],
+        ["og:image:width", "content", DAILY_CARD.imageSize],
+        ["og:image:height", "content", DAILY_CARD.imageSize],
+        ["og:image:alt", "content", DAILY_CARD.imageAlt],
+        ["twitter:card", "content", "summary"],
+        ["twitter:title", "content", DAILY_CARD.title],
+        ["twitter:description", "content", DAILY_CARD.description],
+        ["twitter:image", "content", DAILY_CARD.image],
+        ["twitter:image:alt", "content", DAILY_CARD.imageAlt],
+      ];
+      let html = page.source;
+      for (const [key, attribute, value] of tags)
+        html = setTagAttribute(html, key, attribute, value);
+
+      this.emitFile({
+        type: "asset",
+        fileName: "daily/index.html",
+        source: html,
       });
     },
   };
@@ -184,6 +266,7 @@ export default defineConfig(async ({ command, mode }) => {
       await codeInspector(isCodeInspectorEnabled),
       robotsNoindex(process.env.VITE_ROBOTS_NOINDEX === "1"),
       sitemap(historyRoutingFlag === "1"),
+      dailyCardPage(historyRoutingFlag === "1"),
       tailwindcss(),
       react(),
       /*
@@ -226,8 +309,11 @@ export default defineConfig(async ({ command, mode }) => {
         },
         workbox: {
           globPatterns: ["**/*.{js,css,html,svg,png,wav,mp3}"],
-          // Link-preview card for crawlers only; the app never shows it.
-          globIgnores: ["social-preview.png"],
+          /*
+           * Link-preview card and the /daily card page are for crawlers only;
+           * offline, every route opens index.html.
+           */
+          globIgnores: ["social-preview.png", "daily/index.html"],
         },
       }),
     ],
