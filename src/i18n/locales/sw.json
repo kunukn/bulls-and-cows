@@ -154,7 +154,7 @@
   "daily": {
     "title": "Msimbo wa leo",
     "numbered": "Msimbo wa leo {{number, number}}",
-    "description": "Msimbo mmoja kwa siku, uleule kwa kila mtu. Sheria za Asili, mara moja tu.",
+    "description": "Msimbo mmoja kwa siku, uleule kwa kila mtu. Misimbo ya Asili, safu chache zaidi, mara moja tu.",
     "solved": "Umefumbua",
     "notSolved": "Hujafumbua",
     "played": "Michezo",
@@ -288,7 +288,7 @@
       "noHints": "Hakuna vidokezo kwenye msimbo wa leo. Leo ni wewe na dalili zako.",
       "nextCode": "Msimbo mpya huja saa sita usiku, kwa saa za kwako. Yaani {{time}}.",
       "seed": "Msimbo wa leo haujahifadhiwa popote. Hutokana na tarehe (siku #{{number, number}}), kwa hiyo kila kifaa hupata uleule.",
-      "rules": "Sheria za leo ni za Asili ({{details}}). Rangi zinaweza kurudiwa, na una majaribio {{guesses, number}}."
+      "rules": "Msimbo wa leo ni wa Asili ({{details}}). Rangi zinaweza kurudiwa, na una majaribio {{guesses, number}}, moja pungufu kuliko kwenye mazoezi."
     },
     "facts": {
       "knuth": "Mwaka 1977, Donald Knuth alionyesha kuwa msimbo wowote wa Asili unaweza kufumbuliwa kwa majaribio matano au pungufu.",

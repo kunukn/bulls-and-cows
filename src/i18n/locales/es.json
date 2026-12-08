@@ -154,7 +154,7 @@
   "daily": {
     "title": "Código del día",
     "numbered": "Código del día {{number, number}}",
-    "description": "Un código al día, el mismo para todos. Reglas clásicas, un solo intento.",
+    "description": "Un código al día, el mismo para todos. Códigos de Clásico, menos filas, un solo intento.",
     "solved": "Resuelto",
     "notSolved": "Sin resolver",
     "played": "Partidas",
@@ -288,7 +288,7 @@
       "noHints": "Sin ayudas en el código del día. Hoy, solo tú y tus pistas.",
       "nextCode": "A medianoche, en tu hora, llega un código nuevo. O sea, {{time}}.",
       "seed": "El código de hoy no está guardado en ningún sitio. Se calcula a partir de la fecha (día n.º {{number, number}}), así que es el mismo en todos los dispositivos.",
-      "rules": "Hoy se juega con las reglas de Clásico ({{details}}). Los colores se pueden repetir y tienes {{guesses, number}} intentos."
+      "rules": "El código de hoy es de Clásico ({{details}}). Los colores se pueden repetir y tienes {{guesses, number}} intentos, uno menos que en la práctica."
     },
     "facts": {
       "knuth": "En 1977, Donald Knuth demostró que cualquier código de Clásico se puede descifrar en cinco intentos o menos.",

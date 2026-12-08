@@ -146,7 +146,7 @@
   "daily": {
     "title": "每日密码",
     "numbered": "每日密码 {{number, number}}",
-    "description": "每天一个密码，所有人都一样。经典规则，只有一次机会。",
+    "description": "每天一个密码，所有人都一样。经典密码，行数更少，只有一次机会。",
     "solved": "已破解",
     "notSolved": "未破解",
     "played": "已玩",
@@ -277,7 +277,7 @@
       "noHints": "每日密码没有提示。今天全靠你和你的线索。",
       "nextCode": "新密码在你当地的午夜出现，也就是{{time}}。",
       "seed": "今天的密码没有存在任何地方。它是根据日期（第 {{number, number}} 天）算出来的，所以每台设备都一样。",
-      "rules": "今天用经典规则（{{details}}）。颜色可以重复，你有 {{guesses, number}} 次机会。"
+      "rules": "今天是经典密码（{{details}}）。颜色可以重复，你有 {{guesses, number}} 次机会，比练习少一次。"
     },
     "facts": {
       "knuth": "1977 年，高德纳（Donald Knuth）证明：任何经典密码都能在五次以内猜出。",

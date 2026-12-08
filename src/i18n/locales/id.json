@@ -146,7 +146,7 @@
   "daily": {
     "title": "Kode harian",
     "numbered": "Kode harian {{number, number}}",
-    "description": "Satu kode per hari, sama untuk semua orang. Aturan Klasik, satu kesempatan.",
+    "description": "Satu kode per hari, sama untuk semua orang. Kode Klasik, baris lebih sedikit, satu kesempatan.",
     "solved": "Terpecahkan",
     "notSolved": "Tidak terpecahkan",
     "played": "Dimainkan",
@@ -277,7 +277,7 @@
       "noHints": "Tidak ada bantuan untuk kode harian. Hari ini cuma ada kamu dan petunjukmu.",
       "nextCode": "Kode baru datang tengah malam, waktu setempat. Artinya {{time}}.",
       "seed": "Kode hari ini tidak disimpan di mana pun. Kode ini dihitung dari tanggal (hari ke-{{number, number}}), jadi semua perangkat dapat kode yang sama.",
-      "rules": "Aturan hari ini Klasik ({{details}}). Warna boleh berulang, dan kamu punya {{guesses, number}} tebakan."
+      "rules": "Kode hari ini adalah kode Klasik ({{details}}). Warna boleh berulang, dan kamu punya {{guesses, number}} tebakan, satu lebih sedikit daripada saat latihan."
     },
     "facts": {
       "knuth": "Pada 1977, Donald Knuth menunjukkan bahwa kode Klasik apa pun bisa dipecahkan dalam paling banyak lima tebakan.",

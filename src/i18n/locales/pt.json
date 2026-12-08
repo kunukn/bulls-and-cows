@@ -154,7 +154,7 @@
   "daily": {
     "title": "Código do dia",
     "numbered": "Código do dia {{number, number}}",
-    "description": "Um código por dia, igual para todo mundo. Regras do Clássico, uma tentativa.",
+    "description": "Um código por dia, igual para todo mundo. Códigos do Clássico, menos linhas, uma tentativa.",
     "solved": "Resolvido",
     "notSolved": "Não resolvido",
     "played": "Jogos",
@@ -288,7 +288,7 @@
       "noHints": "Sem dicas no código do dia. Hoje é só você e suas pistas.",
       "nextCode": "Um código novo chega à meia-noite, no seu horário. Ou seja, {{time}}.",
       "seed": "O código de hoje não fica guardado em lugar nenhum. Ele é calculado pela data (dia nº {{number, number}}), então todo aparelho recebe o mesmo.",
-      "rules": "Hoje as regras são do Clássico ({{details}}). As cores podem se repetir, e você tem {{guesses, number}} palpites."
+      "rules": "O código de hoje é do Clássico ({{details}}). As cores podem se repetir, e você tem {{guesses, number}} palpites, um a menos que no treino."
     },
     "facts": {
       "knuth": "Em 1977, Donald Knuth mostrou que dá para descobrir qualquer código do Clássico em cinco palpites ou menos.",

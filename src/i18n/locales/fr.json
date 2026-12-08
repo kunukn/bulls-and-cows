@@ -154,7 +154,7 @@
   "daily": {
     "title": "Code du jour",
     "numbered": "Code du jour {{number, number}}",
-    "description": "Un code par jour, le même pour tout le monde. Règles classiques, un seul essai.",
+    "description": "Un code par jour, le même pour tout le monde. Codes classiques, moins de lignes, un seul essai.",
     "solved": "Trouvé",
     "notSolved": "Pas trouvé",
     "played": "Parties",
@@ -288,7 +288,7 @@
       "noHints": "Pas d'aide pour le code du jour. Aujourd'hui, c'est toi et tes indices.",
       "nextCode": "Un nouveau code arrive à minuit, chez toi. C'est {{time}}.",
       "seed": "Le code du jour n'est gardé nulle part. Il est calculé à partir de la date (jour n° {{number, number}}), donc chaque appareil a le même.",
-      "rules": "Règles classiques aujourd'hui ({{details}}). Les couleurs peuvent se répéter, et tu as {{guesses, number}} essais."
+      "rules": "Le code du jour est un code Classique ({{details}}). Les couleurs peuvent se répéter, et tu as {{guesses, number}} essais, un de moins qu'à l'entraînement."
     },
     "facts": {
       "knuth": "En 1977, Donald Knuth a montré qu'on peut trouver n'importe quel code Classique en cinq essais ou moins.",

@@ -154,7 +154,7 @@
   "daily": {
     "title": "Tagescode",
     "numbered": "Tagescode {{number, number}}",
-    "description": "Ein Code pro Tag, für alle derselbe. Klassische Regeln, ein Versuch.",
+    "description": "Ein Code pro Tag, für alle derselbe. Klassische Codes, weniger Reihen, ein Versuch.",
     "solved": "Gelöst",
     "notSolved": "Nicht gelöst",
     "played": "Gespielt",
@@ -288,7 +288,7 @@
       "noHints": "Beim Tagescode gibt es keine Tipps. Heute zählen nur du und deine Hinweise.",
       "nextCode": "Um Mitternacht, deiner Zeit, kommt ein neuer Code. Also {{time}}.",
       "seed": "Der Tagescode ist nirgends gespeichert. Er wird aus dem Datum berechnet (Tag Nr. {{number, number}}), darum bekommt jedes Gerät denselben.",
-      "rules": "Heute gelten klassische Regeln ({{details}}). Farben dürfen doppelt vorkommen, und du hast {{guesses, number}} Versuche."
+      "rules": "Der heutige Code ist ein klassischer Code ({{details}}). Farben dürfen doppelt vorkommen, und du hast {{guesses, number}} Versuche, einen weniger als beim Üben."
     },
     "facts": {
       "knuth": "1977 zeigte Donald Knuth: Jeder klassische Code lässt sich in höchstens fünf Versuchen knacken.",

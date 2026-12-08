@@ -154,7 +154,7 @@
   "daily": {
     "title": "Daily code",
     "numbered": "Daily code {{number, number}}",
-    "description": "One code a day, the same for everyone. Classic rules, one try.",
+    "description": "One code a day, the same for everyone. Classic codes, fewer rows, one try.",
     "solved": "Solved",
     "notSolved": "Not solved",
     "played": "Played",
@@ -288,7 +288,7 @@
       "noHints": "No hints on the daily code. Today it's you and your clues.",
       "nextCode": "A new code comes at midnight, your time. That's {{time}}.",
       "seed": "Today's code isn't stored anywhere. It's worked out from the date (day #{{number, number}}), so every device gets the same one.",
-      "rules": "Today's rules are Classic ({{details}}). Colours can repeat, and you get {{guesses, number}} guesses."
+      "rules": "Today's code is a Classic code ({{details}}). Colours can repeat, and you get {{guesses, number}} guesses, one fewer than in practice."
     },
     "facts": {
       "knuth": "In 1977, Donald Knuth showed any Classic code can be cracked in five guesses or fewer.",

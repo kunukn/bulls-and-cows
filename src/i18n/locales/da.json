@@ -154,7 +154,7 @@
   "daily": {
     "title": "Dagens kode",
     "numbered": "Dagens kode {{number, number}}",
-    "description": "Én kode om dagen, den samme for alle. Klassiske regler, ét forsøg.",
+    "description": "Én kode om dagen, den samme for alle. Klassiske koder, færre rækker, ét forsøg.",
     "solved": "Løst",
     "notSolved": "Ikke løst",
     "played": "Spillet",
@@ -288,7 +288,7 @@
       "noHints": "Ingen tips til dagens kode. I dag er det dig og dine spor.",
       "nextCode": "En ny kode kommer ved midnat, din tid. Altså {{time}}.",
       "seed": "Dagens kode er ikke gemt nogen steder. Den regnes ud fra datoen (dag nr. {{number, number}}), så alle enheder får den samme.",
-      "rules": "Klassiske regler i dag ({{details}}). Farver kan gentages, og du har {{guesses, number}} forsøg."
+      "rules": "Dagens kode er en klassisk kode ({{details}}). Farver kan gentages, og du har {{guesses, number}} forsøg, ét mindre end når du øver."
     },
     "facts": {
       "knuth": "I 1977 viste Donald Knuth, at enhver klassisk kode kan knækkes på højst fem forsøg.",
