@@ -15,7 +15,7 @@ Stats live in one browser (0012, 0016). A player with a phone and a laptop has t
 - **What's in it:** every finished daily code, and the practice high score lists and stats, swap mode's included. Not games in progress, not settings: those belong to the device.
 - **Import merges, never replaces,** so playing on both devices between transfers loses nothing, and importing the same file twice changes nothing.
   - Daily codes: days from both. A day both devices played keeps this device's result: a daily code gets one try (0012).
-  - An imported day is played here too. The daily page shows today's imported result, stats and the time to the next code in place of a board, since the file carries no boards; there's nothing to share from it.
+  - An imported day counts as played here too: the file carries results, not boards, and the daily page doesn't deal a day with a result again (0012).
   - High score lists: both in one, each run once (by its id), cut back to the best ten.
   - Practice stats are running totals (0016), which can't be added up without counting a game twice, so per difficulty the device with more games played wins.
 - **No question first.** Import only adds, so there's nothing to confirm. A line beside the links says "Stats imported", or "Not a stats file" when it isn't one.
@@ -33,4 +33,4 @@ Stats live in one browser (0012, 0016). A player with a phone and a laptop has t
 
 - The format lives in `src/features/highscores/transfer.ts`; the links in `src/features/highscores/components/StatsTransfer.tsx`.
 - A new stats feature should add its own section to the file, with a reader that skips what's invalid.
-- Guarded by `src/features/highscores/transfer.test.ts` (the file's shape, merging each kind of stat, importing twice, and broken or newer files), `src/features/highscores/components/StatsTransfer.test.tsx` (what the player is told, and that a refused file changes nothing), and `src/features/daily/pages/Daily.test.tsx` with `src/features/daily/persistence.test.ts` (an imported day isn't dealt again).
+- Guarded by `src/features/highscores/transfer.test.ts` (the file's shape, merging each kind of stat, importing twice, and broken or newer files) and `src/features/highscores/components/StatsTransfer.test.tsx` (what the player is told, and that a refused file changes nothing).
