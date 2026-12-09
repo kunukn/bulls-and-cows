@@ -1,14 +1,13 @@
 import { dailyNumber, SHARE_DAILY_URL } from "@/features/daily/daily";
-import { DAILY_LINK_CARD } from "@/features/daily/linkCard";
 import { shareText } from "@/features/daily/share";
 import type { ReactNode } from "react";
 
 /*
- * Developer section, unlinked: roughly how X draws a shared daily result,
- * with the /daily card built into daily/index.html next to the homepage's
- * large card it replaced (0012). An approximation from X's layout, not X's
- * own markup: check a real post after deploying. English only (see
- * copilot-instructions.md).
+ * Developer section, unlinked: roughly how X draws a shared daily result. The
+ * /daily page has no link-card tags, so the link stays a plain link; the
+ * homepage's large card it replaced is drawn below for comparison (0012). An
+ * approximation from X's layout, not X's own markup: check a real post after
+ * deploying. English only (see copilot-instructions.md).
  */
 
 const HOMEPAGE_CARD = {
@@ -16,7 +15,6 @@ const HOMEPAGE_CARD = {
   imagePath: "/social-preview.png",
 };
 
-// X drops the link from the post when it draws a card for it.
 const resultText = shareText({
   dailyNumber: dailyNumber(),
   maxGuesses: 7,
@@ -37,6 +35,8 @@ const resultText = shareText({
   .replace(SHARE_DAILY_URL, "")
   .trimEnd();
 
+// X shows a link without its scheme and "www.".
+const displayUrl = SHARE_DAILY_URL.replace(/^https:\/\/(www\.)?/, "");
 const domain = new URL(SHARE_DAILY_URL).hostname.replace(/^www\./, "");
 
 function Post({ children }: { children: ReactNode }) {
@@ -50,25 +50,12 @@ function Post({ children }: { children: ReactNode }) {
   );
 }
 
-function ResultText() {
+function ResultText({ children }: { children?: ReactNode }) {
   return (
-    <p className="text-[15px] leading-snug whitespace-pre-line">{resultText}</p>
-  );
-}
-
-function SmallCard() {
-  return (
-    <div className="flex items-center overflow-hidden rounded-2xl border border-border">
-      <img
-        src={DAILY_LINK_CARD.imagePath}
-        alt={DAILY_LINK_CARD.imageAlt}
-        className="size-32 shrink-0 border-e border-border object-cover"
-      />
-      <div className="flex min-w-0 flex-col gap-0.5 px-3 text-[15px]">
-        <span className="text-subtle">{domain}</span>
-        <span className="truncate">{DAILY_LINK_CARD.title}</span>
-      </div>
-    </div>
+    <p className="text-[15px] leading-snug whitespace-pre-line">
+      {resultText}
+      {children}
+    </p>
   );
 }
 
@@ -96,16 +83,18 @@ export function LinkCardPreview() {
       <div className="flex flex-col gap-1">
         <h3 className="text-lg font-bold text-heading">Shared result on X</h3>
         <p className="text-sm text-subtle">
-          Roughly how a shared result looks on X. The live site shows the new
-          card only after a deploy; X caches old cards for about a week.
+          Roughly how a shared result looks on X. The live site drops the card
+          only after a deploy; X caches old cards for about a week.
         </p>
       </div>
       <h4 className="text-sm font-semibold text-heading">
-        Now: /daily, small card
+        Now: /daily, plain link
       </h4>
       <Post>
-        <ResultText />
-        <SmallCard />
+        <ResultText>
+          {"\n\n"}
+          <span className="text-sky-500">{displayUrl}</span>
+        </ResultText>
       </Post>
       <h4 className="text-sm font-semibold text-heading">
         Before: homepage large card
