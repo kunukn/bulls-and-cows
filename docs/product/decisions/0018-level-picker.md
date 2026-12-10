@@ -34,15 +34,15 @@ Six of the seven come in two families that differ only in colours, with repeats 
 
 The puzzle is harder than Classic 7 (5.4 guesses on average against 5.0), and every code can be cracked within 7 guesses, so it is always winnable. It is also the tightest level: fewer spare rows than any Hard, and about 1 careful game in 55 against the Sneaky computer is lost. That is the challenge it offers to a player who wants one; Hard stays the bigger puzzle.
 
-**Every Hard is 5 pegs and 10 rows,** like every Classic has 8, so the board keeps one height per family. From [the Hard family](../../research/2026-12-10-hard-family.md):
+**Every Hard is 5 pegs. Hard and Hard 7 have 9 rows, Hard 8 has 10,** so each step up the family leaves about as much room as the one below it, or less, and none as much as 10 rows would give the smaller two. From [the Hard family](../../research/2026-12-10-hard-family.md):
 
 | Level  | Codes  | Always within | Rows | Spare rows | Careful player loses |
 | ------ | ------ | ------------- | ---- | ---------- | -------------------- |
-| Hard   | 7,776  | 6             | 10   | 4.9 / 3.1  | 0 / 0                |
-| Hard 7 | 16,807 | 7             | 10   | 4.6 / 2.5  | 0 / 0                |
+| Hard   | 7,776  | 6             | 9    | 3.9 / 2.1  | 0 / 0                |
+| Hard 7 | 16,807 | 7             | 9    | 3.6 / 1.5  | 0 / 0                |
 | Hard 8 | 32,768 | 8             | 10   | 4.1 / 1.9  | 0 / 0                |
 
-Hard has more codes than Classic 8 (7,776 against 4,096) and far more spare rows, yet a careful player needs fewer guesses on it (5.1 against 5.4): six colours over five pegs repeat more, and every repeat is easier to pin down. It sits after Classic 8 for its fifth peg, the step a player takes next, not for being the harder puzzle; Hard 7 matches Classic 8 (5.4) and Hard 8 passes it (5.9). The careful-player losses against the Sneaky computer come from 200 games per level, so they say rare, not never.
+Hard has more codes than Classic 8 (7,776 against 4,096) and more spare rows, yet a careful player needs fewer guesses on it (5.1 against 5.4): six colours over five pegs repeat more, and every repeat is easier to pin down. It sits after Classic 8 for its fifth peg, the step a player takes next, not for being the harder puzzle; Hard 7 matches Classic 8 (5.4) and Hard 8 passes it (5.9). The careful-player losses against the Sneaky computer come from 1,000 games per level (1,200 for Hard 8), so they say rare, not never: at 9 rows 1 careful Hard game in 1,000 and 21 Hard 7 games used the last row.
 
 ## Alternatives considered
 
@@ -58,7 +58,10 @@ Hard has more codes than Classic 8 (7,776 against 4,096) and far more spare rows
 - **More rows in swap mode** (Classic 8 with 8, 9 against the Sneaky computer). Softens the level where the computer bites hardest, but the row limit would change with a setting, and the board height with it.
 - **Hard 6, Hard 7 and Hard 8 as names.** One pattern for both families, but "Hard" alone would then name no level, and Classic keeps its bare name.
 - **New ids for every Hard level** (`hard` for 6 colours, `hard8` for the old one). Clean ids, but every save, high score and exported file would need migrating, and an old file imported later would land on the wrong level.
-- **Fewer rows for Hard and Hard 7.** Their worst cases (6 and 7) would allow 8 or 9, but the board would change height inside a family.
+- **10 rows for every Hard.** One board height for the family, but Hard and Hard 7 would leave more room than Hard 8 (4.9 and 4.6 spare rows against 4.1), so a step up would be the easier one, and Hard would be the loosest level after Easy.
+- **9 rows for Hard only.** Hard 7 would then leave more room than Hard (4.6 against 3.9), so stepping up would loosen the game.
+- **8 rows for Hard.** As tight as Classic 7 (2.9 / 1.1), too tight for a level named Hard to start the five-peg family.
+- **9 rows for Hard 8.** About 1 careful game in 250 against the Sneaky computer would be lost ([Hard with 10 rows](../../research/2026-11-29-hard-ten-rows.md)).
 - **One star per level in Minimal text.** Up to seven stars, wider than a segment at 360px.
 - **Scroll the row instead of fitting it.** Decided against above: a level could sit off-screen. It stays only as the fallback below 360px.
 - **Replace Classic 7 with the 8-colour level.** One level fewer, but Classic 7 is the only step up that keeps blue out (0004).

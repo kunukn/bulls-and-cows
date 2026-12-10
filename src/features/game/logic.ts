@@ -63,20 +63,21 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
     allowRepeats: true,
   },
   /*
-   * The Hard family: 10 rows each, like Classic's 8 each (0018). Shown as
-   * Hard, Hard 7 and Hard 8; `hard` keeps its id from before the family, so
-   * saved scores and exported files still match.
+   * The Hard family, shown as Hard, Hard 7 and Hard 8. 9 rows for the first
+   * two, so neither leaves more room than Hard 8 with its 10 (0018). `hard`
+   * keeps its id from before the family, so saved scores and exported files
+   * still match.
    */
   hard6: {
     pegs: 5,
     colors: 6,
-    maxGuesses: 10,
+    maxGuesses: 9,
     allowRepeats: true,
   },
   hard7: {
     pegs: 5,
     colors: 7,
-    maxGuesses: 10,
+    maxGuesses: 9,
     allowRepeats: true,
   },
   hard: {
