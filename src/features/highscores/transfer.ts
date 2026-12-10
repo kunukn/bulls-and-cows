@@ -3,7 +3,12 @@ import {
   type DailyResult,
   type DailyResults,
 } from "@/features/daily/store";
-import { DIFFICULTY_KEYS } from "@/features/game/logic";
+import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import {
+  DIFFICULTIES,
+  DIFFICULTY_KEYS,
+  type Difficulty,
+} from "@/features/game/logic";
 import {
   compareEntries,
   MAX_ENTRIES,
@@ -91,25 +96,34 @@ function isDailyResult(value: unknown): value is DailyResult {
   return (
     isRecord(value) &&
     typeof value.isWon === "boolean" &&
-    isCount(value.guesses) &&
-    value.guesses >= 1 &&
+    isGuessCount(value.guesses, DAILY_MAX_GUESSES) &&
     isCount(value.elapsedMs)
   );
 }
 
-function isEntry(value: unknown): value is HighScoreEntry {
+/* A guess count the level's rows allow, so it has a bar in the charts. */
+function isGuessCount(value: unknown, maxGuesses: number): value is number {
+  return isCount(value) && value >= 1 && value <= maxGuesses;
+}
+
+function isEntry(
+  value: unknown,
+  difficulty: Difficulty,
+): value is HighScoreEntry {
   return (
     isRecord(value) &&
     typeof value.id === "number" &&
     typeof value.name === "string" &&
-    isCount(value.guesses) &&
-    value.guesses >= 1 &&
+    isGuessCount(value.guesses, DIFFICULTIES[difficulty].maxGuesses) &&
     isCount(value.elapsedMs) &&
     typeof value.achievedAt === "number"
   );
 }
 
-function isStats(value: unknown): value is PracticeStats {
+function isStats(
+  value: unknown,
+  difficulty: Difficulty,
+): value is PracticeStats {
   return (
     isRecord(value) &&
     isCount(value.played) &&
@@ -117,6 +131,7 @@ function isStats(value: unknown): value is PracticeStats {
     isCount(value.currentStreak) &&
     isCount(value.bestStreak) &&
     Array.isArray(value.distribution) &&
+    value.distribution.length === DIFFICULTIES[difficulty].maxGuesses &&
     value.distribution.every(isCount)
   );
 }
@@ -145,7 +160,9 @@ function readBoard(value: unknown): Board {
 
       return [
         difficulty,
-        Array.isArray(entries) ? entries.filter(isEntry) : [],
+        Array.isArray(entries)
+          ? entries.filter((entry) => isEntry(entry, difficulty))
+          : [],
       ];
     }),
   ) as Board;
@@ -156,9 +173,9 @@ function readStats(value: unknown): Partial<StatsBoard> {
   const board = isRecord(value) ? value : {};
 
   return Object.fromEntries(
-    DIFFICULTY_KEYS.filter((difficulty) => isStats(board[difficulty])).map(
-      (difficulty) => [difficulty, board[difficulty]],
-    ),
+    DIFFICULTY_KEYS.filter((difficulty) =>
+      isStats(board[difficulty], difficulty),
+    ).map((difficulty) => [difficulty, board[difficulty]]),
   );
 }
 

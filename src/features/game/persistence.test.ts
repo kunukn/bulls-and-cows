@@ -10,6 +10,40 @@ const sequence = (values: number[]) => {
   return () => values[index++ % values.length];
 };
 
+/*
+ * A save as `saveGame` writes it for a fresh Classic game, with `context`
+ * fields overridden; each case breaks exactly one thing.
+ */
+function stored(context: object, save: object = {}) {
+  return JSON.stringify({
+    version: 1,
+    value: "playing",
+    context: {
+      difficulty: "classic6",
+      secret: ["red", "cyan", "green", "yellow"],
+      guesses: [],
+      current: [null, null, null, null],
+      target: 0,
+      placed: [],
+      startedAt: 0,
+      finishedAt: 0,
+      dailyNumber: null,
+      isSwapMode: false,
+      ...context,
+    },
+    ...save,
+  });
+}
+
+/* Scored rows that never win. */
+function rowsOf(count: number) {
+  return Array.from({ length: count }, () => ({
+    pegs: ["red", "red", "red", "red"],
+    black: 1,
+    white: 0,
+  }));
+}
+
 beforeEach(() => localStorage.clear());
 
 describe("game persistence", () => {
@@ -42,70 +76,19 @@ describe("game persistence", () => {
     expect(restored.getSnapshot().context.guesses).toEqual([]);
   });
 
-  it("rebuilds the slot target for a game saved before targeting", () => {
-    localStorage.setItem(
-      GAME_STORAGE_KEY,
-      JSON.stringify({
-        version: 1,
-        value: "playing",
-        context: {
-          difficulty: "classic6",
-          secret: ["red", "cyan", "green", "yellow"],
-          guesses: [],
-          current: ["red", "cyan", null, null],
-          startedAt: 1,
-          finishedAt: 0,
-        },
-      }),
-    );
+  it("loads a complete save, the baseline the cases below each break", () => {
+    localStorage.setItem(GAME_STORAGE_KEY, stored({}));
 
-    const { context } = loadGame()!;
-
-    expect(context.target).toBe(2);
-    expect(context.placed).toEqual([0, 1]);
+    expect(loadGame()?.value).toBe("playing");
   });
 
-  it("loads a game saved before the daily code as a practice game", () => {
-    localStorage.setItem(
-      GAME_STORAGE_KEY,
-      JSON.stringify({
-        version: 1,
-        value: "lost",
-        context: {
-          difficulty: "classic6",
-          secret: ["red", "cyan", "green", "yellow"],
-          guesses: [],
-          current: [null, null, null, null],
-          target: 0,
-          placed: [],
-          startedAt: 1,
-          finishedAt: 2,
-        },
-      }),
-    );
-
-    const restored = createActor(gameMachine, {
-      input: { difficulty: "classic6" },
-      snapshot: loadGame(),
-    }).start();
-    // Only a practice game can be restarted.
-    restored.send({ type: "NEW_GAME" });
-
-    expect(restored.getSnapshot().value).toBe("playing");
-  });
-
-  it("restores swap mode, and loads an older save without it as normal", () => {
+  it("restores swap mode", () => {
     const actor = createActor(gameMachine, {
       input: { difficulty: "classic6", isSwapMode: true },
     }).start();
     saveGame(actor.getSnapshot());
+
     expect(loadGame()!.context.isSwapMode).toBe(true);
-
-    const saved = JSON.parse(localStorage.getItem(GAME_STORAGE_KEY)!);
-    delete saved.context.isSwapMode;
-    localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(saved));
-
-    expect(loadGame()!.context.isSwapMode).toBe(false);
   });
 
   it("keeps a saved slot target", () => {
@@ -135,124 +118,27 @@ describe("game persistence", () => {
     expect(loadGame()?.value).toBe("won");
   });
 
-  it("keeps a finished daily board from when the daily code had more rows", () => {
-    const lostOnRow = DIFFICULTIES.classic6.maxGuesses;
-    localStorage.setItem(
-      GAME_STORAGE_KEY,
-      JSON.stringify({
-        version: 1,
-        value: "lost",
-        context: {
-          difficulty: "classic6",
-          secret: ["red", "cyan", "green", "yellow"],
-          guesses: Array.from({ length: lostOnRow }, () => ({
-            pegs: ["red", "red", "red", "red"],
-            black: 1,
-            white: 0,
-          })),
-          current: [null, null, null, null],
-          startedAt: 1,
-          finishedAt: 2,
-          dailyNumber: 3,
-        },
-      }),
-    );
-
-    expect(lostOnRow).toBeGreaterThan(DAILY_MAX_GUESSES);
-    expect(loadGame()?.context.guesses).toHaveLength(lostOnRow);
-  });
-
   it.each([
     ["nothing saved", null],
     ["invalid JSON", "{"],
-    ["an old version", JSON.stringify({ version: 0 })],
-    [
-      "a secret of the wrong length",
-      JSON.stringify({
-        version: 1,
-        value: "playing",
-        context: {
-          difficulty: "classic6",
-          secret: ["red"],
-          guesses: [],
-          current: [null, null, null, null],
-          startedAt: 0,
-          finishedAt: 0,
-        },
-      }),
-    ],
+    ["an old version", stored({}, { version: 0 })],
+    ["a secret of the wrong length", stored({ secret: ["red"] })],
     [
       "a colour outside the difficulty's palette",
-      JSON.stringify({
-        version: 1,
-        value: "playing",
-        context: {
-          difficulty: "classic6",
-          secret: ["red", "cyan", "green", "blue"],
-          guesses: [],
-          current: [null, null, null, null],
-          startedAt: 0,
-          finishedAt: 0,
-        },
-      }),
+      stored({ secret: ["red", "cyan", "green", "blue"] }),
     ],
     [
       "a daily number that isn't a whole number",
-      JSON.stringify({
-        version: 1,
-        value: "playing",
-        context: {
-          difficulty: "classic6",
-          secret: ["red", "cyan", "green", "yellow"],
-          guesses: [],
-          current: [null, null, null, null],
-          startedAt: 0,
-          finishedAt: 0,
-          dailyNumber: "today",
-        },
-      }),
+      stored({ dailyNumber: "today" }),
     ],
+    ["a missing field", stored({ isSwapMode: undefined })],
     [
-      "a game in play with every row used (saved before the limit was cut)",
-      JSON.stringify({
-        version: 1,
-        value: "playing",
-        context: {
-          difficulty: "classic6",
-          secret: ["red", "cyan", "green", "yellow"],
-          guesses: Array.from(
-            { length: DIFFICULTIES.classic6.maxGuesses },
-            () => ({
-              pegs: ["red", "red", "red", "red"],
-              black: 1,
-              white: 0,
-            }),
-          ),
-          current: [null, null, null, null],
-          startedAt: 0,
-          finishedAt: 0,
-        },
-      }),
+      "a game in play with every row used",
+      stored({ guesses: rowsOf(DIFFICULTIES.classic6.maxGuesses) }),
     ],
     [
       "a daily game in play with every daily row used",
-      JSON.stringify({
-        version: 1,
-        value: "playing",
-        context: {
-          difficulty: "classic6",
-          secret: ["red", "cyan", "green", "yellow"],
-          guesses: Array.from({ length: DAILY_MAX_GUESSES }, () => ({
-            pegs: ["red", "red", "red", "red"],
-            black: 1,
-            white: 0,
-          })),
-          current: [null, null, null, null],
-          startedAt: 0,
-          finishedAt: 0,
-          dailyNumber: 3,
-        },
-      }),
+      stored({ guesses: rowsOf(DAILY_MAX_GUESSES), dailyNumber: 3 }),
     ],
   ])("starts fresh given %s", (_label, stored) => {
     if (stored !== null) localStorage.setItem(GAME_STORAGE_KEY, stored);

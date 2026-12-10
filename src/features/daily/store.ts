@@ -34,8 +34,6 @@ export function summarize(results: DailyResults, today: number): DailySummary {
     if (!result.isWon) continue;
 
     wonDays.push(Number(day));
-    // A win from when the daily code had more rows keeps its own bar.
-    while (distribution.length < result.guesses) distribution.push(0);
     distribution[result.guesses - 1]++;
   }
 

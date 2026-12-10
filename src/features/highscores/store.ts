@@ -79,8 +79,6 @@ export function addResult(
   const currentStreak = isWon ? stats.currentStreak + 1 : 0;
   const distribution = [...stats.distribution];
   if (isWon) {
-    // A win from when the difficulty had more rows keeps its own bar.
-    while (distribution.length < guesses) distribution.push(0);
     distribution[guesses - 1]++;
   }
 
@@ -197,10 +195,8 @@ export const useHighScores = create<HighScoresStore>()(
       name: "app:highscores",
       version: 1,
       /*
-       * A save from before swap mode has no swap board, and one from before
-       * a level was added has no list for it; fill them in with empty
-       * ones. Stats are filled the same way, so a difficulty added later
-       * starts empty.
+       * Every level gets a list and stats, even where the save has none,
+       * so one missing key can't break the page.
        */
       merge: (persisted, current) => {
         const saved = persisted as Partial<HighScoresStore> | undefined;

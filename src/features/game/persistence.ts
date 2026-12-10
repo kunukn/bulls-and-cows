@@ -6,35 +6,20 @@ import {
   type Color,
   type Difficulty,
 } from "./logic";
-import {
-  gameMachine,
-  maxGuessesFor,
-  nextEmptySlot,
-  type GameContext,
-} from "./machine";
+import { gameMachine, maxGuessesFor, type GameContext } from "./machine";
 
 export const GAME_STORAGE_KEY = "app:game";
-/* Bump when the saved shape changes; older saves are discarded, not migrated. */
+/* Bump when the saved shape changes; other versions are dropped, not migrated. */
 const GAME_STORAGE_VERSION = 1;
 
 const STATE_VALUES = ["playing", "won", "lost"] as const;
 
 type StateValue = (typeof STATE_VALUES)[number];
 
-type Placement = Pick<GameContext, "target" | "placed">;
-
-/*
- * Saves from before slot targeting have no placement; it is rebuilt on load.
- * Saves from before the daily code have no `dailyNumber`; they are practice
- * games. Saves from before swap mode have no `isSwapMode`; they never swap.
- */
-type OptionalSaved = "dailyNumber" | "isSwapMode";
-
 type SavedGame = {
   version: number;
   value: StateValue;
-  context: Omit<GameContext, "randomInt" | OptionalSaved | keyof Placement> &
-    Partial<Placement & Pick<GameContext, OptionalSaved>>;
+  context: Omit<GameContext, "randomInt">;
 };
 
 type GameSnapshot = SnapshotFrom<typeof gameMachine>;
@@ -76,26 +61,8 @@ export function loadGame(
 
   return gameMachine.resolveState({
     value: saved.value,
-    context: {
-      ...saved.context,
-      ...restorePlacement(saved.context),
-      dailyNumber: saved.context.dailyNumber ?? null,
-      isSwapMode: saved.context.isSwapMode ?? false,
-      randomInt: cryptoRandomInt,
-    },
+    context: { ...saved.context, randomInt: cryptoRandomInt },
   });
-}
-
-/* Keeps a saved placement, or rebuilds one as if filled left to right. */
-function restorePlacement(context: SavedGame["context"]): Placement {
-  if (context.target !== undefined && context.placed !== undefined) {
-    return { target: context.target, placed: context.placed };
-  }
-
-  const { current } = context;
-  const placed = current.flatMap((peg, index) => (peg ? [index] : []));
-
-  return { target: nextEmptySlot(current, current.length - 1), placed };
 }
 
 function isSlot(value: unknown, length: number): value is number {
@@ -132,16 +99,19 @@ function isSavedGame(value: unknown): value is SavedGame {
   if (!Object.hasOwn(DIFFICULTIES, context.difficulty)) return false;
 
   const difficulty = context.difficulty as Difficulty;
-  const { pegs, maxGuesses } = DIFFICULTIES[difficulty];
+  const { pegs } = DIFFICULTIES[difficulty];
   /*
-   * Pegs must come from the difficulty's own palette: a save from before the
-   * palettes changed could hold a colour the palette no longer offers, and
-   * that game could never be won.
+   * Pegs must come from the difficulty's own palette: a colour it doesn't
+   * offer would make the game impossible to win.
    */
   const palette = paletteFor(difficulty);
+  const isDailyNumber =
+    context.dailyNumber === null || Number.isInteger(context.dailyNumber);
+  if (!isDailyNumber) return false;
+
   const rowLimit = maxGuessesFor({
     difficulty,
-    dailyNumber: context.dailyNumber ?? null,
+    dailyNumber: context.dailyNumber,
   });
 
   return (
@@ -150,32 +120,20 @@ function isSavedGame(value: unknown): value is SavedGame {
     context.current.length === pegs &&
     context.current.every((peg) => peg === null || palette.includes(peg)) &&
     Array.isArray(context.guesses) &&
-    /*
-     * A game still in play always has a row left. A save from before the row
-     * limit was cut could have used every row, and would load with none. A
-     * finished daily board from before the daily code had fewer rows than
-     * its difficulty still loads: it is what keeps that day to one attempt.
-     */
+    // A game still in play always has a row left.
     context.guesses.length <=
-      (saved.value === "playing" ? rowLimit - 1 : maxGuesses) &&
+      (saved.value === "playing" ? rowLimit - 1 : rowLimit) &&
     context.guesses.every(
       (guess) =>
         isColorRow(guess.pegs, pegs, palette) &&
         typeof guess.black === "number" &&
         typeof guess.white === "number",
     ) &&
-    (context.target === undefined ||
-      context.target === null ||
-      isSlot(context.target, pegs)) &&
-    (context.placed === undefined ||
-      (Array.isArray(context.placed) &&
-        context.placed.every((slot) => isSlot(slot, pegs)))) &&
+    (context.target === null || isSlot(context.target, pegs)) &&
+    Array.isArray(context.placed) &&
+    context.placed.every((slot) => isSlot(slot, pegs)) &&
     typeof context.startedAt === "number" &&
     typeof context.finishedAt === "number" &&
-    (context.dailyNumber === undefined ||
-      context.dailyNumber === null ||
-      Number.isInteger(context.dailyNumber)) &&
-    (context.isSwapMode === undefined ||
-      typeof context.isSwapMode === "boolean")
+    typeof context.isSwapMode === "boolean"
   );
 }

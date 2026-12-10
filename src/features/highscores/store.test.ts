@@ -65,41 +65,23 @@ describe("high scores", () => {
     expect(useHighScores.getState().scores.classic6).toHaveLength(0);
   });
 
-  it("gives a save from before swap mode an empty swap board", async () => {
+  it("gives every level a list and stats, even where the save has none", async () => {
     localStorage.setItem(
       "app:highscores",
       JSON.stringify({
-        state: { scores: { easy: [], classic6: [entry({})], hard8: [] } },
+        state: { scores: { classic6: [entry({})] } },
         version: 1,
       }),
     );
 
     await useHighScores.persist.rehydrate();
 
-    expect(useHighScores.getState().scores.classic6).toHaveLength(1);
-    expect(useHighScores.getState().swapScores.classic6).toEqual([]);
-  });
-
-  it("gives a save from before Classic 7 an empty Classic 7 list", async () => {
-    localStorage.setItem(
-      "app:highscores",
-      JSON.stringify({
-        state: {
-          scores: { easy: [], classic6: [entry({})], hard8: [] },
-          swapScores: { easy: [], classic6: [], hard8: [entry({})] },
-        },
-        version: 1,
-      }),
-    );
-
-    await useHighScores.persist.rehydrate();
-
-    const { scores, swapScores } = useHighScores.getState();
+    const { scores, swapScores, stats } = useHighScores.getState();
 
     expect(scores.classic6).toHaveLength(1);
-    expect(scores.classic7).toEqual([]);
-    expect(swapScores.hard8).toHaveLength(1);
-    expect(swapScores.classic7).toEqual([]);
+    expect(scores.hard8).toEqual([]);
+    expect(swapScores.classic6).toEqual([]);
+    expect(stats.classic6.played).toBe(0);
   });
 
   it("truncates to the top entries", () => {
@@ -209,25 +191,5 @@ describe("practice stats (0016)", () => {
     recordGame("classic6", finished);
 
     expect(useHighScores.getState().stats.classic6.played).toBe(0);
-  });
-
-  it("gives a save from before practice stats empty stats", async () => {
-    localStorage.setItem(
-      "app:highscores",
-      JSON.stringify({
-        state: {
-          scores: { easy: [], classic6: [entry({})], classic7: [], hard8: [] },
-        },
-        version: 1,
-      }),
-    );
-
-    await useHighScores.persist.rehydrate();
-
-    const { scores, stats, swapStats } = useHighScores.getState();
-
-    expect(scores.classic6).toHaveLength(1);
-    expect(stats.classic6.played).toBe(0);
-    expect(swapStats.hard8.played).toBe(0);
   });
 });

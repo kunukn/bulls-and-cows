@@ -275,11 +275,9 @@ export function DailyResultPanel() {
   const sharedStreak = summarize(results, sharedDay).currentStreak;
   const guesses = context.guesses.length;
   const { pegs } = DIFFICULTIES[DAILY_DIFFICULTY];
-  // A board finished when the daily code had more rows keeps its own limit.
-  const maxGuesses = Math.max(DAILY_MAX_GUESSES, guesses);
   const shareInput: ShareInput = {
     dailyNumber: sharedDay,
-    maxGuesses,
+    maxGuesses: DAILY_MAX_GUESSES,
     guesses: context.guesses,
     codesLeft,
     pegs,
@@ -295,7 +293,7 @@ export function DailyResultPanel() {
       <div aria-live="polite">
         <OutcomeMessage
           isWon={isWon}
-          hasGivenUp={!isWon && guesses < maxGuesses}
+          hasGivenUp={!isWon && guesses < DAILY_MAX_GUESSES}
           guesses={guesses}
           elapsedMs={elapsedMs(context)}
           isMinimalText={isMinimalText}

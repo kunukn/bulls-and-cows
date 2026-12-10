@@ -24,7 +24,7 @@ A test earns its place when a real bug turns it red and a harmless refactor does
 ## Fixtures and mocks must match reality
 
 - Send only inputs the real app can produce. The machine doesn't check the palette (the UI does), so a machine test that adds `blue` on Classic exercises a state no player can reach. `loadGame()` would also reject that state. Use colours from `paletteFor(difficulty)`.
-- Hand-write storage JSON only for legacy or corrupt saves. Produce current-format data through the real writer (`saveGame` via `actor.subscribe`, or the store's own actions) so the fixture can't drift from the code.
+- Hand-write storage JSON only for corrupt saves; the app has no older formats to load. Produce current-format data through the real writer (`saveGame` via `actor.subscribe`, or the store's own actions) so the fixture can't drift from the code.
 - `src/vitest.setup.ts` stubs `ResizeObserver` and `IntersectionObserver` as no-ops that never fire, and makes `fetch` reject. In Vitest, nothing driven by layout or the network actually runs. Cover that behaviour in e2e, or stub it per test with callbacks that fire the way the browser does.
 - Keep comments that describe fixtures true. A comment naming the wrong seeded secret misleads the next author more than no comment would.
 

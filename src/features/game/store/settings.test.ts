@@ -79,18 +79,6 @@ test("remembers the Classic variant played last, through a game on Hard", () => 
   expect(useSettings.getState().classicVariant).toBe("classic8");
 });
 
-test("a save from before the picker remembered a variant keeps its difficulty", async () => {
-  localStorage.setItem(
-    "app:settings",
-    JSON.stringify({ state: { difficulty: "classic7" }, version: 2 }),
-  );
-
-  await useSettings.persist.rehydrate();
-
-  expect(useSettings.getState().difficulty).toBe("classic7");
-  expect(useSettings.getState().classicVariant).toBe("classic6");
-});
-
 test("the picker's Hard segment starts Hard, with six colours, for new players (0018)", () => {
   expect(useSettings.getState().hardVariant).toBe("hard6");
 });

@@ -1,4 +1,6 @@
+import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
 import { useDailyResults } from "@/features/daily/store";
+import { DIFFICULTIES } from "@/features/game/logic";
 import { useHighScores } from "./store";
 import {
   exportStats,
@@ -290,6 +292,46 @@ describe("reading a file", () => {
       guesses: 3,
       elapsedMs: 50_000,
     });
+  });
+
+  it("drops a guess count the level's rows don't allow, so every win has a bar", () => {
+    // Hand-written: no real export holds these.
+    const entry = { name: "Ada", elapsedMs: 9_000, achievedAt: 1 };
+    const text = JSON.stringify({
+      kind: "tyrko-stats",
+      version: 1,
+      daily: {
+        results: {
+          10: { isWon: true, guesses: DAILY_MAX_GUESSES, elapsedMs: 1 },
+          11: { isWon: true, guesses: DAILY_MAX_GUESSES + 1, elapsedMs: 1 },
+        },
+      },
+      practice: {
+        scores: {
+          classic6: [
+            { ...entry, id: 1, guesses: DIFFICULTIES.classic6.maxGuesses },
+            { ...entry, id: 2, guesses: DIFFICULTIES.classic6.maxGuesses + 1 },
+          ],
+        },
+        swapScores: {},
+        stats: {
+          classic6: {
+            played: 1,
+            won: 1,
+            currentStreak: 1,
+            bestStreak: 1,
+            distribution: [0, 0, 0, 1],
+          },
+        },
+        swapStats: {},
+      },
+    });
+
+    importText(text);
+
+    expect(Object.keys(daily().results)).toEqual(["10"]);
+    expect(scores().scores.classic6.map(({ id }) => id)).toEqual([1]);
+    expect(scores().stats.classic6.played).toBe(0);
   });
 
   it("drops a broken day or entry and keeps the rest", () => {
