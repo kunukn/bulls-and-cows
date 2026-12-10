@@ -10,8 +10,9 @@ to crack it. After each guess the board shows **bulls** (black: right colour,
 right spot) and **cows** (white: right colour, wrong spot).
 
 - **Difficulties:** `easy`, `classic`, `classicPlus` (Classic 7),
-  `classicPlusPlus` (Classic 8) and `hard`. The level picker shows three
-  segments, with the three Classic variants in the middle one (decision 0018).
+  `classicPlusPlus` (Classic 8), `hard6` (Hard), `hard7` (Hard 7) and `hard`
+  (Hard 8: the id predates the family). The level picker shows three segments:
+  Easy, then the Classic and Hard families, each a split button (decision 0018).
   Pegs, colours, row limits and repeats live in `DIFFICULTIES` in
   [`src/features/game/logic.ts`](../src/features/game/logic.ts); why each
   row limit is what it is, in [`docs/research/`](../docs/research/README.md).
