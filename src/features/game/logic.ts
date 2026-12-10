@@ -121,37 +121,6 @@ export function isHardVariant(value: string): value is HardVariant {
   return HARD_VARIANTS.some((variant) => variant === value);
 }
 
-/*
- * Level ids from before they were named after their colour counts. Saved
- * settings, games, high scores and stats files from then still use them;
- * the old Hard is Hard 8.
- */
-const LEGACY_DIFFICULTY_IDS: Readonly<Record<string, Difficulty>> = {
-  classic: "classic6",
-  classicPlus: "classic7",
-  classicPlusPlus: "classic8",
-  hard: "hard8",
-};
-
-/* A saved level id as it is called now; an id that isn't old is kept. */
-export function toCurrentDifficultyId(id: string): string {
-  return Object.hasOwn(LEGACY_DIFFICULTY_IDS, id)
-    ? LEGACY_DIFFICULTY_IDS[id]
-    : id;
-}
-
-/* A saved record keyed by level, with every old id renamed. */
-export function withCurrentDifficultyIds<T>(
-  record: Record<string, T>,
-): Record<string, T> {
-  return Object.fromEntries(
-    Object.entries(record).map(([id, value]) => [
-      toCurrentDifficultyId(id),
-      value,
-    ]),
-  );
-}
-
 export type Feedback = { black: number; white: number };
 
 /* Returns an integer in [0, max). Injectable so tests can be deterministic. */

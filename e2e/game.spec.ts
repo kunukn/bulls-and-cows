@@ -537,7 +537,7 @@ test("the level picker keeps every name whole on a 360px phone", async ({
           classicVariant: "classic8",
           hardVariant: "hard8",
         },
-        version: 3,
+        version: 2,
       }),
     );
   });

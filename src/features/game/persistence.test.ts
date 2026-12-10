@@ -65,26 +65,6 @@ describe("game persistence", () => {
     expect(context.placed).toEqual([0, 1]);
   });
 
-  it("loads a game saved before the level ids were renamed", () => {
-    localStorage.setItem(
-      GAME_STORAGE_KEY,
-      JSON.stringify({
-        version: 1,
-        value: "playing",
-        context: {
-          difficulty: "classicPlus",
-          secret: ["red", "cyan", "green", "pink"],
-          guesses: [],
-          current: [null, null, null, null],
-          startedAt: 1,
-          finishedAt: 0,
-        },
-      }),
-    );
-
-    expect(loadGame()?.context.difficulty).toBe("classic7");
-  });
-
   it("loads a game saved before the daily code as a practice game", () => {
     localStorage.setItem(
       GAME_STORAGE_KEY,

@@ -18,7 +18,6 @@ import {
   type Color,
   type Difficulty,
   type ScoredRow,
-  toCurrentDifficultyId,
 } from "../../src/features/game/logic.ts";
 import "./four-by-eight.ts";
 
@@ -89,10 +88,9 @@ function describe(label: string, results: number[]): string {
 
 const fixedGames = Number(process.argv[2] ?? 20_000);
 const swapGames = Number(process.argv[3] ?? 2000);
-const difficulties = (process.argv[4] ?? "classic6,classic7")
-  .split(",")
-  // Old notes name levels by their old ids.
-  .map(toCurrentDifficultyId) as Difficulty[];
+const difficulties = (process.argv[4] ?? "classic6,classic7").split(
+  ",",
+) as Difficulty[];
 
 for (const difficulty of difficulties) {
   const allCodes = listCodes(difficulty);

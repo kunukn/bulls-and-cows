@@ -4,7 +4,6 @@ import { useShownDailyResults } from "@/features/daily/store";
 import {
   DIFFICULTY_KEYS,
   isDifficulty,
-  toCurrentDifficultyId,
   type Difficulty,
 } from "@/features/game/logic";
 import {
@@ -54,8 +53,7 @@ function PracticeScores() {
   const { t, i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const fallback = useSettings((state) => state.difficulty);
-  // A link from before the level ids were renamed still opens its list.
-  const param = toCurrentDifficultyId(searchParams.get("difficulty") ?? "");
+  const param = searchParams.get("difficulty") ?? "";
   const difficulty = isDifficulty(param) ? param : fallback;
   const mode: BoardMode =
     searchParams.get("mode") === "swap" ? "swap" : "normal";

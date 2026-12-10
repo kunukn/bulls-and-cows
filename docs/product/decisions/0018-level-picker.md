@@ -75,7 +75,7 @@ Hard has more codes than Classic 8 (7,776 against 4,096) and more spare rows, ye
 ## Consequences
 
 - `CLASSIC_VARIANTS` and `HARD_VARIANTS` in `src/features/game/logic.ts` list the families. A new variant added to one shows up in its ▾; a new level outside them needs a fourth segment, and this record reopened.
-- **Level ids name the family and colour count:** `easy`, `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`. Settings (v3), high scores (v2), the saved game and stats files (version 2, 0017) from before them still load: `toCurrentDifficultyId` in `src/features/game/logic.ts` renames the old ids (`classic`, `classicPlus`, `classicPlusPlus`, and `hard` to `hard8`), and so do old `?difficulty=` links to High scores. A save from before a level was added gets an empty list for it.
+- **Level ids name the family and colour count:** `easy`, `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`. Saves and stats files with the old ids (`classic`, `classicPlus`, `classicPlusPlus`, `hard`) were not carried over, as the game had no players yet: an old list is ignored, a saved game with an old id starts fresh, and a saved level the game doesn't have falls back to the default. A save from before a level was added gets an empty list for it.
 - The order of `DIFFICULTIES` is the level order: it sets the star count and the order in How it works.
 - `classicVariant` and `hardVariant` in the settings store are the variants last played. `setDifficulty` writes them, so a change the player turns down doesn't. A player who was on Hard before the family keeps Hard 8 as the one the segment shows (settings v3).
 - After a pick in the ▾, focus moves to the segment the pick lit, as a tap on its body would, so the arrow keys carry on from there.

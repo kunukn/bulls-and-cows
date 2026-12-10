@@ -31,7 +31,6 @@ import {
   type Color,
   type Difficulty,
   type ScoredRow,
-  toCurrentDifficultyId,
 } from "../../src/features/game/logic.ts";
 import "./four-by-eight.ts";
 
@@ -180,10 +179,9 @@ function buildStrategy(difficulty: Difficulty) {
 
 function main() {
   const replayCount = Number(process.argv[2] ?? 200);
-  const difficulties = (process.argv[3] ?? "classic6,classic7,hard8")
-    .split(",")
-    // Old notes name levels by their old ids.
-    .map(toCurrentDifficultyId) as Difficulty[];
+  const difficulties = (process.argv[3] ?? "classic6,classic7,hard8").split(
+    ",",
+  ) as Difficulty[];
   const random = createRandom(7);
   for (const difficulty of difficulties) {
     const { maxGuesses } = DIFFICULTIES[difficulty];

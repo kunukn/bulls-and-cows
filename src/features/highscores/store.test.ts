@@ -69,7 +69,7 @@ describe("high scores", () => {
     localStorage.setItem(
       "app:highscores",
       JSON.stringify({
-        state: { scores: { easy: [], classic: [entry({})], hard: [] } },
+        state: { scores: { easy: [], classic6: [entry({})], hard8: [] } },
         version: 1,
       }),
     );
@@ -85,8 +85,8 @@ describe("high scores", () => {
       "app:highscores",
       JSON.stringify({
         state: {
-          scores: { easy: [], classic: [entry({})], hard: [] },
-          swapScores: { easy: [], classic: [], hard: [entry({})] },
+          scores: { easy: [], classic6: [entry({})], hard8: [] },
+          swapScores: { easy: [], classic6: [], hard8: [entry({})] },
         },
         version: 1,
       }),
@@ -211,44 +211,12 @@ describe("practice stats (0016)", () => {
     expect(useHighScores.getState().stats.classic6.played).toBe(0);
   });
 
-  it("moves a save from before the level ids were renamed onto the new ids", async () => {
-    localStorage.setItem(
-      "app:highscores",
-      JSON.stringify({
-        state: {
-          scores: { classicPlusPlus: [entry({})] },
-          swapScores: { hard: [entry({})] },
-          stats: {
-            classicPlus: {
-              played: 3,
-              won: 3,
-              currentStreak: 3,
-              bestStreak: 3,
-              distribution: [0, 0, 0, 3, 0, 0, 0, 0],
-            },
-          },
-          swapStats: {},
-        },
-        version: 1,
-      }),
-    );
-
-    await useHighScores.persist.rehydrate();
-
-    const { scores, swapScores, stats } = useHighScores.getState();
-
-    expect(scores.classic8).toHaveLength(1);
-    expect(swapScores.hard8).toHaveLength(1);
-    expect(stats.classic7.played).toBe(3);
-    expect(Object.keys(scores)).not.toContain("classicPlusPlus");
-  });
-
   it("gives a save from before practice stats empty stats", async () => {
     localStorage.setItem(
       "app:highscores",
       JSON.stringify({
         state: {
-          scores: { easy: [], classic: [entry({})], classicPlus: [], hard: [] },
+          scores: { easy: [], classic6: [entry({})], classic7: [], hard8: [] },
         },
         version: 1,
       }),

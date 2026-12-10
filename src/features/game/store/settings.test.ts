@@ -41,15 +41,15 @@ test("switching to light updates <html>", () => {
   expect(document.documentElement.dataset.colorScheme).toBe("light");
 });
 
-test("moves a saved Metal board to Felt", async () => {
+test("a saved board theme the game doesn't have falls back to the default", async () => {
   localStorage.setItem(
     "app:settings",
-    JSON.stringify({ state: { boardTheme: "gunmetal" }, version: 0 }),
+    JSON.stringify({ state: { boardTheme: "gunmetal" }, version: 2 }),
   );
 
   await useSettings.persist.rehydrate();
 
-  expect(useSettings.getState().boardTheme).toBe("felt");
+  expect(useSettings.getState().boardTheme).toBe("neon");
 });
 
 test("new players start on Easy", () => {
@@ -59,27 +59,12 @@ test("new players start on Easy", () => {
 test("a saved difficulty survives rehydrate", async () => {
   localStorage.setItem(
     "app:settings",
-    JSON.stringify({ state: { difficulty: "hard7" }, version: 3 }),
+    JSON.stringify({ state: { difficulty: "hard7" }, version: 2 }),
   );
 
   await useSettings.persist.rehydrate();
 
   expect(useSettings.getState().difficulty).toBe("hard7");
-});
-
-test("a save from before the level ids were renamed keeps its levels", async () => {
-  localStorage.setItem(
-    "app:settings",
-    JSON.stringify({
-      state: { difficulty: "classicPlus", classicVariant: "classicPlusPlus" },
-      version: 2,
-    }),
-  );
-
-  await useSettings.persist.rehydrate();
-
-  expect(useSettings.getState().difficulty).toBe("classic7");
-  expect(useSettings.getState().classicVariant).toBe("classic8");
 });
 
 test("the picker's Classic segment starts Classic for new players (0018)", () => {
@@ -97,7 +82,7 @@ test("remembers the Classic variant played last, through a game on Hard", () => 
 test("a save from before the picker remembered a variant keeps its difficulty", async () => {
   localStorage.setItem(
     "app:settings",
-    JSON.stringify({ state: { difficulty: "classicPlus" }, version: 2 }),
+    JSON.stringify({ state: { difficulty: "classic7" }, version: 2 }),
   );
 
   await useSettings.persist.rehydrate();
@@ -118,30 +103,26 @@ test("remembers the Hard variant played last, through a game on Classic", () => 
   expect(useSettings.getState().classicVariant).toBe("classic6");
 });
 
-test("a player on Hard before it became a family keeps Hard 8 in the picker", async () => {
+test("a saved level the game doesn't have falls back to the defaults", async () => {
   localStorage.setItem(
     "app:settings",
-    JSON.stringify({ state: { difficulty: "hard" }, version: 2 }),
+    JSON.stringify({
+      state: {
+        difficulty: "classicPlus",
+        classicVariant: "classic",
+        hardVariant: "hard",
+      },
+      version: 2,
+    }),
   );
 
   await useSettings.persist.rehydrate();
 
-  expect(useSettings.getState().difficulty).toBe("hard8");
-  expect(useSettings.getState().hardVariant).toBe("hard8");
+  expect(useSettings.getState().difficulty).toBe("easy");
+  expect(useSettings.getState().classicVariant).toBe("classic6");
+  expect(useSettings.getState().hardVariant).toBe("hard6");
 });
 
 test("pegs show colour only for new players", () => {
   expect(useSettings.getState().pegStyle).toBe("color");
-});
-
-test("moves a saved Shapes switch to the colour + shape peg style", async () => {
-  localStorage.setItem(
-    "app:settings",
-    JSON.stringify({ state: { isPegShapes: true }, version: 1 }),
-  );
-
-  await useSettings.persist.rehydrate();
-
-  expect(useSettings.getState().pegStyle).toBe("colorShape");
-  expect(useSettings.getState()).not.toHaveProperty("isPegShapes");
 });

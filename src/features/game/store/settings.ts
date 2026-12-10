@@ -1,11 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { BoardTheme } from "@/features/game/boardThemes";
+import { BOARD_THEMES, type BoardTheme } from "@/features/game/boardThemes";
 import {
   isClassicVariant,
   isDifficulty,
   isHardVariant,
-  toCurrentDifficultyId,
   type ClassicVariant,
   type Difficulty,
   type HardVariant,
@@ -117,37 +116,30 @@ export const useSettings = create<SettingsStore>()(
     }),
     {
       name: "app:settings",
+      /* No migrations: a save of another version is dropped (0018). */
+      version: 2,
       /*
-       * v1: the Metal board ("gunmetal") was replaced by Felt (0007).
-       * v2: the Shapes switch (isPegShapes) became the pegStyle choice (0004).
-       * v3: level ids were named after their colour counts, and Hard became
-       * a family; a player on the old Hard (now Hard 8) keeps it as the
-       * variant the picker shows (0018).
+       * A saved level or board theme the game doesn't have (renamed or
+       * removed) falls back to the default instead of breaking the page.
        */
-      version: 3,
-      migrate: (persistedState, version) => {
-        const { isPegShapes, ...state } = persistedState as SettingsStore & {
-          isPegShapes?: boolean;
+      merge: (persisted, current) => {
+        const state = { ...current, ...(persisted as Partial<SettingsStore>) };
+
+        return {
+          ...state,
+          difficulty: isDifficulty(state.difficulty)
+            ? state.difficulty
+            : current.difficulty,
+          classicVariant: isClassicVariant(state.classicVariant)
+            ? state.classicVariant
+            : current.classicVariant,
+          hardVariant: isHardVariant(state.hardVariant)
+            ? state.hardVariant
+            : current.hardVariant,
+          boardTheme: BOARD_THEMES.includes(state.boardTheme)
+            ? state.boardTheme
+            : current.boardTheme,
         };
-        const boardTheme: string = state.boardTheme;
-        if (version < 1 && boardTheme === "gunmetal") {
-          state.boardTheme = "felt";
-        }
-        if (version < 2) {
-          state.pegStyle = isPegShapes ? "colorShape" : "color";
-        }
-        if (version < 3) {
-          const difficulty = toCurrentDifficultyId(state.difficulty);
-          if (isDifficulty(difficulty)) state.difficulty = difficulty;
-
-          const classicVariant = toCurrentDifficultyId(state.classicVariant);
-          if (isClassicVariant(classicVariant)) {
-            state.classicVariant = classicVariant;
-          }
-          if (isHardVariant(difficulty)) state.hardVariant = difficulty;
-        }
-
-        return state;
       },
     },
   ),

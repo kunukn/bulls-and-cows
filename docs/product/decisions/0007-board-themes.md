@@ -36,4 +36,4 @@ There are six themes, each with its own hue or lightness: Neon (navy, the defaul
 - Wood's grain is an inline SVG `feTurbulence` noise (a `data:` URI in `--board-surface`), stretched along one axis so it reads as grain; no image file. Plain gradients only gave stripes.
 - Felt's fuzz uses the same SVG noise, fine and with no direction, as dark specks only; grey specks washed the green out.
 - The green peg is a little lower in contrast on Felt than elsewhere; the felt is dark enough (green-800 → green-950) that it still lifts off.
-- The settings store migrates a saved `"gunmetal"` (Metal) to `"felt"`; without it, those players would get a board with no theme tokens. A unit test covers it.
+- A saved board theme the game doesn't have, such as the removed Metal (`"gunmetal"`), falls back to the default when the settings load; without that the board would have no theme tokens. A unit test covers it.

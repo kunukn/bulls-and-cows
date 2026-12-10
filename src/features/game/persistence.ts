@@ -3,7 +3,6 @@ import {
   cryptoRandomInt,
   DIFFICULTIES,
   paletteFor,
-  toCurrentDifficultyId,
   type Color,
   type Difficulty,
 } from "./logic";
@@ -72,15 +71,6 @@ export function loadGame(
     saved = JSON.parse(localStorage.getItem(storageKey) ?? "null");
   } catch {
     return undefined;
-  }
-  /*
-   * A save from before the level ids were renamed (0018) still loads: a
-   * finished daily board is what keeps that day to one attempt.
-   */
-  const context = (saved as { context?: { difficulty?: unknown } } | null)
-    ?.context;
-  if (typeof context?.difficulty === "string") {
-    context.difficulty = toCurrentDifficultyId(context.difficulty);
   }
   if (!isSavedGame(saved)) return undefined;
 

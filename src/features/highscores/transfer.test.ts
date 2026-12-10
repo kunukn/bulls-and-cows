@@ -64,7 +64,7 @@ describe("export", () => {
     ]);
     expect(file).toMatchObject({
       kind: "tyrko-stats",
-      version: 2,
+      version: 1,
       exportedAt: "2026-12-07T10:00:00.000Z",
     });
     // Days keyed by their number, each result an object with named fields.
@@ -292,27 +292,6 @@ describe("reading a file", () => {
     });
   });
 
-  it("reads a file from before the level ids were renamed onto the new ids", () => {
-    // Hand-written: a version 1 file, as the app exported it then.
-    const entry = { id: 1, name: "Ada", guesses: 6, elapsedMs: 9_000 };
-    const text = JSON.stringify({
-      kind: "tyrko-stats",
-      version: 1,
-      daily: { results: {} },
-      practice: {
-        scores: { classicPlusPlus: [{ ...entry, achievedAt: 1 }] },
-        swapScores: { hard: [{ ...entry, achievedAt: 1 }] },
-        stats: {},
-        swapStats: {},
-      },
-    });
-
-    importText(text);
-
-    expect(scores().scores.classic8.map(({ id }) => id)).toEqual([1]);
-    expect(scores().swapScores.hard8.map(({ id }) => id)).toEqual([1]);
-  });
-
   it("drops a broken day or entry and keeps the rest", () => {
     // Hand-written: a corrupt file is the case under test.
     const text = JSON.stringify({
@@ -327,13 +306,13 @@ describe("reading a file", () => {
       },
       practice: {
         scores: {
-          classic: [
+          classic6: [
             { id: 1, name: "Ada", guesses: 4, elapsedMs: 9_000, achievedAt: 1 },
             { id: 2, name: "Bob", guesses: -1, elapsedMs: 9_000 },
           ],
         },
         swapScores: {},
-        stats: { classic: { played: "many" } },
+        stats: { classic6: { played: "many" } },
         swapStats: {},
       },
     });

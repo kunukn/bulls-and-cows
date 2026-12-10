@@ -1,10 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import {
-  DIFFICULTIES,
-  withCurrentDifficultyIds,
-  type Difficulty,
-} from "@/features/game/logic";
+import { DIFFICULTIES, type Difficulty } from "@/features/game/logic";
 
 export const MAX_ENTRIES = 10;
 
@@ -199,28 +195,7 @@ export const useHighScores = create<HighScoresStore>()(
     }),
     {
       name: "app:highscores",
-      /* v2: level ids were named after their colour counts (0018). */
-      version: 2,
-      migrate: (persistedState, version) => {
-        const state = persistedState as Record<string, unknown>;
-        if (version < 2) {
-          for (const key of [
-            "scores",
-            "swapScores",
-            "stats",
-            "swapStats",
-          ] as const) {
-            const board = state[key];
-            if (typeof board === "object" && board !== null) {
-              state[key] = withCurrentDifficultyIds(
-                board as Record<string, unknown>,
-              );
-            }
-          }
-        }
-
-        return state as unknown as HighScoresStore;
-      },
+      version: 1,
       /*
        * A save from before swap mode has no swap board, and one from before
        * a level was added has no list for it; fill them in with empty
