@@ -23,15 +23,15 @@ Three of the five are the same game with more colours: 4 pegs, repeats allowed, 
 
 **Classic keeps its name; the variants above it are named after their colour count: Classic 7, Classic 8.** "Classic" is the name players know from the board game, and it stays on the level most of them start with. The variants differ from it only in colours, so the number says how many, in every language, and a later variant names itself. The number repeats the palette count below the name; the name has to stand alone on High scores and in How it works.
 
-**Classic 8 is 4 pegs, 8 colours, 9 rows.** Spare rows for a careful player, with a fixed code / against the Sneaky computer (0013), from [4×8](../../research/2026-11-29-four-by-eight.md) and [Hard with 10 rows](../../research/2026-11-29-hard-ten-rows.md):
+**Classic 8 is 4 pegs, 8 colours, 8 rows,** the same board height as Classic and Classic 7. Spare rows for a careful player, with a fixed code / against the Sneaky computer (0013), from [4×8](../../research/2026-11-29-four-by-eight.md) and [Hard with 10 rows](../../research/2026-11-29-hard-ten-rows.md):
 
 | Level     | Rows | Spare rows | Careful player loses |
 | --------- | ---- | ---------- | -------------------- |
 | Classic 7 | 8    | 3.0 / 1.1  | ~0.01% / ~0.05%      |
-| Classic 8 | 9    | 3.6 / 1.6  | 0 / ~0.04%           |
+| Classic 8 | 8    | 2.6 / 0.6  | ~0.07% / ~1.8%       |
 | Hard      | 10   | 4.1 / 1.9  | 0 / 0                |
 
-The puzzle is harder than Classic 7 (5.4 guesses on average against 5.0), every code can be cracked within 7 guesses, and no level is easier to lose on than the one above it.
+The puzzle is harder than Classic 7 (5.4 guesses on average against 5.0), and every code can be cracked within 7 guesses, so it is always winnable. It is also the tightest level: fewer spare rows than Hard, and about 1 careful game in 55 against the Sneaky computer is lost. That is the challenge it offers to a player who wants one; Hard stays the bigger puzzle.
 
 ## Alternatives considered
 
@@ -42,8 +42,9 @@ The puzzle is harder than Classic 7 (5.4 guesses on average against 5.0), every 
 - **A native `<select>` for the ▾.** The phone's own picker, with no extra code, but its rows are plain text with no icons, and on desktop browsers it looks unlike the rest of the app.
 - **The whole middle segment opens the variants.** One target instead of two, but starting the level again after Easy or Hard would take two taps instead of one.
 - **Tick the last variant in the ▾ on Easy and Hard.** It would read as the level being played, and picking it would look like changing nothing.
-- **8 rows for Classic 8,** the same board height as Classic and Classic 7. Always winnable, but about 1 careful game in 55 against the Sneaky computer is lost: harder to win than Hard.
+- **9 rows for Classic 8.** Fits between Classic 7 and Hard by spare rows (3.6 / 1.6) and loses almost no careful game, but makes the board one row taller than the other Classic levels, and the level less of a challenge.
 - **10 rows for Classic 8.** More spare rows than Hard (4.6 / 2.6), so the level below Hard would be the more forgiving one.
+- **More rows in swap mode** (Classic 8 with 8, 9 against the Sneaky computer). Softens the level where the computer bites hardest, but the row limit would change with a setting, and the board height with it.
 - **Replace Classic 7 with the 8-colour level.** One level fewer, but Classic 7 is the only step up that keeps blue out (0004).
 - **Classic, Classic+ and Classic++.** Short, but a plus says only "more": it doesn't say what, a third plus would follow, and "++" read as a stopgap.
 - **"Classic\*" as the name.** Shorter, but nothing says a star ranks above a plus, and chat apps read `*` as bold.

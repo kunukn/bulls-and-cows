@@ -50,11 +50,14 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
     maxGuesses: 8,
     allowRepeats: true,
   },
-  // 9 rows, not 8: one more keeps it easier to lose on than Hard (0018).
+  /*
+   * 8 rows, like Classic and Classic 7: the tightest level by spare rows, as
+   * a challenge, but always winnable (0018).
+   */
   classicPlusPlus: {
     pegs: 4,
     colors: 8,
-    maxGuesses: 9,
+    maxGuesses: 8,
     allowRepeats: true,
   },
   hard: {
