@@ -63,11 +63,14 @@
     "classic": "Klassisk",
     "classicPlus": "Klassisk 7",
     "classicPlusPlus": "Klassisk 8",
-    "hard": "Svær",
+    "hard6": "Svær",
+    "hard7": "Svær 7",
+    "hard": "Svær 8",
     "pegs": "{{pegs}} pinde",
     "colors": "{{colors}} farver",
     "details": "{{pegs}} pinde · {{colors}} farver",
-    "variant": "Klassisk-variant"
+    "variant": "Klassisk-variant",
+    "hardVariant": "Svær-variant"
   },
   "colors": {
     "red": "rød",
@@ -217,7 +220,7 @@
       "secret": "Psst… jeg må ikke sige koden.",
       "everyGuess": "Hvert gæt fortæller dig noget, også et dårligt.",
       "moo": "Muh! Det betyder »hej« på tyresprog.",
-      "difficulties": "Let har ingen gentagelser. Svær har otte farver. Klassisk ligger midt imellem.",
+      "difficulties": "Let har ingen gentagelser. Svær har fem pinde. Tallet er antallet af farver.",
       "cleanPegs": "Rene pinde, glad tyr.",
       "takeTime": "Tag dig god tid. Pindene løber ingen vegne.",
       "koCounting": "Ko siger hej. Hun har travlt med at tælle køer.",

@@ -238,18 +238,23 @@ const CAREFUL_AVERAGE: Record<Difficulty, number> = {
   classic: 4.6,
   classicPlus: 5,
   classicPlusPlus: 5.4,
+  hard6: 5.1,
+  hard7: 5.4,
   hard: 5.9,
 };
 
 /*
  * One strategy cracks every code of the level within this many guesses, swap
  * mode included (docs/research/2026-11-29-classic-plus.md,
- * 2026-11-29-four-by-eight.md and 2026-11-29-hard-ten-rows.md). Classic has
+ * 2026-11-29-four-by-eight.md, 2026-11-29-hard-ten-rows.md and
+ * 2026-12-10-hard-family.md). Classic has
  * Knuth's line instead, and Easy has no such result yet.
  */
 const ALWAYS_WITHIN: Partial<Record<Difficulty, number>> = {
   classicPlus: 6,
   classicPlusPlus: 7,
+  hard6: 6,
+  hard7: 7,
   hard: 8,
 };
 

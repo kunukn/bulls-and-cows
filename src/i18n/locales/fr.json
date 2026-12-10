@@ -63,11 +63,14 @@
     "classic": "Classique",
     "classicPlus": "Classique 7",
     "classicPlusPlus": "Classique 8",
-    "hard": "Difficile",
+    "hard6": "Difficile",
+    "hard7": "Difficile 7",
+    "hard": "Difficile 8",
     "pegs": "{{pegs}} pions",
     "colors": "{{colors}} couleurs",
     "details": "{{pegs}} pions · {{colors}} couleurs",
-    "variant": "Variante de Classique"
+    "variant": "Variante de Classique",
+    "hardVariant": "Variante de Difficile"
   },
   "colors": {
     "red": "rouge",
@@ -217,7 +220,7 @@
       "secret": "Psst… je n'ai pas le droit de te dire le code.",
       "everyGuess": "Chaque essai t'apprend quelque chose, même un mauvais.",
       "moo": "Meuh ! Ça veut dire « salut » en taureau.",
-      "difficulties": "Facile : pas de répétition. Difficile : huit couleurs. Classique : entre les deux.",
+      "difficulties": "Facile : pas de répétition. Difficile : cinq pions. Le nombre, c'est combien de couleurs.",
       "cleanPegs": "Pions propres, taureau content.",
       "takeTime": "Prends ton temps. Les pions ne vont pas s'envoler.",
       "koCounting": "Ko te dit bonjour. Elle compte les vaches.",

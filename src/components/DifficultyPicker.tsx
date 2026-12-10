@@ -1,9 +1,9 @@
 import {
   CLASSIC_VARIANTS,
   DIFFICULTIES,
-  DIFFICULTY_KEYS,
+  HARD_VARIANTS,
   isClassicVariant,
-  type ClassicVariant,
+  isHardVariant,
   type Difficulty,
 } from "@/features/game/logic";
 import { useSettings } from "@/features/game/store/settings";
@@ -38,8 +38,8 @@ const COLOURFUL_PALETTE_CLASS =
 /*
  * No wrapping: a name that can break anywhere ("クラシック 8") would fold
  * onto a second line instead of widening its segment.
- * Each unselected segment has its own outline: without one, the ▾ of the
- * Classic segment reads as belonging to Hard, the segment it sits next to.
+ * Each unselected segment has its own outline: without one, the ▾ of a
+ * family segment reads as belonging to the segment it sits next to.
  */
 const SEGMENT_CLASS =
   "group flex-1 rounded-md text-center text-sm font-medium whitespace-nowrap text-subtle ring-1 ring-border transition-colors ring-inset has-[input:checked]:ring-transparent has-[input:checked]:bg-control has-[input:checked]:text-foreground has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring";
@@ -49,41 +49,52 @@ const PLAIN_SEGMENT_CLASS = cn(
   "cursor-pointer px-1 py-1.5 sm:px-2",
 );
 
+/* Selected: one step lighter, since muted text fades on the lighter control fill. */
+const SEGMENT_COUNTS_CLASS =
+  "justify-center gap-1.5 group-has-[input:checked]:text-subtle sm:gap-2.5";
+
+function familyStars(difficulty: Difficulty): number {
+  if (isClassicVariant(difficulty)) return 2;
+
+  if (isHardVariant(difficulty)) return 3;
+
+  return 1;
+}
+
 /* What a segment shows for a level: its name and counts, or its stars. */
 function SegmentContent({ difficulty }: { difficulty: Difficulty }) {
   const { t } = useTranslation();
   const isMinimalText = useSettings((state) => state.isMinimalText);
 
   if (isMinimalText) {
-    // One star per level; the name stays for screen readers + tooltip.
+    /*
+     * Stars for the family (1 Easy, 2 Classic, 3 Hard), the counts below
+     * for the variant; the name stays for screen readers + tooltip.
+     */
     return (
-      <span
-        title={t(`difficulty.${difficulty}`)}
-        className="flex h-5 items-center justify-center gap-0.5"
-      >
-        {Array.from(
-          { length: DIFFICULTY_KEYS.indexOf(difficulty) + 1 },
-          (_, star) => (
+      <>
+        <span
+          title={t(`difficulty.${difficulty}`)}
+          className="flex h-5 items-center justify-center gap-0.5"
+        >
+          {Array.from({ length: familyStars(difficulty) }, (_, star) => (
             <Star
               key={star}
               aria-hidden
               className="size-3.5 fill-current sm:size-4"
             />
-          ),
-        )}
-        <span className="sr-only">{t(`difficulty.${difficulty}`)}</span>
-      </span>
+          ))}
+          <span className="sr-only">{t(`difficulty.${difficulty}`)}</span>
+        </span>
+        <LevelCounts difficulty={difficulty} className={SEGMENT_COUNTS_CLASS} />
+      </>
     );
   }
 
   return (
     <>
       {t(`difficulty.${difficulty}`)}
-      {/* Selected: one step lighter, since muted text fades on the lighter control fill. */}
-      <LevelCounts
-        difficulty={difficulty}
-        className="justify-center gap-1.5 group-has-[input:checked]:text-subtle sm:gap-2.5"
-      />
+      <LevelCounts difficulty={difficulty} className={SEGMENT_COUNTS_CLASS} />
     </>
   );
 }
@@ -127,39 +138,133 @@ function LevelCounts({
 }
 
 /*
- * Native radio group styled as a segmented control — arrow-key navigation for
- * free. Three segments, so every level is on screen down to 320px with no
- * scrolling: Easy, the Classic family, Hard (0018). The middle one is a split
- * button. Its body is a radio for the variant it names, the one last used.
- * The ▾ at its inline end opens a menu that goes straight to Classic, Classic 7
- * or Classic 8 from any level. The ▾ is a sibling of the label, not a child: a label
- * serves one control. A long name widens its segment rather than being cut.
+ * A family segment: a split button. Its body is a radio for the variant it
+ * names, the one last used. The ▾ at its inline end opens a menu that goes
+ * straight to any variant from any level. The ▾ is a sibling of the label,
+ * not a child: a label serves one control.
  */
-export function DifficultyPicker({ value, onChange, name, legend }: Props) {
+function FamilySegment<Variant extends Difficulty>({
+  variants,
+  isVariant,
+  playedVariant,
+  menuLabel,
+  value,
+  onChange,
+  name,
+}: Omit<Props, "legend"> & {
+  variants: readonly Variant[];
+  isVariant: (value: string) => value is Variant;
+  playedVariant: Variant;
+  menuLabel: string;
+}) {
   const { t } = useTranslation();
-  const playedVariant = useSettings((state) => state.classicVariant);
   /*
-   * The variant this picker last showed selected. It outlives a visit to Easy
-   * or Hard, so browsing high scores doesn't snap back to the played one.
+   * The variant this segment last showed selected. It outlives a visit to
+   * another level, so browsing high scores doesn't snap back to the played one.
    */
-  const [shownVariant, setShownVariant] = useState<ClassicVariant | null>(null);
+  const [shownVariant, setShownVariant] = useState<Variant | null>(null);
   const familyRadio = useRef<HTMLInputElement>(null);
   const hasPickedVariant = useRef(false);
 
-  const isFamilySelected = isClassicVariant(value);
+  const isFamilySelected = isVariant(value);
   if (isFamilySelected && value !== shownVariant) setShownVariant(value);
 
   const variant = isFamilySelected ? value : (shownVariant ?? playedVariant);
 
   function handleVariantPick(next: string) {
-    if (!isClassicVariant(next) || next === value) return;
+    if (!isVariant(next) || next === value) return;
 
     hasPickedVariant.current = true;
     onChange(next);
   }
 
   return (
-    <fieldset className="flex gap-1 rounded-lg bg-card p-1">
+    /*
+     * The padding sits on the wrapper, with the ▾ zone inside its inline-end
+     * part, so the segments share the row by their text areas and the ▾
+     * comes on top. The label reaches back over the inline-start padding.
+     */
+    <div
+      className={cn(
+        SEGMENT_CLASS,
+        "relative flex ps-1 pe-8 sm:ps-2 sm:pe-9 narrow:pe-6",
+      )}
+    >
+      <label className="-ms-1 flex-1 cursor-pointer py-1.5 ps-1 sm:-ms-2 sm:ps-2">
+        <input
+          ref={familyRadio}
+          type="radio"
+          name={name}
+          value={variant}
+          checked={isFamilySelected}
+          onChange={() => onChange(variant)}
+          className="sr-only"
+        />
+        <SegmentContent difficulty={variant} />
+      </label>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          aria-label={menuLabel}
+          title={menuLabel}
+          className="absolute inset-y-0 end-0 flex w-8 cursor-pointer items-center justify-center rounded-e-md border-s border-border focus-visible:outline-2 focus-visible:outline-ring sm:w-9 narrow:w-6"
+        >
+          <ChevronDown
+            aria-hidden
+            className="size-4 transition-transform in-data-[state=open]:rotate-180"
+          />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="end"
+          className="w-auto"
+          onCloseAutoFocus={(event) => {
+            /*
+             * After a pick, focus the segment the pick lit, as a tap on its
+             * body would: arrows then move between levels from there.
+             */
+            if (!hasPickedVariant.current) return;
+
+            hasPickedVariant.current = false;
+            event.preventDefault();
+            familyRadio.current?.focus({ preventScroll: true });
+          }}
+        >
+          {/* No variant is ticked on another level, so every pick is a change. */}
+          <DropdownMenuRadioGroup
+            value={isFamilySelected ? value : ""}
+            onValueChange={handleVariantPick}
+          >
+            {/* Widened from Variant: i18next can't type a generic key. */}
+            {variants.map((key: Difficulty) => (
+              <DropdownMenuRadioItem
+                key={key}
+                value={key}
+                className="gap-4 py-2 pointer-coarse:py-3"
+              >
+                <span className="font-medium">{t(`difficulty.${key}`)}</span>
+                <LevelCounts difficulty={key} className="ms-auto gap-2.5" />
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+/*
+ * Native radio group styled as a segmented control — arrow-key navigation for
+ * free. Three segments, so every level is on screen down to 360px with no
+ * scrolling: Easy, the Classic family, the Hard family (0018). Each family is
+ * a split button. A long name widens its segment rather than being cut; below
+ * 360px a row that still doesn't fit scrolls rather than spilling out.
+ */
+export function DifficultyPicker({ value, onChange, name, legend }: Props) {
+  const { t } = useTranslation();
+  const classicVariant = useSettings((state) => state.classicVariant);
+  const hardVariant = useSettings((state) => state.hardVariant);
+
+  return (
+    <fieldset className="flex gap-1 overflow-x-auto rounded-lg bg-card p-1">
       <legend className="sr-only">{legend}</legend>
       <label className={PLAIN_SEGMENT_CLASS}>
         <input
@@ -172,85 +277,24 @@ export function DifficultyPicker({ value, onChange, name, legend }: Props) {
         />
         <SegmentContent difficulty="easy" />
       </label>
-      {/*
-       * The padding sits on the wrapper, with the ▾ zone inside its inline-end
-       * part, so the three segments share the row by their text areas and the
-       * ▾ comes on top. The label reaches back over the inline-start padding.
-       */}
-      <div
-        className={cn(
-          SEGMENT_CLASS,
-          "relative flex ps-1 pe-8 sm:ps-2 sm:pe-9 narrow:pe-7",
-        )}
-      >
-        <label className="-ms-1 flex-1 cursor-pointer py-1.5 ps-1 sm:-ms-2 sm:ps-2">
-          <input
-            ref={familyRadio}
-            type="radio"
-            name={name}
-            value={variant}
-            checked={isFamilySelected}
-            onChange={() => onChange(variant)}
-            className="sr-only"
-          />
-          <SegmentContent difficulty={variant} />
-        </label>
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            aria-label={t("difficulty.variant")}
-            title={t("difficulty.variant")}
-            className="absolute inset-y-0 end-0 flex w-8 cursor-pointer items-center justify-center rounded-e-md border-s border-border focus-visible:outline-2 focus-visible:outline-ring sm:w-9 narrow:w-7"
-          >
-            <ChevronDown
-              aria-hidden
-              className="size-4 transition-transform in-data-[state=open]:rotate-180"
-            />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            className="w-auto"
-            onCloseAutoFocus={(event) => {
-              /*
-               * After a pick, focus the segment the pick lit, as a tap on its
-               * body would: arrows then move between levels from there.
-               */
-              if (!hasPickedVariant.current) return;
-
-              hasPickedVariant.current = false;
-              event.preventDefault();
-              familyRadio.current?.focus({ preventScroll: true });
-            }}
-          >
-            {/* No variant is ticked on Easy or Hard, so every pick is a change. */}
-            <DropdownMenuRadioGroup
-              value={isFamilySelected ? value : ""}
-              onValueChange={handleVariantPick}
-            >
-              {CLASSIC_VARIANTS.map((key) => (
-                <DropdownMenuRadioItem
-                  key={key}
-                  value={key}
-                  className="gap-4 py-2 pointer-coarse:py-3"
-                >
-                  <span className="font-medium">{t(`difficulty.${key}`)}</span>
-                  <LevelCounts difficulty={key} className="ms-auto gap-2.5" />
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-      <label className={PLAIN_SEGMENT_CLASS}>
-        <input
-          type="radio"
-          name={name}
-          value="hard"
-          checked={value === "hard"}
-          onChange={() => onChange("hard")}
-          className="sr-only"
-        />
-        <SegmentContent difficulty="hard" />
-      </label>
+      <FamilySegment
+        variants={CLASSIC_VARIANTS}
+        isVariant={isClassicVariant}
+        playedVariant={classicVariant}
+        menuLabel={t("difficulty.variant")}
+        value={value}
+        onChange={onChange}
+        name={name}
+      />
+      <FamilySegment
+        variants={HARD_VARIANTS}
+        isVariant={isHardVariant}
+        playedVariant={hardVariant}
+        menuLabel={t("difficulty.hardVariant")}
+        value={value}
+        onChange={onChange}
+        name={name}
+      />
     </fieldset>
   );
 }

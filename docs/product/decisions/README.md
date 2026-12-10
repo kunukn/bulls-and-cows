@@ -32,7 +32,7 @@ Each record states a rule as it holds today, as if it had always been decided th
 | [0015](0015-settings-order.md)            | Settings run from what most players change to what few do                             |
 | [0016](0016-practice-stats.md)            | Practice games keep stats beside the high scores                                      |
 | [0017](0017-stats-transfer.md)            | Stats move between devices as a file, merged on import                                |
-| [0018](0018-level-picker.md)              | The level picker has three segments, with the Classic variants in one                 |
+| [0018](0018-level-picker.md)              | The level picker has three segments: Easy, the Classic family and the Hard family     |
 
 ## Template
 

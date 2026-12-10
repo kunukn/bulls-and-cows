@@ -63,11 +63,14 @@
     "classic": "Clássico",
     "classicPlus": "Clássico 7",
     "classicPlusPlus": "Clássico 8",
-    "hard": "Difícil",
+    "hard6": "Difícil",
+    "hard7": "Difícil 7",
+    "hard": "Difícil 8",
     "pegs": "{{pegs}} pinos",
     "colors": "{{colors}} cores",
     "details": "{{pegs}} pinos · {{colors}} cores",
-    "variant": "Variante do Clássico"
+    "variant": "Variante do Clássico",
+    "hardVariant": "Variante do Difícil"
   },
   "colors": {
     "red": "vermelho",
@@ -217,7 +220,7 @@
       "secret": "Psiu… eu não posso contar o código.",
       "everyGuess": "Todo palpite ensina alguma coisa, até um ruim.",
       "moo": "Muu! Isso é “oi” na língua dos touros.",
-      "difficulties": "Fácil não tem repetição. Difícil tem oito cores. Clássico fica no meio.",
+      "difficulties": "Fácil não tem repetição. Difícil tem cinco pinos. O número diz quantas cores há.",
       "cleanPegs": "Pinos limpos, touro feliz.",
       "takeTime": "Vá com calma. Os pinos não vão fugir.",
       "koCounting": "A Ko mandou um oi. Ela está ocupada contando vacas.",

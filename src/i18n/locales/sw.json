@@ -63,11 +63,14 @@
     "classic": "Asili",
     "classicPlus": "Asili 7",
     "classicPlusPlus": "Asili 8",
-    "hard": "Ngumu",
+    "hard6": "Ngumu",
+    "hard7": "Ngumu 7",
+    "hard": "Ngumu 8",
     "pegs": "kete {{pegs}}",
     "colors": "rangi {{colors}}",
     "details": "kete {{pegs}} · rangi {{colors}}",
-    "variant": "Aina ya Asili"
+    "variant": "Aina ya Asili",
+    "hardVariant": "Aina ya Ngumu"
   },
   "colors": {
     "red": "nyekundu",
@@ -217,7 +220,7 @@
       "secret": "Psst… siruhusiwi kukuambia msimbo.",
       "everyGuess": "Kila jaribio linakufundisha kitu, hata lile baya.",
       "moo": "Moo! Hiyo ni “hujambo” kwa Kifahali.",
-      "difficulties": "Rahisi haina rangi zinazojirudia. Ngumu ina rangi nane. Asili iko katikati.",
+      "difficulties": "Rahisi haina rangi zinazojirudia. Ngumu ina kete tano. Namba ni idadi ya rangi.",
       "cleanPegs": "Kete safi, fahali mwenye furaha.",
       "takeTime": "Chukua muda wako. Kete haziendi popote.",
       "koCounting": "Ko anakusalimu. Ana kazi ya kuhesabu ng'ombe.",

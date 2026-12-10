@@ -63,11 +63,14 @@
     "classic": "Classic",
     "classicPlus": "Classic 7",
     "classicPlusPlus": "Classic 8",
-    "hard": "Hard",
+    "hard6": "Hard",
+    "hard7": "Hard 7",
+    "hard": "Hard 8",
     "pegs": "{{pegs}} pegs",
     "colors": "{{colors}} colours",
     "details": "{{pegs}} pegs · {{colors}} colours",
-    "variant": "Classic variant"
+    "variant": "Classic variant",
+    "hardVariant": "Hard variant"
   },
   "colors": {
     "red": "red",
@@ -217,7 +220,7 @@
       "secret": "Psst… I'm not allowed to tell you the code.",
       "everyGuess": "Every guess tells you something, even a bad one.",
       "moo": "Moo! That's “hello” in bull.",
-      "difficulties": "Easy has no repeats. Hard has eight colours. Classic is in between.",
+      "difficulties": "Easy has no repeats. Hard has five pegs. The number is how many colours.",
       "cleanPegs": "Clean pegs, happy bull.",
       "takeTime": "Take your time. The pegs aren't going anywhere.",
       "koCounting": "Ko says hi. She's busy counting cows.",

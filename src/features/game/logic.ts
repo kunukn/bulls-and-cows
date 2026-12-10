@@ -22,6 +22,8 @@ export type Difficulty =
   | "classic"
   | "classicPlus"
   | "classicPlusPlus"
+  | "hard6"
+  | "hard7"
   | "hard";
 
 export type DifficultyConfig = {
@@ -60,6 +62,23 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
     maxGuesses: 8,
     allowRepeats: true,
   },
+  /*
+   * The Hard family: 10 rows each, like Classic's 8 each (0018). Shown as
+   * Hard, Hard 7 and Hard 8; `hard` keeps its id from before the family, so
+   * saved scores and exported files still match.
+   */
+  hard6: {
+    pegs: 5,
+    colors: 6,
+    maxGuesses: 10,
+    allowRepeats: true,
+  },
+  hard7: {
+    pegs: 5,
+    colors: 7,
+    maxGuesses: 10,
+    allowRepeats: true,
+  },
   hard: {
     pegs: 5,
     colors: 8,
@@ -84,6 +103,19 @@ export type ClassicVariant = (typeof CLASSIC_VARIANTS)[number];
 
 export function isClassicVariant(value: string): value is ClassicVariant {
   return CLASSIC_VARIANTS.some((variant) => variant === value);
+}
+
+/* The 5-peg levels: the same split again, one segment (0018). */
+export const HARD_VARIANTS = [
+  "hard6",
+  "hard7",
+  "hard",
+] as const satisfies readonly Difficulty[];
+
+export type HardVariant = (typeof HARD_VARIANTS)[number];
+
+export function isHardVariant(value: string): value is HardVariant {
+  return HARD_VARIANTS.some((variant) => variant === value);
 }
 
 export type Feedback = { black: number; white: number };

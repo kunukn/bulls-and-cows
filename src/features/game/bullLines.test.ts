@@ -242,6 +242,8 @@ describe("pickHintLine before the first guess (facts about the level)", () => {
     "classic",
     "classicPlus",
     "classicPlusPlus",
+    "hard6",
+    "hard7",
     "hard",
   ] satisfies Difficulty[])(
     "keeps the two-colours promise off %s, where a code can miss a whole row",

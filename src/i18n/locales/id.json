@@ -63,11 +63,14 @@
     "classic": "Klasik",
     "classicPlus": "Klasik 7",
     "classicPlusPlus": "Klasik 8",
-    "hard": "Sulit",
+    "hard6": "Sulit",
+    "hard7": "Sulit 7",
+    "hard": "Sulit 8",
     "pegs": "{{pegs}} pasak",
     "colors": "{{colors}} warna",
     "details": "{{pegs}} pasak · {{colors}} warna",
-    "variant": "Varian Klasik"
+    "variant": "Varian Klasik",
+    "hardVariant": "Varian Sulit"
   },
   "colors": {
     "red": "merah",
@@ -209,7 +212,7 @@
       "secret": "Sst… aku tidak boleh memberi tahu kodenya.",
       "everyGuess": "Tiap tebakan memberi tahu sesuatu, bahkan tebakan yang jelek.",
       "moo": "Moo! Itu artinya “halo” dalam bahasa banteng.",
-      "difficulties": "Mudah tanpa warna berulang. Sulit punya delapan warna. Klasik ada di tengah-tengah.",
+      "difficulties": "Mudah tanpa warna berulang. Sulit punya lima pasak. Angkanya adalah jumlah warna.",
       "cleanPegs": "Pasak bersih, banteng senang.",
       "takeTime": "Santai saja. Pasaknya tidak ke mana-mana.",
       "koCounting": "Ko titip salam. Dia sibuk menghitung sapi.",

@@ -3,8 +3,10 @@ import { persist } from "zustand/middleware";
 import type { BoardTheme } from "@/features/game/boardThemes";
 import {
   isClassicVariant,
+  isHardVariant,
   type ClassicVariant,
   type Difficulty,
+  type HardVariant,
 } from "@/features/game/logic";
 
 export const COLOR_SCHEMES = ["dark", "light"] as const;
@@ -24,6 +26,8 @@ type SettingsStore = {
    * segment starts (0018).
    */
   classicVariant: ClassicVariant;
+  /* The Hard variant last played, for the picker's last segment (0018). */
+  hardVariant: HardVariant;
   boardTheme: BoardTheme;
   setBoardTheme: (boardTheme: BoardTheme) => void;
   /* Display only: the game clock keeps running for high scores either way. */
@@ -68,13 +72,17 @@ export const useSettings = create<SettingsStore>()(
     (set) => ({
       // Easy for first-time visitors; a saved choice still wins on rehydrate.
       difficulty: "easy",
-      setDifficulty: (difficulty) =>
-        set(
-          isClassicVariant(difficulty)
-            ? { difficulty, classicVariant: difficulty }
-            : { difficulty },
-        ),
+      setDifficulty: (difficulty) => {
+        if (isClassicVariant(difficulty)) {
+          set({ difficulty, classicVariant: difficulty });
+        } else if (isHardVariant(difficulty)) {
+          set({ difficulty, hardVariant: difficulty });
+        } else {
+          set({ difficulty });
+        }
+      },
       classicVariant: "classic",
+      hardVariant: "hard6",
       boardTheme: "neon",
       setBoardTheme: (boardTheme) => set({ boardTheme }),
       // Off for first-time visitors; a saved choice still wins on rehydrate.
@@ -110,8 +118,10 @@ export const useSettings = create<SettingsStore>()(
       /*
        * v1: the Metal board ("gunmetal") was replaced by Felt (0007).
        * v2: the Shapes switch (isPegShapes) became the pegStyle choice (0004).
+       * v3: Hard became a family; a player on the old Hard (now Hard 8) keeps
+       * it as the variant the picker shows (0018).
        */
-      version: 2,
+      version: 3,
       migrate: (persistedState, version) => {
         const { isPegShapes, ...state } = persistedState as SettingsStore & {
           isPegShapes?: boolean;
@@ -122,6 +132,9 @@ export const useSettings = create<SettingsStore>()(
         }
         if (version < 2) {
           state.pegStyle = isPegShapes ? "colorShape" : "color";
+        }
+        if (version < 3 && state.difficulty === "hard") {
+          state.hardVariant = "hard";
         }
 
         return state;

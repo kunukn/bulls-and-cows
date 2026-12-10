@@ -63,11 +63,14 @@
     "classic": "Clásico",
     "classicPlus": "Clásico 7",
     "classicPlusPlus": "Clásico 8",
-    "hard": "Difícil",
+    "hard6": "Difícil",
+    "hard7": "Difícil 7",
+    "hard": "Difícil 8",
     "pegs": "{{pegs}} fichas",
     "colors": "{{colors}} colores",
     "details": "{{pegs}} fichas · {{colors}} colores",
-    "variant": "Variante de Clásico"
+    "variant": "Variante de Clásico",
+    "hardVariant": "Variante de Difícil"
   },
   "colors": {
     "red": "rojo",
@@ -217,7 +220,7 @@
       "secret": "Psst… no puedo decirte el código.",
       "everyGuess": "Cada intento te enseña algo, hasta uno malo.",
       "moo": "¡Muu! Así se dice «hola» en toro.",
-      "difficulties": "Fácil: sin repeticiones. Difícil: ocho colores. Clásico: entre los dos.",
+      "difficulties": "Fácil: sin repeticiones. Difícil: cinco fichas. El número dice cuántos colores hay.",
       "cleanPegs": "Fichas limpias, toro contento.",
       "takeTime": "Tómate tu tiempo. Las fichas no se van a ir.",
       "koCounting": "Ko te saluda. Está ocupada contando vacas.",

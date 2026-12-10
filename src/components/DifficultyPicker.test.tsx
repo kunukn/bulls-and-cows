@@ -5,7 +5,8 @@ import {
   CLASSIC_VARIANTS,
   DIFFICULTIES,
   DIFFICULTY_KEYS,
-  type ClassicVariant,
+  HARD_VARIANTS,
+  isHardVariant,
   type Difficulty,
 } from "@/features/game/logic";
 import { useSettings } from "@/features/game/store/settings";
@@ -64,13 +65,17 @@ function getSegment(difficulty: Difficulty) {
   });
 }
 
-function getVariantButton() {
-  return screen.getByRole("button", { name: en.difficulty.variant });
+function getVariantButton(family: "classic" | "hard" = "classic") {
+  return screen.getByRole("button", {
+    name: family === "hard" ? en.difficulty.hardVariant : en.difficulty.variant,
+  });
 }
 
-/* Opens the ▾ menu and returns the row for a variant. */
-async function openVariant(variant: ClassicVariant) {
-  await userEvent.click(getVariantButton());
+/* Opens its family's ▾ menu and returns the row for a variant. */
+async function openVariant(variant: Difficulty) {
+  await userEvent.click(
+    getVariantButton(isHardVariant(variant) ? "hard" : "classic"),
+  );
 
   return screen.getByRole("menuitemradio", {
     name: isNamed(variant),
@@ -85,7 +90,7 @@ describe("the Classic segment", () => {
 
       expect(getSegment(variant)).toBeChecked();
       expect(getSegment("easy")).not.toBeChecked();
-      expect(getSegment("hard")).not.toBeChecked();
+      expect(getSegment("hard6")).not.toBeChecked();
       expect(await openVariant(variant)).toBeChecked();
     },
   );
@@ -112,13 +117,60 @@ describe("the Classic segment", () => {
     render(<FollowingPicker start="easy" />);
 
     await userEvent.click(await openVariant("classicPlusPlus"));
-    await userEvent.click(getSegment("hard"));
+    await userEvent.click(getSegment("hard6"));
     expect(getSegment("classicPlusPlus")).not.toBeChecked();
 
     await userEvent.click(getSegment("classicPlusPlus"));
 
     expect(getSegment("classicPlusPlus")).toBeChecked();
     expect(useSettings.getState().classicVariant).toBe("classic");
+  });
+});
+
+describe("the Hard segment", () => {
+  it.each(HARD_VARIANTS)(
+    "is the selected one on %s, and names it",
+    async (variant) => {
+      renderPicker(variant);
+
+      expect(getSegment(variant)).toBeChecked();
+      expect(getSegment("classic")).not.toBeChecked();
+      expect(await openVariant(variant)).toBeChecked();
+    },
+  );
+
+  it("starts Hard, with six colours, for a new player", async () => {
+    const onChange = renderPicker("easy");
+
+    await userEvent.click(getSegment("hard6"));
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("hard6");
+  });
+
+  it("goes back to the variant played last", async () => {
+    useSettings.getState().setDifficulty("hard");
+    useSettings.getState().setDifficulty("classic");
+    const onChange = renderPicker("classic");
+
+    await userEvent.click(getSegment("hard"));
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("hard");
+  });
+
+  it("goes straight to Hard 8 from a Classic level, in one change", async () => {
+    const onChange = renderPicker("classicPlus");
+
+    await userEvent.click(await openVariant("hard"));
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("hard");
+  });
+
+  it("hands focus to its own segment after a pick", async () => {
+    render(<FollowingPicker start="easy" />);
+
+    await userEvent.click(await openVariant("hard7"));
+
+    await waitFor(() => expect(getSegment("hard7")).toHaveFocus());
   });
 });
 
@@ -184,21 +236,24 @@ describe("the variant menu", () => {
   });
 });
 
-it("reaches every level, as a segment or in the variant menu", async () => {
+it("reaches every level, as a segment or in a variant menu", async () => {
   renderPicker("easy");
-  const segments = screen
+  const reachable = screen
     .getAllByRole<HTMLInputElement>("radio")
-    .map((radio) => radio.value);
+    .map<string>((radio) => radio.value);
 
-  await userEvent.click(getVariantButton());
-  const reachable = [
-    ...segments,
-    ...CLASSIC_VARIANTS.filter((variant) =>
-      screen.queryByRole("menuitemradio", {
-        name: isNamed(variant),
-      }),
-    ),
-  ];
+  for (const [family, variants] of [
+    ["classic", CLASSIC_VARIANTS],
+    ["hard", HARD_VARIANTS],
+  ] as const) {
+    await userEvent.click(getVariantButton(family));
+    reachable.push(
+      ...variants.filter((variant) =>
+        screen.queryByRole("menuitemradio", { name: isNamed(variant) }),
+      ),
+    );
+    await userEvent.keyboard("{Escape}");
+  }
 
   expect(reachable).toEqual(expect.arrayContaining(DIFFICULTY_KEYS));
 });
@@ -206,7 +261,7 @@ it("reaches every level, as a segment or in the variant menu", async () => {
 it("tells the variants apart by their colour counts in the menu", async () => {
   renderPicker("easy");
 
-  for (const variant of CLASSIC_VARIANTS) {
+  for (const variant of [...CLASSIC_VARIANTS, ...HARD_VARIANTS]) {
     const item = await openVariant(variant);
 
     expect(item).toHaveAccessibleName(
@@ -227,6 +282,16 @@ it("keeps every control's name when words are swapped for stars", () => {
 
   expect(getSegment("easy")).toBeInTheDocument();
   expect(getSegment("classicPlusPlus")).toBeChecked();
-  expect(getSegment("hard")).toBeInTheDocument();
+  expect(getSegment("hard6")).toBeInTheDocument();
   expect(getVariantButton()).toBeInTheDocument();
+  expect(getVariantButton("hard")).toBeInTheDocument();
+});
+
+it("tells the variants apart by their colour counts when words are swapped for stars", () => {
+  useSettings.getState().setMinimalText(true);
+  renderPicker("hard7");
+
+  expect(getSegment("hard7")).toHaveAccessibleName(
+    expect.stringContaining(en.difficulty.colors.replace("{{colors}}", "7")),
+  );
 });

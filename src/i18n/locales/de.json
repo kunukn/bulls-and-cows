@@ -63,11 +63,14 @@
     "classic": "Klassisch",
     "classicPlus": "Klassisch 7",
     "classicPlusPlus": "Klassisch 8",
-    "hard": "Schwer",
+    "hard6": "Schwer",
+    "hard7": "Schwer 7",
+    "hard": "Schwer 8",
     "pegs": "{{pegs}} Stifte",
     "colors": "{{colors}} Farben",
     "details": "{{pegs}} Stifte · {{colors}} Farben",
-    "variant": "Klassisch-Variante"
+    "variant": "Klassisch-Variante",
+    "hardVariant": "Schwer-Variante"
   },
   "colors": {
     "red": "Rot",
@@ -217,7 +220,7 @@
       "secret": "Psst… den Code darf ich dir nicht verraten.",
       "everyGuess": "Jeder Versuch verrät dir etwas, sogar ein schlechter.",
       "moo": "Muh! Das heißt „Hallo“ auf Stierisch.",
-      "difficulties": "Leicht hat keine doppelten Farben. Schwer hat acht Farben. Klassisch liegt dazwischen.",
+      "difficulties": "Leicht hat keine doppelten Farben. Schwer hat fünf Stifte. Die Zahl sagt, wie viele Farben.",
       "cleanPegs": "Saubere Stifte, glücklicher Stier.",
       "takeTime": "Lass dir Zeit. Die Stifte laufen nicht weg.",
       "koCounting": "Ko lässt grüßen. Sie zählt gerade Kühe.",

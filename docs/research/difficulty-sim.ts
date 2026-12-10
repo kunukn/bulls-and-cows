@@ -2,7 +2,7 @@
  * Difficulty simulator: plays many games per board size with two solvers and
  * prints how many guesses each needed.
  *
- *   node docs/research/difficulty-sim.ts [games=2000]
+ *   node docs/research/difficulty-sim.ts [games=2000] [name filter, e.g. Hard]
  *
  * - "consistent" guesses a random code that fits all feedback so far, a proxy
  *   for a careful human.
@@ -43,6 +43,8 @@ const CONFIGS: Config[] = [
     maxGuesses: 8,
   },
   { name: "4×8", pegs: 4, colors: 8, allowRepeats: true, maxGuesses: 10 },
+  { name: "Hard 5×6", pegs: 5, colors: 6, allowRepeats: true, maxGuesses: 10 },
+  { name: "Hard 5×7", pegs: 5, colors: 7, allowRepeats: true, maxGuesses: 10 },
   { name: "Hard 5×8", pegs: 5, colors: 8, allowRepeats: true, maxGuesses: 10 },
 ];
 
@@ -142,8 +144,11 @@ function playGame(config: Config, allCodes: number[][], solver: Solver) {
 }
 
 const gameCount = Number(process.argv[2] ?? 2000);
+const nameFilter = process.argv[3];
 
-for (const config of CONFIGS) {
+for (const config of CONFIGS.filter(
+  ({ name }) => !nameFilter || name.includes(nameFilter),
+)) {
   const allCodes = listCodes(config);
   for (const solver of SOLVERS) {
     const results = Array.from({ length: gameCount }, () =>

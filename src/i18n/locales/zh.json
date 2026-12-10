@@ -63,11 +63,14 @@
     "classic": "经典",
     "classicPlus": "经典 7",
     "classicPlusPlus": "经典 8",
-    "hard": "困难",
+    "hard6": "困难",
+    "hard7": "困难 7",
+    "hard": "困难 8",
     "pegs": "{{pegs}} 个位置",
     "colors": "{{colors}} 种颜色",
     "details": "{{pegs}} 个位置 · {{colors}} 种颜色",
-    "variant": "经典版本"
+    "variant": "经典版本",
+    "hardVariant": "困难版本"
   },
   "colors": {
     "red": "红色",
@@ -209,7 +212,7 @@
       "secret": "嘘……我不能告诉你密码。",
       "everyGuess": "每次猜测都会告诉你一些信息，就算猜得不好也一样。",
       "moo": "哞！这是公牛语的“你好”。",
-      "difficulties": "简单没有重复颜色，困难有八种颜色，经典在两者之间。",
+      "difficulties": "简单没有重复颜色，困难有五个位置。数字就是颜色的数量。",
       "cleanPegs": "小钉干干净净，公牛开开心心。",
       "takeTime": "慢慢来，小钉不会跑掉的。",
       "koCounting": "Ko 向你问好，她正忙着数母牛呢。",

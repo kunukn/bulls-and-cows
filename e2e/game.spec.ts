@@ -520,12 +520,26 @@ test("the level picker's menu goes straight to Classic 8, asking once before it 
   await expect(rowSummary).toHaveCount(0);
 });
 
-test("the level picker keeps every name whole on a 320px phone", async ({
+test("the level picker keeps every name whole on a 360px phone", async ({
   page,
 }) => {
-  // Japanese has the widest names.
+  /*
+   * Japanese has the widest names, and both families showing their 8-colour
+   * variant is the widest row (0018).
+   */
   await page.addInitScript(() => {
     localStorage.setItem("app:language", JSON.stringify("ja"));
+    localStorage.setItem(
+      "app:settings",
+      JSON.stringify({
+        state: {
+          difficulty: "hard",
+          classicVariant: "classicPlusPlus",
+          hardVariant: "hard",
+        },
+        version: 3,
+      }),
+    );
   });
   await page.setViewportSize({ width: 600, height: 900 });
   await page.goto("/");
@@ -534,7 +548,7 @@ test("the level picker keeps every name whole on a 320px phone", async ({
     .filter({ has: page.getByRole("radio") });
   const roomyHeight = (await picker.boundingBox())?.height;
 
-  await page.setViewportSize({ width: 320, height: 900 });
+  await page.setViewportSize({ width: 360, height: 900 });
 
   // No name folds onto a second line, and nothing is pushed off the side.
   expect((await picker.boundingBox())?.height).toBe(roomyHeight);

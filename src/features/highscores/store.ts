@@ -22,6 +22,8 @@ const emptyBoard = (): Board => ({
   classic: [],
   classicPlus: [],
   classicPlusPlus: [],
+  hard6: [],
+  hard7: [],
   hard: [],
 });
 
@@ -60,6 +62,8 @@ const emptyStatsBoard = (): StatsBoard => ({
   classic: emptyStats("classic"),
   classicPlus: emptyStats("classicPlus"),
   classicPlusPlus: emptyStats("classicPlusPlus"),
+  hard6: emptyStats("hard6"),
+  hard7: emptyStats("hard7"),
   hard: emptyStats("hard"),
 });
 
