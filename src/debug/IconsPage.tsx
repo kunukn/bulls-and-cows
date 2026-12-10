@@ -113,16 +113,30 @@ const GROUPS: Group[] = [
  * `pnpm dev` only: the service worker precaches every built file, so bundling
  * them here would make every player download art that only GitHub shows.
  */
-const README_ICON_URLS: Record<string, string> = import.meta.env.DEV
+const README_ICON_SVGS: Record<string, string> = import.meta.env.DEV
   ? import.meta.glob<string>("/docs/icons/*.svg", {
       eager: true,
-      query: "?url",
+      query: "?raw",
       import: "default",
     })
   : {};
 
+/*
+ * Each icon carries a light palette behind this media query, and a page can't
+ * set the colour scheme of an <img>. To show both palettes whatever the
+ * developer's own scheme is, the query is swapped for one that always or
+ * never matches.
+ */
+const LIGHT_SCHEME_QUERY = "(prefers-color-scheme: light)";
+
 // GitHub's page colour in its light and dark themes.
-const README_BACKDROP_CLASSES = ["bg-white", "bg-[#0d1117]"];
+const README_SCHEMES = [
+  { backdropClass: "bg-white", query: "all" },
+  { backdropClass: "bg-[#0d1117]", query: "not all" },
+];
+
+const toDataUrl = (svg: string, query: string) =>
+  `data:image/svg+xml,${encodeURIComponent(svg.replace(LIGHT_SCHEME_QUERY, query))}`;
 
 // 20px in the feature list, 24px in a heading, then large enough to inspect.
 const README_SIZES = [20, 24, 48];
@@ -132,8 +146,6 @@ const listClass = "grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3";
 const tileClass = "flex flex-col gap-2 rounded-lg bg-card p-3";
 
 export function IconsPage() {
-  const readmeIcons = Object.entries(README_ICON_URLS);
-
   return (
     <div className="flex flex-col gap-8 pb-12">
       <meta name="robots" content="noindex" />
@@ -176,20 +188,22 @@ export function IconsPage() {
           </ul>
         </section>
       ))}
-      {readmeIcons.length > 0 && (
+      {/* The flag, not the list's length: it lets the build drop this section. */}
+      {import.meta.env.DEV && (
         <section className="flex flex-col gap-3">
           <div className="flex flex-col gap-0.5">
             <h3 className="text-lg font-bold text-heading">README</h3>
             <p className="text-sm text-subtle">
               Shown by GitHub only, so they are left out of the build and this
-              list is empty outside pnpm dev. Each is on GitHub's light and dark
-              page colours.
+              section exists in pnpm dev only. Each follows the reader's colour
+              scheme: the light palette is on GitHub's light page colour, the
+              dark one on its dark.
             </p>
           </div>
           <ul className={listClass}>
-            {readmeIcons.map(([path, url]) => (
+            {Object.entries(README_ICON_SVGS).map(([path, svg]) => (
               <li key={path} className={tileClass}>
-                {README_BACKDROP_CLASSES.map((backdropClass) => (
+                {README_SCHEMES.map(({ backdropClass, query }) => (
                   <div
                     key={backdropClass}
                     className={cn(
@@ -200,7 +214,7 @@ export function IconsPage() {
                     {README_SIZES.map((size) => (
                       <img
                         key={size}
-                        src={url}
+                        src={toDataUrl(svg, query)}
                         width={size}
                         height={size}
                         alt=""
