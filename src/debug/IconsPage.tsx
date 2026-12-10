@@ -1,0 +1,221 @@
+import { paths } from "@/app/paths";
+import { BlueskyIcon } from "@/components/icons/BlueskyIcon";
+import { BullIcon } from "@/components/icons/BullIcon";
+import { GitHubIcon } from "@/components/icons/GitHubIcon";
+import { ThreadsIcon } from "@/components/icons/ThreadsIcon";
+import { XIcon } from "@/components/icons/XIcon";
+import { DailyCalendarIcon } from "@/features/daily/components/DailyCalendarIcon";
+import { PEG_CLASS } from "@/features/game/components/Peg";
+import { PegShape } from "@/features/game/components/PegShape";
+import { COLORS } from "@/features/game/logic";
+import { cn } from "@/utils/cn";
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+
+/*
+ * Developer page, unlinked: every icon drawn for this project, as opposed to
+ * the ones that come from lucide-react. Copy is English only on purpose (see
+ * copilot-instructions.md).
+ */
+
+type Icon = {
+  name: string;
+  source: string;
+  render: (className: string) => ReactNode;
+};
+
+type Group = {
+  title: string;
+  note: string;
+  icons: Icon[];
+};
+
+// The size the app draws most of them at, then large enough to inspect.
+const SIZE_CLASSES = ["size-5", "size-10"];
+
+const GROUPS: Group[] = [
+  {
+    title: "Brand",
+    note: "Line drawings on Lucide's 24×24 grid, in the text colour.",
+    icons: [
+      {
+        name: "Bull",
+        source: "src/components/icons/BullIcon.tsx",
+        render: (className) => <BullIcon className={className} />,
+      },
+      {
+        name: "Favicon",
+        source: "public/favicon.svg",
+        render: (className) => (
+          <img
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            alt=""
+            className={className}
+          />
+        ),
+      },
+      {
+        name: "Daily calendar",
+        source: "src/features/daily/components/DailyCalendarIcon.tsx",
+        render: (className) => <DailyCalendarIcon className={className} />,
+      },
+    ],
+  },
+  {
+    title: "Peg shapes",
+    note: "One silhouette per colour, moulded into the peg head (0004).",
+    icons: COLORS.map((color) => ({
+      name: color,
+      source: "src/features/game/components/PegShape.tsx",
+      render: (className) => (
+        <span
+          className={cn(
+            "grid place-items-center rounded-full",
+            PEG_CLASS[color],
+            className,
+          )}
+        >
+          <PegShape color={color} className="size-3/5" />
+        </span>
+      ),
+    })),
+  },
+  {
+    title: "Logos",
+    note: "Other companies' marks, for the share buttons and the source link.",
+    icons: [
+      {
+        name: "X",
+        source: "src/components/icons/XIcon.tsx",
+        render: (className) => <XIcon className={className} />,
+      },
+      {
+        name: "Threads",
+        source: "src/components/icons/ThreadsIcon.tsx",
+        render: (className) => <ThreadsIcon className={className} />,
+      },
+      {
+        name: "Bluesky",
+        source: "src/components/icons/BlueskyIcon.tsx",
+        render: (className) => <BlueskyIcon className={className} />,
+      },
+      {
+        name: "GitHub",
+        source: "src/components/icons/GitHubIcon.tsx",
+        render: (className) => <GitHubIcon className={className} />,
+      },
+    ],
+  },
+];
+
+/*
+ * The README's icons live in docs/icons, outside the build. They are listed in
+ * `pnpm dev` only: the service worker precaches every built file, so bundling
+ * them here would make every player download art that only GitHub shows.
+ */
+const README_ICON_URLS: Record<string, string> = import.meta.env.DEV
+  ? import.meta.glob<string>("/docs/icons/*.svg", {
+      eager: true,
+      query: "?url",
+      import: "default",
+    })
+  : {};
+
+// GitHub's page colour in its light and dark themes.
+const README_BACKDROP_CLASSES = ["bg-white", "bg-[#0d1117]"];
+
+// 20px in the feature list, 24px in a heading, then large enough to inspect.
+const README_SIZES = [20, 24, 48];
+
+const listClass = "grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3";
+
+const tileClass = "flex flex-col gap-2 rounded-lg bg-card p-3";
+
+export function IconsPage() {
+  const readmeIcons = Object.entries(README_ICON_URLS);
+
+  return (
+    <div className="flex flex-col gap-8 pb-12">
+      <meta name="robots" content="noindex" />
+      <div className="flex flex-col gap-1">
+        <Link
+          to={paths.debug}
+          className="text-sm text-subtle underline underline-offset-4 hover:text-foreground"
+        >
+          All debug pages
+        </Link>
+        <h2 className="text-2xl font-bold tracking-tight text-heading">
+          Icons
+        </h2>
+        <p className="text-sm text-subtle">
+          Every icon drawn for this project. The rest come from lucide-react.
+        </p>
+      </div>
+      {GROUPS.map(({ title, note, icons }) => (
+        <section key={title} className="flex flex-col gap-3">
+          <div className="flex flex-col gap-0.5">
+            <h3 className="text-lg font-bold text-heading">{title}</h3>
+            <p className="text-sm text-subtle">{note}</p>
+          </div>
+          <ul className={listClass}>
+            {icons.map(({ name, source, render }) => (
+              <li key={name} className={tileClass}>
+                <div className="flex h-10 items-center gap-4 text-heading">
+                  {SIZE_CLASSES.map((sizeClass) => (
+                    <span key={sizeClass} className="contents">
+                      {render(sizeClass)}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-sm font-semibold text-heading">
+                  {name}
+                </span>
+                <code className="text-xs break-all text-subtle">{source}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {readmeIcons.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <div className="flex flex-col gap-0.5">
+            <h3 className="text-lg font-bold text-heading">README</h3>
+            <p className="text-sm text-subtle">
+              Shown by GitHub only, so they are left out of the build and this
+              list is empty outside pnpm dev. Each is on GitHub's light and dark
+              page colours.
+            </p>
+          </div>
+          <ul className={listClass}>
+            {readmeIcons.map(([path, url]) => (
+              <li key={path} className={tileClass}>
+                {README_BACKDROP_CLASSES.map((backdropClass) => (
+                  <div
+                    key={backdropClass}
+                    className={cn(
+                      "flex items-center gap-3 rounded-md p-2",
+                      backdropClass,
+                    )}
+                  >
+                    {README_SIZES.map((size) => (
+                      <img
+                        key={size}
+                        src={url}
+                        width={size}
+                        height={size}
+                        alt=""
+                      />
+                    ))}
+                  </div>
+                ))}
+                <code className="text-xs break-all text-subtle">
+                  {path.slice(1)}
+                </code>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}

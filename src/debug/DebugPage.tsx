@@ -44,6 +44,15 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugIcons} className={linkClass}>
+            Icons
+          </Link>
+          <span className="text-sm text-subtle">
+            Every icon drawn for this project: the bull, the peg shapes, the
+            logos and, in pnpm dev, the README's.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           {/*
            * A full page load, not a <Link>: main.tsx checks for the flag only
            * at startup. It matches anywhere in the URL, so this works with

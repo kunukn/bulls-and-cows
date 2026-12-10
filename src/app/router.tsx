@@ -66,6 +66,15 @@ const routes: RouteObject[] = [
           return { Component: DailyHistoryPage };
         },
       },
+      {
+        path: paths.debugIcons,
+        HydrateFallback: () => null,
+        lazy: async () => {
+          const { IconsPage } = await import("@/debug/IconsPage");
+
+          return { Component: IconsPage };
+        },
+      },
       { path: "*", element: <Navigate to={paths.play} replace /> },
     ],
   },

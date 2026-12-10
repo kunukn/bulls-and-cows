@@ -11,6 +11,7 @@ export const paths = {
   debugBullLines: "/_debug/bull-lines",
   debugShare: "/_debug/share",
   debugDailyHistory: "/_debug/daily-history",
+  debugIcons: "/_debug/icons",
 } as const;
 
 export type AppPath = (typeof paths)[keyof typeof paths];
