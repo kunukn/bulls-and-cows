@@ -1,7 +1,8 @@
 /*
  * Tier order: a difficulty with N colours uses the first N. Six-colour modes
  * leave out blue, which colour-blind players confuse with purple (decision
- * 0004); Classic+ adds pink, and Hard adds blue too.
+ * 0004); Classic+ adds pink, and the eight-colour levels (Classic++, Hard)
+ * add blue too.
  */
 export const COLORS = [
   "red",
@@ -16,7 +17,12 @@ export const COLORS = [
 
 export type Color = (typeof COLORS)[number];
 
-export type Difficulty = "easy" | "classic" | "classicPlus" | "hard";
+export type Difficulty =
+  | "easy"
+  | "classic"
+  | "classicPlus"
+  | "classicPlusPlus"
+  | "hard";
 
 export type DifficultyConfig = {
   pegs: number;
@@ -44,6 +50,13 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
     maxGuesses: 8,
     allowRepeats: true,
   },
+  // 9 rows, not 8: one more keeps it easier to lose on than Hard (0018).
+  classicPlusPlus: {
+    pegs: 4,
+    colors: 8,
+    maxGuesses: 9,
+    allowRepeats: true,
+  },
   hard: {
     pegs: 5,
     colors: 8,
@@ -53,6 +66,22 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
 };
 
 export const DIFFICULTY_KEYS = Object.keys(DIFFICULTIES) as Difficulty[];
+
+/*
+ * The 4-peg levels with repeats: they differ only in how many colours they
+ * offer. The level picker shows them as one segment (0018).
+ */
+export const CLASSIC_VARIANTS = [
+  "classic",
+  "classicPlus",
+  "classicPlusPlus",
+] as const satisfies readonly Difficulty[];
+
+export type ClassicVariant = (typeof CLASSIC_VARIANTS)[number];
+
+export function isClassicVariant(value: string): value is ClassicVariant {
+  return CLASSIC_VARIANTS.some((variant) => variant === value);
+}
 
 export type Feedback = { black: number; white: number };
 

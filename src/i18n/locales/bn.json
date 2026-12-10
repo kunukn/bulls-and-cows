@@ -62,10 +62,12 @@
     "easy": "সহজ",
     "classic": "ক্লাসিক",
     "classicPlus": "ক্লাসিক+",
+    "classicPlusPlus": "ক্লাসিক++",
     "hard": "কঠিন",
     "pegs": "{{pegs}}টি ঘুঁটি",
     "colors": "{{colors}}টি রং",
-    "details": "{{pegs}}টি ঘুঁটি · {{colors}}টি রং"
+    "details": "{{pegs}}টি ঘুঁটি · {{colors}}টি রং",
+    "variant": "ক্লাসিকের ধরন"
   },
   "colors": {
     "red": "লাল",

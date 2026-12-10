@@ -62,10 +62,12 @@
     "easy": "Rahisi",
     "classic": "Asili",
     "classicPlus": "Asili+",
+    "classicPlusPlus": "Asili++",
     "hard": "Ngumu",
     "pegs": "kete {{pegs}}",
     "colors": "rangi {{colors}}",
-    "details": "kete {{pegs}} · rangi {{colors}}"
+    "details": "kete {{pegs}} · rangi {{colors}}",
+    "variant": "Aina ya Asili"
   },
   "colors": {
     "red": "nyekundu",

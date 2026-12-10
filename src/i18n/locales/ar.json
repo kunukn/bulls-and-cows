@@ -62,10 +62,12 @@
     "easy": "سهل",
     "classic": "كلاسيكي",
     "classicPlus": "كلاسيكي+",
+    "classicPlusPlus": "كلاسيكي++",
     "hard": "صعب",
     "pegs": "{{pegs}} أوتاد",
     "colors": "{{colors}} ألوان",
-    "details": "{{pegs}} أوتاد · {{colors}} ألوان"
+    "details": "{{pegs}} أوتاد · {{colors}} ألوان",
+    "variant": "نوع الكلاسيكي"
   },
   "colors": {
     "red": "أحمر",

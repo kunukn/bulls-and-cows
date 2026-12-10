@@ -481,3 +481,66 @@ test("printing is light even in dark mode", async ({ page }) => {
     .poll(() => getBackgroundLightness(page.locator("body")))
     .toBeGreaterThan(0.5);
 });
+
+test("the level picker's menu goes straight to Classic++, asking once before it drops a game", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const variantMenu = page.getByRole("combobox", { name: "Classic variant" });
+  const confirm = page.getByRole("alertdialog");
+  const rowSummary = page
+    .getByLabel("Board")
+    .getByText(/bulls?, \d+ cows?|No matches/);
+  // Blue is the colour Classic++ adds; Easy doesn't have it.
+  const blue = page.getByRole("button", { name: "Add blue" });
+
+  for (const color of ["red", "cyan", "green", "yellow"]) {
+    await page.getByRole("button", { name: `Add ${color}` }).click();
+  }
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(rowSummary).toBeAttached();
+
+  await variantMenu.selectOption("classicPlusPlus");
+  await expect(confirm).toHaveCount(1);
+  await confirm.getByRole("button", { name: "Cancel" }).click();
+
+  await expect(confirm).toHaveCount(0);
+  await expect(rowSummary).toBeAttached();
+  await expect(page.getByRole("radio", { name: /^Easy/ })).toBeChecked();
+  await expect(blue).toHaveCount(0);
+
+  await variantMenu.selectOption("classicPlusPlus");
+  await confirm.getByRole("button", { name: "Abandon" }).click();
+
+  await expect(page.getByRole("radio", { name: /^Classic\+\+/ })).toBeChecked();
+  await expect(blue).toBeVisible();
+  await expect(rowSummary).toHaveCount(0);
+});
+
+test("the level picker keeps every name whole on a 320px phone", async ({
+  page,
+}) => {
+  // Japanese has the widest names, and Classic++ is the longest of them.
+  await page.addInitScript(() => {
+    localStorage.setItem("app:language", JSON.stringify("ja"));
+  });
+  await page.setViewportSize({ width: 600, height: 900 });
+  await page.goto("/");
+  const picker = page
+    .getByRole("group")
+    .filter({ has: page.getByRole("combobox") });
+  await picker.getByRole("combobox").selectOption("classicPlusPlus");
+  const roomyHeight = (await picker.boundingBox())?.height;
+
+  await page.setViewportSize({ width: 320, height: 900 });
+
+  // No name folds onto a second line, and nothing is pushed off the side.
+  expect((await picker.boundingBox())?.height).toBe(roomyHeight);
+  expect(
+    await picker.evaluate(
+      (element) =>
+        element.scrollWidth <= element.clientWidth &&
+        document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+});

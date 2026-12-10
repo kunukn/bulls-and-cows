@@ -62,10 +62,12 @@
     "easy": "Mudah",
     "classic": "Klasik",
     "classicPlus": "Klasik+",
+    "classicPlusPlus": "Klasik++",
     "hard": "Sulit",
     "pegs": "{{pegs}} pasak",
     "colors": "{{colors}} warna",
-    "details": "{{pegs}} pasak · {{colors}} warna"
+    "details": "{{pegs}} pasak · {{colors}} warna",
+    "variant": "Varian Klasik"
   },
   "colors": {
     "red": "merah",

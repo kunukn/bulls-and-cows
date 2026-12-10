@@ -62,10 +62,12 @@
     "easy": "Facile",
     "classic": "Classique",
     "classicPlus": "Classique+",
+    "classicPlusPlus": "Classique++",
     "hard": "Difficile",
     "pegs": "{{pegs}} pions",
     "colors": "{{colors}} couleurs",
-    "details": "{{pegs}} pions · {{colors}} couleurs"
+    "details": "{{pegs}} pions · {{colors}} couleurs",
+    "variant": "Variante de Classique"
   },
   "colors": {
     "red": "rouge",

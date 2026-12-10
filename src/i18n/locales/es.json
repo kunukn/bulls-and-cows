@@ -62,10 +62,12 @@
     "easy": "Fácil",
     "classic": "Clásico",
     "classicPlus": "Clásico+",
+    "classicPlusPlus": "Clásico++",
     "hard": "Difícil",
     "pegs": "{{pegs}} fichas",
     "colors": "{{colors}} colores",
-    "details": "{{pegs}} fichas · {{colors}} colores"
+    "details": "{{pegs}} fichas · {{colors}} colores",
+    "variant": "Variante de Clásico"
   },
   "colors": {
     "red": "rojo",

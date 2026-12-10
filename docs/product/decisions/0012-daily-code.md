@@ -1,6 +1,6 @@
 # 0012 — One daily code, the same for everyone
 
-- **Updated:** 2026-12-08
+- **Updated:** 2026-12-10
 
 ## Context
 
@@ -43,7 +43,7 @@ The Daily code page (`/daily`) offers one code per calendar day, the same for ev
 - **Tint the board for the daily game.** Most visible, but it would override the board theme the player picked (0007).
 - **A header icon.** The header has room for four icons at 320px, and it has four.
 - **One save shared with practice.** Less code, but starting either game would throw away the other, and the finished daily board, with the day's result, is what keeps the day to one attempt.
-- **Daily as a fifth choice in the High scores difficulty picker.** One control instead of two, but four levels already fill the row at 320px, and a daily list has no difficulty or game type to pick.
+- **Daily as one more choice in the High scores level picker.** One control instead of two, but the picker's three segments already fill the row at 320px (0018), and a daily list has no difficulty or game type to pick.
 - **The list of finished days on the daily page.** Next to the stats it adds up to, but they show only once today's code is over, and a long list would push the board or the share buttons off the screen.
 - **A row for every day, skipped ones too.** Shows what broke a streak, but most rows would be empty for a player who drops in now and then.
 - **Daily wins on the high score lists.** One list fewer to explain, but the name prompt would sit on top of the stats, which are the daily game's own score.

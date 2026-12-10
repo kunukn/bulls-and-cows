@@ -238,7 +238,12 @@ describe("pickHintLine before the first guess (facts about the level)", () => {
     );
   });
 
-  it.each(["classic", "classicPlus", "hard"] satisfies Difficulty[])(
+  it.each([
+    "classic",
+    "classicPlus",
+    "classicPlusPlus",
+    "hard",
+  ] satisfies Difficulty[])(
     "keeps the two-colours promise off %s, where a code can miss a whole row",
     (difficulty) => {
       expect(keysOf(openingLines({ difficulty }))).not.toContain(

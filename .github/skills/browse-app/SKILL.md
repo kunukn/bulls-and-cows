@@ -1,6 +1,6 @@
 ---
 name: browse-app
-version: 1.1.0
+version: 1.2.0
 description: Browse and interact with the running Tyr & Ko game using any available browser MCP tools (Playwright MCP, Chrome DevTools MCP, or similar). Use when the user wants to open the app, inspect a page, play or test a game flow, check the high-score page, or visually debug the UI.
 allowed-tools:
   - Read
@@ -53,7 +53,8 @@ Only the GitHub Pages mirror uses hash URLs (`/#/highscores`).
 | High scores | `http://localhost:5180/highscores?difficulty=<difficulty>` |
 | Daily list  | `http://localhost:5180/highscores?view=daily`              |
 
-`<difficulty>` is `easy`, `classic`, `classicPlus` or `hard`. Without a URL,
+`<difficulty>` is `easy`, `classic`, `classicPlus`, `classicPlusPlus` or `hard`.
+Without a URL,
 default to the game page. Unknown routes redirect to the game.
 
 Deployed build (only if the user asks for it): `https://www.tyrko.app/` (Vercel).
@@ -142,7 +143,7 @@ it and shows whether today's code is solved.
   `{ results: { [number]: { isWon, guesses, elapsedMs } } }`
 - `app:highscores`: `{ scores, swapScores, lastName }`. `scores` and
   `swapScores` (swap-mode wins) each hold a top 10 per difficulty (`easy`,
-  `classic`, `classicPlus`, `hard`), ranked by fewest guesses then fastest time
+  `classic`, `classicPlus`, `classicPlusPlus`, `hard`), ranked by fewest guesses then fastest time
 - `app:settings`: every Settings choice, plus the last chosen difficulty
 - `app:language`: the interface language
 

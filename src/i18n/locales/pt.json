@@ -62,10 +62,12 @@
     "easy": "Fácil",
     "classic": "Clássico",
     "classicPlus": "Clássico+",
+    "classicPlusPlus": "Clássico++",
     "hard": "Difícil",
     "pegs": "{{pegs}} pinos",
     "colors": "{{colors}} cores",
-    "details": "{{pegs}} pinos · {{colors}} cores"
+    "details": "{{pegs}} pinos · {{colors}} cores",
+    "variant": "Variante do Clássico"
   },
   "colors": {
     "red": "vermelho",

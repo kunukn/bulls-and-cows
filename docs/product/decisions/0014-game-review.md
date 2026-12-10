@@ -1,6 +1,6 @@
 # 0014 — A finished practice game can be reviewed
 
-- **Updated:** 2026-12-01
+- **Updated:** 2026-12-10
 
 ## Context
 
@@ -16,7 +16,7 @@ With **Game review** switched on in Settings, a finished practice game (won, los
   - **Nothing new** (cross): it ruled no code out. Its count repeats the one above.
 - **Shape first, colour second.** Dot, ring and cross carry the meaning; teal, amber and rose back them up. Red and green alone are the most common colour-blind confusion (0004). The marks sit in each row's padding before its number, so they fit a 320px screen, and they read on every board theme (0007).
 - **A summary line in the result panel,** on every screen width: each mark with its name and how many guesses got it (`● Fit your clues 4  ✕ Nothing new 1`). It doubles as the marks' legend. Minimal text keeps only marks and numbers.
-- **Codes left in the margin, where there's room.** From a 600px-wide viewport, the page margin beside the board shows every code the level allows beside the secret row (360 on Easy, 1,296 on Classic, 2,401 on Classic+, 32,768 on Hard), then the count after each guess, right-aligned in one column. A guess that ruled nothing out shows `= 60`, fainter. The winning row has no count: the one code left is the one it played. Narrower screens leave the counts out rather than squeeze them onto the board.
+- **Codes left in the margin, where there's room.** From a 600px-wide viewport, the page margin beside the board shows every code the level allows beside the secret row (360 on Easy, 1,296 on Classic, 2,401 on Classic+, 4,096 on Classic++, 32,768 on Hard), then the count after each guess, right-aligned in one column. A guess that ruled nothing out shows `= 60`, fainter. The winning row has no count: the one code left is the one it played. Narrower screens leave the counts out rather than squeeze them onto the board.
 - **Quiet.** Small marks, muted text close to the page background. Screen readers get each row's mark as words; the margin counts are skipped, as the bull's hints give the count during play.
 - **Off by default.** Marks and numbers beside the board are a lot for a casual player to take in. The switch sits near the bottom of Settings.
 - **Practice only, never during play.** The daily code shows the same board to everyone, and its share carries the counts (0012). During play the marks would be hints on every row, which the bull offers only when asked (0011).

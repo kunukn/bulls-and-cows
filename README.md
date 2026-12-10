@@ -25,6 +25,7 @@ Bulls & Cows, in the language of the maker.
 | Easy       | 4    | 6       | 10      | No      |
 | Classic    | 4    | 6       | 8       | Yes     |
 | Classic+   | 4    | 7       | 8       | Yes     |
+| Classic++  | 4    | 8       | 9       | Yes     |
 | Hard       | 5    | 8       | 10      | Yes     |
 
 - <img src="docs/icons/daily-code.svg" width="20" height="20" align="absmiddle" alt="" /> **Daily code** — one code a day, the same for everyone, with one try.

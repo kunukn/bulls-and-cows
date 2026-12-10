@@ -1,7 +1,11 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { BoardTheme } from "@/features/game/boardThemes";
-import type { Difficulty } from "@/features/game/logic";
+import {
+  isClassicVariant,
+  type ClassicVariant,
+  type Difficulty,
+} from "@/features/game/logic";
 
 export const COLOR_SCHEMES = ["dark", "light"] as const;
 
@@ -15,6 +19,11 @@ export type PegStyle = (typeof PEG_STYLES)[number];
 type SettingsStore = {
   difficulty: Difficulty;
   setDifficulty: (difficulty: Difficulty) => void;
+  /*
+   * The Classic variant last played: the one the level picker's middle
+   * segment starts (0018).
+   */
+  classicVariant: ClassicVariant;
   boardTheme: BoardTheme;
   setBoardTheme: (boardTheme: BoardTheme) => void;
   /* Display only: the game clock keeps running for high scores either way. */
@@ -59,7 +68,13 @@ export const useSettings = create<SettingsStore>()(
     (set) => ({
       // Easy for first-time visitors; a saved choice still wins on rehydrate.
       difficulty: "easy",
-      setDifficulty: (difficulty) => set({ difficulty }),
+      setDifficulty: (difficulty) =>
+        set(
+          isClassicVariant(difficulty)
+            ? { difficulty, classicVariant: difficulty }
+            : { difficulty },
+        ),
+      classicVariant: "classic",
       boardTheme: "neon",
       setBoardTheme: (boardTheme) => set({ boardTheme }),
       // Off for first-time visitors; a saved choice still wins on rehydrate.

@@ -62,10 +62,12 @@
     "easy": "简单",
     "classic": "经典",
     "classicPlus": "经典+",
+    "classicPlusPlus": "经典++",
     "hard": "困难",
     "pegs": "{{pegs}} 个位置",
     "colors": "{{colors}} 种颜色",
-    "details": "{{pegs}} 个位置 · {{colors}} 种颜色"
+    "details": "{{pegs}} 个位置 · {{colors}} 种颜色",
+    "variant": "经典版本"
   },
   "colors": {
     "red": "红色",
