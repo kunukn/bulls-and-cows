@@ -1,10 +1,11 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import {
   CLASSIC_VARIANTS,
   DIFFICULTIES,
   DIFFICULTY_KEYS,
+  type ClassicVariant,
   type Difficulty,
 } from "@/features/game/logic";
 import { useSettings } from "@/features/game/store/settings";
@@ -46,36 +47,46 @@ function FollowingPicker({ start }: { start: Difficulty }) {
 }
 
 /*
- * A segment is named after its level, then its counts ("Classic+4 pegs…"
- * here, as jsdom lays nothing out). A count or the end must follow the name,
- * so "Classic" doesn't find "Classic+".
+ * A segment or menu row is named after its level, then its counts ("Classic4
+ * pegs…", as jsdom lays nothing out). A count or the end must follow the
+ * name, so "Classic" doesn't find "Classic 7".
  */
-function getSegment(difficulty: Difficulty) {
+function isNamed(difficulty: Difficulty) {
   const levelName = en.difficulty[difficulty];
 
+  return (name: string) =>
+    name.startsWith(levelName) && /^(\d|$)/.test(name.slice(levelName.length));
+}
+
+function getSegment(difficulty: Difficulty) {
   return screen.getByRole<HTMLInputElement>("radio", {
-    name: (name) =>
-      name.startsWith(levelName) &&
-      /^(\d|$)/.test(name.slice(levelName.length)),
+    name: isNamed(difficulty),
   });
 }
 
-function getVariantMenu() {
-  return screen.getByRole<HTMLSelectElement>("combobox", {
-    name: en.difficulty.variant,
+function getVariantButton() {
+  return screen.getByRole("button", { name: en.difficulty.variant });
+}
+
+/* Opens the ▾ menu and returns the row for a variant. */
+async function openVariant(variant: ClassicVariant) {
+  await userEvent.click(getVariantButton());
+
+  return screen.getByRole("menuitemradio", {
+    name: isNamed(variant),
   });
 }
 
 describe("the Classic segment", () => {
   it.each(CLASSIC_VARIANTS)(
     "is the selected one on %s, and names it",
-    (variant) => {
+    async (variant) => {
       renderPicker(variant);
 
       expect(getSegment(variant)).toBeChecked();
       expect(getSegment("easy")).not.toBeChecked();
       expect(getSegment("hard")).not.toBeChecked();
-      expect(getVariantMenu()).toHaveValue(variant);
+      expect(await openVariant(variant)).toBeChecked();
     },
   );
 
@@ -100,7 +111,7 @@ describe("the Classic segment", () => {
   it("keeps the variant last shown while Easy or Hard is browsed, without changing the one played", async () => {
     render(<FollowingPicker start="easy" />);
 
-    await userEvent.selectOptions(getVariantMenu(), "classicPlusPlus");
+    await userEvent.click(await openVariant("classicPlusPlus"));
     await userEvent.click(getSegment("hard"));
     expect(getSegment("classicPlusPlus")).not.toBeChecked();
 
@@ -115,78 +126,98 @@ describe("the variant menu", () => {
   it("goes straight to a variant from another level, in one change", async () => {
     const onChange = renderPicker("hard");
 
-    await userEvent.selectOptions(getVariantMenu(), "classicPlusPlus");
+    await userEvent.click(await openVariant("classicPlusPlus"));
 
     expect(onChange).toHaveBeenCalledExactlyOnceWith("classicPlusPlus");
   });
 
-  it("has no variant chosen on Easy or Hard, so picking any of them is a change", () => {
+  it("ticks no variant on Easy or Hard, so picking any of them is a change", async () => {
     useSettings.getState().setDifficulty("classicPlus");
-    renderPicker("hard");
+    const onChange = renderPicker("hard");
 
-    expect(getVariantMenu()).toHaveValue("");
-    for (const option of within(
-      getVariantMenu(),
-    ).getAllByRole<HTMLOptionElement>("option")) {
-      expect(option.selected).toBe(option.value === "");
+    await userEvent.click(getVariantButton());
+    for (const item of screen.getAllByRole("menuitemradio")) {
+      expect(item).not.toBeChecked();
     }
+
+    await userEvent.click(
+      screen.getByRole("menuitemradio", {
+        name: isNamed("classicPlus"),
+      }),
+    );
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("classicPlus");
+  });
+
+  it("changes nothing when the variant being played is picked again", async () => {
+    const onChange = renderPicker("classicPlus");
+
+    await userEvent.click(await openVariant("classicPlus"));
+
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it("stays on the current variant when the change is turned down", async () => {
     // The game page asks before abandoning a game; Cancel changes nothing.
     renderPicker("classic");
 
-    await userEvent.selectOptions(getVariantMenu(), "classicPlusPlus");
+    await userEvent.click(await openVariant("classicPlusPlus"));
 
-    expect(getVariantMenu()).toHaveValue("classic");
     expect(getSegment("classic")).toBeChecked();
+    expect(await openVariant("classic")).toBeChecked();
   });
 
-  it("hands focus to the segment after a tap, so number keys reach the board", async () => {
+  it("hands focus to the segment after a pick, so arrows move between levels", async () => {
     render(<FollowingPicker start="easy" />);
 
-    await userEvent.selectOptions(getVariantMenu(), "classicPlus");
+    await userEvent.click(await openVariant("classicPlus"));
 
-    expect(getSegment("classicPlus")).toHaveFocus();
+    await waitFor(() => expect(getSegment("classicPlus")).toHaveFocus());
   });
 
-  it("keeps focus while the keyboard steps through the variants", () => {
+  it("gives focus back to the ▾ when the menu is closed without a pick", async () => {
     render(<FollowingPicker start="classic" />);
-    const menu = getVariantMenu();
-    menu.focus();
 
-    fireEvent.keyDown(menu, { key: "ArrowDown" });
-    fireEvent.change(menu, { target: { value: "classicPlus" } });
+    await userEvent.click(getVariantButton());
+    await userEvent.keyboard("{Escape}");
 
-    expect(menu).toHaveFocus();
-    expect(menu).toHaveValue("classicPlus");
+    await waitFor(() => expect(getVariantButton()).toHaveFocus());
   });
 });
 
-it("reaches every level, as a segment or in the variant menu", () => {
+it("reaches every level, as a segment or in the variant menu", async () => {
   renderPicker("easy");
+  const segments = screen
+    .getAllByRole<HTMLInputElement>("radio")
+    .map((radio) => radio.value);
+
+  await userEvent.click(getVariantButton());
   const reachable = [
-    ...screen.getAllByRole<HTMLInputElement>("radio"),
-    ...within(getVariantMenu()).getAllByRole<HTMLOptionElement>("option"),
-  ].map((control) => control.value);
+    ...segments,
+    ...CLASSIC_VARIANTS.filter((variant) =>
+      screen.queryByRole("menuitemradio", {
+        name: isNamed(variant),
+      }),
+    ),
+  ];
 
   expect(reachable).toEqual(expect.arrayContaining(DIFFICULTY_KEYS));
 });
 
-it("tells the variants apart by their colour counts in the menu", () => {
+it("tells the variants apart by their colour counts in the menu", async () => {
   renderPicker("easy");
 
   for (const variant of CLASSIC_VARIANTS) {
-    const option = within(getVariantMenu()).getByRole("option", {
-      name: (name) => name.startsWith(`${en.difficulty[variant]} ·`),
-    });
+    const item = await openVariant(variant);
 
-    expect(option).toHaveTextContent(
-      en.difficulty.colors.replace(
-        "{{colors}}",
-        String(DIFFICULTIES[variant].colors),
+    expect(item).toHaveAccessibleName(
+      expect.stringContaining(
+        en.difficulty.colors.replace(
+          "{{colors}}",
+          String(DIFFICULTIES[variant].colors),
+        ),
       ),
     );
+    await userEvent.keyboard("{Escape}");
   }
 });
 
@@ -197,5 +228,5 @@ it("keeps every control's name when words are swapped for stars", () => {
   expect(getSegment("easy")).toBeInTheDocument();
   expect(getSegment("classicPlusPlus")).toBeChecked();
   expect(getSegment("hard")).toBeInTheDocument();
-  expect(getVariantMenu()).toBeInTheDocument();
+  expect(getVariantButton()).toBeInTheDocument();
 });

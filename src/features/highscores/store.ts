@@ -194,7 +194,7 @@ export const useHighScores = create<HighScoresStore>()(
       version: 1,
       /*
        * A save from before swap mode has no swap board, and one from before
-       * Classic+ or Classic++ has no list for it; fill them in with empty
+       * Classic 7 or Classic 8 has no list for it; fill them in with empty
        * ones. Stats are filled the same way, so a difficulty added later
        * starts empty.
        */

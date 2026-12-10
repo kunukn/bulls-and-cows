@@ -482,16 +482,17 @@ test("printing is light even in dark mode", async ({ page }) => {
     .toBeGreaterThan(0.5);
 });
 
-test("the level picker's menu goes straight to Classic++, asking once before it drops a game", async ({
+test("the level picker's menu goes straight to Classic 8, asking once before it drops a game", async ({
   page,
 }) => {
   await page.goto("/");
-  const variantMenu = page.getByRole("combobox", { name: "Classic variant" });
+  const variantButton = page.getByRole("button", { name: "Classic variant" });
+  const classic8 = page.getByRole("menuitemradio", { name: /^Classic 8/ });
   const confirm = page.getByRole("alertdialog");
   const rowSummary = page
     .getByLabel("Board")
     .getByText(/bulls?, \d+ cows?|No matches/);
-  // Blue is the colour Classic++ adds; Easy doesn't have it.
+  // Blue is the colour Classic 8 adds; Easy doesn't have it.
   const blue = page.getByRole("button", { name: "Add blue" });
 
   for (const color of ["red", "cyan", "green", "yellow"]) {
@@ -500,7 +501,8 @@ test("the level picker's menu goes straight to Classic++, asking once before it 
   await page.getByRole("button", { name: "Check" }).click();
   await expect(rowSummary).toBeAttached();
 
-  await variantMenu.selectOption("classicPlusPlus");
+  await variantButton.click();
+  await classic8.click();
   await expect(confirm).toHaveCount(1);
   await confirm.getByRole("button", { name: "Cancel" }).click();
 
@@ -509,10 +511,11 @@ test("the level picker's menu goes straight to Classic++, asking once before it 
   await expect(page.getByRole("radio", { name: /^Easy/ })).toBeChecked();
   await expect(blue).toHaveCount(0);
 
-  await variantMenu.selectOption("classicPlusPlus");
+  await variantButton.click();
+  await classic8.click();
   await confirm.getByRole("button", { name: "Abandon" }).click();
 
-  await expect(page.getByRole("radio", { name: /^Classic\+\+/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /^Classic 8/ })).toBeChecked();
   await expect(blue).toBeVisible();
   await expect(rowSummary).toHaveCount(0);
 });
@@ -520,7 +523,7 @@ test("the level picker's menu goes straight to Classic++, asking once before it 
 test("the level picker keeps every name whole on a 320px phone", async ({
   page,
 }) => {
-  // Japanese has the widest names, and Classic++ is the longest of them.
+  // Japanese has the widest names.
   await page.addInitScript(() => {
     localStorage.setItem("app:language", JSON.stringify("ja"));
   });
@@ -528,8 +531,7 @@ test("the level picker keeps every name whole on a 320px phone", async ({
   await page.goto("/");
   const picker = page
     .getByRole("group")
-    .filter({ has: page.getByRole("combobox") });
-  await picker.getByRole("combobox").selectOption("classicPlusPlus");
+    .filter({ has: page.getByRole("radio") });
   const roomyHeight = (await picker.boundingBox())?.height;
 
   await page.setViewportSize({ width: 320, height: 900 });

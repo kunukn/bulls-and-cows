@@ -9,8 +9,8 @@ computer picks a secret colour code; the player has a limited number of guesses
 to crack it. After each guess the board shows **bulls** (black: right colour,
 right spot) and **cows** (white: right colour, wrong spot).
 
-- **Difficulties:** `easy`, `classic`, `classicPlus` (Classic+),
-  `classicPlusPlus` (Classic++) and `hard`. The level picker shows three
+- **Difficulties:** `easy`, `classic`, `classicPlus` (Classic 7),
+  `classicPlusPlus` (Classic 8) and `hard`. The level picker shows three
   segments, with the three Classic variants in the middle one (decision 0018).
   Pegs, colours, row limits and repeats live in `DIFFICULTIES` in
   [`src/features/game/logic.ts`](../src/features/game/logic.ts); why each

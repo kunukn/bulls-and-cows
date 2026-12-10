@@ -82,7 +82,7 @@ only if this skill started it.
 
 - **Input:** number keys add a colour, in the palette's left-to-right order.
   Easy and Classic have 6 colours: `1` red, `2` orange, `3` yellow, `4` green,
-  `5` cyan, `6` purple. Classic+ adds `7` pink. Hard has 8: `1` red, `2` orange,
+  `5` cyan, `6` purple. Classic 7 adds `7` pink. Classic 8 and Hard have 8: `1` red, `2` orange,
   `3` yellow, `4` green, `5` cyan, `6` blue, `7` purple, `8` pink. Each palette
   button's name states its key (`Add cyan (key 5)`), so read the snapshot when
   unsure; `paletteFor()` in `src/features/game/logic.ts` sets the order.

@@ -71,7 +71,7 @@ describe("paletteFor", () => {
     expect(paletteFor("classic")).not.toContain("blue");
   });
 
-  it("gives Classic++ the same eight colours, in the same order, as Hard", () => {
+  it("gives Classic 8 the same eight colours, in the same order, as Hard", () => {
     expect(paletteFor("classicPlusPlus")).toEqual(paletteFor("hard"));
   });
 });

@@ -1,7 +1,7 @@
 /*
  * Tier order: a difficulty with N colours uses the first N. Six-colour modes
  * leave out blue, which colour-blind players confuse with purple (decision
- * 0004); Classic+ adds pink, and the eight-colour levels (Classic++, Hard)
+ * 0004); Classic 7 adds pink, and the eight-colour levels (Classic 8, Hard)
  * add blue too.
  */
 export const COLORS = [

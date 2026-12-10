@@ -12,19 +12,19 @@ Rules, in priority order:
 
 1. **A colour always has the same shape**, on every difficulty.
 2. **The six-colour set (Easy, Classic) is one colour-blind players tell apart well, with no pair that looks alike to players with typical vision.**
-3. **The seventh colour (Classic+) is pink, not blue.** Blue would bring in blue/purple, the worst pair in the palette, a level sooner than it has to come. Blue is the eighth colour (Classic++, Hard). Pink's close pairs (purple, orange) already have the most different outlines.
+3. **The seventh colour (Classic 7) is pink, not blue.** Blue would bring in blue/purple, the worst pair in the palette, a level sooner than it has to come. Blue is the eighth colour (Classic 8, Hard). Pink's close pairs (purple, orange) already have the most different outlines.
 4. **Every palette is sorted like a rainbow**, so a colour's digit can differ between difficulties.
 
-| Colour | Shape    | Easy / Classic | Classic+ | Classic++ / Hard |
-| ------ | -------- | -------------- | -------- | ---------------- |
-| red    | triangle | 1              | 1        | 1                |
-| orange | square   | 2              | 2        | 2                |
-| yellow | star     | 3              | 3        | 3                |
-| green  | plus     | 4              | 4        | 4                |
-| cyan   | heart    | 5              | 5        | 5                |
-| blue   | diamond  | —              | —        | 6                |
-| purple | crescent | 6              | 6        | 7                |
-| pink   | drop     | —              | 7        | 8                |
+| Colour | Shape    | Easy / Classic | Classic 7 | Classic 8 / Hard |
+| ------ | -------- | -------------- | --------- | ---------------- |
+| red    | triangle | 1              | 1         | 1                |
+| orange | square   | 2              | 2         | 2                |
+| yellow | star     | 3              | 3         | 3                |
+| green  | plus     | 4              | 4         | 4                |
+| cyan   | heart    | 5              | 5         | 5                |
+| blue   | diamond  | —              | —         | 6                |
+| purple | crescent | 6              | 6         | 7                |
+| pink   | drop     | —              | 7         | 8                |
 
 Worst pair per vision type for the candidate six-colour sets (OKLab distance ×100, Machado 2009 at full severity; higher is easier to tell apart):
 
@@ -62,7 +62,7 @@ Orange/green is the worst pair in every top set: dropping green or orange forces
 
 - `COLORS` in `src/features/game/logic.ts` is in tier order (a difficulty with N colours uses the first N: pink 7th, blue 8th); `paletteFor()` sorts each palette by `RAINBOW_ORDER`.
 - Saved games are checked against their difficulty's palette, so a game holding a colour its palette doesn't offer starts fresh instead of becoming unwinnable.
-- Blue/purple (Classic++ and Hard only) is the hardest pair; the ◆/☾ outlines carry it.
+- Blue/purple (Classic 8 and Hard only) is the hardest pair; the ◆/☾ outlines carry it.
 - `SHAPE_PATHS` in `src/features/game/components/PegShape.tsx` is a `Record<Color, …>`, so a new colour does not typecheck without a shape.
 - `getPegClass()` in `src/features/game/components/Peg.tsx` is the one place that picks a peg's fill; use it for any new place that draws a colour peg.
 - Test new shapes in a greyscale screenshot: if you can still play with all colour removed, shape alone does the job.

@@ -71,7 +71,7 @@ describe("high scores", () => {
     expect(useHighScores.getState().swapScores.classic).toEqual([]);
   });
 
-  it("gives a save from before Classic+ an empty Classic+ list", async () => {
+  it("gives a save from before Classic 7 an empty Classic 7 list", async () => {
     localStorage.setItem(
       "app:highscores",
       JSON.stringify({
