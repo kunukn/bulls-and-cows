@@ -1,14 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <!-- Lucide wifi-off (ISC), slash in peg orange. -->
-  <rect width="32" height="32" rx="7" fill="#0f172a"/>
-  <rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
-  <svg x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-color-scheme: light) {
+      .tile { fill: #f1f5f9; }
+      .edge { stroke: #cbd5e1; }
+      .line { stroke: #0f172a; }
+      .s-orange { stroke: #ee5f00; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32" rx="7" fill="#0f172a"/>
+  <rect class="edge" x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
+  <svg class="line" x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 20h.01"/>
     <path d="M8.5 16.429a5 5 0 0 1 7 0"/>
     <path d="M5 12.859a10 10 0 0 1 5.17-2.69"/>
     <path d="M19 12.859a10 10 0 0 0-2.007-1.523"/>
     <path d="M2 8.82a15 15 0 0 1 4.177-2.643"/>
     <path d="M22 8.82a15 15 0 0 0-11.288-3.764"/>
-    <path d="m2 2 20 20" stroke="#fe860f"/>
+    <path class="s-orange" d="m2 2 20 20" stroke="#fe860f"/>
   </svg>
 </svg>

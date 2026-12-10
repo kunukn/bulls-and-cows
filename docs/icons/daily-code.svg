@@ -1,17 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <!-- Same drawing as DailyCalendarIcon.tsx: Lucide calendar-days (ISC) with peg-colour day dots. -->
-  <rect width="32" height="32" rx="7" fill="#0f172a"/>
-  <rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
-  <svg x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-color-scheme: light) {
+      .tile { fill: #f1f5f9; }
+      .edge { stroke: #cbd5e1; }
+      .line { stroke: #0f172a; }
+      .f-green { fill: #009d3a; }
+      .f-orange { fill: #ee5f00; }
+      .f-yellow { fill: #ebb500; }
+      .f-cyan { fill: #0098b7; }
+      .f-purple { fill: #8836e1; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32" rx="7" fill="#0f172a"/>
+  <rect class="edge" x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
+  <svg class="line" x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M8 2v3"/>
     <path d="M16 2v3"/>
     <rect x="3" y="3" width="18" height="18" rx="2"/>
     <path d="M3 9h18"/>
-    <circle cx="8" cy="13" r="1.5" fill="#20c45f" stroke="none"/>
-    <circle cx="12" cy="13" r="1.5" fill="#fe860f" stroke="none"/>
-    <circle cx="16" cy="13" r="1.5" fill="#fdd506" stroke="none"/>
-    <circle cx="8" cy="17" r="1.5" fill="#20c45f" stroke="none"/>
-    <circle cx="12" cy="17" r="1.5" fill="#2fd4ec" stroke="none"/>
-    <circle cx="16" cy="17" r="1.5" fill="#9754ed" stroke="none"/>
+    <circle class="f-green" cx="8" cy="13" r="1.5" fill="#20c45f" stroke="none"/>
+    <circle class="f-orange" cx="12" cy="13" r="1.5" fill="#fe860f" stroke="none"/>
+    <circle class="f-yellow" cx="16" cy="13" r="1.5" fill="#fdd506" stroke="none"/>
+    <circle class="f-green" cx="8" cy="17" r="1.5" fill="#20c45f" stroke="none"/>
+    <circle class="f-cyan" cx="12" cy="17" r="1.5" fill="#2fd4ec" stroke="none"/>
+    <circle class="f-purple" cx="16" cy="17" r="1.5" fill="#9754ed" stroke="none"/>
   </svg>
 </svg>

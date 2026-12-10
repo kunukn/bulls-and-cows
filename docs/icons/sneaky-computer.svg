@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <!-- Lucide shuffle (ISC), the swap badge icon, arrowheads in peg purple. -->
-  <rect width="32" height="32" rx="7" fill="#0f172a"/>
-  <rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
-  <svg x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-color-scheme: light) {
+      .tile { fill: #f1f5f9; }
+      .edge { stroke: #cbd5e1; }
+      .line { stroke: #0f172a; }
+      .s-purple { stroke: #8836e1; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32" rx="7" fill="#0f172a"/>
+  <rect class="edge" x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
+  <svg class="line" x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/>
     <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/>
     <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>
-    <path d="m18 14 4 4-4 4M18 2l4 4-4 4" stroke="#9754ed"/>
+    <path class="s-purple" d="m18 14 4 4-4 4M18 2l4 4-4 4" stroke="#9754ed"/>
   </svg>
 </svg>
