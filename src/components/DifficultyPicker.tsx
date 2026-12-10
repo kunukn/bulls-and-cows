@@ -165,6 +165,7 @@ function FamilySegment<Variant extends Difficulty>({
   const [shownVariant, setShownVariant] = useState<Variant | null>(null);
   const familyRadio = useRef<HTMLInputElement>(null);
   const hasPickedVariant = useRef(false);
+  const isPointerClose = useRef(false);
 
   const isFamilySelected = isVariant(value);
   if (isFamilySelected && value !== shownVariant) setShownVariant(value);
@@ -216,16 +217,33 @@ function FamilySegment<Variant extends Difficulty>({
         <DropdownMenuContent
           align="end"
           className="w-auto"
+          onPointerDownOutside={() => {
+            isPointerClose.current = true;
+          }}
           onCloseAutoFocus={(event) => {
             /*
              * After a pick, focus the segment the pick lit, as a tap on its
              * body would: arrows then move between levels from there.
              */
-            if (!hasPickedVariant.current) return;
+            if (hasPickedVariant.current) {
+              hasPickedVariant.current = false;
+              isPointerClose.current = false;
+              event.preventDefault();
+              familyRadio.current?.focus({ preventScroll: true });
 
-            hasPickedVariant.current = false;
-            event.preventDefault();
-            familyRadio.current?.focus({ preventScroll: true });
+              return;
+            }
+
+            /*
+             * Closed by a click or tap outside: leave focus where it landed.
+             * Radix would refocus the trigger by script, and that focus copies
+             * :focus-visible from the menu (Radix focused it by script, with
+             * nothing focused before), so a mouse close would show the ring.
+             */
+            if (isPointerClose.current) {
+              isPointerClose.current = false;
+              event.preventDefault();
+            }
           }}
         >
           {/* No variant is ticked on another level, so every pick is a change. */}
