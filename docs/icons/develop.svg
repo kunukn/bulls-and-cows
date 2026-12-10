@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Lucide code-xml (ISC), slash in peg pink. -->
+  <rect width="32" height="32" rx="7" fill="#0f172a"/>
+  <rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
+  <svg x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m18 16 4-4-4-4"/>
+    <path d="m6 8-4 4 4 4"/>
+    <path d="m14.5 4-5 16" stroke="#f990c4"/>
+  </svg>
+</svg>
