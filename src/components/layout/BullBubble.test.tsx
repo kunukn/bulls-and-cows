@@ -23,7 +23,7 @@ function renderShieldBull() {
   }
   render(
     <MemoryRouter>
-      <GameActorProvider options={{ input: { difficulty: "classic" } }}>
+      <GameActorProvider options={{ input: { difficulty: "classic6" } }}>
         <GrabActor />
         <BullBubble variant="shield" hasNewHint={false} />
       </GameActorProvider>
@@ -52,7 +52,7 @@ describe("shield bull bubble", () => {
 
   it("stays open while the same game goes on", () => {
     const actor = renderShieldBull();
-    const [color] = paletteFor("classic");
+    const [color] = paletteFor("classic6");
 
     act(() => actor.send({ type: "ADD_PEG", color }));
 

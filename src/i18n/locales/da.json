@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "Sværhedsgrad",
     "easy": "Let",
-    "classic": "Klassisk",
-    "classicPlus": "Klassisk 7",
-    "classicPlusPlus": "Klassisk 8",
+    "classic6": "Klassisk",
+    "classic7": "Klassisk 7",
+    "classic8": "Klassisk 8",
     "hard6": "Svær",
     "hard7": "Svær 7",
-    "hard": "Svær 8",
+    "hard8": "Svær 8",
     "pegs": "{{pegs}} pinde",
     "colors": "{{colors}} farver",
     "details": "{{pegs}} pinde · {{colors}} farver",
-    "variant": "Klassisk-variant",
+    "classicVariant": "Klassisk-variant",
     "hardVariant": "Svær-variant"
   },
   "colors": {

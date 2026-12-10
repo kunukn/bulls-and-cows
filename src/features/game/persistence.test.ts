@@ -15,7 +15,7 @@ beforeEach(() => localStorage.clear());
 describe("game persistence", () => {
   it("restores an in-progress game after a reload", () => {
     const actor = createActor(gameMachine, {
-      input: { difficulty: "classic", randomInt: sequence([0, 4, 3, 2]) },
+      input: { difficulty: "classic6", randomInt: sequence([0, 4, 3, 2]) },
     }).start();
     actor.subscribe(saveGame);
     for (const color of ["cyan", "red", "green", "yellow"] as const) {
@@ -31,7 +31,7 @@ describe("game persistence", () => {
     const { context, value } = restored.getSnapshot();
 
     expect(value).toBe("playing");
-    expect(context.difficulty).toBe("classic");
+    expect(context.difficulty).toBe("classic6");
     expect(context.secret).toEqual(["red", "cyan", "green", "yellow"]);
     expect(context.guesses).toHaveLength(1);
     expect(context.current).toEqual(["red", null, null, null]);
@@ -49,7 +49,7 @@ describe("game persistence", () => {
         version: 1,
         value: "playing",
         context: {
-          difficulty: "classic",
+          difficulty: "classic6",
           secret: ["red", "cyan", "green", "yellow"],
           guesses: [],
           current: ["red", "cyan", null, null],
@@ -65,6 +65,26 @@ describe("game persistence", () => {
     expect(context.placed).toEqual([0, 1]);
   });
 
+  it("loads a game saved before the level ids were renamed", () => {
+    localStorage.setItem(
+      GAME_STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        value: "playing",
+        context: {
+          difficulty: "classicPlus",
+          secret: ["red", "cyan", "green", "pink"],
+          guesses: [],
+          current: [null, null, null, null],
+          startedAt: 1,
+          finishedAt: 0,
+        },
+      }),
+    );
+
+    expect(loadGame()?.context.difficulty).toBe("classic7");
+  });
+
   it("loads a game saved before the daily code as a practice game", () => {
     localStorage.setItem(
       GAME_STORAGE_KEY,
@@ -72,7 +92,7 @@ describe("game persistence", () => {
         version: 1,
         value: "lost",
         context: {
-          difficulty: "classic",
+          difficulty: "classic6",
           secret: ["red", "cyan", "green", "yellow"],
           guesses: [],
           current: [null, null, null, null],
@@ -85,7 +105,7 @@ describe("game persistence", () => {
     );
 
     const restored = createActor(gameMachine, {
-      input: { difficulty: "classic" },
+      input: { difficulty: "classic6" },
       snapshot: loadGame(),
     }).start();
     // Only a practice game can be restarted.
@@ -96,7 +116,7 @@ describe("game persistence", () => {
 
   it("restores swap mode, and loads an older save without it as normal", () => {
     const actor = createActor(gameMachine, {
-      input: { difficulty: "classic", isSwapMode: true },
+      input: { difficulty: "classic6", isSwapMode: true },
     }).start();
     saveGame(actor.getSnapshot());
     expect(loadGame()!.context.isSwapMode).toBe(true);
@@ -110,7 +130,7 @@ describe("game persistence", () => {
 
   it("keeps a saved slot target", () => {
     const actor = createActor(gameMachine, {
-      input: { difficulty: "classic", randomInt: sequence([0]) },
+      input: { difficulty: "classic6", randomInt: sequence([0]) },
     }).start();
     actor.subscribe(saveGame);
     actor.send({ type: "SELECT_SLOT", index: 3 });
@@ -124,7 +144,7 @@ describe("game persistence", () => {
 
   it("restores a finished game in its final state", () => {
     const actor = createActor(gameMachine, {
-      input: { difficulty: "classic", randomInt: sequence([0, 4, 3, 2]) },
+      input: { difficulty: "classic6", randomInt: sequence([0, 4, 3, 2]) },
     }).start();
     actor.subscribe(saveGame);
     for (const color of ["red", "cyan", "green", "yellow"] as const) {
@@ -136,14 +156,14 @@ describe("game persistence", () => {
   });
 
   it("keeps a finished daily board from when the daily code had more rows", () => {
-    const lostOnRow = DIFFICULTIES.classic.maxGuesses;
+    const lostOnRow = DIFFICULTIES.classic6.maxGuesses;
     localStorage.setItem(
       GAME_STORAGE_KEY,
       JSON.stringify({
         version: 1,
         value: "lost",
         context: {
-          difficulty: "classic",
+          difficulty: "classic6",
           secret: ["red", "cyan", "green", "yellow"],
           guesses: Array.from({ length: lostOnRow }, () => ({
             pegs: ["red", "red", "red", "red"],
@@ -172,7 +192,7 @@ describe("game persistence", () => {
         version: 1,
         value: "playing",
         context: {
-          difficulty: "classic",
+          difficulty: "classic6",
           secret: ["red"],
           guesses: [],
           current: [null, null, null, null],
@@ -187,7 +207,7 @@ describe("game persistence", () => {
         version: 1,
         value: "playing",
         context: {
-          difficulty: "classic",
+          difficulty: "classic6",
           secret: ["red", "cyan", "green", "blue"],
           guesses: [],
           current: [null, null, null, null],
@@ -202,7 +222,7 @@ describe("game persistence", () => {
         version: 1,
         value: "playing",
         context: {
-          difficulty: "classic",
+          difficulty: "classic6",
           secret: ["red", "cyan", "green", "yellow"],
           guesses: [],
           current: [null, null, null, null],
@@ -218,10 +238,10 @@ describe("game persistence", () => {
         version: 1,
         value: "playing",
         context: {
-          difficulty: "classic",
+          difficulty: "classic6",
           secret: ["red", "cyan", "green", "yellow"],
           guesses: Array.from(
-            { length: DIFFICULTIES.classic.maxGuesses },
+            { length: DIFFICULTIES.classic6.maxGuesses },
             () => ({
               pegs: ["red", "red", "red", "red"],
               black: 1,
@@ -240,7 +260,7 @@ describe("game persistence", () => {
         version: 1,
         value: "playing",
         context: {
-          difficulty: "classic",
+          difficulty: "classic6",
           secret: ["red", "cyan", "green", "yellow"],
           guesses: Array.from({ length: DAILY_MAX_GUESSES }, () => ({
             pegs: ["red", "red", "red", "red"],

@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "Dificuldade",
     "easy": "Fácil",
-    "classic": "Clássico",
-    "classicPlus": "Clássico 7",
-    "classicPlusPlus": "Clássico 8",
+    "classic6": "Clássico",
+    "classic7": "Clássico 7",
+    "classic8": "Clássico 8",
     "hard6": "Difícil",
     "hard7": "Difícil 7",
-    "hard": "Difícil 8",
+    "hard8": "Difícil 8",
     "pegs": "{{pegs}} pinos",
     "colors": "{{colors}} cores",
     "details": "{{pegs}} pinos · {{colors}} cores",
-    "variant": "Variante do Clássico",
+    "classicVariant": "Variante do Clássico",
     "hardVariant": "Variante do Difícil"
   },
   "colors": {

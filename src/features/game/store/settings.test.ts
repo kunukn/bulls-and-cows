@@ -59,24 +59,39 @@ test("new players start on Easy", () => {
 test("a saved difficulty survives rehydrate", async () => {
   localStorage.setItem(
     "app:settings",
-    JSON.stringify({ state: { difficulty: "hard" }, version: 2 }),
+    JSON.stringify({ state: { difficulty: "hard7" }, version: 3 }),
   );
 
   await useSettings.persist.rehydrate();
 
-  expect(useSettings.getState().difficulty).toBe("hard");
+  expect(useSettings.getState().difficulty).toBe("hard7");
+});
+
+test("a save from before the level ids were renamed keeps its levels", async () => {
+  localStorage.setItem(
+    "app:settings",
+    JSON.stringify({
+      state: { difficulty: "classicPlus", classicVariant: "classicPlusPlus" },
+      version: 2,
+    }),
+  );
+
+  await useSettings.persist.rehydrate();
+
+  expect(useSettings.getState().difficulty).toBe("classic7");
+  expect(useSettings.getState().classicVariant).toBe("classic8");
 });
 
 test("the picker's Classic segment starts Classic for new players (0018)", () => {
-  expect(useSettings.getState().classicVariant).toBe("classic");
+  expect(useSettings.getState().classicVariant).toBe("classic6");
 });
 
 test("remembers the Classic variant played last, through a game on Hard", () => {
-  useSettings.getState().setDifficulty("classicPlusPlus");
-  useSettings.getState().setDifficulty("hard");
+  useSettings.getState().setDifficulty("classic8");
+  useSettings.getState().setDifficulty("hard8");
 
-  expect(useSettings.getState().difficulty).toBe("hard");
-  expect(useSettings.getState().classicVariant).toBe("classicPlusPlus");
+  expect(useSettings.getState().difficulty).toBe("hard8");
+  expect(useSettings.getState().classicVariant).toBe("classic8");
 });
 
 test("a save from before the picker remembered a variant keeps its difficulty", async () => {
@@ -87,8 +102,8 @@ test("a save from before the picker remembered a variant keeps its difficulty", 
 
   await useSettings.persist.rehydrate();
 
-  expect(useSettings.getState().difficulty).toBe("classicPlus");
-  expect(useSettings.getState().classicVariant).toBe("classic");
+  expect(useSettings.getState().difficulty).toBe("classic7");
+  expect(useSettings.getState().classicVariant).toBe("classic6");
 });
 
 test("the picker's Hard segment starts Hard, with six colours, for new players (0018)", () => {
@@ -97,10 +112,10 @@ test("the picker's Hard segment starts Hard, with six colours, for new players (
 
 test("remembers the Hard variant played last, through a game on Classic", () => {
   useSettings.getState().setDifficulty("hard7");
-  useSettings.getState().setDifficulty("classic");
+  useSettings.getState().setDifficulty("classic6");
 
   expect(useSettings.getState().hardVariant).toBe("hard7");
-  expect(useSettings.getState().classicVariant).toBe("classic");
+  expect(useSettings.getState().classicVariant).toBe("classic6");
 });
 
 test("a player on Hard before it became a family keeps Hard 8 in the picker", async () => {
@@ -111,7 +126,8 @@ test("a player on Hard before it became a family keeps Hard 8 in the picker", as
 
   await useSettings.persist.rehydrate();
 
-  expect(useSettings.getState().hardVariant).toBe("hard");
+  expect(useSettings.getState().difficulty).toBe("hard8");
+  expect(useSettings.getState().hardVariant).toBe("hard8");
 });
 
 test("pegs show colour only for new players", () => {

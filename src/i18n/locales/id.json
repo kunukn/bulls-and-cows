@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "Tingkat kesulitan",
     "easy": "Mudah",
-    "classic": "Klasik",
-    "classicPlus": "Klasik 7",
-    "classicPlusPlus": "Klasik 8",
+    "classic6": "Klasik",
+    "classic7": "Klasik 7",
+    "classic8": "Klasik 8",
     "hard6": "Sulit",
     "hard7": "Sulit 7",
-    "hard": "Sulit 8",
+    "hard8": "Sulit 8",
     "pegs": "{{pegs}} pasak",
     "colors": "{{colors}} warna",
     "details": "{{pegs}} pasak · {{colors}} warna",
-    "variant": "Varian Klasik",
+    "classicVariant": "Varian Klasik",
     "hardVariant": "Varian Sulit"
   },
   "colors": {

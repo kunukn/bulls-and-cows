@@ -17,7 +17,7 @@ A test earns its place when a real bug turns it red and a harmless refactor does
 ## Structure-sensitive: tests that fail on harmless changes
 
 - Test behaviour through the public surface: events sent in, `context` fields the UI reads, and emitted events out. In `gameMachine`, `current`, `target` (the pressed slot) and emitted events are the contract. `placed` is the internal undo stack, so test it through `REMOVE_PEG` order. Persistence tests are the exception, because there the saved shape is the contract.
-- Derive limits from config (`DIFFICULTIES.classic.maxGuesses`, `paletteFor(difficulty)`) instead of writing `10` or a colour list. Pin a literal only where it _is_ the spec under test, like the palette-order test in `logic.test.ts`.
+- Derive limits from config (`DIFFICULTIES.classic6.maxGuesses`, `paletteFor(difficulty)`) instead of writing `10` or a colour list. Pin a literal only where it _is_ the spec under test, like the palette-order test in `logic.test.ts`.
 - E2E: don't hard-code colours that only some palettes offer. Use one every difficulty shares, or pick palette buttons by position. Don't compare against literal token values (`oklch(…)`). Compare against a reference measured in the same run instead: before vs after, dark vs light.
 - Query by role and accessible name, as the existing specs do. Never use CSS classes or DOM structure.
 

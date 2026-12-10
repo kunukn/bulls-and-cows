@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "कठिनाई",
     "easy": "आसान",
-    "classic": "क्लासिक",
-    "classicPlus": "क्लासिक 7",
-    "classicPlusPlus": "क्लासिक 8",
+    "classic6": "क्लासिक",
+    "classic7": "क्लासिक 7",
+    "classic8": "क्लासिक 8",
     "hard6": "कठिन",
     "hard7": "कठिन 7",
-    "hard": "कठिन 8",
+    "hard8": "कठिन 8",
     "pegs": "{{pegs}} खूँटियाँ",
     "colors": "{{colors}} रंग",
     "details": "{{pegs}} खूँटियाँ · {{colors}} रंग",
-    "variant": "क्लासिक का प्रकार",
+    "classicVariant": "क्लासिक का प्रकार",
     "hardVariant": "कठिन का प्रकार"
   },
   "colors": {

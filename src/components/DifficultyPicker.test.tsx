@@ -67,7 +67,10 @@ function getSegment(difficulty: Difficulty) {
 
 function getVariantButton(family: "classic" | "hard" = "classic") {
   return screen.getByRole("button", {
-    name: family === "hard" ? en.difficulty.hardVariant : en.difficulty.variant,
+    name:
+      family === "hard"
+        ? en.difficulty.hardVariant
+        : en.difficulty.classicVariant,
   });
 }
 
@@ -98,32 +101,32 @@ describe("the Classic segment", () => {
   it("starts Classic for a new player", async () => {
     const onChange = renderPicker("easy");
 
-    await userEvent.click(getSegment("classic"));
+    await userEvent.click(getSegment("classic6"));
 
-    expect(onChange).toHaveBeenCalledExactlyOnceWith("classic");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("classic6");
   });
 
   it("goes back to the variant played last", async () => {
-    useSettings.getState().setDifficulty("classicPlus");
+    useSettings.getState().setDifficulty("classic7");
     useSettings.getState().setDifficulty("easy");
     const onChange = renderPicker("easy");
 
-    await userEvent.click(getSegment("classicPlus"));
+    await userEvent.click(getSegment("classic7"));
 
-    expect(onChange).toHaveBeenCalledExactlyOnceWith("classicPlus");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("classic7");
   });
 
   it("keeps the variant last shown while Easy or Hard is browsed, without changing the one played", async () => {
     render(<FollowingPicker start="easy" />);
 
-    await userEvent.click(await openVariant("classicPlusPlus"));
+    await userEvent.click(await openVariant("classic8"));
     await userEvent.click(getSegment("hard6"));
-    expect(getSegment("classicPlusPlus")).not.toBeChecked();
+    expect(getSegment("classic8")).not.toBeChecked();
 
-    await userEvent.click(getSegment("classicPlusPlus"));
+    await userEvent.click(getSegment("classic8"));
 
-    expect(getSegment("classicPlusPlus")).toBeChecked();
-    expect(useSettings.getState().classicVariant).toBe("classic");
+    expect(getSegment("classic8")).toBeChecked();
+    expect(useSettings.getState().classicVariant).toBe("classic6");
   });
 });
 
@@ -134,7 +137,7 @@ describe("the Hard segment", () => {
       renderPicker(variant);
 
       expect(getSegment(variant)).toBeChecked();
-      expect(getSegment("classic")).not.toBeChecked();
+      expect(getSegment("classic6")).not.toBeChecked();
       expect(await openVariant(variant)).toBeChecked();
     },
   );
@@ -148,21 +151,21 @@ describe("the Hard segment", () => {
   });
 
   it("goes back to the variant played last", async () => {
-    useSettings.getState().setDifficulty("hard");
-    useSettings.getState().setDifficulty("classic");
-    const onChange = renderPicker("classic");
+    useSettings.getState().setDifficulty("hard8");
+    useSettings.getState().setDifficulty("classic6");
+    const onChange = renderPicker("classic6");
 
-    await userEvent.click(getSegment("hard"));
+    await userEvent.click(getSegment("hard8"));
 
-    expect(onChange).toHaveBeenCalledExactlyOnceWith("hard");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("hard8");
   });
 
   it("goes straight to Hard 8 from a Classic level, in one change", async () => {
-    const onChange = renderPicker("classicPlus");
+    const onChange = renderPicker("classic7");
 
-    await userEvent.click(await openVariant("hard"));
+    await userEvent.click(await openVariant("hard8"));
 
-    expect(onChange).toHaveBeenCalledExactlyOnceWith("hard");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("hard8");
   });
 
   it("hands focus to its own segment after a pick", async () => {
@@ -176,16 +179,16 @@ describe("the Hard segment", () => {
 
 describe("the variant menu", () => {
   it("goes straight to a variant from another level, in one change", async () => {
-    const onChange = renderPicker("hard");
+    const onChange = renderPicker("hard8");
 
-    await userEvent.click(await openVariant("classicPlusPlus"));
+    await userEvent.click(await openVariant("classic8"));
 
-    expect(onChange).toHaveBeenCalledExactlyOnceWith("classicPlusPlus");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("classic8");
   });
 
   it("ticks no variant on Easy or Hard, so picking any of them is a change", async () => {
-    useSettings.getState().setDifficulty("classicPlus");
-    const onChange = renderPicker("hard");
+    useSettings.getState().setDifficulty("classic7");
+    const onChange = renderPicker("hard8");
 
     await userEvent.click(getVariantButton());
     for (const item of screen.getAllByRole("menuitemradio")) {
@@ -194,40 +197,40 @@ describe("the variant menu", () => {
 
     await userEvent.click(
       screen.getByRole("menuitemradio", {
-        name: isNamed("classicPlus"),
+        name: isNamed("classic7"),
       }),
     );
-    expect(onChange).toHaveBeenCalledExactlyOnceWith("classicPlus");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("classic7");
   });
 
   it("changes nothing when the variant being played is picked again", async () => {
-    const onChange = renderPicker("classicPlus");
+    const onChange = renderPicker("classic7");
 
-    await userEvent.click(await openVariant("classicPlus"));
+    await userEvent.click(await openVariant("classic7"));
 
     expect(onChange).not.toHaveBeenCalled();
   });
 
   it("stays on the current variant when the change is turned down", async () => {
     // The game page asks before abandoning a game; Cancel changes nothing.
-    renderPicker("classic");
+    renderPicker("classic6");
 
-    await userEvent.click(await openVariant("classicPlusPlus"));
+    await userEvent.click(await openVariant("classic8"));
 
-    expect(getSegment("classic")).toBeChecked();
-    expect(await openVariant("classic")).toBeChecked();
+    expect(getSegment("classic6")).toBeChecked();
+    expect(await openVariant("classic6")).toBeChecked();
   });
 
   it("hands focus to the segment after a pick, so arrows move between levels", async () => {
     render(<FollowingPicker start="easy" />);
 
-    await userEvent.click(await openVariant("classicPlus"));
+    await userEvent.click(await openVariant("classic7"));
 
-    await waitFor(() => expect(getSegment("classicPlus")).toHaveFocus());
+    await waitFor(() => expect(getSegment("classic7")).toHaveFocus());
   });
 
   it("gives focus back to the ▾ when the menu is closed without a pick", async () => {
-    render(<FollowingPicker start="classic" />);
+    render(<FollowingPicker start="classic6" />);
 
     await userEvent.click(getVariantButton());
     await userEvent.keyboard("{Escape}");
@@ -278,10 +281,10 @@ it("tells the variants apart by their colour counts in the menu", async () => {
 
 it("keeps every control's name when words are swapped for stars", () => {
   useSettings.getState().setMinimalText(true);
-  renderPicker("classicPlusPlus");
+  renderPicker("classic8");
 
   expect(getSegment("easy")).toBeInTheDocument();
-  expect(getSegment("classicPlusPlus")).toBeChecked();
+  expect(getSegment("classic8")).toBeChecked();
   expect(getSegment("hard6")).toBeInTheDocument();
   expect(getVariantButton()).toBeInTheDocument();
   expect(getVariantButton("hard")).toBeInTheDocument();

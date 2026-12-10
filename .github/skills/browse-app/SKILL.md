@@ -53,7 +53,7 @@ Only the GitHub Pages mirror uses hash URLs (`/#/highscores`).
 | High scores | `http://localhost:5180/highscores?difficulty=<difficulty>` |
 | Daily list  | `http://localhost:5180/highscores?view=daily`              |
 
-`<difficulty>` is `easy`, `classic`, `classicPlus`, `classicPlusPlus` or `hard`.
+`<difficulty>` is one of `easy`, `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`.
 Without a URL,
 default to the game page. Unknown routes redirect to the game.
 
@@ -143,7 +143,7 @@ it and shows whether today's code is solved.
   `{ results: { [number]: { isWon, guesses, elapsedMs } } }`
 - `app:highscores`: `{ scores, swapScores, lastName }`. `scores` and
   `swapScores` (swap-mode wins) each hold a top 10 per difficulty (`easy`,
-  `classic`, `classicPlus`, `classicPlusPlus`, `hard`), ranked by fewest guesses then fastest time
+  `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`), ranked by fewest guesses then fastest time
 - `app:settings`: every Settings choice, plus the last chosen difficulty
 - `app:language`: the interface language
 

@@ -1,7 +1,12 @@
 import { paths } from "@/app/paths";
 import { DifficultyPicker } from "@/components/DifficultyPicker";
 import { useShownDailyResults } from "@/features/daily/store";
-import { DIFFICULTY_KEYS, type Difficulty } from "@/features/game/logic";
+import {
+  DIFFICULTY_KEYS,
+  isDifficulty,
+  toCurrentDifficultyId,
+  type Difficulty,
+} from "@/features/game/logic";
 import {
   useGameActorRef,
   useGameSelector,
@@ -44,16 +49,13 @@ const VIEW_ICONS: Record<ScoreView, LucideIcon> = {
   daily: CalendarDays,
 };
 
-function isDifficulty(value: string | null): value is Difficulty {
-  return DIFFICULTY_KEYS.includes(value as Difficulty);
-}
-
 /* The top 10 lists for practice games, per difficulty and game type. */
 function PracticeScores() {
   const { t, i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const fallback = useSettings((state) => state.difficulty);
-  const param = searchParams.get("difficulty");
+  // A link from before the level ids were renamed still opens its list.
+  const param = toCurrentDifficultyId(searchParams.get("difficulty") ?? "");
   const difficulty = isDifficulty(param) ? param : fallback;
   const mode: BoardMode =
     searchParams.get("mode") === "swap" ? "swap" : "normal";

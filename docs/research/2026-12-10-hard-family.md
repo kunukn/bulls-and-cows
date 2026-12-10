@@ -52,4 +52,4 @@ For comparison: Classic 7 has 3.0 / 1.1, Classic 8 2.6 / 0.6 (both at 8 rows).
 
 ## Outcome
 
-**Hard and Hard 7 have 9 rows, Hard 8 keeps 10** (`hard6`, `hard7` and `hard` in `DIFFICULTIES`, `src/features/game/logic.ts`). Their careful averages and worst cases are in `CAREFUL_AVERAGE` and `ALWAYS_WITHIN` in `src/features/game/bullLines.ts`.
+**Hard and Hard 7 have 9 rows, Hard 8 keeps 10** (`hard6`, `hard7` and `hard8` in `DIFFICULTIES`, `src/features/game/logic.ts`). Their careful averages and worst cases are in `CAREFUL_AVERAGE` and `ALWAYS_WITHIN` in `src/features/game/bullLines.ts`.

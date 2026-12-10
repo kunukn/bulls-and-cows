@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "Сложность",
     "easy": "Лёгкий",
-    "classic": "Классика",
-    "classicPlus": "Классика 7",
-    "classicPlusPlus": "Классика 8",
+    "classic6": "Классика",
+    "classic7": "Классика 7",
+    "classic8": "Классика 8",
     "hard6": "Сложный",
     "hard7": "Сложный 7",
-    "hard": "Сложный 8",
+    "hard8": "Сложный 8",
     "pegs": "Фишек: {{pegs}}",
     "colors": "Цветов: {{colors}}",
     "details": "фишек: {{pegs}} · цветов: {{colors}}",
-    "variant": "Вариант «Классики»",
+    "classicVariant": "Вариант «Классики»",
     "hardVariant": "Вариант «Сложного»"
   },
   "colors": {

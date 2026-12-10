@@ -1,7 +1,7 @@
 /*
  * Tier order: a difficulty with N colours uses the first N. Six-colour modes
  * leave out blue, which colour-blind players confuse with purple (decision
- * 0004); Classic 7 adds pink, and the eight-colour levels (Classic 8, Hard)
+ * 0004); Classic 7 adds pink, and the eight-colour levels (Classic 8, Hard 8)
  * add blue too.
  */
 export const COLORS = [
@@ -19,12 +19,12 @@ export type Color = (typeof COLORS)[number];
 
 export type Difficulty =
   | "easy"
-  | "classic"
-  | "classicPlus"
-  | "classicPlusPlus"
+  | "classic6"
+  | "classic7"
+  | "classic8"
   | "hard6"
   | "hard7"
-  | "hard";
+  | "hard8";
 
 export type DifficultyConfig = {
   pegs: number;
@@ -40,13 +40,13 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
     maxGuesses: 10,
     allowRepeats: false,
   },
-  classic: {
+  classic6: {
     pegs: 4,
     colors: 6,
     maxGuesses: 8,
     allowRepeats: true,
   },
-  classicPlus: {
+  classic7: {
     pegs: 4,
     colors: 7,
     maxGuesses: 8,
@@ -56,7 +56,7 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
    * 8 rows, like Classic and Classic 7: the tightest level by spare rows, as
    * a challenge, but always winnable (0018).
    */
-  classicPlusPlus: {
+  classic8: {
     pegs: 4,
     colors: 8,
     maxGuesses: 8,
@@ -64,9 +64,7 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
   },
   /*
    * The Hard family, shown as Hard, Hard 7 and Hard 8. 9 rows for the first
-   * two, so neither leaves more room than Hard 8 with its 10 (0018). `hard`
-   * keeps its id from before the family, so saved scores and exported files
-   * still match.
+   * two, so neither leaves more room than Hard 8 with its 10 (0018).
    */
   hard6: {
     pegs: 5,
@@ -80,7 +78,7 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
     maxGuesses: 9,
     allowRepeats: true,
   },
-  hard: {
+  hard8: {
     pegs: 5,
     colors: 8,
     maxGuesses: 10,
@@ -90,14 +88,18 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
 
 export const DIFFICULTY_KEYS = Object.keys(DIFFICULTIES) as Difficulty[];
 
+export function isDifficulty(value: string): value is Difficulty {
+  return DIFFICULTY_KEYS.some((difficulty) => difficulty === value);
+}
+
 /*
  * The 4-peg levels with repeats: they differ only in how many colours they
  * offer. The level picker shows them as one segment (0018).
  */
 export const CLASSIC_VARIANTS = [
-  "classic",
-  "classicPlus",
-  "classicPlusPlus",
+  "classic6",
+  "classic7",
+  "classic8",
 ] as const satisfies readonly Difficulty[];
 
 export type ClassicVariant = (typeof CLASSIC_VARIANTS)[number];
@@ -110,13 +112,44 @@ export function isClassicVariant(value: string): value is ClassicVariant {
 export const HARD_VARIANTS = [
   "hard6",
   "hard7",
-  "hard",
+  "hard8",
 ] as const satisfies readonly Difficulty[];
 
 export type HardVariant = (typeof HARD_VARIANTS)[number];
 
 export function isHardVariant(value: string): value is HardVariant {
   return HARD_VARIANTS.some((variant) => variant === value);
+}
+
+/*
+ * Level ids from before they were named after their colour counts. Saved
+ * settings, games, high scores and stats files from then still use them;
+ * the old Hard is Hard 8.
+ */
+const LEGACY_DIFFICULTY_IDS: Readonly<Record<string, Difficulty>> = {
+  classic: "classic6",
+  classicPlus: "classic7",
+  classicPlusPlus: "classic8",
+  hard: "hard8",
+};
+
+/* A saved level id as it is called now; an id that isn't old is kept. */
+export function toCurrentDifficultyId(id: string): string {
+  return Object.hasOwn(LEGACY_DIFFICULTY_IDS, id)
+    ? LEGACY_DIFFICULTY_IDS[id]
+    : id;
+}
+
+/* A saved record keyed by level, with every old id renamed. */
+export function withCurrentDifficultyIds<T>(
+  record: Record<string, T>,
+): Record<string, T> {
+  return Object.fromEntries(
+    Object.entries(record).map(([id, value]) => [
+      toCurrentDifficultyId(id),
+      value,
+    ]),
+  );
 }
 
 export type Feedback = { black: number; white: number };

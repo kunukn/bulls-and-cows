@@ -235,12 +235,12 @@ export function pickChatLine(
  */
 const CAREFUL_AVERAGE: Record<Difficulty, number> = {
   easy: 4.2,
-  classic: 4.6,
-  classicPlus: 5,
-  classicPlusPlus: 5.4,
+  classic6: 4.6,
+  classic7: 5,
+  classic8: 5.4,
   hard6: 5.1,
   hard7: 5.4,
-  hard: 5.9,
+  hard8: 5.9,
 };
 
 /*
@@ -251,11 +251,11 @@ const CAREFUL_AVERAGE: Record<Difficulty, number> = {
  * Knuth's line instead, and Easy has no such result yet.
  */
 const ALWAYS_WITHIN: Partial<Record<Difficulty, number>> = {
-  classicPlus: 6,
-  classicPlusPlus: 7,
+  classic7: 6,
+  classic8: 7,
   hard6: 6,
   hard7: 7,
-  hard: 8,
+  hard8: 8,
 };
 
 /* How many codes a level has, without listing them. */
@@ -303,7 +303,7 @@ function levelLines({
   if (alwaysWithin) facts.push({ kind: "alwaysWithin", guesses: alwaysWithin });
 
   if (difficulty === "easy") keys.push(SURE_COLORS_KEY);
-  if (difficulty === "classic") {
+  if (difficulty === "classic6") {
     keys.push("bull.facts.knuth");
     if (!isSwapMode) keys.push("bull.facts.perfectAverage");
   }

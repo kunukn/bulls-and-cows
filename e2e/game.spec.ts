@@ -533,9 +533,9 @@ test("the level picker keeps every name whole on a 360px phone", async ({
       "app:settings",
       JSON.stringify({
         state: {
-          difficulty: "hard",
-          classicVariant: "classicPlusPlus",
-          hardVariant: "hard",
+          difficulty: "hard8",
+          classicVariant: "classic8",
+          hardVariant: "hard8",
         },
         version: 3,
       }),

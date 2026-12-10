@@ -3,7 +3,9 @@ import { persist } from "zustand/middleware";
 import type { BoardTheme } from "@/features/game/boardThemes";
 import {
   isClassicVariant,
+  isDifficulty,
   isHardVariant,
+  toCurrentDifficultyId,
   type ClassicVariant,
   type Difficulty,
   type HardVariant,
@@ -81,7 +83,7 @@ export const useSettings = create<SettingsStore>()(
           set({ difficulty });
         }
       },
-      classicVariant: "classic",
+      classicVariant: "classic6",
       hardVariant: "hard6",
       boardTheme: "neon",
       setBoardTheme: (boardTheme) => set({ boardTheme }),
@@ -118,8 +120,9 @@ export const useSettings = create<SettingsStore>()(
       /*
        * v1: the Metal board ("gunmetal") was replaced by Felt (0007).
        * v2: the Shapes switch (isPegShapes) became the pegStyle choice (0004).
-       * v3: Hard became a family; a player on the old Hard (now Hard 8) keeps
-       * it as the variant the picker shows (0018).
+       * v3: level ids were named after their colour counts, and Hard became
+       * a family; a player on the old Hard (now Hard 8) keeps it as the
+       * variant the picker shows (0018).
        */
       version: 3,
       migrate: (persistedState, version) => {
@@ -133,8 +136,15 @@ export const useSettings = create<SettingsStore>()(
         if (version < 2) {
           state.pegStyle = isPegShapes ? "colorShape" : "color";
         }
-        if (version < 3 && state.difficulty === "hard") {
-          state.hardVariant = "hard";
+        if (version < 3) {
+          const difficulty = toCurrentDifficultyId(state.difficulty);
+          if (isDifficulty(difficulty)) state.difficulty = difficulty;
+
+          const classicVariant = toCurrentDifficultyId(state.classicVariant);
+          if (isClassicVariant(classicVariant)) {
+            state.classicVariant = classicVariant;
+          }
+          if (isHardVariant(difficulty)) state.hardVariant = difficulty;
         }
 
         return state;

@@ -281,7 +281,7 @@ export function DifficultyPicker({ value, onChange, name, legend }: Props) {
         variants={CLASSIC_VARIANTS}
         isVariant={isClassicVariant}
         playedVariant={classicVariant}
-        menuLabel={t("difficulty.variant")}
+        menuLabel={t("difficulty.classicVariant")}
         value={value}
         onChange={onChange}
         name={name}

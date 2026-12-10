@@ -21,7 +21,7 @@ import {
 } from "./logic";
 import type { Guess } from "./machine";
 
-const [a, b, c, d] = paletteFor("classic");
+const [a, b, c, d] = paletteFor("classic6");
 const emptyRow: (Color | null)[] = [null, null, null, null];
 
 /* All four colours right, none in its place: plenty of facts to tell. */
@@ -31,7 +31,7 @@ const fourCows: Guess = { pegs: [a, b, c, d], black: 0, white: 4 };
 const silentGuess: Guess = { pegs: [a, b, c, d], black: 2, white: 0 };
 
 const hintSituation = (overrides: Partial<HintSituation>): HintSituation => ({
-  difficulty: "classic",
+  difficulty: "classic6",
   guesses: [],
   current: emptyRow,
   isSwapMode: false,
@@ -218,7 +218,7 @@ describe("pickHintLine before the first guess (facts about the level)", () => {
     const doubles = "bull.tips.doubles";
 
     expect(keysOf(openingLines({ difficulty: "easy" }))).not.toContain(doubles);
-    expect(keysOf(openingLines({ difficulty: "hard" }))).toContain(doubles);
+    expect(keysOf(openingLines({ difficulty: "hard8" }))).toContain(doubles);
   });
 
   it("promises two colours from four different ones on Easy, and it's true", () => {
@@ -239,12 +239,12 @@ describe("pickHintLine before the first guess (facts about the level)", () => {
   });
 
   it.each([
-    "classic",
-    "classicPlus",
-    "classicPlusPlus",
+    "classic6",
+    "classic7",
+    "classic8",
     "hard6",
     "hard7",
-    "hard",
+    "hard8",
   ] satisfies Difficulty[])(
     "keeps the two-colours promise off %s, where a code can miss a whole row",
     (difficulty) => {
@@ -361,7 +361,7 @@ describe("pickDailyLine (the shield bull on the daily code)", () => {
   it("gives the odds of a first-guess win only while that guess is to come", () => {
     const firstGuess = {
       kind: "firstGuess",
-      codes: consistentCodes("classic", []).length,
+      codes: consistentCodes("classic6", []).length,
     };
     const factsWhen = (hasGuessed: boolean) =>
       levelFactsOf(

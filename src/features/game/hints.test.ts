@@ -11,7 +11,7 @@ import {
 } from "./logic";
 import type { Guess } from "./machine";
 
-const [a, b, c, d, e, f] = paletteFor("classic");
+const [a, b, c, d, e, f] = paletteFor("classic6");
 
 const scored = (secret: readonly Color[], pegs: Color[]): Guess => ({
   pegs,
@@ -98,12 +98,12 @@ function isTrueOf(
 
 describe("deduceHints: the board", () => {
   it("says nothing before the first guess", () => {
-    expect(deduceHints("classic", [], [])).toEqual([]);
+    expect(deduceHints("classic6", [], [])).toEqual([]);
   });
 
   it("rules out every colour of a guess with no bulls and no cows", () => {
     const guess: Guess = { pegs: [a, a, b, b], black: 0, white: 0 };
-    const hints = deduceHints("classic", [guess], []);
+    const hints = deduceHints("classic6", [guess], []);
 
     expect(hints).toContainEqual({ kind: "absent", color: a });
     expect(hints).toContainEqual({ kind: "absent", color: b });
@@ -111,7 +111,7 @@ describe("deduceHints: the board", () => {
   });
 
   it("knows the colours but not the order after four cows", () => {
-    const hints = deduceHints("classic", fourCows, []);
+    const hints = deduceHints("classic6", fourCows, []);
 
     expect(hints).toContainEqual({ kind: "present", colors: [a, b, c, d] });
     expect(hints).toContainEqual({ kind: "noRepeats" });
@@ -124,7 +124,9 @@ describe("deduceHints: the board", () => {
 
   it("doesn't count pegs once the code is proven repeat-free", () => {
     // "Exactly one red" would only restate "red is in" plus "no repeats".
-    const kinds = deduceHints("classic", fourCows, []).map((hint) => hint.kind);
+    const kinds = deduceHints("classic6", fourCows, []).map(
+      (hint) => hint.kind,
+    );
 
     expect(kinds).not.toContain("exactly");
     expect(kinds).not.toContain("atMostOne");
@@ -168,7 +170,7 @@ describe("deduceHints: the board", () => {
 
   it("counts a colour exactly: two bulls on four reds means two reds", () => {
     const hints = deduceHints(
-      "classic",
+      "classic6",
       [{ pegs: [a, a, a, a], black: 2, white: 0 }],
       [],
     );
@@ -180,7 +182,7 @@ describe("deduceHints: the board", () => {
   it("says 'at least two' when two are proven and more are possible", () => {
     // b is out, so both bulls of aabb are the two a's; slots 3 and 4 are open.
     const hints = deduceHints(
-      "classic",
+      "classic6",
       [
         { pegs: [b, b, b, b], black: 0, white: 0 },
         { pegs: [a, a, b, b], black: 2, white: 0 },
@@ -196,7 +198,7 @@ describe("deduceHints: the board", () => {
   it("caps a colour at one: a single match on a doubled colour", () => {
     // Two of a colour in the code would have matched both pegs of it.
     const hints = deduceHints(
-      "classic",
+      "classic6",
       [{ pegs: [a, a, b, b], black: 1, white: 0 }],
       [],
     );
@@ -208,7 +210,7 @@ describe("deduceHints: the board", () => {
   it("proves a repeat by counting: one of four colours, in four slots", () => {
     // Only one of abcd is in, so the code is built from it, e and f: too few.
     const hints = deduceHints(
-      "classic",
+      "classic6",
       [{ pegs: [a, b, c, d], black: 1, white: 0 }],
       [],
     );
@@ -225,7 +227,7 @@ describe("deduceHints: the board", () => {
   ];
 
   it("shortlists a slot when few colours are left for it", () => {
-    const hints = deduceHints("classic", slotOneNarrowed, []);
+    const hints = deduceHints("classic6", slotOneNarrowed, []);
 
     expect(hints).toContainEqual({
       kind: "slotIsOneOf",
@@ -239,7 +241,7 @@ describe("deduceHints: the board", () => {
   it("says where to look for a colour that's in", () => {
     // c is also not in slot 2, which leaves slots 3 and 4.
     const hints = deduceHints(
-      "classic",
+      "classic6",
       [...slotOneNarrowed, { pegs: [a, c, a, a], black: 0, white: 1 }],
       [],
     );
@@ -254,7 +256,7 @@ describe("deduceHints: the board", () => {
   it("stays quiet when one clue settles nothing", () => {
     // Found by search: two bulls and no cows on four colours fixes no fact.
     expect(
-      deduceHints("classic", [{ pegs: [a, b, c, d], black: 2, white: 0 }], []),
+      deduceHints("classic6", [{ pegs: [a, b, c, d], black: 2, white: 0 }], []),
     ).toEqual([]);
   });
 
@@ -278,7 +280,7 @@ describe("deduceHints: the board", () => {
 
 describe("deduceHints: the row being built", () => {
   const rowKinds = (current: (Color | null)[], guesses = fourCows) =>
-    deduceHints("classic", guesses, current)
+    deduceHints("classic6", guesses, current)
       .filter((hint) => hint.kind.startsWith("row"))
       .map((hint) => hint.kind);
 
@@ -288,7 +290,7 @@ describe("deduceHints: the row being built", () => {
 
   it("warns about a ruled-out colour, once however often it's placed", () => {
     const guess: Guess = { pegs: [a, a, a, a], black: 0, white: 0 };
-    const hints = deduceHints("classic", [guess], [a, a, c, null]);
+    const hints = deduceHints("classic6", [guess], [a, a, c, null]);
 
     expect(hints.filter((hint) => hint.kind === "rowHasAbsent")).toEqual([
       { kind: "rowHasAbsent", color: a },
@@ -297,7 +299,7 @@ describe("deduceHints: the row being built", () => {
 
   it("flags a peg in a slot its colour can't have", () => {
     expect(
-      deduceHints("classic", fourCows, [a, null, null, null]),
+      deduceHints("classic6", fourCows, [a, null, null, null]),
     ).toContainEqual({ kind: "rowSlotWrong", slot: 1, color: a });
   });
 
@@ -318,7 +320,7 @@ describe("deduceHints: the row being built", () => {
       scored([b, c, d, a], [b, a, d, c]),
     ];
     // cdab reshuffles row 1 correctly, but keeps none of row 2's two bulls.
-    const hints = deduceHints("classic", guesses, [c, d, a, b]);
+    const hints = deduceHints("classic6", guesses, [c, d, a, b]);
 
     expect(hints).toContainEqual({ kind: "rowConflict", row: 2 });
     // Each peg could sit where it is; only the whole row is wrong.
@@ -386,7 +388,7 @@ describe("deduceHints: never wrong", () => {
 
 describe("newsworthyHintKeys", () => {
   it("lights the dot for proven colours, not for slot exclusions or the count", () => {
-    const keys = newsworthyHintKeys("classic", fourCows);
+    const keys = newsworthyHintKeys("classic6", fourCows);
 
     // Four colours in, two out, no repeats: and nothing else.
     expect(keys).toContain(
@@ -395,7 +397,7 @@ describe("newsworthyHintKeys", () => {
     expect(keys).toContain(JSON.stringify({ kind: "noRepeats" }));
     expect(keys).toHaveLength(4);
     // The same clues give many more facts in the bubble itself.
-    expect(deduceHints("classic", fourCows, []).length).toBeGreaterThan(4);
+    expect(deduceHints("classic6", fourCows, []).length).toBeGreaterThan(4);
   });
 
   it("doesn't light the dot for Easy's no-repeats rule", () => {
@@ -412,7 +414,7 @@ describe("newsworthyHintKeys", () => {
   });
 
   it("lights the dot for a proven count", () => {
-    const keys = newsworthyHintKeys("classic", [
+    const keys = newsworthyHintKeys("classic6", [
       { pegs: [a, a, a, a], black: 2, white: 0 },
     ]);
 

@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "むずかしさ",
     "easy": "かんたん",
-    "classic": "クラシック",
-    "classicPlus": "クラシック 7",
-    "classicPlusPlus": "クラシック 8",
+    "classic6": "クラシック",
+    "classic7": "クラシック 7",
+    "classic8": "クラシック 8",
     "hard6": "むずかしい",
     "hard7": "むずかしい 7",
-    "hard": "むずかしい 8",
+    "hard8": "むずかしい 8",
     "pegs": "ピン{{pegs}}こ",
     "colors": "{{colors}}色",
     "details": "ピン{{pegs}}こ · {{colors}}色",
-    "variant": "クラシックの種類",
+    "classicVariant": "クラシックの種類",
     "hardVariant": "むずかしいの種類"
   },
   "colors": {

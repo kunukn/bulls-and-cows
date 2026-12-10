@@ -2,7 +2,7 @@
  * Swap-mode solvability: is every game winnable within the row limit even
  * when the Sneaky computer swaps the code (0013)?
  *
- *   node docs/research/swap-solvability.ts [replays=200] [difficulties=classic,classicPlus,hard]
+ *   node docs/research/swap-solvability.ts [replays=200] [difficulties=classic6,classic7,hard8]
  *
  * `fourByEight` (4 pegs, 8 colours; see four-by-eight.ts) is also accepted.
  *
@@ -31,6 +31,7 @@ import {
   type Color,
   type Difficulty,
   type ScoredRow,
+  toCurrentDifficultyId,
 } from "../../src/features/game/logic.ts";
 import "./four-by-eight.ts";
 
@@ -179,9 +180,10 @@ function buildStrategy(difficulty: Difficulty) {
 
 function main() {
   const replayCount = Number(process.argv[2] ?? 200);
-  const difficulties = (process.argv[3] ?? "classic,classicPlus,hard").split(
-    ",",
-  ) as Difficulty[];
+  const difficulties = (process.argv[3] ?? "classic6,classic7,hard8")
+    .split(",")
+    // Old notes name levels by their old ids.
+    .map(toCurrentDifficultyId) as Difficulty[];
   const random = createRandom(7);
   for (const difficulty of difficulties) {
     const { maxGuesses } = DIFFICULTIES[difficulty];

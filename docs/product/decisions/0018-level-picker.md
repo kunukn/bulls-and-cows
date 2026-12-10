@@ -57,7 +57,7 @@ Hard has more codes than Classic 8 (7,776 against 4,096) and more spare rows, ye
 - **10 rows for Classic 8.** More spare rows than Hard 8 (4.6 / 2.6), so the level below it would be the more forgiving one.
 - **More rows in swap mode** (Classic 8 with 8, 9 against the Sneaky computer). Softens the level where the computer bites hardest, but the row limit would change with a setting, and the board height with it.
 - **Hard 6, Hard 7 and Hard 8 as names.** One pattern for both families, but "Hard" alone would then name no level, and Classic keeps its bare name.
-- **New ids for every Hard level** (`hard` for 6 colours, `hard8` for the old one). Clean ids, but every save, high score and exported file would need migrating, and an old file imported later would land on the wrong level.
+- **Keep the ids from before the families** (`classic`, `classicPlus`, `classicPlusPlus`, `hard` for Hard 8). Nothing to carry over, but the ids would no longer match the names, and `hard` would name the hardest of three Hard levels.
 - **10 rows for every Hard.** One board height for the family, but Hard and Hard 7 would leave more room than Hard 8 (4.9 and 4.6 spare rows against 4.1), so a step up would be the easier one, and Hard would be the loosest level after Easy.
 - **9 rows for Hard only.** Hard 7 would then leave more room than Hard (4.6 against 3.9), so stepping up would loosen the game.
 - **8 rows for Hard.** As tight as Classic 7 (2.9 / 1.1), too tight for a level named Hard to start the five-peg family.
@@ -75,11 +75,10 @@ Hard has more codes than Classic 8 (7,776 against 4,096) and more spare rows, ye
 ## Consequences
 
 - `CLASSIC_VARIANTS` and `HARD_VARIANTS` in `src/features/game/logic.ts` list the families. A new variant added to one shows up in its ▾; a new level outside them needs a fourth segment, and this record reopened.
-- **`hard` is Hard 8.** It kept its id from before the family, so saves, high scores and exported files (0017) still match; the new levels are `hard6` (Hard) and `hard7` (Hard 7). A save from before the family gets empty lists for them; nothing is migrated.
+- **Level ids name the family and colour count:** `easy`, `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`. Settings (v3), high scores (v2), the saved game and stats files (version 2, 0017) from before them still load: `toCurrentDifficultyId` in `src/features/game/logic.ts` renames the old ids (`classic`, `classicPlus`, `classicPlusPlus`, and `hard` to `hard8`), and so do old `?difficulty=` links to High scores. A save from before a level was added gets an empty list for it.
 - The order of `DIFFICULTIES` is the level order: it sets the star count and the order in How it works.
 - `classicVariant` and `hardVariant` in the settings store are the variants last played. `setDifficulty` writes them, so a change the player turns down doesn't. A player who was on Hard before the family keeps Hard 8 as the one the segment shows (settings v3).
 - After a pick in the ▾, focus moves to the segment the pick lit, as a tap on its body would, so the arrow keys carry on from there.
 - Blue comes in with Classic 8 and Hard 8; Hard and Hard 7 leave it out (0004).
-- Level ids are saved with the settings, the high scores and exported files (0017), so the rename from Classic, Classic+ and Classic++ left them as they were (`classic`, `classicPlus`, `classicPlusPlus`). A save or a file from before Classic 8 gets an empty Classic 8 list; nothing is migrated.
 - `CAREFUL_AVERAGE` and `ALWAYS_WITHIN` in `src/features/game/bullLines.ts` hold a level's measured numbers; a new level needs them measured (0011).
 - `src/components/DifficultyPicker.test.tsx` covers the split button; `e2e/game.spec.ts` checks that the names stay whole at 360px in Japanese, the widest language, with both families on their 8-colour variant.

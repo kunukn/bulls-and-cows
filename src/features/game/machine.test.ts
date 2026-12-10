@@ -7,7 +7,7 @@ import { AUTO_SUBMIT_DELAY_MS, gameMachine, type GameEmitted } from "./machine";
  * RNG always returning 0 → classic secret is red×4, easy is
  * red/orange/yellow/green. Misses use cyan: in every palette, never in red×4.
  */
-function startGame(difficulty: "easy" | "classic" | "hard" = "classic") {
+function startGame(difficulty: "easy" | "classic6" | "hard8" = "classic6") {
   const actor = createActor(gameMachine, {
     input: { difficulty, randomInt: () => 0 },
   });
@@ -328,7 +328,7 @@ describe("gameMachine", () => {
   });
 
   it("loses after the last guess", () => {
-    const { maxGuesses } = DIFFICULTIES.classic;
+    const { maxGuesses } = DIFFICULTIES.classic6;
     const actor = startGame();
     for (let turn = 0; turn < maxGuesses; turn++) {
       guess(actor, ["cyan", "cyan", "cyan", "cyan"]);
@@ -340,20 +340,20 @@ describe("gameMachine", () => {
 
   it("ends a daily game at the daily row limit, not Classic's", () => {
     const actor = createActor(gameMachine, {
-      input: { difficulty: "classic", dailyNumber: 1, randomInt: () => 0 },
+      input: { difficulty: "classic6", dailyNumber: 1, randomInt: () => 0 },
     }).start();
     for (let turn = 0; turn < DAILY_MAX_GUESSES; turn++) {
       guess(actor, ["cyan", "cyan", "cyan", "cyan"]);
     }
 
-    expect(DAILY_MAX_GUESSES).toBeLessThan(DIFFICULTIES.classic.maxGuesses);
+    expect(DAILY_MAX_GUESSES).toBeLessThan(DIFFICULTIES.classic6.maxGuesses);
     expect(actor.getSnapshot().value).toBe("lost");
     expect(actor.getSnapshot().context.guesses).toHaveLength(DAILY_MAX_GUESSES);
   });
 
   it("wins on the last guess instead of losing", () => {
     const actor = startGame();
-    for (let turn = 0; turn < DIFFICULTIES.classic.maxGuesses - 1; turn++) {
+    for (let turn = 0; turn < DIFFICULTIES.classic6.maxGuesses - 1; turn++) {
       guess(actor, ["cyan", "cyan", "cyan", "cyan"]);
     }
     guess(actor, ["red", "red", "red", "red"]);
@@ -364,11 +364,11 @@ describe("gameMachine", () => {
   it("NEW_GAME resets and can switch difficulty", () => {
     const actor = startGame();
     guess(actor, ["red", "red", "red", "red"]);
-    actor.send({ type: "NEW_GAME", difficulty: "hard" });
+    actor.send({ type: "NEW_GAME", difficulty: "hard8" });
     const { value, context } = actor.getSnapshot();
 
     expect(value).toBe("playing");
-    expect(context.difficulty).toBe("hard");
+    expect(context.difficulty).toBe("hard8");
     expect(context.guesses).toHaveLength(0);
     expect(context.current).toHaveLength(5);
     expect(context.startedAt).toBe(0);
@@ -391,7 +391,7 @@ describe("gameMachine", () => {
  * always returns 1, so its code is the palette's second colour ×4.
  */
 describe("gameMachine, daily game", () => {
-  const nextColor = paletteFor("classic")[1];
+  const nextColor = paletteFor("classic6")[1];
   const nextDay = {
     type: "NEXT_DAILY",
     dailyNumber: 2,
@@ -400,7 +400,7 @@ describe("gameMachine, daily game", () => {
 
   function startDaily() {
     return createActor(gameMachine, {
-      input: { difficulty: "classic", randomInt: () => 0, dailyNumber: 1 },
+      input: { difficulty: "classic6", randomInt: () => 0, dailyNumber: 1 },
     }).start();
   }
 
@@ -424,13 +424,13 @@ describe("gameMachine, daily game", () => {
     expect(value).toBe("playing");
     expect(context.dailyNumber).toBe(2);
     expect(context.secret).toEqual(
-      Array(DIFFICULTIES.classic.pegs).fill(nextColor),
+      Array(DIFFICULTIES.classic6.pegs).fill(nextColor),
     );
     expect(context.guesses).toHaveLength(0);
     expect(context.startedAt).toBe(0);
 
     // Still a daily game: the new day gets one attempt too.
-    guess(actor, Array(DIFFICULTIES.classic.pegs).fill(nextColor));
+    guess(actor, Array(DIFFICULTIES.classic6.pegs).fill(nextColor));
     actor.send({ type: "NEW_GAME" });
     expect(actor.getSnapshot().value).toBe("won");
   });
@@ -475,7 +475,7 @@ describe("gameMachine, daily game", () => {
 describe("gameMachine, swap mode (0013)", () => {
   function startSwapGame() {
     return createActor(gameMachine, {
-      input: { difficulty: "classic", randomInt: () => 0, isSwapMode: true },
+      input: { difficulty: "classic6", randomInt: () => 0, isSwapMode: true },
     }).start();
   }
 
@@ -499,7 +499,7 @@ describe("gameMachine, swap mode (0013)", () => {
     for (const pegs of rows) guess(actor, pegs);
     const { context } = actor.getSnapshot();
 
-    expect(consistentCodes("classic", context.guesses)).toContainEqual(
+    expect(consistentCodes("classic6", context.guesses)).toContainEqual(
       context.secret,
     );
   });
@@ -542,7 +542,7 @@ describe("gameMachine, swap mode (0013)", () => {
   it("never swaps a daily code", () => {
     const actor = createActor(gameMachine, {
       input: {
-        difficulty: "classic",
+        difficulty: "classic6",
         randomInt: () => 0,
         dailyNumber: 1,
         isSwapMode: true,

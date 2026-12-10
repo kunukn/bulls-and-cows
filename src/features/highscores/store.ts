@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { DIFFICULTIES, type Difficulty } from "@/features/game/logic";
+import {
+  DIFFICULTIES,
+  withCurrentDifficultyIds,
+  type Difficulty,
+} from "@/features/game/logic";
 
 export const MAX_ENTRIES = 10;
 
@@ -19,12 +23,12 @@ export type Board = Record<Difficulty, HighScoreEntry[]>;
 
 const emptyBoard = (): Board => ({
   easy: [],
-  classic: [],
-  classicPlus: [],
-  classicPlusPlus: [],
+  classic6: [],
+  classic7: [],
+  classic8: [],
   hard6: [],
   hard7: [],
-  hard: [],
+  hard8: [],
 });
 
 /* Every finished practice game on one board, win or loss (0016). */
@@ -59,12 +63,12 @@ function emptyStats(difficulty: Difficulty): PracticeStats {
 
 const emptyStatsBoard = (): StatsBoard => ({
   easy: emptyStats("easy"),
-  classic: emptyStats("classic"),
-  classicPlus: emptyStats("classicPlus"),
-  classicPlusPlus: emptyStats("classicPlusPlus"),
+  classic6: emptyStats("classic6"),
+  classic7: emptyStats("classic7"),
+  classic8: emptyStats("classic8"),
   hard6: emptyStats("hard6"),
   hard7: emptyStats("hard7"),
-  hard: emptyStats("hard"),
+  hard8: emptyStats("hard8"),
 });
 
 /*
@@ -195,10 +199,31 @@ export const useHighScores = create<HighScoresStore>()(
     }),
     {
       name: "app:highscores",
-      version: 1,
+      /* v2: level ids were named after their colour counts (0018). */
+      version: 2,
+      migrate: (persistedState, version) => {
+        const state = persistedState as Record<string, unknown>;
+        if (version < 2) {
+          for (const key of [
+            "scores",
+            "swapScores",
+            "stats",
+            "swapStats",
+          ] as const) {
+            const board = state[key];
+            if (typeof board === "object" && board !== null) {
+              state[key] = withCurrentDifficultyIds(
+                board as Record<string, unknown>,
+              );
+            }
+          }
+        }
+
+        return state as unknown as HighScoresStore;
+      },
       /*
        * A save from before swap mode has no swap board, and one from before
-       * Classic 7 or Classic 8 has no list for it; fill them in with empty
+       * a level was added has no list for it; fill them in with empty
        * ones. Stats are filled the same way, so a difficulty added later
        * starts empty.
        */

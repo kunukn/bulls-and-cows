@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "Difficulté",
     "easy": "Facile",
-    "classic": "Classique",
-    "classicPlus": "Classique 7",
-    "classicPlusPlus": "Classique 8",
+    "classic6": "Classique",
+    "classic7": "Classique 7",
+    "classic8": "Classique 8",
     "hard6": "Difficile",
     "hard7": "Difficile 7",
-    "hard": "Difficile 8",
+    "hard8": "Difficile 8",
     "pegs": "{{pegs}} pions",
     "colors": "{{colors}} couleurs",
     "details": "{{pegs}} pions · {{colors}} couleurs",
-    "variant": "Variante de Classique",
+    "classicVariant": "Variante de Classique",
     "hardVariant": "Variante de Difficile"
   },
   "colors": {

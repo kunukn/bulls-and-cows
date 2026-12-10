@@ -7,7 +7,7 @@ import {
 import type { GameEvent, GameInput } from "@/features/game/machine";
 
 /* The daily code always plays by one difficulty's rules (0012). */
-export const DAILY_DIFFICULTY: Difficulty = "classic";
+export const DAILY_DIFFICULTY: Difficulty = "classic6";
 
 /*
  * The daily code gets fewer rows than practice Classic, so it is a real test

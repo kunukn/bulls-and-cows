@@ -3,7 +3,10 @@ import {
   type DailyResult,
   type DailyResults,
 } from "@/features/daily/store";
-import { DIFFICULTY_KEYS } from "@/features/game/logic";
+import {
+  DIFFICULTY_KEYS,
+  withCurrentDifficultyIds,
+} from "@/features/game/logic";
 import {
   compareEntries,
   MAX_ENTRIES,
@@ -30,7 +33,8 @@ import {
  */
 
 const FILE_KIND = "tyrko-stats";
-const FILE_VERSION = 1;
+/* v2: level ids were named after their colour counts (0018). */
+const FILE_VERSION = 2;
 
 type Practice = {
   scores: Board;
@@ -137,7 +141,7 @@ function readDaily(value: unknown): DailyResults {
 
 /* A board with only valid entries; a difficulty the file lacks is empty. */
 function readBoard(value: unknown): Board {
-  const board = isRecord(value) ? value : {};
+  const board = isRecord(value) ? withCurrentDifficultyIds(value) : {};
 
   return Object.fromEntries(
     DIFFICULTY_KEYS.map((difficulty) => {
@@ -153,7 +157,7 @@ function readBoard(value: unknown): Board {
 
 /* Only valid totals; a difficulty without them is left out, not zeroed. */
 function readStats(value: unknown): Partial<StatsBoard> {
-  const board = isRecord(value) ? value : {};
+  const board = isRecord(value) ? withCurrentDifficultyIds(value) : {};
 
   return Object.fromEntries(
     DIFFICULTY_KEYS.filter((difficulty) => isStats(board[difficulty])).map(

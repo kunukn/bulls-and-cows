@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "Difficulty",
     "easy": "Easy",
-    "classic": "Classic",
-    "classicPlus": "Classic 7",
-    "classicPlusPlus": "Classic 8",
+    "classic6": "Classic",
+    "classic7": "Classic 7",
+    "classic8": "Classic 8",
     "hard6": "Hard",
     "hard7": "Hard 7",
-    "hard": "Hard 8",
+    "hard8": "Hard 8",
     "pegs": "{{pegs}} pegs",
     "colors": "{{colors}} colours",
     "details": "{{pegs}} pegs · {{colors}} colours",
-    "variant": "Classic variant",
+    "classicVariant": "Classic variant",
     "hardVariant": "Hard variant"
   },
   "colors": {

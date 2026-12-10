@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "الصعوبة",
     "easy": "سهل",
-    "classic": "كلاسيكي",
-    "classicPlus": "كلاسيكي 7",
-    "classicPlusPlus": "كلاسيكي 8",
+    "classic6": "كلاسيكي",
+    "classic7": "كلاسيكي 7",
+    "classic8": "كلاسيكي 8",
     "hard6": "صعب",
     "hard7": "صعب 7",
-    "hard": "صعب 8",
+    "hard8": "صعب 8",
     "pegs": "{{pegs}} أوتاد",
     "colors": "{{colors}} ألوان",
     "details": "{{pegs}} أوتاد · {{colors}} ألوان",
-    "variant": "نوع الكلاسيكي",
+    "classicVariant": "نوع الكلاسيكي",
     "hardVariant": "نوع الصعب"
   },
   "colors": {

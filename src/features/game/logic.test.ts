@@ -46,7 +46,7 @@ describe("scoreGuess", () => {
 
 describe("paletteFor", () => {
   it("orders colours like a rainbow", () => {
-    expect(paletteFor("classic")).toEqual([
+    expect(paletteFor("classic6")).toEqual([
       "red",
       "orange",
       "yellow",
@@ -54,7 +54,7 @@ describe("paletteFor", () => {
       "cyan",
       "purple",
     ]);
-    expect(paletteFor("hard")).toEqual([
+    expect(paletteFor("hard8")).toEqual([
       "red",
       "orange",
       "yellow",
@@ -67,21 +67,21 @@ describe("paletteFor", () => {
   });
 
   it("leaves blue out of six-colour palettes", () => {
-    expect(paletteFor("easy")).toEqual(paletteFor("classic"));
-    expect(paletteFor("classic")).not.toContain("blue");
+    expect(paletteFor("easy")).toEqual(paletteFor("classic6"));
+    expect(paletteFor("classic6")).not.toContain("blue");
   });
 
   it("gives Classic 8 the same eight colours, in the same order, as Hard", () => {
-    expect(paletteFor("classicPlusPlus")).toEqual(paletteFor("hard"));
+    expect(paletteFor("classic8")).toEqual(paletteFor("hard8"));
   });
 });
 
 describe("generateSecret", () => {
   it("uses the configured length and palette", () => {
-    const secret = generateSecret("hard");
-    const palette = paletteFor("hard");
+    const secret = generateSecret("hard8");
+    const palette = paletteFor("hard8");
 
-    expect(secret).toHaveLength(DIFFICULTIES.hard.pegs);
+    expect(secret).toHaveLength(DIFFICULTIES.hard8.pegs);
     expect(palette).toEqual(expect.arrayContaining(secret));
   });
 
@@ -94,7 +94,7 @@ describe("generateSecret", () => {
   });
 
   it("is deterministic with an injected RNG", () => {
-    expect(generateSecret("classic", () => 0)).toEqual(codeOf("RRRR"));
+    expect(generateSecret("classic6", () => 0)).toEqual(codeOf("RRRR"));
     expect(generateSecret("easy", () => 0)).toEqual(codeOf("ROYG"));
   });
 });
@@ -110,14 +110,14 @@ describe("dodgeSecret", () => {
   );
 
   it("answers with the pins that keep the most codes possible", () => {
-    const dodged = dodgeSecret("classic", [], codeOf("ROCP"), codeOf("RORR"));
+    const dodged = dodgeSecret("classic6", [], codeOf("ROCP"), codeOf("RORR"));
 
     // Of the 1,296 codes, 312 score 0 black / 2 white: the largest group.
     expect(scoreGuess(dodged, codeOf("ROCP"))).toEqual({ black: 0, white: 2 });
   });
 
   it("keeps the current code when it is in the largest group", () => {
-    const dodged = dodgeSecret("classic", [], codeOf("ROCP"), codeOf("ORYY"));
+    const dodged = dodgeSecret("classic6", [], codeOf("ROCP"), codeOf("ORYY"));
 
     expect(dodged).toEqual(codeOf("ORYY"));
   });
@@ -126,17 +126,17 @@ describe("dodgeSecret", () => {
     const rows = [];
     let secret = codeOf("RRRR");
     for (const pegs of ["RROO", "YYGG", "CPRO", "GYOR", "OGYC"]) {
-      secret = dodgeSecret("classic", rows, codeOf(pegs), secret);
+      secret = dodgeSecret("classic6", rows, codeOf(pegs), secret);
       rows.push({ pegs: codeOf(pegs), ...scoreGuess(secret, codeOf(pegs)) });
     }
 
-    expect(consistentCodes("classic", rows)).toContainEqual(secret);
+    expect(consistentCodes("classic6", rows)).toContainEqual(secret);
   });
 
   it("does not give a win while another code is still possible", () => {
     // 16 red/green codes left; guessing red×4 gets 2 black (6 codes).
     const dodged = dodgeSecret(
-      "classic",
+      "classic6",
       redGreenOnly,
       codeOf("RRRR"),
       codeOf("RRRR"),
@@ -148,9 +148,14 @@ describe("dodgeSecret", () => {
   it("switches away from the guessed code when a group of the same size exists", () => {
     // Only GRRR and RGRR are left; each group holds one code.
     const rows = [...redGreenOnly, row("RRRR", "GRRR"), row("GGRR", "GRRR")];
-    expect(consistentCodes("classic", rows)).toHaveLength(2);
+    expect(consistentCodes("classic6", rows)).toHaveLength(2);
 
-    const dodged = dodgeSecret("classic", rows, codeOf("GRRR"), codeOf("GRRR"));
+    const dodged = dodgeSecret(
+      "classic6",
+      rows,
+      codeOf("GRRR"),
+      codeOf("GRRR"),
+    );
 
     expect(dodged).toEqual(codeOf("RGRR"));
   });
@@ -159,7 +164,12 @@ describe("dodgeSecret", () => {
     // Only RRRR and GGGG are left; RRRO scores them 3 black and no pins.
     const rows = [...redGreenOnly, row("GGRR", "GGGG")];
 
-    const dodged = dodgeSecret("classic", rows, codeOf("RRRO"), codeOf("GGGG"));
+    const dodged = dodgeSecret(
+      "classic6",
+      rows,
+      codeOf("RRRO"),
+      codeOf("GGGG"),
+    );
 
     expect(dodged).toEqual(codeOf("RRRR"));
   });
@@ -167,15 +177,20 @@ describe("dodgeSecret", () => {
   it("gives the win once the guess is the only code left", () => {
     const rows = [...redGreenOnly, row("GGGG", "RRRR")];
 
-    const dodged = dodgeSecret("classic", rows, codeOf("RRRR"), codeOf("RRRR"));
+    const dodged = dodgeSecret(
+      "classic6",
+      rows,
+      codeOf("RRRR"),
+      codeOf("RRRR"),
+    );
 
     expect(dodged).toEqual(codeOf("RRRR"));
   });
 });
 
 describe("countCodesLeft", () => {
-  const { pegs } = DIFFICULTIES.classic;
-  const palette = paletteFor("classic");
+  const { pegs } = DIFFICULTIES.classic6;
+  const palette = paletteFor("classic6");
 
   function scoredAgainst(secret: readonly Color[], guesses: Color[][]) {
     return guesses.map((guess) => ({
@@ -193,7 +208,7 @@ describe("countCodesLeft", () => {
     ]);
 
     // Each slot can still hold any colour not ruled out.
-    expect(countCodesLeft("classic", rows)).toEqual([
+    expect(countCodesLeft("classic6", rows)).toEqual([
       (palette.length - 1) ** pegs,
       (palette.length - 2) ** pegs,
     ]);
@@ -206,7 +221,7 @@ describe("countCodesLeft", () => {
       [...secret].reverse(),
       secret,
     ]);
-    const counts = countCodesLeft("classic", rows);
+    const counts = countCodesLeft("classic6", rows);
 
     expect(counts).toEqual(counts.toSorted((a, b) => b - a));
     expect(counts.at(-1)).toBe(1);

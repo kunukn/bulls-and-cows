@@ -9,9 +9,11 @@ computer picks a secret colour code; the player has a limited number of guesses
 to crack it. After each guess the board shows **bulls** (black: right colour,
 right spot) and **cows** (white: right colour, wrong spot).
 
-- **Difficulties:** `easy`, `classic`, `classicPlus` (Classic 7),
-  `classicPlusPlus` (Classic 8), `hard6` (Hard), `hard7` (Hard 7) and `hard`
-  (Hard 8: the id predates the family). The level picker shows three segments:
+- **Difficulties:** `easy`, `classic6` (Classic), `classic7` (Classic 7),
+  `classic8` (Classic 8), `hard6` (Hard), `hard7` (Hard 7) and `hard8`
+  (Hard 8). Saves and files with the old ids (`classic`, `classicPlus`,
+  `classicPlusPlus`, `hard`) load through `toCurrentDifficultyId` in
+  `logic.ts`. The level picker shows three segments:
   Easy, then the Classic and Hard families, each a split button (decision 0018).
   Pegs, colours, row limits and repeats live in `DIFFICULTIES` in
   [`src/features/game/logic.ts`](../src/features/game/logic.ts); why each

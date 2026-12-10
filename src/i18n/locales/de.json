@@ -60,16 +60,16 @@
   "difficulty": {
     "legend": "Schwierigkeit",
     "easy": "Leicht",
-    "classic": "Klassisch",
-    "classicPlus": "Klassisch 7",
-    "classicPlusPlus": "Klassisch 8",
+    "classic6": "Klassisch",
+    "classic7": "Klassisch 7",
+    "classic8": "Klassisch 8",
     "hard6": "Schwer",
     "hard7": "Schwer 7",
-    "hard": "Schwer 8",
+    "hard8": "Schwer 8",
     "pegs": "{{pegs}} Stifte",
     "colors": "{{colors}} Farben",
     "details": "{{pegs}} Stifte · {{colors}} Farben",
-    "variant": "Klassisch-Variante",
+    "classicVariant": "Klassisch-Variante",
     "hardVariant": "Schwer-Variante"
   },
   "colors": {

@@ -42,13 +42,13 @@ describe("export", () => {
   it("writes a versioned file with each feature in its own named section", () => {
     daily().record(5, { isWon: true, guesses: 4, elapsedMs: 83_000 });
     daily().record(6, { isWon: false, guesses: 8, elapsedMs: 120_000 });
-    scores().addEntry("classic", {
+    scores().addEntry("classic6", {
       id: 1,
       name: "Ada",
       guesses: 4,
       elapsedMs: 83_000,
     });
-    scores().recordGame("classic", { id: 1, isWon: true, guesses: 4 });
+    scores().recordGame("classic6", { id: 1, isWon: true, guesses: 4 });
 
     // Through JSON, as the file is written.
     const file = JSON.parse(
@@ -64,7 +64,7 @@ describe("export", () => {
     ]);
     expect(file).toMatchObject({
       kind: "tyrko-stats",
-      version: 1,
+      version: 2,
       exportedAt: "2026-12-07T10:00:00.000Z",
     });
     // Days keyed by their number, each result an object with named fields.
@@ -80,7 +80,7 @@ describe("export", () => {
       "swapScores",
       "swapStats",
     ]);
-    expect(file.practice.scores.classic).toEqual([
+    expect(file.practice.scores.classic6).toEqual([
       {
         id: 1,
         name: "Ada",
@@ -90,7 +90,7 @@ describe("export", () => {
       },
     ]);
     expect(file.practice.scores.easy).toEqual([]);
-    expect(file.practice.stats.classic).toMatchObject({ played: 1, won: 1 });
+    expect(file.practice.stats.classic6).toMatchObject({ played: 1, won: 1 });
   });
 
   it("names the file after the local day", () => {
@@ -142,7 +142,7 @@ describe("import merging", () => {
   it("combines high score lists, each run once, cut back to the best ten", () => {
     const text = fileFromOtherDevice(() => {
       for (let id = 1; id <= 8; id++) {
-        scores().addEntry("classic", {
+        scores().addEntry("classic6", {
           id,
           name: "Phone",
           guesses: 3 + (id % 4),
@@ -151,7 +151,7 @@ describe("import merging", () => {
       }
     });
     // Run 1 is on both devices, as after an earlier import.
-    scores().addEntry("classic", {
+    scores().addEntry("classic6", {
       id: 1,
       name: "Phone",
       guesses: 4,
@@ -163,7 +163,7 @@ describe("import merging", () => {
       [103, 3],
       [104, 4],
     ]) {
-      scores().addEntry("classic", {
+      scores().addEntry("classic6", {
         id,
         name: "Laptop",
         guesses,
@@ -173,7 +173,7 @@ describe("import merging", () => {
 
     importText(text);
 
-    const list = scores().scores.classic;
+    const list = scores().scores.classic6;
     expect(list).toHaveLength(10);
     expect(new Set(list.map((entry) => entry.id)).size).toBe(10);
     // Fewest guesses first, as on any high score list.
@@ -186,12 +186,12 @@ describe("import merging", () => {
   it("keeps whichever device played more practice games, per difficulty", () => {
     const text = fileFromOtherDevice(() => {
       for (let id = 1; id <= 5; id++) {
-        scores().recordGame("classic", { id, isWon: id !== 3, guesses: 4 });
+        scores().recordGame("classic6", { id, isWon: id !== 3, guesses: 4 });
       }
       scores().recordGame("easy", { id: 6, isWon: true, guesses: 5 });
     });
     for (let id = 11; id <= 13; id++) {
-      scores().recordGame("classic", { id, isWon: true, guesses: 4 });
+      scores().recordGame("classic6", { id, isWon: true, guesses: 4 });
     }
     scores().recordGame("easy", { id: 14, isWon: true, guesses: 3 });
     scores().recordGame("easy", { id: 15, isWon: false, guesses: 10 });
@@ -199,20 +199,20 @@ describe("import merging", () => {
     importText(text);
 
     // Classic: 5 games there beat 3 here. Easy: 2 here beat 1 there.
-    expect(scores().stats.classic).toMatchObject({ played: 5, won: 4 });
+    expect(scores().stats.classic6).toMatchObject({ played: 5, won: 4 });
     expect(scores().stats.easy).toMatchObject({ played: 2, won: 1 });
   });
 
   it("changes nothing when the same file is imported again", () => {
     const text = fileFromOtherDevice(() => {
       daily().record(10, { isWon: true, guesses: 3, elapsedMs: 50_000 });
-      scores().addEntry("hard", {
+      scores().addEntry("hard8", {
         id: 1,
         name: "Phone",
         guesses: 6,
         elapsedMs: 9_000,
       });
-      scores().recordGame("hard", { id: 1, isWon: true, guesses: 6 });
+      scores().recordGame("hard8", { id: 1, isWon: true, guesses: 6 });
     });
     daily().record(12, { isWon: true, guesses: 5, elapsedMs: 70_000 });
 
@@ -228,7 +228,7 @@ describe("import merging", () => {
   it("keeps swap-mode lists and stats apart from normal ones", () => {
     const text = fileFromOtherDevice(() => {
       scores().addEntry(
-        "classic",
+        "classic6",
         { id: 1, name: "Phone", guesses: 5, elapsedMs: 9_000 },
         true,
       );
@@ -236,8 +236,8 @@ describe("import merging", () => {
 
     importText(text);
 
-    expect(scores().swapScores.classic).toHaveLength(1);
-    expect(scores().scores.classic).toEqual([]);
+    expect(scores().swapScores.classic6).toHaveLength(1);
+    expect(scores().scores.classic6).toEqual([]);
   });
 });
 
@@ -292,6 +292,27 @@ describe("reading a file", () => {
     });
   });
 
+  it("reads a file from before the level ids were renamed onto the new ids", () => {
+    // Hand-written: a version 1 file, as the app exported it then.
+    const entry = { id: 1, name: "Ada", guesses: 6, elapsedMs: 9_000 };
+    const text = JSON.stringify({
+      kind: "tyrko-stats",
+      version: 1,
+      daily: { results: {} },
+      practice: {
+        scores: { classicPlusPlus: [{ ...entry, achievedAt: 1 }] },
+        swapScores: { hard: [{ ...entry, achievedAt: 1 }] },
+        stats: {},
+        swapStats: {},
+      },
+    });
+
+    importText(text);
+
+    expect(scores().scores.classic8.map(({ id }) => id)).toEqual([1]);
+    expect(scores().swapScores.hard8.map(({ id }) => id)).toEqual([1]);
+  });
+
   it("drops a broken day or entry and keeps the rest", () => {
     // Hand-written: a corrupt file is the case under test.
     const text = JSON.stringify({
@@ -320,7 +341,7 @@ describe("reading a file", () => {
     importText(text);
 
     expect(Object.keys(daily().results)).toEqual(["10"]);
-    expect(scores().scores.classic.map((entry) => entry.id)).toEqual([1]);
-    expect(scores().stats.classic.played).toBe(0);
+    expect(scores().scores.classic6.map((entry) => entry.id)).toEqual([1]);
+    expect(scores().stats.classic6.played).toBe(0);
   });
 });
