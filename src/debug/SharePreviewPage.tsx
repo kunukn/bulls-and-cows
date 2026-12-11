@@ -1,3 +1,5 @@
+import { COLUMN_WIDTH_CLASS } from "@/components/layout/Layout";
+import { cn } from "@/utils/cn";
 import { dailyNumber, DAILY_DIFFICULTY } from "@/features/daily/daily";
 import {
   DailyResultsOverride,
@@ -282,15 +284,21 @@ export function SharePreviewPage() {
         )}
       </label>
 
-      {/* A new key per choice: the provider reads its snapshot once. */}
-      <DailyResultsOverride value={results}>
-        <GameActorProvider
-          key={`${scenario.id}-${isCopyOnly}`}
-          options={{ snapshot: finishedGame(scenario) }}
-        >
-          <Play />
-        </GameActorProvider>
-      </DailyResultsOverride>
+      {/*
+       * A new key per choice: the provider reads its snapshot once. The game
+       * keeps a player's column, centred in the wide debug column, so it
+       * looks as on the daily page.
+       */}
+      <div className={cn("mx-auto w-full", COLUMN_WIDTH_CLASS)}>
+        <DailyResultsOverride value={results}>
+          <GameActorProvider
+            key={`${scenario.id}-${isCopyOnly}`}
+            options={{ snapshot: finishedGame(scenario) }}
+          >
+            <Play />
+          </GameActorProvider>
+        </DailyResultsOverride>
+      </div>
 
       <LinkCardPreview />
     </div>

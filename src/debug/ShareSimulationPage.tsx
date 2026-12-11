@@ -181,11 +181,11 @@ export function ShareSimulationPage() {
           </label>
         ))}
       </fieldset>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2">
         {shown.map(({ number, text }) => (
           <li
             key={number}
-            className="rounded-2xl border border-border bg-card p-4 text-[15px] leading-snug whitespace-pre-line"
+            className="rounded-xl border border-border bg-card px-3 py-2.5 text-[15px] leading-snug whitespace-pre-line"
           >
             {text}
           </li>
