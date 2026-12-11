@@ -176,7 +176,6 @@
     "share": "Compartilhar",
     "copied": "Copiado",
     "postOn": "Postar no {{network}}",
-    "shareLucky": "Que sorte!",
     "shareLegend": {
       "title": "Resultados compartilhados",
       "button": "O que os sinais significam?",
@@ -188,6 +187,8 @@
       "unlucky": "Azar",
       "veryUnlucky": "Muito azar",
       "lockedIn": "Só sobrou um código",
+      "coinFlip": "Acertou entre dois códigos",
+      "diceRoll": "Acertou entre três ou quatro códigos",
       "streak": "Dias vencidos seguidos",
       "score": "Palpites usados. X: não descoberto"
     },

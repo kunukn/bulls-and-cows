@@ -118,27 +118,27 @@ test("share copies the result without the code", async ({ page, context }) => {
    * A win on the first guess: one line, every peg a bull (Classic: 4 of 8),
    * marked very lucky (0012).
    */
-  const resultText = (bull: string, veryLucky: string) =>
+  const resultText = (winningRow: string) =>
     [
       `tyrko ${number} 1/7`,
       "",
-      `${bull.repeat(4)} ${veryLucky}`,
+      winningRow,
       "",
       // The main site, wherever the day was played.
       "https://www.tyrko.app/daily",
     ].join("\n");
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  expect(text).toBe(resultText("⚫", "🌈"));
+  expect(text).toBe(resultText("⚫⚫⚫⚫ 🌈"));
 
   /*
    * The post links fill in the same result, ready for the player to confirm.
-   * Threads gets text shapes and words, since its post link breaks emoji
-   * (0012).
+   * Threads gets text shapes and no marks, since its post link breaks
+   * emoji (0012).
    */
   const textBySite = {
-    X: resultText("⚫", "🌈"),
-    Threads: resultText("●", "Lucky"),
-    Bluesky: resultText("⚫", "🌈"),
+    X: resultText("⚫⚫⚫⚫ 🌈"),
+    Threads: resultText("●●●●"),
+    Bluesky: resultText("⚫⚫⚫⚫ 🌈"),
   };
   for (const [site, expected] of Object.entries(textBySite)) {
     const link = page.getByRole("link", { name: `Post on ${site}` });

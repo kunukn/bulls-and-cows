@@ -176,7 +176,6 @@
     "share": "Shiriki",
     "copied": "Imenakiliwa",
     "postOn": "Chapisha kwenye {{network}}",
-    "shareLucky": "Una bahati",
     "shareLegend": {
       "title": "Matokeo yaliyoshirikiwa",
       "button": "Alama zinamaanisha nini",
@@ -188,6 +187,8 @@
       "unlucky": "Bahati mbaya",
       "veryUnlucky": "Bahati mbaya sana",
       "lockedIn": "Umebaki msimbo mmoja tu",
+      "coinFlip": "Umekisia sahihi kati ya misimbo miwili",
+      "diceRoll": "Umekisia sahihi kati ya misimbo mitatu au minne",
       "streak": "Siku za ushindi mfululizo",
       "score": "Makisio yaliyotumika. X: haukufumbuliwa"
     },

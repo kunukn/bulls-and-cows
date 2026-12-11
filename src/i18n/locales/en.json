@@ -176,7 +176,6 @@
     "share": "Share",
     "copied": "Copied",
     "postOn": "Post on {{network}}",
-    "shareLucky": "Lucky",
     "shareLegend": {
       "title": "Shared results",
       "button": "What the marks mean",
@@ -188,6 +187,8 @@
       "unlucky": "Bad luck",
       "veryUnlucky": "Very bad luck",
       "lockedIn": "Worked down to one code",
+      "coinFlip": "Guessed right between two codes",
+      "diceRoll": "Guessed right among three or four codes",
       "streak": "Days won in a row",
       "score": "Guesses used. X: not cracked"
     },

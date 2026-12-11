@@ -13,7 +13,7 @@ The careful player of `/_debug/share-simulation` (`simulateDailyGames`: every gu
 
 ## Results
 
-At the cutoffs in `share.ts` (🍀 row 1 in 9 or a win from 5 codes, 🌈 row 1 in 50 or a win from 25 codes, ☔ 1 in 5, ⛈️ 1 in 5.5), seed 1:
+At the cutoffs in `share.ts` (🍀 row 1 in 9 or a win from 5 codes, 🌈 row 1 in 50 or a win from 25 codes, ☔ 1 in 5, ⛈️ 1 in 5.5, 🪙 a win from 2 codes, 🎲 from 3 or 4), seed 1:
 
 | Mark            | Games       | 1 game in |
 | --------------- | ----------- | --------- |
@@ -22,6 +22,8 @@ At the cutoffs in `share.ts` (🍀 row 1 in 9 or a win from 5 codes, 🌈 row 1 
 | ☔ Unlucky      | 5.0% ± 0.4  | 20        |
 | ⛈️ Very unlucky | 2.2% ± 0.3  | 45        |
 | 🎯 Locked in    | 58.3% ± 1.0 | 1.7       |
+| 🪙 Coin flip    | 18.6% ± 0.8 | 5.4       |
+| 🎲 Dice roll    | 11.5% ± 0.6 | 8.7       |
 
 🍀 shows 4.9 times as often as ☔, and 🌈 1.8 times as often as ⛈️.
 

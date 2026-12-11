@@ -19,6 +19,8 @@ test("without marks, every symbol a post can show is explained", () => {
     "☔",
     "⛈️",
     "🎯",
+    "🪙",
+    "🎲",
     "🔥",
     "4/7",
   ]);

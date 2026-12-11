@@ -63,8 +63,6 @@ function sharedGames(seed: number): SharedGame[] {
         rows: rateRows(DAILY_DIFFICULTY, guesses),
         pegs: PEGS,
         streak: 0,
-        streakLabel: "Streak",
-        luckyLabel: "Lucky",
         url: "",
         network: "x",
       }).trimEnd(),

@@ -53,7 +53,14 @@ const share = await import("../../src/features/daily/share.ts");
 const { rateRows } = await import("../../src/features/game/gameReview.ts");
 const { DIFFICULTIES } = await import("../../src/features/game/logic.ts");
 
-type Mark = "lucky" | "veryLucky" | "unlucky" | "veryUnlucky" | "lockedIn";
+type Mark =
+  | "lucky"
+  | "veryLucky"
+  | "unlucky"
+  | "veryUnlucky"
+  | "lockedIn"
+  | "coinFlip"
+  | "diceRoll";
 
 type Cutoffs = {
   luckyRow: number;
@@ -81,6 +88,8 @@ const MARKS: { mark: Mark; label: string }[] = [
   { mark: "unlucky", label: "☔ Unlucky" },
   { mark: "veryUnlucky", label: "⛈️ Very unlucky" },
   { mark: "lockedIn", label: "🎯 Locked in" },
+  { mark: "coinFlip", label: "🪙 Coin flip" },
+  { mark: "diceRoll", label: "🎲 Dice roll" },
 ];
 
 const SHARE_CUTOFFS: Cutoffs = {
@@ -165,6 +174,10 @@ function marksOf(game: RatedGame, given: Cutoffs): Set<Mark> {
       marks.add("veryLucky");
     } else if (game.codesBeforeWin >= given.luckyCodes) {
       marks.add("lucky");
+    } else if (game.codesBeforeWin > share.COIN_FLIP_CODES) {
+      marks.add("diceRoll");
+    } else if (game.codesBeforeWin === share.COIN_FLIP_CODES) {
+      marks.add("coinFlip");
     }
   }
 
@@ -245,8 +258,6 @@ for (const played of simulateDailyGames(seed, gameCount)) {
       rows: ratings,
       pegs,
       streak: 0,
-      streakLabel: "Streak",
-      luckyLabel: "Lucky",
       url: "",
     });
     const expected = share.marksIn(text).sort().join(",");

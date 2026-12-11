@@ -176,7 +176,6 @@
     "share": "Compartir",
     "copied": "Copiado",
     "postOn": "Publicar en {{network}}",
-    "shareLucky": "¡Qué suerte!",
     "shareLegend": {
       "title": "Resultados compartidos",
       "button": "¿Qué significan las marcas?",
@@ -188,6 +187,8 @@
       "unlucky": "Mala suerte",
       "veryUnlucky": "Muy mala suerte",
       "lockedIn": "Solo queda un código",
+      "coinFlip": "Acertaste entre dos códigos",
+      "diceRoll": "Acertaste entre tres o cuatro códigos",
       "streak": "Días ganados seguidos",
       "score": "Intentos usados. X: sin descifrar"
     },

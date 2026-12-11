@@ -168,7 +168,6 @@
     "share": "シェア",
     "copied": "コピーしたよ",
     "postOn": "{{network}}にとうこう",
-    "shareLucky": "ラッキー",
     "shareLegend": {
       "title": "シェアした結果",
       "button": "マークの意味",
@@ -180,6 +179,8 @@
       "unlucky": "ついてない",
       "veryUnlucky": "ぜんぜんついてない",
       "lockedIn": "残りのコードはひとつ",
+      "coinFlip": "ふたつのコードから当てた",
+      "diceRoll": "3〜4個のコードから当てた",
       "streak": "連続で勝った日数",
       "score": "使った予想の数。X：解けなかった"
     },

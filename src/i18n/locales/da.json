@@ -176,7 +176,6 @@
     "share": "Del",
     "copied": "Kopieret",
     "postOn": "Slå op på {{network}}",
-    "shareLucky": "Heldig",
     "shareLegend": {
       "title": "Delte resultater",
       "button": "Hvad tegnene betyder",
@@ -188,6 +187,8 @@
       "unlucky": "Uheld",
       "veryUnlucky": "Stort uheld",
       "lockedIn": "Kun én kode tilbage",
+      "coinFlip": "Gættede rigtigt mellem to koder",
+      "diceRoll": "Gættede rigtigt blandt tre eller fire koder",
       "streak": "Dage vundet i træk",
       "score": "Gæt brugt. X: ikke knækket"
     },

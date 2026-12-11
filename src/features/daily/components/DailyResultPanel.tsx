@@ -303,7 +303,6 @@ export function PracticeLink() {
 
 /* Shown in place of the palette once the daily game is over (0012). */
 export function DailyResultPanel() {
-  const { t } = useTranslation();
   const actor = useGameActorRef();
   const isWon = useGameSelector((snapshot) => snapshot.matches("won"));
   const context = useGameSelector((snapshot) => snapshot.context);
@@ -345,8 +344,6 @@ export function DailyResultPanel() {
     rows,
     pegs,
     streak: sharedStreak,
-    streakLabel: t("daily.streak"),
-    luckyLabel: t("daily.shareLucky"),
     url: SHARE_DAILY_URL,
   };
 

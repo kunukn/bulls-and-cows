@@ -168,7 +168,6 @@
     "share": "Bagikan",
     "copied": "Tersalin",
     "postOn": "Bagikan di {{network}}",
-    "shareLucky": "Beruntung",
     "shareLegend": {
       "title": "Hasil yang dibagikan",
       "button": "Arti tanda-tandanya",
@@ -180,6 +179,8 @@
       "unlucky": "Lagi sial",
       "veryUnlucky": "Sial banget",
       "lockedIn": "Tinggal satu kode",
+      "coinFlip": "Tebakan tepat di antara dua kode",
+      "diceRoll": "Tebakan tepat di antara tiga atau empat kode",
       "streak": "Hari menang beruntun",
       "score": "Tebakan terpakai. X: tidak terpecahkan"
     },

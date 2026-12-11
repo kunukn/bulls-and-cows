@@ -176,7 +176,6 @@
     "share": "Partager",
     "copied": "Copié",
     "postOn": "Publier sur {{network}}",
-    "shareLucky": "Coup de chance",
     "shareLegend": {
       "title": "Résultats partagés",
       "button": "Que veulent dire les signes ?",
@@ -188,6 +187,8 @@
       "unlucky": "Pas de chance",
       "veryUnlucky": "Vraiment pas de chance",
       "lockedIn": "Plus qu'un code possible",
+      "coinFlip": "Bien deviné entre deux codes",
+      "diceRoll": "Bien deviné parmi trois ou quatre codes",
       "streak": "Jours gagnés d'affilée",
       "score": "Essais utilisés. X : code pas trouvé"
     },

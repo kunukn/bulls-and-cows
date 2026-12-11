@@ -176,7 +176,6 @@
     "share": "Teilen",
     "copied": "Kopiert",
     "postOn": "Auf {{network}} posten",
-    "shareLucky": "Glück gehabt",
     "shareLegend": {
       "title": "Geteilte Ergebnisse",
       "button": "Was die Zeichen bedeuten",
@@ -188,6 +187,8 @@
       "unlucky": "Pech",
       "veryUnlucky": "Großes Pech",
       "lockedIn": "Nur noch ein Code übrig",
+      "coinFlip": "Richtig geraten zwischen zwei Codes",
+      "diceRoll": "Richtig geraten unter drei oder vier Codes",
       "streak": "Tage in Folge gewonnen",
       "score": "Versuche gebraucht. X: nicht geknackt"
     },

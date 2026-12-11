@@ -36,8 +36,6 @@ test("one line per guess, bulls then cows then misses", () => {
     rows: plainRows([256, 2, 1]),
     pegs: PEGS,
     streak: 0,
-    streakLabel: "Streak",
-    luckyLabel: "Lucky",
     url: "https://www.tyrko.app/daily",
   });
 
@@ -47,7 +45,7 @@ test("one line per guess, bulls then cows then misses", () => {
       "",
       "◽◽◽◽ 256",
       "⚫⚪⚪◽ 2",
-      "⚫⚫⚫⚫",
+      "⚫⚫⚫⚫ 🪙",
       "",
       "https://www.tyrko.app/daily",
     ].join("\n"),
@@ -64,8 +62,6 @@ const RESULT = {
   rows: plainRows([2, 1]),
   pegs: PEGS,
   streak: 0,
-  streakLabel: "Streak",
-  luckyLabel: "Lucky",
   url: "https://www.tyrko.app/daily",
 };
 
@@ -113,8 +109,6 @@ test("a loss keeps the count on its last row: the code was among those", () => {
     rows: plainRows([20, 3]),
     pegs: PEGS,
     streak: 0,
-    streakLabel: "Streak",
-    luckyLabel: "Lucky",
     url: "https://www.tyrko.app/daily",
   });
 
@@ -143,15 +137,14 @@ test("a streak follows the score, as a flame where emoji work", () => {
   expect(heading).toBe(`tyrko 3 2/${MAX} · 🔥5`);
 });
 
-test("the Threads text writes the streak in words, as its link breaks emoji", () => {
+test("the Threads text leaves the streak out: its link breaks the flame", () => {
   const heading = shareText({
     ...RESULT,
     streak: 5,
-    streakLabel: "I træk",
     network: "threads",
   }).split("\n")[0];
 
-  expect(heading).toBe(`tyrko 3 2/${MAX} · I træk 5`);
+  expect(heading).toBe(`tyrko 3 2/${MAX}`);
 });
 
 test("no streak, no mention: the first line is name, day and score", () => {
@@ -178,9 +171,22 @@ function secondGuessWin(before: number, network?: "threads") {
   return text.split("\n")[3];
 }
 
-test("a win from 4 or fewer codes left gets no mark: luck stays rare", () => {
+test("a win from one code left gets no mark: 🎯 already says it was worked out", () => {
   expect(secondGuessWin(1)).toBe("⚫⚫⚫⚫");
-  expect(secondGuessWin(4)).toBe("⚫⚫⚫⚫");
+});
+
+test("a win from 2 codes left gets a coin: a pick between two", () => {
+  expect(secondGuessWin(2)).toBe("⚫⚫⚫⚫ 🪙");
+});
+
+test("a win from 3 or 4 codes left gets a die: a pick among a few", () => {
+  expect(secondGuessWin(3)).toBe("⚫⚫⚫⚫ 🎲");
+  expect(secondGuessWin(4)).toBe("⚫⚫⚫⚫ 🎲");
+});
+
+test("the Threads text leaves out the coin and the die: no words instead", () => {
+  expect(secondGuessWin(2, "threads")).toBe("●●●●");
+  expect(secondGuessWin(4, "threads")).toBe("●●●●");
 });
 
 test("a win from 5 to 24 codes left gets a clover: 1 in 5 or worse", () => {
@@ -203,9 +209,9 @@ test("a first-guess win gets a rainbow: every code still fit", () => {
   expect(text.split("\n")[2]).toBe("⚫⚫⚫⚫ 🌈");
 });
 
-test("the Threads text writes either luck in words, as its link breaks emoji", () => {
-  expect(secondGuessWin(5, "threads")).toBe("●●●● Lucky");
-  expect(secondGuessWin(312, "threads")).toBe("●●●● Lucky");
+test("the Threads text leaves either luck out: no words instead", () => {
+  expect(secondGuessWin(5, "threads")).toBe("●●●●");
+  expect(secondGuessWin(312, "threads")).toBe("●●●●");
 });
 
 /* A two-row game: `first` didn't win, then a win from its count. */
@@ -257,7 +263,7 @@ test("the Threads text tells no story: its link breaks the emoji", () => {
       `tyrko 3 2/${MAX}`,
       "",
       "●◎◎○ 5",
-      "●●●● Lucky",
+      "●●●●",
       "",
       "https://www.tyrko.app/daily",
     ].join("\n"),
@@ -309,6 +315,8 @@ test("marksIn finds the marks a post shows, in legend order", () => {
     "lockedIn",
     "streak",
   ]);
+  expect(marksIn("⚫⚫⚪◽ 2\n⚫⚫⚫⚫ 🪙")).toEqual(["coinFlip"]);
+  expect(marksIn("⚫⚫⚪◽ 3\n⚫⚫⚫⚫ 🎲")).toEqual(["diceRoll"]);
 });
 
 test("marksIn finds the storm without its emoji selector too", () => {
@@ -316,7 +324,13 @@ test("marksIn finds the storm without its emoji selector too", () => {
 });
 
 test("a plain post shows no marks", () => {
-  expect(marksIn(shareText(RESULT))).toEqual([]);
+  const loss = shareText({
+    ...RESULT,
+    guesses: [{ black: PEGS - 1, white: 0 }],
+    rows: plainRows([3]),
+  });
+
+  expect(marksIn(loss)).toEqual([]);
 });
 
 test("only the row that got down to one code is locked in", () => {

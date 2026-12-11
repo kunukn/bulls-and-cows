@@ -5,31 +5,6 @@ export const SHARE_NETWORKS = ["x", "threads", "bluesky"] as const;
 
 export type ShareNetwork = (typeof SHARE_NETWORKS)[number];
 
-/*
- * The marks that tell a game's story (0012), beside luck on any row: bad
- * luck of two kinds, and the row that left one code.
- */
-type StorySymbols = {
-  unlucky: string;
-  veryUnlucky: string;
-  lockedIn: string;
-};
-
-/*
- * `streak` goes before the days won in a row; `lucky` and `veryLucky` mark
- * a lucky row. Null writes the translated word instead. Without `story`, only
- * a winning row gets a mark.
- */
-type ShareSymbols = {
-  bull: string;
-  cow: string;
-  miss: string;
-  streak: string | null;
-  lucky: string | null;
-  veryLucky: string | null;
-  story: StorySymbols | null;
-};
-
 // The pins as circles, one per peg; the legend shows them too.
 export const CIRCLE_SYMBOLS = { bull: "⚫", cow: "⚪", miss: "◽" } as const;
 
@@ -47,6 +22,8 @@ export const MARK_SYMBOLS = {
    */
   veryUnlucky: "\u26C8\uFE0F",
   lockedIn: "🎯",
+  coinFlip: "🪙",
+  diceRoll: "🎲",
   streak: "🔥",
 } as const;
 
@@ -64,32 +41,33 @@ export function marksIn(text: string): ShareMark[] {
   );
 }
 
-// Emoji are drawn one width apart, so the rows line up as a grid.
-const EMOJI_SYMBOLS: ShareSymbols = {
-  ...CIRCLE_SYMBOLS,
-  streak: MARK_SYMBOLS.streak,
-  lucky: MARK_SYMBOLS.lucky,
-  veryLucky: MARK_SYMBOLS.veryLucky,
-  story: {
-    unlucky: MARK_SYMBOLS.unlucky,
-    veryUnlucky: MARK_SYMBOLS.veryUnlucky,
-    lockedIn: MARK_SYMBOLS.lockedIn,
-  },
+type MarkSymbols = typeof MARK_SYMBOLS;
+
+/*
+ * The circles, and the marks beside them; null where emoji can't go, which
+ * leaves every mark and the streak out.
+ */
+type ShareSymbols = {
+  bull: string;
+  cow: string;
+  miss: string;
+  marks: MarkSymbols | null;
 };
+
+// Emoji are drawn one width apart, so the rows line up as a grid.
+const EMOJI_SYMBOLS: ShareSymbols = { ...CIRCLE_SYMBOLS, marks: MARK_SYMBOLS };
 
 /*
  * Threads' compose link turns every emoji into "�" (0012). These text
  * shapes come through, and are one width in its font so the rows still line
- * up; the dotted and small circles aren't. No story: its marks are emoji.
+ * up; the dotted and small circles aren't. No marks and no streak: they are
+ * emoji, and Threads goes without them rather than get words in their place.
  */
 const TEXT_SYMBOLS: ShareSymbols = {
   bull: "●",
   cow: "◎",
   miss: "○",
-  streak: null,
-  lucky: null,
-  veryLucky: null,
-  story: null,
+  marks: null,
 };
 
 const NETWORK_SYMBOLS: Partial<Record<ShareNetwork, ShareSymbols>> = {
@@ -116,13 +94,6 @@ export type ShareInput = {
   pegs: number;
   // Days won in a row; added to the first line from SHARED_STREAK_MIN_DAYS.
   streak: number;
-  // The translated word for it, e.g. "Streak", where emoji can't go.
-  streakLabel: string;
-  /*
-   * The translated word for a lucky win of either kind, e.g. "Lucky", where
-   * emoji can't go.
-   */
-  luckyLabel: string;
   url: string;
   // The site the text is for; left out for the share sheet and clipboard.
   network?: ShareNetwork;
@@ -143,18 +114,26 @@ export const LUCKY_MIN_CODES = 5;
 export const VERY_LUCKY_MIN_CODES = 25;
 
 /*
- * The mark after a winning row, or null when the win was worked out. Every
- * code fits before the first guess, so a win there is very lucky.
+ * Codes still fitting before a winning guess that was a pick between two:
+ * 🪙. From this to LUCKY_MIN_CODES - 1 it was a pick among 3 or 4: 🎲.
  */
-function luckMark(
-  codesBefore: number,
-  symbols: ShareSymbols,
-  luckyLabel: string,
-): string | null {
-  if (codesBefore >= VERY_LUCKY_MIN_CODES)
-    return symbols.veryLucky ?? luckyLabel;
+export const COIN_FLIP_CODES = 2;
 
-  if (codesBefore >= LUCKY_MIN_CODES) return symbols.lucky ?? luckyLabel;
+/*
+ * The mark after a winning row, or null when the win was worked out (🎯 is
+ * on the row that left one code). Every code fits before the first guess,
+ * so a win there is very lucky. Below a clover, a won pick between 2 codes
+ * or among 3 or 4 gets a coin or a die, so every win but a worked-out one
+ * tells how it ended.
+ */
+function luckMark(codesBefore: number, marks: MarkSymbols): string | null {
+  if (codesBefore >= VERY_LUCKY_MIN_CODES) return marks.veryLucky;
+
+  if (codesBefore >= LUCKY_MIN_CODES) return marks.lucky;
+
+  if (codesBefore > COIN_FLIP_CODES) return marks.diceRoll;
+
+  if (codesBefore === COIN_FLIP_CODES) return marks.coinFlip;
 
   return null;
 }
@@ -187,29 +166,25 @@ type RowPlace = {
 // The marks after a row that didn't win, in the order they're written.
 function storyMarks(
   { atMost, atLeast, codesLeft }: RowRating,
-  symbols: ShareSymbols,
-  luckyLabel: string,
+  symbols: MarkSymbols,
   { codesBefore, isLastOfLoss }: RowPlace,
 ): string[] {
-  const { story } = symbols;
-  if (!story) return [];
-
   const marks: string[] = [];
   if (atMost <= VERY_LUCKY_ROW_SHARE) {
-    marks.push(symbols.veryLucky ?? luckyLabel);
+    marks.push(symbols.veryLucky);
   } else if (atMost <= LUCKY_ROW_SHARE) {
-    marks.push(symbols.lucky ?? luckyLabel);
+    marks.push(symbols.lucky);
   } else if (atLeast <= VERY_UNLUCKY_ROW_SHARE && codesLeft > 1) {
-    marks.push(story.veryUnlucky);
+    marks.push(symbols.veryUnlucky);
   } else if (atLeast <= UNLUCKY_ROW_SHARE && codesLeft > 1) {
-    marks.push(story.unlucky);
+    marks.push(symbols.unlucky);
   }
   /*
    * Worked down to one code: the win after it is no luck. Only the row that
    * got there; a guess after it that wasn't the code leaves 1 again.
    */
   if (codesLeft === 1 && codesBefore > 1 && !isLastOfLoss) {
-    marks.push(story.lockedIn);
+    marks.push(symbols.lockedIn);
   }
 
   return marks;
@@ -219,9 +194,10 @@ function storyMarks(
  * One line per guess: bulls, then cows, then misses. The feedback pegs say
  * how many, not which slot, so the line is sorted the way the board shows
  * them rather than laid out per slot like a Wordle grid. Then the codes left,
- * except on the winning row, where it's always 1; a lucky win gets a clover
- * or a rainbow there instead. Where emoji work, any other row can get a luck
- * mark too. No arrow before the count: these lines have no letters to set
+ * except on the winning row, where it's always 1; it gets a mark for how
+ * the win came instead, unless it was worked out. Any other row can get a
+ * luck mark too. Where emoji can't go, the marks and the streak are left
+ * out. No arrow before the count: these lines have no letters to set
  * their direction, and an arrow wouldn't mirror in Arabic.
  */
 export function shareText({
@@ -231,14 +207,11 @@ export function shareText({
   rows,
   pegs,
   streak,
-  streakLabel,
-  luckyLabel,
   url,
   network,
 }: ShareInput): string {
   const symbols = (network && NETWORK_SYMBOLS[network]) ?? EMOJI_SYMBOLS;
-  const { bull, cow, miss } = symbols;
-  const streakText = `${symbols.streak ?? `${streakLabel} `}${streak}`;
+  const { bull, cow, miss, marks } = symbols;
   const isWon = guesses.at(-1)?.black === pegs;
   // "X" for a loss, as in other daily games; a loss has no guess count.
   const score = `${isWon ? guesses.length : "X"}/${maxGuesses}`;
@@ -248,7 +221,9 @@ export function shareText({
    */
   const heading = `${SHARE_NAME} ${dailyNumber} ${score}`;
   const fullHeading =
-    streak >= SHARED_STREAK_MIN_DAYS ? `${heading} · ${streakText}` : heading;
+    marks && streak >= SHARED_STREAK_MIN_DAYS
+      ? `${heading} · ${marks.streak}${streak}`
+      : heading;
   const lines = guesses.map(({ black, white }, index) => {
     const circles =
       bull.repeat(black) +
@@ -256,7 +231,7 @@ export function shareText({
       miss.repeat(pegs - black - white);
     if (black === pegs) {
       const before = index === 0 ? Infinity : (rows[index - 1]?.codesLeft ?? 0);
-      const mark = luckMark(before, symbols, luckyLabel);
+      const mark = marks && luckMark(before, marks);
 
       return mark === null ? circles : `${circles} ${mark}`;
     }
@@ -267,11 +242,13 @@ export function shareText({
     return [
       circles,
       row.codesLeft,
-      ...storyMarks(row, symbols, luckyLabel, {
-        codesBefore:
-          index === 0 ? Infinity : (rows[index - 1]?.codesLeft ?? Infinity),
-        isLastOfLoss: !isWon && index === guesses.length - 1,
-      }),
+      ...(marks
+        ? storyMarks(row, marks, {
+            codesBefore:
+              index === 0 ? Infinity : (rows[index - 1]?.codesLeft ?? Infinity),
+            isLastOfLoss: !isWon && index === guesses.length - 1,
+          })
+        : []),
     ].join(" ");
   });
 

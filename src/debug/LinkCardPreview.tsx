@@ -79,8 +79,6 @@ function sampleText(secret: Color[], guesses: Color[][]): string {
     rows: rateRows(DAILY_DIFFICULTY, rows),
     pegs: 4,
     streak: 5,
-    streakLabel: "Streak",
-    luckyLabel: "Lucky",
     url: SHARE_DAILY_URL,
     network: "x",
   })
