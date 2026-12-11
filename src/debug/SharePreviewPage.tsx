@@ -51,7 +51,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "very-lucky-two",
-    label: "Very lucky 🦄: won in 2, 312 codes left",
+    label: "Very lucky 🌈: won in 2, 312 codes left",
     outcome: "won",
     rows: ["rygp", "cryc"],
     elapsedMs: 38_000,

@@ -183,19 +183,19 @@ test("a win from 5 to 24 codes left gets a clover: 1 in 5 or worse", () => {
   expect(secondGuessWin(24)).toBe("⚫⚫⚫⚫ 🍀");
 });
 
-test("a win from 25 or more codes left gets a unicorn: 1 in 25 or worse", () => {
-  expect(secondGuessWin(25)).toBe("⚫⚫⚫⚫ 🦄");
-  expect(secondGuessWin(312)).toBe("⚫⚫⚫⚫ 🦄");
+test("a win from 25 or more codes left gets a rainbow: 1 in 25 or worse", () => {
+  expect(secondGuessWin(25)).toBe("⚫⚫⚫⚫ 🌈");
+  expect(secondGuessWin(312)).toBe("⚫⚫⚫⚫ 🌈");
 });
 
-test("a first-guess win gets a unicorn: every code still fit", () => {
+test("a first-guess win gets a rainbow: every code still fit", () => {
   const text = shareText({
     ...RESULT,
     guesses: [{ black: PEGS, white: 0 }],
     rows: plainRows([1]),
   });
 
-  expect(text.split("\n")[2]).toBe("⚫⚫⚫⚫ 🦄");
+  expect(text.split("\n")[2]).toBe("⚫⚫⚫⚫ 🌈");
 });
 
 test("the Threads text writes either luck in words, as its link breaks emoji", () => {
@@ -221,8 +221,8 @@ test("a row whose pins were as kind as 1 in 9 gets a clover", () => {
   expect(firstRow(storyText({ atMost: 0.12 }))).toBe("⚫⚪⚪◽ 5");
 });
 
-test("a row whose pins were as kind as 1 in 50 gets a unicorn", () => {
-  expect(firstRow(storyText({ atMost: 1 / 50 }))).toBe("⚫⚪⚪◽ 5 🦄");
+test("a row whose pins were as kind as 1 in 50 gets a rainbow", () => {
+  expect(firstRow(storyText({ atMost: 1 / 50 }))).toBe("⚫⚪⚪◽ 5 🌈");
 });
 
 test("a row whose pins were as unkind as 1 in 4 gets a brick", () => {

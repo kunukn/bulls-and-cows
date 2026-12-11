@@ -128,7 +128,7 @@ test("share copies the result without the code", async ({ page, context }) => {
       "https://www.tyrko.app/daily",
     ].join("\n");
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  expect(text).toBe(resultText("⚫", "🦄"));
+  expect(text).toBe(resultText("⚫", "🌈"));
 
   /*
    * The post links fill in the same result, ready for the player to confirm.
@@ -136,9 +136,9 @@ test("share copies the result without the code", async ({ page, context }) => {
    * (0012).
    */
   const textBySite = {
-    X: resultText("⚫", "🦄"),
+    X: resultText("⚫", "🌈"),
     Threads: resultText("●", "Lucky"),
-    Bluesky: resultText("⚫", "🦄"),
+    Bluesky: resultText("⚫", "🌈"),
   };
   for (const [site, expected] of Object.entries(textBySite)) {
     const link = page.getByRole("link", { name: `Post on ${site}` });

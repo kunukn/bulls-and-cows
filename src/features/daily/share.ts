@@ -36,7 +36,7 @@ const EMOJI_SYMBOLS: ShareSymbols = {
   miss: "◽",
   streak: "🔥",
   lucky: "🍀",
-  veryLucky: "🦄",
+  veryLucky: "🌈",
   story: { unlucky: "🧱", lockedIn: "🎯" },
 };
 
@@ -124,7 +124,7 @@ function luckMark(
 
 /*
  * A row before the win is as rare as the win marks above: 🍀 when its pins
- * left as few codes as only 1 code in 9 would, 🦄 1 in 50. 🧱 when they left
+ * left as few codes as only 1 code in 9 would, 🌈 1 in 50. 🧱 when they left
  * as many as only 1 in 4 would. Bad luck can't be as rare: the largest group
  * of pins usually holds a fifth of the codes or more, so 1 in 9 would almost
  * never show. With these, about 1 game in 4 has a 🍀 and about 1 in 4 a 🧱,
@@ -162,7 +162,7 @@ function storyMarks(
  * how many, not which slot, so the line is sorted the way the board shows
  * them rather than laid out per slot like a Wordle grid. Then the codes left,
  * except on the winning row, where it's always 1; a lucky win gets a clover
- * or a unicorn there instead. Where emoji work, any other row can get a luck
+ * or a rainbow there instead. Where emoji work, any other row can get a luck
  * mark too. No arrow before the count: these lines have no letters to set
  * their direction, and an arrow wouldn't mirror in Arabic.
  */

@@ -37,7 +37,7 @@ const SAMPLE_GAMES: { label: string; secret: Color[]; guesses: Color[][] }[] = [
     ],
   },
   {
-    label: "Very lucky, then locked in (🦄, 🎯)",
+    label: "Very lucky, then locked in (🌈, 🎯)",
     secret: ["red", "red", "yellow", "orange"],
     guesses: [
       ["red", "red", "orange", "yellow"],
