@@ -89,6 +89,24 @@ function withMoons(
   return lines.join("\n");
 }
 
+/*
+ * A trial: drops the codes-left count from every row, leaving the circles
+ * and marks. Rows start on the third line; the heading keeps its numbers.
+ */
+function withoutCounts(text: string): string {
+  return text
+    .split("\n")
+    .map((line, index) =>
+      index < 2
+        ? line
+        : line
+            .split(" ")
+            .filter((word) => !/^\d+$/.test(word))
+            .join(" "),
+    )
+    .join("\n");
+}
+
 function readSeed(value: string | null): number {
   const seed = Number(value ?? DEFAULT_SEED);
 
@@ -154,6 +172,7 @@ export function ShareSimulationPage() {
   const seed = readSeed(searchParams.get("seed"));
   const filterId = readFilter(searchParams.get("show"));
   const hasMoons = searchParams.get("moons") === "1";
+  const hasCounts = searchParams.get("counts") !== "0";
   // Expensive compute: plays and rates 100 games; filtering shouldn't redo it.
   const games = useMemo(() => sharedGames(seed), [seed]);
   const shown = games.filter((game) => matches(game, filterId));
@@ -213,6 +232,16 @@ export function ShareSimulationPage() {
           />
           Moons (trial: 🌑 over 100 codes, 🌒 11+, 🌓 4+, 🌔 2+, 🌕 1; no 🎯)
         </label>
+        <label className="flex items-center gap-1.5">
+          <input
+            type="checkbox"
+            checked={hasCounts}
+            onChange={(event) =>
+              update("counts", event.target.checked ? "1" : "0")
+            }
+          />
+          Codes left
+        </label>
       </div>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-md bg-card p-3 text-sm tabular-nums sm:grid-cols-4">
         <div>
@@ -248,14 +277,18 @@ export function ShareSimulationPage() {
         ))}
       </fieldset>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2">
-        {shown.map(({ number, text, moonText }) => (
-          <li
-            key={number}
-            className="rounded-xl border border-border bg-card px-3 py-2.5 text-[15px] leading-snug whitespace-pre-line"
-          >
-            {hasMoons ? moonText : text}
-          </li>
-        ))}
+        {shown.map(({ number, text, moonText }) => {
+          const cardText = hasMoons ? moonText : text;
+
+          return (
+            <li
+              key={number}
+              className="rounded-xl border border-border bg-card px-3 py-2.5 text-[15px] leading-snug whitespace-pre-line"
+            >
+              {hasCounts ? cardText : withoutCounts(cardText)}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
