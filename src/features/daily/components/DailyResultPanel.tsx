@@ -249,8 +249,8 @@ export function DailyResultPanel() {
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const [now, setNow] = useState(() => new Date());
   /*
-   * Expensive compute: scores every code against the codes still possible
-   * for each guess, and the panel re-renders every second for the countdown.
+   * Expensive compute: scores each guess against every code still possible
+   * before it, and the panel re-renders every second for the countdown.
    */
   const rows = useMemo(
     () => rateRows(DAILY_DIFFICULTY, context.guesses),

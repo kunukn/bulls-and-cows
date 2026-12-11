@@ -125,20 +125,26 @@ function luckMark(
 /*
  * A row before the win is as rare as the win marks above: 🍀 when its pins
  * left as few codes as only 1 code in 9 would, 🌈 1 in 50. ☔ when they left
- * as many as only 1 in 4 would. Bad luck can't be as rare: the largest group
- * of pins usually holds a fifth of the codes or more, so 1 in 9 would almost
- * never show. With these, about 1 game in 4 has a 🍀 and about 1 in 4 a ☔,
- * when guesses fit the clues (simulated on Classic).
+ * as many as only 1 in 5 would. Bad luck can't be held to 1 in 9: the
+ * largest group of pins usually holds a fifth of the codes or more, so it
+ * would almost never show. Not 1 in 4 either: an opener's most common pins
+ * leave about a quarter of the codes (312 of 1,296 for four colours), and
+ * the likeliest result isn't bad luck. Simulated on Classic, with guesses
+ * that fit the clues: a 🍀 in about 1 game in 5, a ☔ in about 1 in 20.
  */
 const LUCKY_ROW_SHARE = 1 / 9;
 const VERY_LUCKY_ROW_SHARE = 1 / 50;
-const UNLUCKY_ROW_SHARE = 1 / 4;
+const UNLUCKY_ROW_SHARE = 1 / 5;
 
-// The marks after a row that didn't win, in the order they're written.
+/*
+ * The marks after a row that didn't win, in the order they're written.
+ * `isLastOfLoss`: a lost game's last row, where no win followed.
+ */
 function storyMarks(
   { atMost, atLeast, codesLeft }: RowRating,
   symbols: ShareSymbols,
   luckyLabel: string,
+  isLastOfLoss: boolean,
 ): string[] {
   const { story } = symbols;
   if (!story) return [];
@@ -152,7 +158,7 @@ function storyMarks(
     marks.push(story.unlucky);
   }
   // Worked down to one code: the win after it is no luck.
-  if (codesLeft === 1) marks.push(story.lockedIn);
+  if (codesLeft === 1 && !isLastOfLoss) marks.push(story.lockedIn);
 
   return marks;
 }
@@ -209,9 +215,15 @@ export function shareText({
     return [
       circles,
       row.codesLeft,
-      ...storyMarks(row, symbols, luckyLabel),
+      ...storyMarks(
+        row,
+        symbols,
+        luckyLabel,
+        !isWon && index === guesses.length - 1,
+      ),
     ].join(" ");
   });
+
   return [fullHeading, "", ...lines, "", url].join("\n");
 }
 

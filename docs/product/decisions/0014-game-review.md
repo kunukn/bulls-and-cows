@@ -34,6 +34,6 @@ With **Game review** switched on in Settings, a finished practice game (won, los
 
 ## Consequences
 
-- `reviewGame` in `src/features/game/gameReview.ts` works out the marks and counts; the counts come from `countCodesLeft` in `src/features/game/logic.ts`, shared with the daily share. On Hard it filters 32,768 codes, so `useGameReview` works it out once per finished game and the board and result panel share it.
+- `reviewGame` in `src/features/game/gameReview.ts` works out the marks and counts; the counts come from `countCodesLeft` in `src/features/game/logic.ts`. The daily share counts the same codes in `rateRows` (same file as `reviewGame`), which also rates each row's luck (0012); a test keeps the two counts equal. On Hard it filters 32,768 codes, so `useGameReview` works it out once per finished game and the board and result panel share it.
 - The margin counts are positioned from each row (`CodesLeft.tsx`), so they stay level with it and mirror into the left margin in Arabic. If the widest board grows, recheck the 600px threshold against "32,768".
 - The switch is `isGameReviewEnabled` in the settings store. `e2e/game.spec.ts` checks the review stays hidden until it's switched on, then shows the marks and summary at any width and the counts only from 600px; `e2e/daily.spec.ts` checks the daily board has none, even switched on.

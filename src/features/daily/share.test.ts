@@ -1,6 +1,6 @@
 import { composeUrl, SHARE_NETWORKS, shareText } from "@/features/daily/share";
-import type { RowRating } from "@/features/game/gameReview";
-import { DIFFICULTIES } from "@/features/game/logic";
+import { rateRows, type RowRating } from "@/features/game/gameReview";
+import { DIFFICULTIES, scoreGuess, type Color } from "@/features/game/logic";
 import { expect, test } from "vitest";
 import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "./daily";
 
@@ -225,9 +225,9 @@ test("a row whose pins were as kind as 1 in 50 gets a rainbow", () => {
   expect(firstRow(storyText({ atMost: 1 / 50 }))).toBe("⚫⚪⚪◽ 5 🌈");
 });
 
-test("a row whose pins were as unkind as 1 in 4 gets rain", () => {
-  expect(firstRow(storyText({ atLeast: 1 / 4 }))).toBe("⚫⚪⚪◽ 5 ☔");
-  expect(firstRow(storyText({ atLeast: 0.26 }))).toBe("⚫⚪⚪◽ 5");
+test("a row whose pins were as unkind as 1 in 5 gets rain", () => {
+  expect(firstRow(storyText({ atLeast: 1 / 5 }))).toBe("⚫⚪⚪◽ 5 ☔");
+  expect(firstRow(storyText({ atLeast: 0.21 }))).toBe("⚫⚪⚪◽ 5");
 });
 
 test("a row that leaves one code is locked in, never unlucky", () => {
@@ -252,4 +252,32 @@ test("the Threads text tells no story: its link breaks the emoji", () => {
       "https://www.tyrko.app/daily",
     ].join("\n"),
   );
+});
+
+test("an opener's most common pins aren't bad luck: no rain", () => {
+  const opener: Color[] = ["red", "orange", "yellow", "green"];
+  // Two cows: the largest group, 312 of 1,296 codes.
+  const guesses = [
+    { pegs: opener, ...scoreGuess(["orange", "red", "cyan", "cyan"], opener) },
+  ];
+  const text = shareText({
+    ...RESULT,
+    guesses,
+    rows: rateRows(DAILY_DIFFICULTY, guesses),
+  });
+
+  expect(firstRow(text)).toBe("⚪⚪◽◽ 312");
+});
+
+test("a lost game's last row isn't locked in: no win followed", () => {
+  const text = shareText({
+    ...RESULT,
+    guesses: [
+      { black: 1, white: 2 },
+      { black: PEGS - 1, white: 0 },
+    ],
+    rows: plainRows([5, 1]),
+  });
+
+  expect(text.split("\n")[3]).toBe("⚫⚫⚫◽ 1");
 });
