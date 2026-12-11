@@ -382,7 +382,7 @@ export function DailyResultPanel() {
 
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
         {!isNextReady && <NextDailyCountdown now={now} />}
-        <div className="ms-auto flex gap-2">
+        <div className="ms-auto flex items-center gap-2">
           <ShareHelp text={shareText({ ...shareInput, url: "" }).trimEnd()} />
           <ShareButton
             text={shareText(shareInput)}
