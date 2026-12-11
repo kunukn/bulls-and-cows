@@ -40,7 +40,7 @@ export function DebugPage() {
           </Link>
           <span className="text-sm text-subtle">
             100 simulated daily games and the result each would share, with how
-            often each mark (🍀 🌈 ☔ 🎯) shows. Seeded, so a batch can be
+            often each mark (🍀 🌈 ☔ ⛈️ 🎯) shows. Seeded, so a batch can be
             reloaded.
           </span>
         </li>

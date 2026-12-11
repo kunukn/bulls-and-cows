@@ -7,10 +7,11 @@ export type ShareNetwork = (typeof SHARE_NETWORKS)[number];
 
 /*
  * The marks that tell a game's story (0012), beside luck on any row: bad
- * luck, and the row that left one code.
+ * luck of two kinds, and the row that left one code.
  */
 type StorySymbols = {
   unlucky: string;
+  veryUnlucky: string;
   lockedIn: string;
 };
 
@@ -37,7 +38,11 @@ const EMOJI_SYMBOLS: ShareSymbols = {
   streak: "🔥",
   lucky: "🍀",
   veryLucky: "🌈",
-  story: { unlucky: "☔", lockedIn: "🎯" },
+  /*
+   * ⛈️ needs the emoji selector (U+FE0F) to draw emoji-wide. Current X,
+   * Bluesky, iOS and Android keep it; it's rare enough to risk the rest.
+   */
+  story: { unlucky: "☔", veryUnlucky: "\u26C8\uFE0F", lockedIn: "🎯" },
 };
 
 /*
@@ -125,16 +130,19 @@ function luckMark(
 /*
  * A row before the win is as rare as the win marks above: 🍀 when its pins
  * left as few codes as only 1 code in 9 would, 🌈 1 in 50. ☔ when they left
- * as many as only 1 in 5 would. Bad luck can't be held to 1 in 9: the
- * largest group of pins usually holds a fifth of the codes or more, so it
- * would almost never show. Not 1 in 4 either: an opener's most common pins
- * leave about a quarter of the codes (312 of 1,296 for four colours), and
- * the likeliest result isn't bad luck. Simulated on Classic, with guesses
- * that fit the clues: a 🍀 in about 1 game in 5, a ☔ in about 1 in 20.
+ * as many as only 1 in 5 would, ⛈️ 1 in 6. Bad luck can't be held to 1 in
+ * 9: the largest group of pins usually holds a fifth of the codes or more,
+ * so it would almost never show. Not 1 in 4 either: an opener's most common
+ * pins leave about a quarter of the codes (312 of 1,296 for four colours),
+ * and the likeliest result isn't bad luck. Simulated on Classic, with
+ * guesses that fit the clues: a 🍀 in about 1 game in 5, a ☔ in 1 in 13 to
+ * 20 (more with a random opener), a ⛈️ in about 1 in 200
+ * (/_debug/share-simulation).
  */
 const LUCKY_ROW_SHARE = 1 / 9;
 const VERY_LUCKY_ROW_SHARE = 1 / 50;
 const UNLUCKY_ROW_SHARE = 1 / 5;
+const VERY_UNLUCKY_ROW_SHARE = 1 / 6;
 
 /*
  * The marks after a row that didn't win, in the order they're written.
@@ -154,6 +162,8 @@ function storyMarks(
     marks.push(symbols.veryLucky ?? luckyLabel);
   } else if (atMost <= LUCKY_ROW_SHARE) {
     marks.push(symbols.lucky ?? luckyLabel);
+  } else if (atLeast <= VERY_UNLUCKY_ROW_SHARE && codesLeft > 1) {
+    marks.push(story.veryUnlucky);
   } else if (atLeast <= UNLUCKY_ROW_SHARE && codesLeft > 1) {
     marks.push(story.unlucky);
   }

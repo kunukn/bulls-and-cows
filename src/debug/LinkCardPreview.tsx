@@ -56,6 +56,17 @@ const SAMPLE_GAMES: { label: string; secret: Color[]; guesses: Color[][] }[] = [
       ["yellow", "purple", "cyan", "red"],
     ],
   },
+  {
+    label: "Very bad luck (⛈️)",
+    secret: ["red", "red", "red", "orange"],
+    guesses: [
+      ["orange", "green", "orange", "purple"],
+      ["cyan", "purple", "purple", "red"],
+      ["yellow", "cyan", "yellow", "orange"],
+      ["green", "red", "yellow", "green"],
+      ["red", "red", "red", "orange"],
+    ],
+  },
 ];
 
 function sampleText(secret: Color[], guesses: Color[][]): string {

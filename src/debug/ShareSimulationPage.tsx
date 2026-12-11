@@ -26,6 +26,7 @@ const FILTERS = [
   { id: "lucky", label: "🍀 Lucky", mark: "🍀" },
   { id: "veryLucky", label: "🌈 Very lucky", mark: "🌈" },
   { id: "unlucky", label: "☔ Unlucky", mark: "☔" },
+  { id: "veryUnlucky", label: "⛈️ Very unlucky", mark: "\u26C8" },
   { id: "lockedIn", label: "🎯 Locked in", mark: "🎯" },
   { id: "lost", label: "Lost" },
 ] as const;
