@@ -1,6 +1,6 @@
 import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "@/features/daily/daily";
-import { shareText } from "@/features/daily/share";
-import { rateRows } from "@/features/game/gameReview";
+import { marksIn, shareText } from "@/features/daily/share";
+import { rateRows, type RowRating } from "@/features/game/gameReview";
 import { cryptoRandomInt, DIFFICULTIES } from "@/features/game/logic";
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
@@ -18,8 +18,9 @@ const DEFAULT_SEED = 1;
 const { pegs: PEGS } = DIFFICULTIES[DAILY_DIFFICULTY];
 
 /*
- * Each filter but "lost" is a mark, found in the shared text itself, so the
- * counts are what readers would see. 🍀 and 🌈 count on a winning row too.
+ * Each filter but "lost" and "unmarked" is a mark, found in the shared text
+ * itself, so the counts are what readers would see. 🍀 and 🌈 count on a
+ * winning row too. "Unmarked": no mark at all, the streak aside.
  */
 const FILTERS = [
   { id: "all", label: "All" },
@@ -28,6 +29,9 @@ const FILTERS = [
   { id: "unlucky", label: "☔ Unlucky", mark: "☔" },
   { id: "veryUnlucky", label: "⛈️ Very unlucky", mark: "\u26C8" },
   { id: "lockedIn", label: "🎯 Locked in", mark: "🎯" },
+  { id: "coinFlip", label: "🪙 Coin flip", mark: "🪙" },
+  { id: "diceRoll", label: "🎲 Dice roll", mark: "🎲" },
+  { id: "unmarked", label: "No mark" },
   { id: "lost", label: "Lost" },
 ] as const;
 
@@ -36,9 +40,54 @@ type FilterId = (typeof FILTERS)[number]["id"];
 type SharedGame = {
   number: number;
   text: string;
+  // The same text with a moon after every count: a trial, not shared yet.
+  moonText: string;
   isWon: boolean;
   guessCount: number;
 };
+
+/*
+ * A trial: a moon after every count, fuller the fewer codes are left, so a
+ * card reads as a picture of the game's progress. Codes fall about tenfold a
+ * row (1,296 → ~300 → ~50 → ~8 → ~2), so the phases step by orders of
+ * magnitude. 🌕 before the win says what 🎯 does, so 🎯 is left out here.
+ */
+const MOON_PHASES = [
+  { minCodes: 101, moon: "🌑" },
+  { minCodes: 11, moon: "🌒" },
+  { minCodes: 4, moon: "🌓" },
+  { minCodes: 2, moon: "🌔" },
+] as const;
+const FULL_MOON = "🌕";
+
+function moonFor(codesLeft: number): string {
+  return (
+    MOON_PHASES.find(({ minCodes }) => codesLeft >= minCodes)?.moon ?? FULL_MOON
+  );
+}
+
+/*
+ * Adds the moons to a shared text: after the count, or after the circles
+ * on the winning row, which has none. Rows start on the third line.
+ */
+function withMoons(
+  text: string,
+  rows: readonly RowRating[],
+  isWon: boolean,
+): string {
+  const lines = text.split("\n");
+  for (const [index, { codesLeft }] of rows.entries()) {
+    const lineIndex = index + 2;
+    const words = (lines[lineIndex] ?? "")
+      .split(" ")
+      .filter((word) => word !== "🎯");
+    const isWinningRow = isWon && index === rows.length - 1;
+    words.splice(isWinningRow ? 1 : 2, 0, moonFor(codesLeft));
+    lines[lineIndex] = words.join(" ");
+  }
+
+  return lines.join("\n");
+}
 
 function readSeed(value: string | null): number {
   const seed = Number(value ?? DEFAULT_SEED);
@@ -52,21 +101,27 @@ function readFilter(value: string | null): FilterId {
 
 function sharedGames(seed: number): SharedGame[] {
   return simulateDailyGames(seed, GAME_COUNT).map(
-    ({ guesses, isWon }, index) => ({
-      number: index + 1,
-      isWon,
-      guessCount: guesses.length,
-      text: shareText({
+    ({ guesses, isWon }, index) => {
+      const rows = rateRows(DAILY_DIFFICULTY, guesses);
+      const text = shareText({
         dailyNumber: index + 1,
         maxGuesses: DAILY_MAX_GUESSES,
         guesses,
-        rows: rateRows(DAILY_DIFFICULTY, guesses),
+        rows,
         pegs: PEGS,
         streak: 0,
         url: "",
         network: "x",
-      }).trimEnd(),
-    }),
+      }).trimEnd();
+
+      return {
+        number: index + 1,
+        isWon,
+        guessCount: guesses.length,
+        text,
+        moonText: withMoons(text, rows, isWon),
+      };
+    },
   );
 }
 
@@ -74,6 +129,8 @@ function matches(game: SharedGame, filterId: FilterId): boolean {
   if (filterId === "all") return true;
 
   if (filterId === "lost") return !game.isWon;
+
+  if (filterId === "unmarked") return marksIn(game.text).length === 0;
 
   const filter = FILTERS.find(({ id }) => id === filterId);
 
@@ -96,6 +153,7 @@ export function ShareSimulationPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const seed = readSeed(searchParams.get("seed"));
   const filterId = readFilter(searchParams.get("show"));
+  const hasMoons = searchParams.get("moons") === "1";
   // Expensive compute: plays and rates 100 games; filtering shouldn't redo it.
   const games = useMemo(() => sharedGames(seed), [seed]);
   const shown = games.filter((game) => matches(game, filterId));
@@ -145,6 +203,16 @@ export function ShareSimulationPage() {
         >
           Reshuffle
         </button>
+        <label className="flex items-center gap-1.5">
+          <input
+            type="checkbox"
+            checked={hasMoons}
+            onChange={(event) =>
+              update("moons", event.target.checked ? "1" : "0")
+            }
+          />
+          Moons (trial: 🌑 over 100 codes, 🌒 11+, 🌓 4+, 🌔 2+, 🌕 1; no 🎯)
+        </label>
       </div>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-md bg-card p-3 text-sm tabular-nums sm:grid-cols-4">
         <div>
@@ -180,12 +248,12 @@ export function ShareSimulationPage() {
         ))}
       </fieldset>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2">
-        {shown.map(({ number, text }) => (
+        {shown.map(({ number, text, moonText }) => (
           <li
             key={number}
             className="rounded-xl border border-border bg-card px-3 py-2.5 text-[15px] leading-snug whitespace-pre-line"
           >
-            {text}
+            {hasMoons ? moonText : text}
           </li>
         ))}
       </ul>
