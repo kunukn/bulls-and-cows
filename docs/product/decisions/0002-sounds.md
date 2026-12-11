@@ -32,6 +32,7 @@ Every board action sounds like the board; only winning and losing get music. One
 
 - Nothing plays before the first tap: browsers keep audio suspended until a user gesture, and `playClip` resumes it then. So the first sound a player hears is the peg they placed.
 - Clips are trimmed WAV (no codec padding, so the click doesn't lag behind the animation). Playback uses Web Audio; on iOS it follows the ringer switch.
+- A hidden page lets go of the audio: clips still waiting to play are dropped (no late jingle over the next peg), and the next tap resumes. On iOS, Safari and the home-screen app are separate apps sharing one audio output; whichever plays last leaves the other "interrupted", and `playClip` replaces an interrupted context on the next tap rather than staying silent.
 - The machine emits `pegPlaced`, `pegRemoved`, `rowIncomplete`, `scored` and `gameOver`; `useGameSounds` is the only listener that plays audio.
 - A restored game (page reload in a won/lost state) doesn't replay the jingle: entry actions don't run on a restored snapshot.
 - Changing `feedback-pop` timing or the shield's duration means updating the constants in `FeedbackPegs.tsx` / `useGameSounds.ts`.
