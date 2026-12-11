@@ -8,20 +8,16 @@ const { pegs: PEGS } = DIFFICULTIES[DAILY_DIFFICULTY];
 const MAX = DAILY_MAX_GUESSES;
 
 /*
- * Rows of ordinary luck, each the best choice: no mark but the win's own
- * and 🎯 on a row that leaves one code.
+ * Rows of ordinary luck: no mark but the win's own and 🎯 on a row that
+ * leaves one code.
  */
 function plainRows(counts: readonly number[]): RowRating[] {
   return counts.map((codesLeft) => ({
     codesLeft,
     atMost: 0.5,
     atLeast: 0.5,
-    luck: 50,
-    skill: 100,
   }));
 }
-
-const PLAIN_SCORE = "🧠 100 · 🎲 50";
 
 test("one line per guess, bulls then cows then misses", () => {
   const text = shareText({
@@ -47,7 +43,6 @@ test("one line per guess, bulls then cows then misses", () => {
       "◽◽◽◽ 256",
       "⚫⚪⚪◽ 2",
       "⚫⚫⚫⚫",
-      PLAIN_SCORE,
       "",
       "https://www.tyrko.app/daily",
     ].join("\n"),
@@ -244,15 +239,8 @@ test("a row that leaves one code is locked in, never unlucky", () => {
   );
 });
 
-test("skill and luck follow the rows, as the mean of the rows'", () => {
-  // The winning row is plain: skill 100, luck 50.
-  const text = storyText({ skill: 80, luck: 90 });
-
-  expect(text.split("\n").at(-3)).toBe("🧠 90 · 🎲 70");
-});
-
 test("the Threads text tells no story: its link breaks the emoji", () => {
-  const text = storyText({ atMost: 0.01, skill: 80 }, "threads");
+  const text = storyText({ atMost: 0.01 }, "threads");
 
   expect(text).toBe(
     [

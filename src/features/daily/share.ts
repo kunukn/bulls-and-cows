@@ -1,4 +1,4 @@
-import { rateGame, type RowRating } from "@/features/game/gameReview";
+import type { RowRating } from "@/features/game/gameReview";
 import type { Feedback } from "@/features/game/logic";
 
 export const SHARE_NETWORKS = ["x", "threads", "bluesky"] as const;
@@ -6,14 +6,12 @@ export const SHARE_NETWORKS = ["x", "threads", "bluesky"] as const;
 export type ShareNetwork = (typeof SHARE_NETWORKS)[number];
 
 /*
- * The marks that tell a game's story (0012): luck and bad luck on any row,
- * the row that left one code, and the skill and luck line under the rows.
+ * The marks that tell a game's story (0012), beside luck on any row: bad
+ * luck, and the row that left one code.
  */
 type StorySymbols = {
   unlucky: string;
   lockedIn: string;
-  skill: string;
-  luck: string;
 };
 
 /*
@@ -39,7 +37,7 @@ const EMOJI_SYMBOLS: ShareSymbols = {
   streak: "🔥",
   lucky: "🍀",
   veryLucky: "🦄",
-  story: { unlucky: "🧱", lockedIn: "🎯", skill: "🧠", luck: "🎲" },
+  story: { unlucky: "🧱", lockedIn: "🎯" },
 };
 
 /*
@@ -165,9 +163,8 @@ function storyMarks(
  * them rather than laid out per slot like a Wordle grid. Then the codes left,
  * except on the winning row, where it's always 1; a lucky win gets a clover
  * or a unicorn there instead. Where emoji work, any other row can get a luck
- * mark too, and a skill and luck line follows the rows. No arrow before the
- * count: these lines have no letters to set their direction, and an arrow
- * wouldn't mirror in Arabic.
+ * mark too. No arrow before the count: these lines have no letters to set
+ * their direction, and an arrow wouldn't mirror in Arabic.
  */
 export function shareText({
   dailyNumber,
@@ -215,21 +212,7 @@ export function shareText({
       ...storyMarks(row, symbols, luckyLabel),
     ].join(" ");
   });
-  const scoreLines =
-    symbols.story && rows.length > 0 ? [storyLine(rows, symbols.story)] : [];
-
-  return [fullHeading, "", ...lines, ...scoreLines, "", url].join("\n");
-}
-
-/*
- * Skill and luck out of 100, under the rows: `🧠 94 · 🎲 88`. Luck is left
- * out when no row had any (every row started from a single code).
- */
-function storyLine(rows: readonly RowRating[], story: StorySymbols): string {
-  const { skill, luck } = rateGame(rows);
-  const skillText = `${story.skill} ${skill}`;
-
-  return luck === null ? skillText : `${skillText} · ${story.luck} ${luck}`;
+  return [fullHeading, "", ...lines, "", url].join("\n");
 }
 
 /* Each site's documented "compose a post" link; the player still confirms. */

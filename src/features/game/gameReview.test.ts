@@ -1,4 +1,4 @@
-import { countVerdicts, rateGame, rateRows, reviewGame } from "./gameReview";
+import { countVerdicts, rateRows, reviewGame } from "./gameReview";
 import {
   countCodesLeft,
   DIFFICULTIES,
@@ -113,7 +113,6 @@ test("three bulls on an opener are lucky: about 1 game in 22 does as well", () =
 
   expect(row.codesLeft).toBe(20);
   expect(row.atMost).toBeCloseTo(0.046, 3);
-  expect(row.luck).toBeGreaterThan(90);
 });
 
 test("the most common pins on an opener leave the most codes", () => {
@@ -124,51 +123,4 @@ test("the most common pins on an opener leave the most codes", () => {
   expect(row.codesLeft).toBe(312);
   expect(row.atMost).toBe(1);
   expect(row.atLeast).toBeCloseTo(312 / 1296, 5);
-});
-
-test("the best opener scores full skill; a near one a little less", () => {
-  const secret: Color[] = ["purple", "purple", "purple", "purple"];
-  const best = scoredAgainst(secret, [["red", "red", "orange", "yellow"]]);
-  const near = scoredAgainst(secret, [opener]);
-
-  expect(rateRows("classic6", best)[0].skill).toBe(100);
-  expect(rateRows("classic6", near)[0].skill).toBeLessThan(100);
-  expect(rateRows("classic6", near)[0].skill).toBeGreaterThan(95);
-});
-
-test("with one code left, playing it is full skill and no luck", () => {
-  const winning: Color[] = ["red", "red", "yellow", "orange"];
-  const rows = scoredAgainst(winning, [
-    ["red", "red", "orange", "yellow"],
-    ["red", "orange", "red", "yellow"],
-    ["red", "yellow", "orange", "red"],
-  ]);
-  const before = rateRows("classic6", rows);
-  expect(before.at(-1)?.codesLeft).toBe(1);
-
-  const played = rateRows(
-    "classic6",
-    scoredAgainst(winning, [
-      ...rows.map((row) => row.pegs as Color[]),
-      winning,
-    ]),
-  );
-  const missed = rateRows(
-    "classic6",
-    scoredAgainst(winning, [...rows.map((row) => row.pegs as Color[]), opener]),
-  );
-
-  expect(played.at(-1)).toMatchObject({ skill: 100, luck: null });
-  expect(missed.at(-1)).toMatchObject({ skill: 0, luck: null });
-});
-
-test("a game's skill and luck are its rows' means, luck where there was any", () => {
-  const row = { codesLeft: 1, atMost: 1, atLeast: 1 };
-
-  expect(
-    rateGame([
-      { ...row, skill: 80, luck: 90 },
-      { ...row, skill: 100, luck: null },
-    ]),
-  ).toEqual({ skill: 90, luck: 90 });
 });
