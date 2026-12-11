@@ -20,7 +20,8 @@ import { summarize, useShownDailyResults } from "@/features/daily/store";
 import { DailyDistribution } from "./DailyDistribution";
 import { DailyStats } from "./DailyStats";
 import { OutcomeMessage } from "@/features/game/components/ResultPanel";
-import { countCodesLeft, DIFFICULTIES } from "@/features/game/logic";
+import { rateRows } from "@/features/game/gameReview";
+import { DIFFICULTIES } from "@/features/game/logic";
 import { elapsedMs } from "@/features/game/machine";
 import {
   useGameActorRef,
@@ -248,11 +249,11 @@ export function DailyResultPanel() {
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const [now, setNow] = useState(() => new Date());
   /*
-   * Expensive compute: filters all 1,296 codes per guess, and the panel
-   * re-renders every second for the countdown.
+   * Expensive compute: scores every code against the codes still possible
+   * for each guess, and the panel re-renders every second for the countdown.
    */
-  const codesLeft = useMemo(
-    () => countCodesLeft(DAILY_DIFFICULTY, context.guesses),
+  const rows = useMemo(
+    () => rateRows(DAILY_DIFFICULTY, context.guesses),
     [context.guesses],
   );
 
@@ -279,7 +280,7 @@ export function DailyResultPanel() {
     dailyNumber: sharedDay,
     maxGuesses: DAILY_MAX_GUESSES,
     guesses: context.guesses,
-    codesLeft,
+    rows,
     pegs,
     streak: sharedStreak,
     streakLabel: t("daily.streak"),

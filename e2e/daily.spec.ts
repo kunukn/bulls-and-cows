@@ -116,35 +116,38 @@ test("share copies the result without the code", async ({ page, context }) => {
 
   /*
    * A win on the first guess: one line, every peg a bull (Classic: 4 of 8),
-   * marked very lucky (0012).
+   * marked very lucky (0012). Where emoji work, a skill and luck line
+   * follows: luck is 100 on a first-guess win, and skill depends on the code.
    */
-  const resultText = (bull: string, veryLucky: string) =>
+  const resultText = (bull: string, veryLucky: string, scoreLine?: string) =>
     [
       `tyrko ${number} 1/7`,
       "",
       `${bull.repeat(4)} ${veryLucky}`,
+      ...(scoreLine === undefined ? [] : [scoreLine]),
       "",
       // The main site, wherever the day was played.
       "https://www.tyrko.app/daily",
     ].join("\n");
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  expect(text).toBe(resultText("⚫", "🦄"));
+  const scoreLine = text.split("\n")[3];
+  expect(scoreLine).toMatch(/^🧠 \d{1,3} · 🎲 100$/);
+  expect(text).toBe(resultText("⚫", "🦄", scoreLine));
 
   /*
    * The post links fill in the same result, ready for the player to confirm.
-   * Threads gets text shapes and words, since its post link breaks emoji (0012).
+   * Threads gets text shapes and words and no score line, since its post link
+   * breaks emoji (0012).
    */
-  const marksBySite = {
-    X: ["⚫", "🦄"],
-    Threads: ["●", "Lucky"],
-    Bluesky: ["⚫", "🦄"],
+  const textBySite = {
+    X: resultText("⚫", "🦄", scoreLine),
+    Threads: resultText("●", "Lucky"),
+    Bluesky: resultText("⚫", "🦄", scoreLine),
   };
-  for (const [site, [bull, veryLucky]] of Object.entries(marksBySite)) {
+  for (const [site, expected] of Object.entries(textBySite)) {
     const link = page.getByRole("link", { name: `Post on ${site}` });
     const href = await link.getAttribute("href");
-    expect(new URL(href ?? "").searchParams.get("text")).toBe(
-      resultText(bull, veryLucky),
-    );
+    expect(new URL(href ?? "").searchParams.get("text")).toBe(expected);
   }
 });
 

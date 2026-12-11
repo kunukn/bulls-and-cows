@@ -1,5 +1,11 @@
-import { countVerdicts, reviewGame } from "./gameReview";
-import { DIFFICULTIES, paletteFor, scoreGuess, type Color } from "./logic";
+import { countVerdicts, rateGame, rateRows, reviewGame } from "./gameReview";
+import {
+  countCodesLeft,
+  DIFFICULTIES,
+  paletteFor,
+  scoreGuess,
+  type Color,
+} from "./logic";
 
 function scoredAgainst(secret: readonly Color[], guesses: Color[][]) {
   return guesses.map((pegs) => ({ pegs, ...scoreGuess(secret, pegs) }));
@@ -82,4 +88,87 @@ test("the summary counts each verdict", () => {
     missed: 1,
     wasted: 1,
   });
+});
+
+const opener: Color[] = ["red", "orange", "yellow", "green"];
+
+test("rated rows count the same codes left as the review", () => {
+  const rows = scoredAgainst(
+    ["cyan", "red", "red", "purple"],
+    [
+      opener,
+      ["red", "cyan", "purple", "red"],
+      ["cyan", "red", "red", "purple"],
+    ],
+  );
+
+  expect(rateRows("classic6", rows).map((row) => row.codesLeft)).toEqual(
+    countCodesLeft("classic6", rows),
+  );
+});
+
+test("three bulls on an opener are lucky: about 1 game in 22 does as well", () => {
+  const rows = scoredAgainst(["red", "orange", "yellow", "cyan"], [opener]);
+  const [row] = rateRows("classic6", rows);
+
+  expect(row.codesLeft).toBe(20);
+  expect(row.atMost).toBeCloseTo(0.046, 3);
+  expect(row.luck).toBeGreaterThan(90);
+});
+
+test("the most common pins on an opener leave the most codes", () => {
+  // Two cows: the largest group, 312 of 1,296.
+  const rows = scoredAgainst(["orange", "red", "cyan", "cyan"], [opener]);
+  const [row] = rateRows("classic6", rows);
+
+  expect(row.codesLeft).toBe(312);
+  expect(row.atMost).toBe(1);
+  expect(row.atLeast).toBeCloseTo(312 / 1296, 5);
+});
+
+test("the best opener scores full skill; a near one a little less", () => {
+  const secret: Color[] = ["purple", "purple", "purple", "purple"];
+  const best = scoredAgainst(secret, [["red", "red", "orange", "yellow"]]);
+  const near = scoredAgainst(secret, [opener]);
+
+  expect(rateRows("classic6", best)[0].skill).toBe(100);
+  expect(rateRows("classic6", near)[0].skill).toBeLessThan(100);
+  expect(rateRows("classic6", near)[0].skill).toBeGreaterThan(95);
+});
+
+test("with one code left, playing it is full skill and no luck", () => {
+  const winning: Color[] = ["red", "red", "yellow", "orange"];
+  const rows = scoredAgainst(winning, [
+    ["red", "red", "orange", "yellow"],
+    ["red", "orange", "red", "yellow"],
+    ["red", "yellow", "orange", "red"],
+  ]);
+  const before = rateRows("classic6", rows);
+  expect(before.at(-1)?.codesLeft).toBe(1);
+
+  const played = rateRows(
+    "classic6",
+    scoredAgainst(winning, [
+      ...rows.map((row) => row.pegs as Color[]),
+      winning,
+    ]),
+  );
+  const missed = rateRows(
+    "classic6",
+    scoredAgainst(winning, [...rows.map((row) => row.pegs as Color[]), opener]),
+  );
+
+  expect(played.at(-1)).toMatchObject({ skill: 100, luck: null });
+  expect(missed.at(-1)).toMatchObject({ skill: 0, luck: null });
+});
+
+test("a game's skill and luck are its rows' means, luck where there was any", () => {
+  const row = { codesLeft: 1, atMost: 1, atLeast: 1 };
+
+  expect(
+    rateGame([
+      { ...row, skill: 80, luck: 90 },
+      { ...row, skill: 100, luck: null },
+    ]),
+  ).toEqual({ skill: 90, luck: 90 });
 });

@@ -1,10 +1,27 @@
 import { composeUrl, SHARE_NETWORKS, shareText } from "@/features/daily/share";
+import type { RowRating } from "@/features/game/gameReview";
 import { DIFFICULTIES } from "@/features/game/logic";
 import { expect, test } from "vitest";
 import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "./daily";
 
 const { pegs: PEGS } = DIFFICULTIES[DAILY_DIFFICULTY];
 const MAX = DAILY_MAX_GUESSES;
+
+/*
+ * Rows of ordinary luck, each the best choice: no mark but the win's own
+ * and 🎯 on a row that leaves one code.
+ */
+function plainRows(counts: readonly number[]): RowRating[] {
+  return counts.map((codesLeft) => ({
+    codesLeft,
+    atMost: 0.5,
+    atLeast: 0.5,
+    luck: 50,
+    skill: 100,
+  }));
+}
+
+const PLAIN_SCORE = "🧠 100 · 🎲 50";
 
 test("one line per guess, bulls then cows then misses", () => {
   const text = shareText({
@@ -15,7 +32,7 @@ test("one line per guess, bulls then cows then misses", () => {
       { black: 1, white: 2 },
       { black: PEGS, white: 0 },
     ],
-    codesLeft: [256, 2, 1],
+    rows: plainRows([256, 2, 1]),
     pegs: PEGS,
     streak: 0,
     streakLabel: "Streak",
@@ -30,6 +47,7 @@ test("one line per guess, bulls then cows then misses", () => {
       "◽◽◽◽ 256",
       "⚫⚪⚪◽ 2",
       "⚫⚫⚫⚫",
+      PLAIN_SCORE,
       "",
       "https://www.tyrko.app/daily",
     ].join("\n"),
@@ -43,7 +61,7 @@ const RESULT = {
     { black: 1, white: 2 },
     { black: PEGS, white: 0 },
   ],
-  codesLeft: [2, 1],
+  rows: plainRows([2, 1]),
   pegs: PEGS,
   streak: 0,
   streakLabel: "Streak",
@@ -92,7 +110,7 @@ test("a loss keeps the count on its last row: the code was among those", () => {
       { black: 2, white: 1 },
       { black: PEGS - 1, white: 0 },
     ],
-    codesLeft: [20, 3],
+    rows: plainRows([20, 3]),
     pegs: PEGS,
     streak: 0,
     streakLabel: "Streak",
@@ -107,7 +125,7 @@ test("a loss scores X, not the guesses it took", () => {
   const text = shareText({
     ...RESULT,
     guesses: [{ black: PEGS - 1, white: 0 }],
-    codesLeft: [3],
+    rows: plainRows([3]),
   });
 
   expect(text.split("\n")[0]).toBe(`tyrko 3 X/${MAX}`);
@@ -153,7 +171,7 @@ test("a 1-day streak isn't shared: 🔥1 beside the score reads like a game coun
 function secondGuessWin(before: number, network?: "threads") {
   const text = shareText({
     ...RESULT,
-    codesLeft: [before, 1],
+    rows: plainRows([before, 1]),
     network,
   });
 
@@ -179,7 +197,7 @@ test("a first-guess win gets a unicorn: every code still fit", () => {
   const text = shareText({
     ...RESULT,
     guesses: [{ black: PEGS, white: 0 }],
-    codesLeft: [1],
+    rows: plainRows([1]),
   });
 
   expect(text.split("\n")[2]).toBe("⚫⚫⚫⚫ 🦄");
@@ -188,4 +206,62 @@ test("a first-guess win gets a unicorn: every code still fit", () => {
 test("the Threads text writes either luck in words, as its link breaks emoji", () => {
   expect(secondGuessWin(5, "threads")).toBe("●●●● Lucky");
   expect(secondGuessWin(312, "threads")).toBe("●●●● Lucky");
+});
+
+/* A two-row game: `first` didn't win, then a win from its count. */
+function storyText(first: Partial<RowRating>, network?: "threads") {
+  const [plain, win] = plainRows([5, 1]);
+
+  return shareText({
+    ...RESULT,
+    rows: [{ ...plain, ...first }, win],
+    network,
+  });
+}
+
+const firstRow = (text: string) => text.split("\n")[2];
+
+test("a row whose pins were as kind as 1 in 9 gets a clover", () => {
+  expect(firstRow(storyText({ atMost: 1 / 9 }))).toBe("⚫⚪⚪◽ 5 🍀");
+  expect(firstRow(storyText({ atMost: 0.12 }))).toBe("⚫⚪⚪◽ 5");
+});
+
+test("a row whose pins were as kind as 1 in 50 gets a unicorn", () => {
+  expect(firstRow(storyText({ atMost: 1 / 50 }))).toBe("⚫⚪⚪◽ 5 🦄");
+});
+
+test("a row whose pins were as unkind as 1 in 4 gets a brick", () => {
+  expect(firstRow(storyText({ atLeast: 1 / 4 }))).toBe("⚫⚪⚪◽ 5 🧱");
+  expect(firstRow(storyText({ atLeast: 0.26 }))).toBe("⚫⚪⚪◽ 5");
+});
+
+test("a row that leaves one code is locked in, never unlucky", () => {
+  expect(firstRow(storyText({ codesLeft: 1, atLeast: 0.1 }))).toBe(
+    "⚫⚪⚪◽ 1 🎯",
+  );
+  expect(firstRow(storyText({ codesLeft: 1, atMost: 0.05 }))).toBe(
+    "⚫⚪⚪◽ 1 🍀 🎯",
+  );
+});
+
+test("skill and luck follow the rows, as the mean of the rows'", () => {
+  // The winning row is plain: skill 100, luck 50.
+  const text = storyText({ skill: 80, luck: 90 });
+
+  expect(text.split("\n").at(-3)).toBe("🧠 90 · 🎲 70");
+});
+
+test("the Threads text tells no story: its link breaks the emoji", () => {
+  const text = storyText({ atMost: 0.01, skill: 80 }, "threads");
+
+  expect(text).toBe(
+    [
+      `tyrko 3 2/${MAX}`,
+      "",
+      "●◎◎○ 5",
+      "●●●● Lucky",
+      "",
+      "https://www.tyrko.app/daily",
+    ].join("\n"),
+  );
 });

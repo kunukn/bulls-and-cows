@@ -1,3 +1,4 @@
+import { rateGame, type RowRating } from "@/features/game/gameReview";
 import type { Feedback } from "@/features/game/logic";
 
 export const SHARE_NETWORKS = ["x", "threads", "bluesky"] as const;
@@ -5,8 +6,20 @@ export const SHARE_NETWORKS = ["x", "threads", "bluesky"] as const;
 export type ShareNetwork = (typeof SHARE_NETWORKS)[number];
 
 /*
+ * The marks that tell a game's story (0012): luck and bad luck on any row,
+ * the row that left one code, and the skill and luck line under the rows.
+ */
+type StorySymbols = {
+  unlucky: string;
+  lockedIn: string;
+  skill: string;
+  luck: string;
+};
+
+/*
  * `streak` goes before the days won in a row; `lucky` and `veryLucky` mark
- * a lucky win. Null writes the translated word instead.
+ * a lucky row. Null writes the translated word instead. Without `story`, only
+ * a winning row gets a mark.
  */
 type ShareSymbols = {
   bull: string;
@@ -15,6 +28,7 @@ type ShareSymbols = {
   streak: string | null;
   lucky: string | null;
   veryLucky: string | null;
+  story: StorySymbols | null;
 };
 
 // Emoji are drawn one width apart, so the rows line up as a grid.
@@ -25,12 +39,13 @@ const EMOJI_SYMBOLS: ShareSymbols = {
   streak: "🔥",
   lucky: "🍀",
   veryLucky: "🦄",
+  story: { unlucky: "🧱", lockedIn: "🎯", skill: "🧠", luck: "🎲" },
 };
 
 /*
  * Threads' compose link turns every emoji into "�" (0012). These text
  * shapes come through, and are one width in its font so the rows still line
- * up; the dotted and small circles aren't.
+ * up; the dotted and small circles aren't. No story: its marks are emoji.
  */
 const TEXT_SYMBOLS: ShareSymbols = {
   bull: "●",
@@ -39,6 +54,7 @@ const TEXT_SYMBOLS: ShareSymbols = {
   streak: null,
   lucky: null,
   veryLucky: null,
+  story: null,
 };
 
 const NETWORK_SYMBOLS: Partial<Record<ShareNetwork, ShareSymbols>> = {
@@ -60,8 +76,8 @@ export type ShareInput = {
    * away (0012).
    */
   guesses: readonly Feedback[];
-  // Codes still possible after each guess, from countCodesLeft.
-  codesLeft: readonly number[];
+  // How each guess went, from rateRows: one per guess.
+  rows: readonly RowRating[];
   pegs: number;
   // Days won in a row; added to the first line from SHARED_STREAK_MIN_DAYS.
   streak: number;
@@ -109,18 +125,55 @@ function luckMark(
 }
 
 /*
+ * A row before the win is as rare as the win marks above: 🍀 when its pins
+ * left as few codes as only 1 code in 9 would, 🦄 1 in 50. 🧱 when they left
+ * as many as only 1 in 4 would. Bad luck can't be as rare: the largest group
+ * of pins usually holds a fifth of the codes or more, so 1 in 9 would almost
+ * never show. With these, about 1 game in 4 has a 🍀 and about 1 in 4 a 🧱,
+ * when guesses fit the clues (simulated on Classic).
+ */
+const LUCKY_ROW_SHARE = 1 / 9;
+const VERY_LUCKY_ROW_SHARE = 1 / 50;
+const UNLUCKY_ROW_SHARE = 1 / 4;
+
+// The marks after a row that didn't win, in the order they're written.
+function storyMarks(
+  { atMost, atLeast, codesLeft }: RowRating,
+  symbols: ShareSymbols,
+  luckyLabel: string,
+): string[] {
+  const { story } = symbols;
+  if (!story) return [];
+
+  const marks: string[] = [];
+  if (atMost <= VERY_LUCKY_ROW_SHARE) {
+    marks.push(symbols.veryLucky ?? luckyLabel);
+  } else if (atMost <= LUCKY_ROW_SHARE) {
+    marks.push(symbols.lucky ?? luckyLabel);
+  } else if (atLeast <= UNLUCKY_ROW_SHARE && codesLeft > 1) {
+    marks.push(story.unlucky);
+  }
+  // Worked down to one code: the win after it is no luck.
+  if (codesLeft === 1) marks.push(story.lockedIn);
+
+  return marks;
+}
+
+/*
  * One line per guess: bulls, then cows, then misses. The feedback pegs say
  * how many, not which slot, so the line is sorted the way the board shows
  * them rather than laid out per slot like a Wordle grid. Then the codes left,
  * except on the winning row, where it's always 1; a lucky win gets a clover
- * or a unicorn there instead. No arrow before the count: these lines have no
- * letters to set their direction, and an arrow wouldn't mirror in Arabic.
+ * or a unicorn there instead. Where emoji work, any other row can get a luck
+ * mark too, and a skill and luck line follows the rows. No arrow before the
+ * count: these lines have no letters to set their direction, and an arrow
+ * wouldn't mirror in Arabic.
  */
 export function shareText({
   dailyNumber,
   maxGuesses,
   guesses,
-  codesLeft,
+  rows,
   pegs,
   streak,
   streakLabel,
@@ -147,18 +200,36 @@ export function shareText({
       cow.repeat(white) +
       miss.repeat(pegs - black - white);
     if (black === pegs) {
-      const before = index === 0 ? Infinity : (codesLeft[index - 1] ?? 0);
+      const before = index === 0 ? Infinity : (rows[index - 1]?.codesLeft ?? 0);
       const mark = luckMark(before, symbols, luckyLabel);
 
       return mark === null ? circles : `${circles} ${mark}`;
     }
 
-    const left = codesLeft[index];
+    const row = rows.at(index);
+    if (!row) return circles;
 
-    return left === undefined ? circles : `${circles} ${left}`;
+    return [
+      circles,
+      row.codesLeft,
+      ...storyMarks(row, symbols, luckyLabel),
+    ].join(" ");
   });
+  const scoreLines =
+    symbols.story && rows.length > 0 ? [storyLine(rows, symbols.story)] : [];
 
-  return [fullHeading, "", ...lines, "", url].join("\n");
+  return [fullHeading, "", ...lines, ...scoreLines, "", url].join("\n");
+}
+
+/*
+ * Skill and luck out of 100, under the rows: `🧠 94 · 🎲 88`. Luck is left
+ * out when no row had any (every row started from a single code).
+ */
+function storyLine(rows: readonly RowRating[], story: StorySymbols): string {
+  const { skill, luck } = rateGame(rows);
+  const skillText = `${story.skill} ${skill}`;
+
+  return luck === null ? skillText : `${skillText} · ${story.luck} ${luck}`;
 }
 
 /* Each site's documented "compose a post" link; the player still confirms. */

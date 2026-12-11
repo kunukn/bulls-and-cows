@@ -1,5 +1,11 @@
-import { dailyNumber, SHARE_DAILY_URL } from "@/features/daily/daily";
+import {
+  DAILY_DIFFICULTY,
+  dailyNumber,
+  SHARE_DAILY_URL,
+} from "@/features/daily/daily";
 import { shareText } from "@/features/daily/share";
+import { rateRows } from "@/features/game/gameReview";
+import { scoreGuess, type Color } from "@/features/game/logic";
 import type { ReactNode } from "react";
 
 /*
@@ -15,25 +21,65 @@ const HOMEPAGE_CARD = {
   imagePath: "/social-preview.png",
 };
 
-const resultText = shareText({
-  dailyNumber: dailyNumber(),
-  maxGuesses: 7,
-  guesses: [
-    { black: 0, white: 1 },
-    { black: 1, white: 1 },
-    { black: 2, white: 1 },
-    { black: 4, white: 0 },
-  ],
-  codesLeft: [256, 31, 3, 1],
-  pegs: 4,
-  streak: 5,
-  streakLabel: "Streak",
-  luckyLabel: "Lucky",
-  url: SHARE_DAILY_URL,
-  network: "x",
-})
-  .replace(SHARE_DAILY_URL, "")
-  .trimEnd();
+/*
+ * Real games, so the story marks (0012) come from the same rating as a
+ * shared result: found by simulating Classic games.
+ */
+const SAMPLE_GAMES: { label: string; secret: Color[]; guesses: Color[][] }[] = [
+  {
+    label: "Lucky first row (🍀)",
+    secret: ["red", "red", "green", "orange"],
+    guesses: [
+      ["red", "red", "orange", "yellow"],
+      ["orange", "red", "orange", "red"],
+      ["red", "red", "red", "orange"],
+      ["red", "red", "green", "orange"],
+    ],
+  },
+  {
+    label: "Very lucky, then locked in (🦄, 🎯)",
+    secret: ["red", "red", "yellow", "orange"],
+    guesses: [
+      ["red", "red", "orange", "yellow"],
+      ["red", "orange", "red", "yellow"],
+      ["red", "yellow", "orange", "red"],
+      ["red", "red", "yellow", "orange"],
+    ],
+  },
+  {
+    label: "Bad luck (🧱)",
+    secret: ["yellow", "purple", "yellow", "orange"],
+    guesses: [
+      ["red", "red", "orange", "yellow"],
+      ["purple", "green", "red", "orange"],
+      ["yellow", "orange", "green", "orange"],
+      ["yellow", "green", "green", "red"],
+      ["yellow", "purple", "purple", "orange"],
+      ["yellow", "purple", "yellow", "orange"],
+    ],
+  },
+];
+
+function sampleText(secret: Color[], guesses: Color[][]): string {
+  const rows = guesses.map((pegs) => ({ pegs, ...scoreGuess(secret, pegs) }));
+
+  return shareText({
+    dailyNumber: dailyNumber(),
+    maxGuesses: 7,
+    guesses: rows,
+    rows: rateRows(DAILY_DIFFICULTY, rows),
+    pegs: 4,
+    streak: 5,
+    streakLabel: "Streak",
+    luckyLabel: "Lucky",
+    url: SHARE_DAILY_URL,
+    network: "x",
+  })
+    .replace(SHARE_DAILY_URL, "")
+    .trimEnd();
+}
+
+const resultText = sampleText(SAMPLE_GAMES[0].secret, SAMPLE_GAMES[0].guesses);
 
 // X shows a link without its scheme and "www.".
 const displayUrl = SHARE_DAILY_URL.replace(/^https:\/\/(www\.)?/, "");
@@ -103,6 +149,15 @@ export function LinkCardPreview() {
         <ResultText />
         <LargeCard />
       </Post>
+      <h4 className="text-sm font-semibold text-heading">Story marks</h4>
+      {SAMPLE_GAMES.map(({ label, secret, guesses }) => (
+        <Post key={label}>
+          <p className="text-[13px] text-subtle">{label}</p>
+          <p className="text-[15px] leading-snug whitespace-pre-line">
+            {sampleText(secret, guesses)}
+          </p>
+        </Post>
+      ))}
     </section>
   );
 }
