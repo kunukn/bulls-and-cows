@@ -225,8 +225,8 @@ test("a row whose pins were as kind as 1 in 50 gets a rainbow", () => {
   expect(firstRow(storyText({ atMost: 1 / 50 }))).toBe("⚫⚪⚪◽ 5 🌈");
 });
 
-test("a row whose pins were as unkind as 1 in 4 gets a brick", () => {
-  expect(firstRow(storyText({ atLeast: 1 / 4 }))).toBe("⚫⚪⚪◽ 5 🧱");
+test("a row whose pins were as unkind as 1 in 4 gets rain", () => {
+  expect(firstRow(storyText({ atLeast: 1 / 4 }))).toBe("⚫⚪⚪◽ 5 ☔");
   expect(firstRow(storyText({ atLeast: 0.26 }))).toBe("⚫⚪⚪◽ 5");
 });
 

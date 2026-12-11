@@ -37,7 +37,7 @@ const EMOJI_SYMBOLS: ShareSymbols = {
   streak: "🔥",
   lucky: "🍀",
   veryLucky: "🌈",
-  story: { unlucky: "🧱", lockedIn: "🎯" },
+  story: { unlucky: "☔", lockedIn: "🎯" },
 };
 
 /*
@@ -124,10 +124,10 @@ function luckMark(
 
 /*
  * A row before the win is as rare as the win marks above: 🍀 when its pins
- * left as few codes as only 1 code in 9 would, 🌈 1 in 50. 🧱 when they left
+ * left as few codes as only 1 code in 9 would, 🌈 1 in 50. ☔ when they left
  * as many as only 1 in 4 would. Bad luck can't be as rare: the largest group
  * of pins usually holds a fifth of the codes or more, so 1 in 9 would almost
- * never show. With these, about 1 game in 4 has a 🍀 and about 1 in 4 a 🧱,
+ * never show. With these, about 1 game in 4 has a 🍀 and about 1 in 4 a ☔,
  * when guesses fit the clues (simulated on Classic).
  */
 const LUCKY_ROW_SHARE = 1 / 9;
