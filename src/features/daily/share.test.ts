@@ -235,9 +235,9 @@ test("a row whose pins were as unkind as 1 in 5 gets rain", () => {
   expect(firstRow(storyText({ atLeast: 0.21 }))).toBe("⚫⚪⚪◽ 5");
 });
 
-test("a row whose pins were as unkind as 1 in 6 gets a storm, not rain", () => {
-  expect(firstRow(storyText({ atLeast: 1 / 6 }))).toBe("⚫⚪⚪◽ 5 ⛈️");
-  expect(firstRow(storyText({ atLeast: 0.17 }))).toBe("⚫⚪⚪◽ 5 ☔");
+test("a row whose pins were as unkind as 1 in 5.5 gets a storm, not rain", () => {
+  expect(firstRow(storyText({ atLeast: 1 / 5.5 }))).toBe("⚫⚪⚪◽ 5 ⛈️");
+  expect(firstRow(storyText({ atLeast: 0.19 }))).toBe("⚫⚪⚪◽ 5 ☔");
 });
 
 test("a row that leaves one code is locked in, never unlucky", () => {

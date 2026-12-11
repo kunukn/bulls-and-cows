@@ -162,19 +162,19 @@ function luckMark(
 /*
  * A row before the win is as rare as the win marks above: 🍀 when its pins
  * left as few codes as only 1 code in 9 would, 🌈 1 in 50. ☔ when they left
- * as many as only 1 in 5 would, ⛈️ 1 in 6. Bad luck can't be held to 1 in
- * 9: the largest group of pins usually holds a fifth of the codes or more,
- * so it would almost never show. Not 1 in 4 either: an opener's most common
- * pins leave about a quarter of the codes (312 of 1,296 for four colours),
- * and the likeliest result isn't bad luck. Simulated on Classic, with
- * guesses that fit the clues: a 🍀 in about 1 game in 5, a ☔ in 1 in 13 to
- * 20 (more with a random opener), a ⛈️ in about 1 in 200
+ * as many as only 1 in 5 would, ⛈️ 1 in 5.5. Bad luck can't be held to 1
+ * in 9: the largest group of pins usually holds a fifth of the codes or
+ * more, so it would almost never show. Not 1 in 4 either: an opener's most
+ * common pins leave about a quarter of the codes (312 of 1,296 for four
+ * colours), and the likeliest result isn't bad luck. Simulated on Classic,
+ * with guesses that fit the clues: a 🍀 in about 1 game in 5, a ☔ in about
+ * 1 in 20 (more with a random opener), a ⛈️ in about 1 in 50
  * (/_debug/share-simulation).
  */
 const LUCKY_ROW_SHARE = 1 / 9;
 const VERY_LUCKY_ROW_SHARE = 1 / 50;
 const UNLUCKY_ROW_SHARE = 1 / 5;
-const VERY_UNLUCKY_ROW_SHARE = 1 / 6;
+const VERY_UNLUCKY_ROW_SHARE = 1 / 5.5;
 
 type RowPlace = {
   // Codes possible before the row; Infinity before the first.
