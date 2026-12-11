@@ -35,6 +35,16 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugShareSimulation} className={linkClass}>
+            Share simulation
+          </Link>
+          <span className="text-sm text-subtle">
+            100 simulated daily games and the result each would share, with how
+            often each mark (🍀 🌈 ☔ 🎯) shows. Seeded, so a batch can be
+            reloaded.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           <Link to={paths.debugDailyHistory} className={linkClass}>
             Daily history
           </Link>

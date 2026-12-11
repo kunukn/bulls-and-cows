@@ -58,6 +58,16 @@ const routes: RouteObject[] = [
         },
       },
       {
+        path: paths.debugShareSimulation,
+        HydrateFallback: () => null,
+        lazy: async () => {
+          const { ShareSimulationPage } =
+            await import("@/debug/ShareSimulationPage");
+
+          return { Component: ShareSimulationPage };
+        },
+      },
+      {
         path: paths.debugDailyHistory,
         HydrateFallback: () => null,
         lazy: async () => {

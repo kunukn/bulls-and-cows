@@ -10,6 +10,7 @@ export const paths = {
   debug: "/_debug",
   debugBullLines: "/_debug/bull-lines",
   debugShare: "/_debug/share",
+  debugShareSimulation: "/_debug/share-simulation",
   debugDailyHistory: "/_debug/daily-history",
   debugIcons: "/_debug/icons",
 } as const;
