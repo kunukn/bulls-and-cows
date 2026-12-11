@@ -84,6 +84,30 @@ describe("high scores", () => {
     expect(stats.classic6.played).toBe(0);
   });
 
+  it("starts fresh from a save of another version, without an error", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { version = 0 } = useHighScores.persist.getOptions();
+    // Versions went down in the last refactor: old saves carry a higher one.
+    localStorage.setItem(
+      "app:highscores",
+      JSON.stringify({
+        state: { scores: { classic6: [entry({})] }, lastName: "Ada" },
+        version: version + 1,
+      }),
+    );
+
+    await useHighScores.persist.rehydrate();
+
+    const { scores, lastName } = useHighScores.getState();
+    expect(scores.classic6).toEqual([]);
+    expect(lastName).toBe("");
+    expect(errorSpy).not.toHaveBeenCalled();
+    expect(JSON.parse(localStorage.getItem("app:highscores") ?? "{}")).toEqual(
+      expect.objectContaining({ version }),
+    );
+    errorSpy.mockRestore();
+  });
+
   it("truncates to the top entries", () => {
     const { addEntry } = useHighScores.getState();
     for (let index = 0; index < MAX_ENTRIES + 3; index++) {

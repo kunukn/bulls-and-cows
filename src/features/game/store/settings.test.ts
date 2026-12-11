@@ -52,6 +52,25 @@ test("a saved board theme the game doesn't have falls back to the default", asyn
   expect(useSettings.getState().boardTheme).toBe("neon");
 });
 
+test("a save of another version starts fresh, without an error", async () => {
+  const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+  const { version = 0 } = useSettings.persist.getOptions();
+  // Versions went down in the last refactor: old saves carry a higher one.
+  localStorage.setItem(
+    "app:settings",
+    JSON.stringify({ state: { difficulty: "hard7" }, version: version + 1 }),
+  );
+
+  await useSettings.persist.rehydrate();
+
+  expect(useSettings.getState().difficulty).toBe("easy");
+  expect(errorSpy).not.toHaveBeenCalled();
+  expect(JSON.parse(localStorage.getItem("app:settings") ?? "{}")).toEqual(
+    expect.objectContaining({ version }),
+  );
+  errorSpy.mockRestore();
+});
+
 test("new players start on Easy", () => {
   expect(useSettings.getState().difficulty).toBe("easy");
 });

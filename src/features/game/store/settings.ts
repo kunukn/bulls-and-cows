@@ -116,8 +116,13 @@ export const useSettings = create<SettingsStore>()(
     }),
     {
       name: "app:settings",
-      /* No migrations: a save of another version is dropped (0018). */
       version: 2,
+      /*
+       * No migrations: a save of another version starts fresh. Returning an
+       * empty save (rather than leaving migrate out) drops it without
+       * zustand's console error, and rewrites storage at this version.
+       */
+      migrate: () => ({}) as SettingsStore,
       /*
        * A saved level or board theme the game doesn't have (renamed or
        * removed) falls back to the default instead of breaking the page.

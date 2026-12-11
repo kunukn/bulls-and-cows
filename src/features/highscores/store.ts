@@ -195,6 +195,12 @@ export const useHighScores = create<HighScoresStore>()(
       name: "app:highscores",
       version: 1,
       /*
+       * No migrations: a save of another version starts fresh. Returning an
+       * empty save (rather than leaving migrate out) drops it without
+       * zustand's console error, and rewrites storage at this version.
+       */
+      migrate: () => ({}) as HighScoresStore,
+      /*
        * Every level gets a list and stats, even where the save has none,
        * so one missing key can't break the page.
        */
