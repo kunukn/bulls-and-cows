@@ -177,6 +177,20 @@
     "copied": "कॉपी हो गया",
     "postOn": "{{network}} पर पोस्ट करो",
     "shareLucky": "क्या किस्मत!",
+    "shareLegend": {
+      "title": "शेयर किए गए नतीजे",
+      "button": "इन निशानों का मतलब",
+      "yourPost": "तुम्हारी पोस्ट",
+      "miss": "चूक: कोई मेल नहीं",
+      "codesLeft": "इस अंदाज़े के बाद बचे हुए मुमकिन कोड",
+      "lucky": "किस्मत ने साथ दिया",
+      "veryLucky": "किस्मत ने खूब साथ दिया",
+      "unlucky": "किस्मत खराब",
+      "veryUnlucky": "किस्मत बहुत खराब",
+      "lockedIn": "बस एक कोड बचा",
+      "streak": "लगातार जीते दिन",
+      "score": "कितने अंदाज़े लगे। X: कोड नहीं खुला"
+    },
     "monthSummary": "{{played, number}} में से {{won, number}} हल"
   },
   "highScores": {

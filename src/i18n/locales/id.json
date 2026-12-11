@@ -169,6 +169,20 @@
     "copied": "Tersalin",
     "postOn": "Bagikan di {{network}}",
     "shareLucky": "Beruntung",
+    "shareLegend": {
+      "title": "Hasil yang dibagikan",
+      "button": "Arti tanda-tandanya",
+      "yourPost": "Postinganmu",
+      "miss": "Meleset: tidak cocok",
+      "codesLeft": "Kode yang masih mungkin setelah tebakan",
+      "lucky": "Lagi beruntung",
+      "veryLucky": "Sangat beruntung",
+      "unlucky": "Lagi sial",
+      "veryUnlucky": "Sial banget",
+      "lockedIn": "Tinggal satu kode",
+      "streak": "Hari menang beruntun",
+      "score": "Tebakan terpakai. X: tidak terpecahkan"
+    },
     "monthSummary": "{{won, number}} dari {{played, number}} terpecahkan"
   },
   "highScores": {

@@ -12,10 +12,20 @@ import { ThreadsIcon } from "@/components/icons/ThreadsIcon";
 import { XIcon } from "@/components/icons/XIcon";
 import {
   composeUrl,
+  marksIn,
   shareText,
   type ShareInput,
   type ShareNetwork,
 } from "@/features/daily/share";
+import { ShareLegend } from "./ShareLegend";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { summarize, useShownDailyResults } from "@/features/daily/store";
 import { DailyDistribution } from "./DailyDistribution";
 import { DailyStats } from "./DailyStats";
@@ -31,7 +41,14 @@ import { useSettings } from "@/features/game/store/settings";
 import { ACTION_BUTTON_CLASS } from "@/components/actionButton";
 import { cn } from "@/utils/cn";
 import { formatCountdown } from "@/utils/format";
-import { CalendarDays, Check, Gamepad2, Hourglass, Share2 } from "lucide-react";
+import {
+  CalendarDays,
+  Check,
+  CircleHelp,
+  Gamepad2,
+  Hourglass,
+  Share2,
+} from "lucide-react";
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -107,6 +124,51 @@ function ShareButton({ text, isMinimalText }: ShareButtonProps) {
         {isCopied ? t("daily.copied") : ""}
       </span>
     </>
+  );
+}
+
+/*
+ * The player's post before it goes out, and what its marks mean (0012):
+ * the text first shows in the share sheet, with nothing to explain it.
+ * Only the marks this post shows; How it works lists them all.
+ */
+function ShareHelp({ text }: { text: string }) {
+  const { t } = useTranslation();
+  const label = t("daily.shareLegend.button");
+
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon-lg"
+          aria-label={label}
+          title={label}
+          className="text-subtle hover:text-foreground"
+        >
+          <CircleHelp className="size-5" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="end"
+        collisionPadding={16}
+        className="max-h-(--radix-popover-content-available-height) w-80 max-w-[calc(100vw-2rem)] gap-3 overflow-y-auto p-4 text-start"
+      >
+        <PopoverHeader>
+          <PopoverTitle className="text-base font-semibold">
+            {t("daily.shareLegend.yourPost")}
+          </PopoverTitle>
+        </PopoverHeader>
+        {/* "auto": the post reads left to right, as its "tyrko" sets it. */}
+        <p
+          dir="auto"
+          className="rounded-md bg-secondary px-3 py-2 leading-snug whitespace-pre-line"
+        >
+          {text}
+        </p>
+        <ShareLegend marks={marksIn(text)} />
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -321,6 +383,7 @@ export function DailyResultPanel() {
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
         {!isNextReady && <NextDailyCountdown now={now} />}
         <div className="ms-auto flex gap-2">
+          <ShareHelp text={shareText({ ...shareInput, url: "" }).trimEnd()} />
           <ShareButton
             text={shareText(shareInput)}
             isMinimalText={isMinimalText}

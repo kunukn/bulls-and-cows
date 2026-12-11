@@ -177,6 +177,20 @@
     "copied": "Kopieret",
     "postOn": "Slå op på {{network}}",
     "shareLucky": "Heldig",
+    "shareLegend": {
+      "title": "Delte resultater",
+      "button": "Hvad tegnene betyder",
+      "yourPost": "Dit opslag",
+      "miss": "Forbi: intet match",
+      "codesLeft": "Koder der stadig er mulige efter gættet",
+      "lucky": "Et heldigt træf",
+      "veryLucky": "Et kæmpe heldigt træf",
+      "unlucky": "Uheld",
+      "veryUnlucky": "Stort uheld",
+      "lockedIn": "Kun én kode tilbage",
+      "streak": "Dage vundet i træk",
+      "score": "Gæt brugt. X: ikke knækket"
+    },
     "monthSummary": "{{won, number}} af {{played, number}} løst"
   },
   "highScores": {

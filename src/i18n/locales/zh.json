@@ -169,6 +169,20 @@
     "copied": "已复制",
     "postOn": "发到 {{network}}",
     "shareLucky": "运气真好",
+    "shareLegend": {
+      "title": "分享的结果",
+      "button": "这些符号是什么意思",
+      "yourPost": "你的帖子",
+      "miss": "落空：没有匹配",
+      "codesLeft": "这次猜完后还可能的密码数",
+      "lucky": "运气不错",
+      "veryLucky": "运气超好",
+      "unlucky": "运气不好",
+      "veryUnlucky": "运气太差",
+      "lockedIn": "只剩一个密码了",
+      "streak": "连续赢的天数",
+      "score": "用了几次猜测。X：没破解"
+    },
     "monthSummary": "已破解 {{won, number}}/{{played, number}}"
   },
   "highScores": {

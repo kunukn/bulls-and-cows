@@ -8,6 +8,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import { ShareLegend } from "@/features/daily/components/ShareLegend";
 import { DIFFICULTIES, DIFFICULTY_KEYS } from "@/features/game/logic";
 import type { Difficulty } from "@/features/game/logic";
 import { useSettings } from "@/features/game/store/settings";
@@ -65,6 +66,18 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
     ].join(" · ");
   };
 
+  /*
+   * Readers who follow a shared post land on the daily page, often before
+   * playing, and can't ask the poster what its marks mean (0012). It follows
+   * the daily section, at the top on the daily page, last in practice.
+   */
+  const shareLegendSection = (
+    <section>
+      <h3 className="mb-1 font-semibold">{t("daily.shareLegend.title")}</h3>
+      <ShareLegend />
+    </section>
+  );
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -100,6 +113,8 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
             </p>
           </section>
         )}
+
+        {isDailyPage && shareLegendSection}
 
         <section>
           <h3 className="mb-1 font-semibold">{t("help.stepsTitle")}</h3>
@@ -142,10 +157,13 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
         )}
 
         {!isDailyPage && isDailyEnabled && (
-          <section>
-            <h3 className="mb-1 font-semibold">{t("daily.title")}</h3>
-            <p className="text-muted-foreground">{t("daily.description")}</p>
-          </section>
+          <>
+            <section>
+              <h3 className="mb-1 font-semibold">{t("daily.title")}</h3>
+              <p className="text-muted-foreground">{t("daily.description")}</p>
+            </section>
+            {shareLegendSection}
+          </>
         )}
       </PopoverContent>
     </Popover>

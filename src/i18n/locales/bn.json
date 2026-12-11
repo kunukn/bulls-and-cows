@@ -177,6 +177,20 @@
     "copied": "কপি হয়েছে",
     "postOn": "{{network}}-এ পোস্ট করো",
     "shareLucky": "ভাগ্য ভালো",
+    "shareLegend": {
+      "title": "শেয়ার করা ফল",
+      "button": "চিহ্নগুলোর মানে কী",
+      "yourPost": "তোমার পোস্ট",
+      "miss": "মিস: কোনো মিল নেই",
+      "codesLeft": "এই অনুমানের পরে সম্ভব কোড",
+      "lucky": "ভাগ্যের জোর",
+      "veryLucky": "দারুণ ভাগ্য",
+      "unlucky": "খারাপ ভাগ্য",
+      "veryUnlucky": "খুব খারাপ ভাগ্য",
+      "lockedIn": "মাত্র একটা কোড বাকি",
+      "streak": "টানা জেতা দিন",
+      "score": "কটা অনুমান লাগল। X: কোড ভাঙা যায়নি"
+    },
     "monthSummary": "{{played, number}}টির মধ্যে {{won, number}}টি সমাধান"
   },
   "highScores": {

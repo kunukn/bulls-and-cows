@@ -177,6 +177,20 @@
     "copied": "Copié",
     "postOn": "Publier sur {{network}}",
     "shareLucky": "Coup de chance",
+    "shareLegend": {
+      "title": "Résultats partagés",
+      "button": "Que veulent dire les signes ?",
+      "yourPost": "Ton message",
+      "miss": "Raté : aucune correspondance",
+      "codesLeft": "Codes encore possibles après l'essai",
+      "lucky": "Un coup de chance",
+      "veryLucky": "Un énorme coup de chance",
+      "unlucky": "Pas de chance",
+      "veryUnlucky": "Vraiment pas de chance",
+      "lockedIn": "Plus qu'un code possible",
+      "streak": "Jours gagnés d'affilée",
+      "score": "Essais utilisés. X : code pas trouvé"
+    },
     "monthSummary": "{{won, number}} sur {{played, number}} trouvés"
   },
   "highScores": {

@@ -169,6 +169,20 @@
     "copied": "コピーしたよ",
     "postOn": "{{network}}にとうこう",
     "shareLucky": "ラッキー",
+    "shareLegend": {
+      "title": "シェアした結果",
+      "button": "マークの意味",
+      "yourPost": "シェアする投稿",
+      "miss": "はずれ：一致なし",
+      "codesLeft": "この予想のあとに残るコードの数",
+      "lucky": "ラッキー",
+      "veryLucky": "超ラッキー",
+      "unlucky": "ついてない",
+      "veryUnlucky": "ぜんぜんついてない",
+      "lockedIn": "残りのコードはひとつ",
+      "streak": "連続で勝った日数",
+      "score": "使った予想の数。X：解けなかった"
+    },
     "monthSummary": "{{played, number}}回中{{won, number}}回とけた"
   },
   "highScores": {

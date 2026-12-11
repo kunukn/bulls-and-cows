@@ -177,6 +177,20 @@
     "copied": "Imenakiliwa",
     "postOn": "Chapisha kwenye {{network}}",
     "shareLucky": "Una bahati",
+    "shareLegend": {
+      "title": "Matokeo yaliyoshirikiwa",
+      "button": "Alama zinamaanisha nini",
+      "yourPost": "Chapisho lako",
+      "miss": "Kosa: hakuna kinacholingana",
+      "codesLeft": "Misimbo inayowezekana baada ya kukisia",
+      "lucky": "Bahati njema",
+      "veryLucky": "Bahati kubwa sana",
+      "unlucky": "Bahati mbaya",
+      "veryUnlucky": "Bahati mbaya sana",
+      "lockedIn": "Umebaki msimbo mmoja tu",
+      "streak": "Siku za ushindi mfululizo",
+      "score": "Makisio yaliyotumika. X: haukufumbuliwa"
+    },
     "monthSummary": "Umefumbua {{won, number}} kati ya {{played, number}}"
   },
   "highScores": {

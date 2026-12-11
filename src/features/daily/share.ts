@@ -30,19 +30,51 @@ type ShareSymbols = {
   story: StorySymbols | null;
 };
 
-// Emoji are drawn one width apart, so the rows line up as a grid.
-const EMOJI_SYMBOLS: ShareSymbols = {
-  bull: "⚫",
-  cow: "⚪",
-  miss: "◽",
-  streak: "🔥",
+// The pins as circles, one per peg; the legend shows them too.
+export const CIRCLE_SYMBOLS = { bull: "⚫", cow: "⚪", miss: "◽" } as const;
+
+/*
+ * The marks a shared result can carry beside the circles, in the legend's
+ * order (ShareLegend), so the two can't drift apart.
+ */
+export const MARK_SYMBOLS = {
   lucky: "🍀",
   veryLucky: "🌈",
+  unlucky: "☔",
   /*
    * ⛈️ needs the emoji selector (U+FE0F) to draw emoji-wide. Current X,
    * Bluesky, iOS and Android keep it; it's rare enough to risk the rest.
    */
-  story: { unlucky: "☔", veryUnlucky: "\u26C8\uFE0F", lockedIn: "🎯" },
+  veryUnlucky: "\u26C8\uFE0F",
+  lockedIn: "🎯",
+  streak: "🔥",
+} as const;
+
+export type ShareMark = keyof typeof MARK_SYMBOLS;
+
+export const SHARE_MARKS = Object.keys(MARK_SYMBOLS) as ShareMark[];
+
+/*
+ * The marks a shared text shows, in legend order. Matched without the emoji
+ * selector, which a pasted text may have lost.
+ */
+export function marksIn(text: string): ShareMark[] {
+  return SHARE_MARKS.filter((mark) =>
+    text.includes(MARK_SYMBOLS[mark].replace("\uFE0F", "")),
+  );
+}
+
+// Emoji are drawn one width apart, so the rows line up as a grid.
+const EMOJI_SYMBOLS: ShareSymbols = {
+  ...CIRCLE_SYMBOLS,
+  streak: MARK_SYMBOLS.streak,
+  lucky: MARK_SYMBOLS.lucky,
+  veryLucky: MARK_SYMBOLS.veryLucky,
+  story: {
+    unlucky: MARK_SYMBOLS.unlucky,
+    veryUnlucky: MARK_SYMBOLS.veryUnlucky,
+    lockedIn: MARK_SYMBOLS.lockedIn,
+  },
 };
 
 /*
@@ -144,15 +176,19 @@ const VERY_LUCKY_ROW_SHARE = 1 / 50;
 const UNLUCKY_ROW_SHARE = 1 / 5;
 const VERY_UNLUCKY_ROW_SHARE = 1 / 6;
 
-/*
- * The marks after a row that didn't win, in the order they're written.
- * `isLastOfLoss`: a lost game's last row, where no win followed.
- */
+type RowPlace = {
+  // Codes possible before the row; Infinity before the first.
+  codesBefore: number;
+  // A lost game's last row, where no win followed.
+  isLastOfLoss: boolean;
+};
+
+// The marks after a row that didn't win, in the order they're written.
 function storyMarks(
   { atMost, atLeast, codesLeft }: RowRating,
   symbols: ShareSymbols,
   luckyLabel: string,
-  isLastOfLoss: boolean,
+  { codesBefore, isLastOfLoss }: RowPlace,
 ): string[] {
   const { story } = symbols;
   if (!story) return [];
@@ -167,8 +203,13 @@ function storyMarks(
   } else if (atLeast <= UNLUCKY_ROW_SHARE && codesLeft > 1) {
     marks.push(story.unlucky);
   }
-  // Worked down to one code: the win after it is no luck.
-  if (codesLeft === 1 && !isLastOfLoss) marks.push(story.lockedIn);
+  /*
+   * Worked down to one code: the win after it is no luck. Only the row that
+   * got there; a guess after it that wasn't the code leaves 1 again.
+   */
+  if (codesLeft === 1 && codesBefore > 1 && !isLastOfLoss) {
+    marks.push(story.lockedIn);
+  }
 
   return marks;
 }
@@ -225,12 +266,11 @@ export function shareText({
     return [
       circles,
       row.codesLeft,
-      ...storyMarks(
-        row,
-        symbols,
-        luckyLabel,
-        !isWon && index === guesses.length - 1,
-      ),
+      ...storyMarks(row, symbols, luckyLabel, {
+        codesBefore:
+          index === 0 ? Infinity : (rows[index - 1]?.codesLeft ?? Infinity),
+        isLastOfLoss: !isWon && index === guesses.length - 1,
+      }),
     ].join(" ");
   });
 

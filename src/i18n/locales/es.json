@@ -177,6 +177,20 @@
     "copied": "Copiado",
     "postOn": "Publicar en {{network}}",
     "shareLucky": "¡Qué suerte!",
+    "shareLegend": {
+      "title": "Resultados compartidos",
+      "button": "¿Qué significan las marcas?",
+      "yourPost": "Tu publicación",
+      "miss": "Fallo: no coincide",
+      "codesLeft": "Códigos aún posibles tras el intento",
+      "lucky": "Un golpe de suerte",
+      "veryLucky": "Un golpe de suerte enorme",
+      "unlucky": "Mala suerte",
+      "veryUnlucky": "Muy mala suerte",
+      "lockedIn": "Solo queda un código",
+      "streak": "Días ganados seguidos",
+      "score": "Intentos usados. X: sin descifrar"
+    },
     "monthSummary": "{{won, number}} de {{played, number}} resueltos"
   },
   "highScores": {

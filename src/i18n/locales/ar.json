@@ -209,6 +209,20 @@
     "copied": "تم النسخ",
     "postOn": "انشر على {{network}}",
     "shareLucky": "ضربة حظ",
+    "shareLegend": {
+      "title": "النتائج المشاركة",
+      "button": "ماذا تعني العلامات؟",
+      "yourPost": "منشورك",
+      "miss": "خطأ: لا تطابق",
+      "codesLeft": "الرموز الممكنة بعد التخمين",
+      "lucky": "ضربة حظ",
+      "veryLucky": "ضربة حظ كبيرة",
+      "unlucky": "حظ سيئ",
+      "veryUnlucky": "حظ سيئ جدًا",
+      "lockedIn": "بقي رمز واحد فقط",
+      "streak": "أيام فوز متتالية",
+      "score": "التخمينات المستخدمة. X: لم يُكسر الرمز"
+    },
     "monthSummary": "تم حل {{won, number}} من {{played, number}}"
   },
   "highScores": {

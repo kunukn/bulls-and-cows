@@ -177,6 +177,20 @@
     "copied": "Copied",
     "postOn": "Post on {{network}}",
     "shareLucky": "Lucky",
+    "shareLegend": {
+      "title": "Shared results",
+      "button": "What the marks mean",
+      "yourPost": "Your post",
+      "miss": "Miss: no match",
+      "codesLeft": "Codes still possible after the guess",
+      "lucky": "A lucky break",
+      "veryLucky": "A very lucky break",
+      "unlucky": "Bad luck",
+      "veryUnlucky": "Very bad luck",
+      "lockedIn": "Worked down to one code",
+      "streak": "Days won in a row",
+      "score": "Guesses used. X: not cracked"
+    },
     "monthSummary": "{{won, number}} of {{played, number}} solved"
   },
   "highScores": {

@@ -177,6 +177,20 @@
     "copied": "Kopiert",
     "postOn": "Auf {{network}} posten",
     "shareLucky": "Glück gehabt",
+    "shareLegend": {
+      "title": "Geteilte Ergebnisse",
+      "button": "Was die Zeichen bedeuten",
+      "yourPost": "Dein Beitrag",
+      "miss": "Daneben: kein Treffer",
+      "codesLeft": "Noch mögliche Codes nach dem Versuch",
+      "lucky": "Glück gehabt",
+      "veryLucky": "Riesenglück",
+      "unlucky": "Pech",
+      "veryUnlucky": "Großes Pech",
+      "lockedIn": "Nur noch ein Code übrig",
+      "streak": "Tage in Folge gewonnen",
+      "score": "Versuche gebraucht. X: nicht geknackt"
+    },
     "monthSummary": "{{won, number}} von {{played, number}} gelöst"
   },
   "highScores": {

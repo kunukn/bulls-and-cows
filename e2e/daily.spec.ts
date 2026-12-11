@@ -278,3 +278,39 @@ test("a finished daily code is listed under High scores", async ({ page }) => {
   await expect(row).toBeHidden();
   await expect(page.getByRole("button", { name: /Clear/ })).toBeVisible();
 });
+
+test("a reader can look up the shared marks before playing", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(DAY);
+  await openDaily(page);
+
+  await page.getByRole("button", { name: "How it works" }).click();
+  const help = page.getByRole("dialog");
+  await expect(
+    help.getByRole("heading", { name: "Shared results" }),
+  ).toBeVisible();
+  // Every mark, as a reader may have seen any of them.
+  for (const meaning of ["A lucky break", "Bad luck", "Days won in a row"]) {
+    await expect(help.getByText(meaning, { exact: true })).toBeVisible();
+  }
+});
+
+test("after a win, the player can preview the post and its marks", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(DAY);
+  await openDaily(page);
+  const number = await readDailyNumber(page);
+  await winDaily(page);
+
+  await page.getByRole("button", { name: "What the marks mean" }).click();
+  const help = page.getByRole("dialog");
+  // A first-guess win: one row, marked very lucky (0012).
+  await expect(help.getByText(`tyrko ${number} 1/7`)).toBeVisible();
+  await expect(
+    help.getByText("A very lucky break", { exact: true }),
+  ).toBeVisible();
+  // Only the marks this post shows.
+  await expect(help.getByText("Bad luck", { exact: true })).toHaveCount(0);
+});

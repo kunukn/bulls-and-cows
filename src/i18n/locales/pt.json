@@ -177,6 +177,20 @@
     "copied": "Copiado",
     "postOn": "Postar no {{network}}",
     "shareLucky": "Que sorte!",
+    "shareLegend": {
+      "title": "Resultados compartilhados",
+      "button": "O que os sinais significam?",
+      "yourPost": "Seu post",
+      "miss": "Erro: nenhuma combinação",
+      "codesLeft": "Códigos ainda possíveis após o palpite",
+      "lucky": "Um golpe de sorte",
+      "veryLucky": "Um golpe de sorte enorme",
+      "unlucky": "Azar",
+      "veryUnlucky": "Muito azar",
+      "lockedIn": "Só sobrou um código",
+      "streak": "Dias vencidos seguidos",
+      "score": "Palpites usados. X: não descoberto"
+    },
     "monthSummary": "{{won, number}} de {{played, number}} resolvidos"
   },
   "highScores": {

@@ -1,4 +1,9 @@
-import { composeUrl, SHARE_NETWORKS, shareText } from "@/features/daily/share";
+import {
+  composeUrl,
+  marksIn,
+  SHARE_NETWORKS,
+  shareText,
+} from "@/features/daily/share";
 import { rateRows, type RowRating } from "@/features/game/gameReview";
 import { DIFFICULTIES, scoreGuess, type Color } from "@/features/game/logic";
 import { expect, test } from "vitest";
@@ -285,4 +290,50 @@ test("a lost game's last row isn't locked in: no win followed", () => {
   });
 
   expect(text.split("\n")[3]).toBe("⚫⚫⚫◽ 1");
+});
+
+test("marksIn finds the marks a post shows, in legend order", () => {
+  const text = [
+    `tyrko 3 4/${MAX} · 🔥5`,
+    "",
+    "◽◽◽◽ 256 ⛈️",
+    "⚫◽◽◽ 51 ☔",
+    "⚫⚪⚪◽ 1 🎯",
+    "⚫⚫⚫⚫ 🍀",
+  ].join("\n");
+
+  expect(marksIn(text)).toEqual([
+    "lucky",
+    "unlucky",
+    "veryUnlucky",
+    "lockedIn",
+    "streak",
+  ]);
+});
+
+test("marksIn finds the storm without its emoji selector too", () => {
+  expect(marksIn("◽◽◽◽ 256 ⛈")).toEqual(["veryUnlucky"]);
+});
+
+test("a plain post shows no marks", () => {
+  expect(marksIn(shareText(RESULT))).toEqual([]);
+});
+
+test("only the row that got down to one code is locked in", () => {
+  const text = shareText({
+    ...RESULT,
+    guesses: [
+      { black: 1, white: 2 },
+      { black: 2, white: 1 },
+      { black: 2, white: 1 },
+      { black: PEGS, white: 0 },
+    ],
+    rows: plainRows([5, 1, 1, 1]),
+  });
+
+  expect(text.split("\n").slice(2, 5)).toEqual([
+    "⚫⚪⚪◽ 5",
+    "⚫⚫⚪◽ 1 🎯",
+    "⚫⚫⚪◽ 1",
+  ]);
 });
