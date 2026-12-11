@@ -139,8 +139,8 @@ const SHARED_STREAK_MIN_DAYS = 2;
  * chance was 1 in 5 or worse, about 1 win in 9; from 25, 1 in 25 or worse,
  * about 1 win in 50.
  */
-const LUCKY_MIN_CODES = 5;
-const VERY_LUCKY_MIN_CODES = 25;
+export const LUCKY_MIN_CODES = 5;
+export const VERY_LUCKY_MIN_CODES = 25;
 
 /*
  * The mark after a winning row, or null when the win was worked out. Every
@@ -169,12 +169,13 @@ function luckMark(
  * colours), and the likeliest result isn't bad luck. Simulated on Classic,
  * with guesses that fit the clues: a 🍀 in about 1 game in 5, a ☔ in about
  * 1 in 20 (more with a random opener), a ⛈️ in about 1 in 50
- * (/_debug/share-simulation).
+ * (/_debug/share-simulation). Before changing a cutoff, measure it with
+ * `node docs/research/share-marks.ts`, which reads these exports.
  */
-const LUCKY_ROW_SHARE = 1 / 9;
-const VERY_LUCKY_ROW_SHARE = 1 / 50;
-const UNLUCKY_ROW_SHARE = 1 / 5;
-const VERY_UNLUCKY_ROW_SHARE = 1 / 5.5;
+export const LUCKY_ROW_SHARE = 1 / 9;
+export const VERY_LUCKY_ROW_SHARE = 1 / 50;
+export const UNLUCKY_ROW_SHARE = 1 / 5;
+export const VERY_UNLUCKY_ROW_SHARE = 1 / 5.5;
 
 type RowPlace = {
   // Codes possible before the row; Infinity before the first.
