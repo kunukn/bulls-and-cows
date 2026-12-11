@@ -91,11 +91,21 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
           <CircleHelp className="size-5" />
         </Button>
       </PopoverTrigger>
+      {/*
+       * Always below the button. In the iPadOS Home Screen app WebKit
+       * reports too short a viewport until the page scrolls, so Floating UI
+       * found more room above this header button than below, flipped the
+       * popover up and squeezed it to nothing off-screen. The huge top
+       * padding makes "above" always the worse fit, and the height cap
+       * comes from CSS (svh, measured by WebKit's own layout) instead of
+       * Floating UI's available height. Shift still keeps the sides inside
+       * the 16px gutter. 5rem: the trigger's bottom edge plus that gutter.
+       */}
       <PopoverContent
         align="end"
-        collisionPadding={16}
+        collisionPadding={{ top: 10_000, right: 16, bottom: 16, left: 16 }}
         // max-w keeps the same 16px gutter as collisionPadding on a 320px phone.
-        className="max-h-(--radix-popover-content-available-height) w-80 max-w-[calc(100vw-2rem)] gap-4 overflow-y-auto p-4"
+        className="max-h-[calc(100svh-5rem)] w-80 max-w-[calc(100vw-2rem)] gap-4 overflow-y-auto p-4"
       >
         <PopoverHeader>
           <PopoverTitle className="text-base font-semibold">
