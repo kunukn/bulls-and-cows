@@ -213,6 +213,7 @@
     "importTitle": "Füge Statistik aus der Datei eines anderen Geräts hinzu",
     "imported": "Statistik importiert",
     "importFailed": "Keine Statistikdatei",
+    "cleared": "Alles gelöscht",
     "modeLegend": "Spielart",
     "modes": {
       "normal": "Normal",

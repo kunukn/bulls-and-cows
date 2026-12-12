@@ -213,6 +213,7 @@
     "importTitle": "Adicione estatísticas do arquivo de outro aparelho",
     "imported": "Estatísticas importadas",
     "importFailed": "Não é um arquivo de estatísticas",
+    "cleared": "Recordes apagados",
     "modeLegend": "Tipo de jogo",
     "modes": {
       "normal": "Normal",

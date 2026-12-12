@@ -205,6 +205,7 @@
     "importTitle": "从另一台设备的文件添加统计",
     "imported": "统计已导入",
     "importFailed": "这不是统计文件",
+    "cleared": "成绩已清除",
     "modeLegend": "游戏类型",
     "modes": {
       "normal": "普通",

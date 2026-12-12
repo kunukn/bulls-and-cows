@@ -205,6 +205,7 @@
     "importTitle": "別の端末のファイルから記録を追加しよう",
     "imported": "記録を取り込んだよ",
     "importFailed": "記録のファイルじゃないよ",
+    "cleared": "スコアをぜんぶけしたよ",
     "modeLegend": "ゲームのタイプ",
     "modes": {
       "normal": "ふつう",

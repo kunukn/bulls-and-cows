@@ -213,6 +213,7 @@
     "importTitle": "Add stats from another device's file",
     "imported": "Stats imported",
     "importFailed": "Not a stats file",
+    "cleared": "Scores cleared",
     "modeLegend": "Game type",
     "modes": {
       "normal": "Normal",

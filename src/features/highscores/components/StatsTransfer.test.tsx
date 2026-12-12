@@ -5,7 +5,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useHighScores } from "../store";
 import { exportStats } from "../transfer";
-import { StatsTransfer } from "./StatsTransfer";
+import { useState } from "react";
+import { StatsTransfer, type FootStatus } from "./StatsTransfer";
 
 const { record } = useDailyResults.getState();
 
@@ -31,12 +32,19 @@ async function pickFile(contents: string) {
   await userEvent.upload(input, file);
 }
 
+/* The page owns the status line's state; this stands in for it. */
+function Transfer() {
+  const [status, setStatus] = useState<FootStatus>(null);
+
+  return <StatsTransfer status={status} onStatusChange={setStatus} />;
+}
+
 beforeEach(resetStores);
 
 it("says a file isn't a stats file and leaves the stats as they were", async () => {
   record(10, { isWon: true, guesses: 4, elapsedMs: 50_000 });
   const before = useDailyResults.getState().results;
-  render(<StatsTransfer />);
+  render(<Transfer />);
 
   await pickFile(JSON.stringify({ kind: "tyrko-stats", version: 1 }));
 
@@ -49,7 +57,7 @@ it("says so when it imports a file, and adds its days", async () => {
   const exported = JSON.stringify(exportStats());
   resetStores();
   record(11, { isWon: true, guesses: 5, elapsedMs: 60_000 });
-  render(<StatsTransfer />);
+  render(<Transfer />);
 
   await pickFile(exported);
 
@@ -61,7 +69,7 @@ describe("Export", () => {
   const queryExport = () => screen.queryByRole("button", { name: "Export" });
 
   it("is left out while there's nothing to export, and Import stays", () => {
-    render(<StatsTransfer />);
+    render(<Transfer />);
 
     expect(queryExport()).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Import" })).toBeInTheDocument();
@@ -69,7 +77,7 @@ describe("Export", () => {
 
   it("is offered once a daily code is finished", () => {
     record(10, { isWon: true, guesses: 4, elapsedMs: 50_000 });
-    render(<StatsTransfer />);
+    render(<Transfer />);
 
     expect(queryExport()).toBeInTheDocument();
   });
@@ -80,7 +88,7 @@ describe("Export", () => {
       isWon: false,
       guesses: DIFFICULTIES.classic6.maxGuesses,
     });
-    render(<StatsTransfer />);
+    render(<Transfer />);
 
     expect(queryExport()).toBeInTheDocument();
   });
@@ -89,7 +97,7 @@ describe("Export", () => {
     record(10, { isWon: true, guesses: 4, elapsedMs: 50_000 });
     const exported = JSON.stringify(exportStats());
     resetStores();
-    render(<StatsTransfer />);
+    render(<Transfer />);
     expect(queryExport()).not.toBeInTheDocument();
 
     await pickFile(exported);

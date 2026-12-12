@@ -213,6 +213,7 @@
     "importTitle": "Tilføj statistik fra en anden enheds fil",
     "imported": "Statistik importeret",
     "importFailed": "Ikke en statistikfil",
+    "cleared": "Scores ryddet",
     "modeLegend": "Spiltype",
     "modes": {
       "normal": "Normal",

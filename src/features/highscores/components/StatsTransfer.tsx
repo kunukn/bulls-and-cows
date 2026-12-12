@@ -2,7 +2,7 @@ import { useDailyResults } from "@/features/daily/store";
 import { useSettings } from "@/features/game/store/settings";
 import { cn } from "@/utils/cn";
 import { Download, Upload } from "lucide-react";
-import { useRef, useState, type ChangeEvent } from "react";
+import { useRef, type ChangeEvent, type Ref } from "react";
 import { useTranslation } from "react-i18next";
 import {
   exportStats,
@@ -16,10 +16,23 @@ import { hasPracticeData, useHighScores } from "../store";
 const LINK_CLASS =
   "text-sm text-muted-foreground underline-offset-2 hover:text-foreground";
 
-type Status = "imported" | "importFailed" | null;
+/* What the last tool at the foot of High scores did, Clear all scores included. */
+export type FootStatus = "imported" | "importFailed" | "cleared" | null;
+
+type StatsTransferProps = {
+  /* Read out by the status line beside the links. */
+  status: FootStatus;
+  onStatusChange: (status: FootStatus) => void;
+  /* Where focus goes when Clear all scores removes itself. */
+  importRef?: Ref<HTMLButtonElement>;
+};
 
 /* Export and Import for moving stats to another device, as a file (0017). */
-export function StatsTransfer() {
+export function StatsTransfer({
+  status,
+  onStatusChange,
+  importRef,
+}: StatsTransferProps) {
   const { t } = useTranslation();
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const hasDailyResults = useDailyResults(
@@ -29,7 +42,6 @@ export function StatsTransfer() {
   // Import stays: a new device, with nothing to export yet, needs it most.
   const hasStatsToExport = hasDailyResults || hasPracticeScores;
   const fileInput = useRef<HTMLInputElement>(null);
-  const [status, setStatus] = useState<Status>(null);
   const linkClass = cn(
     LINK_CLASS,
     isMinimalText ? "rounded-md p-2" : "hover:underline",
@@ -46,7 +58,7 @@ export function StatsTransfer() {
     link.download = statsFileName();
     link.click();
     URL.revokeObjectURL(url);
-    setStatus(null);
+    onStatusChange(null);
   }
 
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
@@ -57,7 +69,7 @@ export function StatsTransfer() {
 
     const parsed = parseStatsFile(await file.text());
     if (parsed) importStats(parsed);
-    setStatus(parsed ? "imported" : "importFailed");
+    onStatusChange(parsed ? "imported" : "importFailed");
   }
 
   return (
@@ -76,6 +88,7 @@ export function StatsTransfer() {
         </button>
       )}
       <button
+        ref={importRef}
         type="button"
         onClick={() => fileInput.current?.click()}
         title={t("highScores.importTitle")}

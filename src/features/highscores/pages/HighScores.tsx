@@ -27,11 +27,12 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { DailyHistory } from "../components/DailyHistory";
 import { HeaderLabel } from "../components/HeaderLabel";
-import { StatsTransfer } from "../components/StatsTransfer";
+import { StatsTransfer, type FootStatus } from "../components/StatsTransfer";
 import { boardKey, hasPracticeData, statsKey, useHighScores } from "../store";
 
 const BOARD_MODES = ["normal", "swap"] as const;
@@ -286,6 +287,8 @@ export function HighScores() {
   // The daily list only matters to players who play the daily code, or did.
   const isViewPickerShown =
     isDailyEnabled || hasDailyResults || view === "daily";
+  const [footStatus, setFootStatus] = useState<FootStatus>(null);
+  const importButton = useRef<HTMLButtonElement>(null);
   const labels: Record<ScoreView, string> = {
     practice: t("highScores.title"),
     daily: t("daily.title"),
@@ -356,16 +359,32 @@ export function HighScores() {
       {view === "daily" ? <DailyHistory /> : <PracticeScores />}
       {/* Quiet tools at the foot: few players need them. */}
       <div className="flex flex-wrap items-center justify-between gap-x-3">
-        <StatsTransfer />
+        <StatsTransfer
+          status={footStatus}
+          onStatusChange={setFootStatus}
+          importRef={importButton}
+        />
         {/* Clearing belongs to the high score lists, not the daily list (0012). */}
-        {view === "practice" && <ClearScoresButton />}
+        {view === "practice" && (
+          <ClearScoresButton
+            onCleared={() => {
+              setFootStatus("cleared");
+              // Clear removes itself; keep keyboard focus in the same row.
+              importButton.current?.focus();
+            }}
+          />
+        )}
       </div>
     </div>
   );
 }
 
+type ClearScoresButtonProps = {
+  onCleared: () => void;
+};
+
 /* Wipes every practice list and its stats, after asking (0016). */
-function ClearScoresButton() {
+function ClearScoresButton({ onCleared }: ClearScoresButtonProps) {
   const { t } = useTranslation();
   const clear = useHighScores((state) => state.clear);
   const hasScores = useHighScores(hasPracticeData);
@@ -375,7 +394,10 @@ function ClearScoresButton() {
   if (!hasScores) return null;
 
   function handleClear() {
-    if (window.confirm(t("highScores.clearConfirm"))) clear();
+    if (!window.confirm(t("highScores.clearConfirm"))) return;
+
+    clear();
+    onCleared();
   }
 
   return (

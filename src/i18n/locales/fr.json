@@ -213,6 +213,7 @@
     "importTitle": "Ajoute les stats du fichier d'un autre appareil",
     "imported": "Stats importées",
     "importFailed": "Ce n'est pas un fichier de stats",
+    "cleared": "Tout est effacé",
     "modeLegend": "Type de partie",
     "modes": {
       "normal": "Normal",
