@@ -279,8 +279,7 @@
  * Shape peg style (0004), following the Appearance on the board too: in dark,
  * a slate head with an ivory recess, so the pegs don't glare on a dark page;
  * in light, an ivory head with a dark recess. Plain overrides, not
- * light-dark(): in dev the native light-dark() would follow a light board's
- * own scheme instead (BUGS.md).
+ * light-dark(): each scheme's three paints stay together in one place.
  */
 :root {
   --peg-ivory: oklch(0.93 0.03 90);

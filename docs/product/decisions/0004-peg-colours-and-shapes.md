@@ -64,7 +64,7 @@ Orange/green is the worst pair in every top set: dropping green or orange forces
 - `COLORS` in `src/features/game/logic.ts` is in tier order (a difficulty with N colours uses the first N: pink 7th, blue 8th); `paletteFor()` sorts each palette by `RAINBOW_ORDER`.
 - Saved games are checked against their difficulty's palette, so a game holding a colour its palette doesn't offer starts fresh instead of becoming unwinnable.
 - Blue/purple (Classic 8 and Hard only) is the hardest pair; the ◆/☾ outlines carry it.
-- The Shape paints are the `--peg-shape-only-*` tokens in `src/index.css`: plain `:root` overrides, not `light-dark()`, so the board follows the Appearance in dev as in the build.
+- The Shape paints are the `--peg-shape-only-*` tokens in `src/index.css`: plain `:root` overrides, switched with the Appearance like the app tokens.
 - `SHAPE_PATHS` in `src/features/game/components/PegShape.tsx` is a `Record<Color, …>`, so a new colour does not typecheck without a shape.
 - `getPegClass()` in `src/features/game/components/Peg.tsx` is the one place that picks a peg's fill; use it for any new place that draws a colour peg.
 - Test new shapes in a greyscale screenshot: if you can still play with all colour removed, shape alone does the job.

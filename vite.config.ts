@@ -204,6 +204,14 @@ export default defineConfig(async ({ command, mode }) => {
      */
     base: process.env.VITE_BASE_PATH ?? "/",
     cacheDir: "node_modules/.vite",
+    /*
+     * Lightning CSS in dev too, not only in the build's minifier: it rewrites
+     * light-dark() into variables resolved where they are declared. Without
+     * it, dev kept native light-dark(), so app tokens inside a light board
+     * (Paper, Candy) followed the board's scheme in dev and the page's in
+     * production (0006).
+     */
+    css: { transformer: "lightningcss" as const },
     build: {
       /*
        * Dependencies go in their own chunks so a deploy doesn't make returning

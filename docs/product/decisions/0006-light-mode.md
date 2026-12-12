@@ -20,5 +20,5 @@ An **Appearance** choice in Settings, **Dark** or **Light** (Dark by default), s
 ## Consequences
 
 - Colours come from tokens in `src/index.css`, each `light-dark(<light>, <dark>)`. `color-scheme` on `<html>` picks the side (`data-color-scheme`, set from the settings store). Components use token classes (`bg-card`, `text-subtle`, `text-muted-foreground`…), not raw `slate-*` classes.
-- Board parts must use `--board-*` tokens. Lightning CSS polyfills `light-dark()` with variables that resolve at `:root`, so an app token inside the board would follow the page scheme.
+- Board parts must use `--board-*` tokens. Lightning CSS polyfills `light-dark()` with variables that resolve at `:root`, in dev and in the build (`css.transformer` in `vite.config.ts`), so an app token inside the board would follow the page scheme.
 - Fixed-colour buttons (green Check, amber Save) and peg overlays stay the same in both modes. The exception is Shape pegs (0004): slate in Dark, ivory in Light, on the board too.
