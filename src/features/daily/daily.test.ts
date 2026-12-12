@@ -25,11 +25,14 @@ describe("dailyNumber", () => {
   });
 
   describe("where clocks change for daylight saving", () => {
-    beforeAll(() => {
-      vi.stubEnv("TZ", "Europe/Copenhagen");
-    });
-    afterAll(() => {
-      vi.unstubAllEnvs();
+    // Without this the tests below pass in any zone, testing nothing.
+    it("runs on days 23 and 25 hours long (TZ is pinned in vitest.config.ts)", () => {
+      const hoursOf = (year: number, month: number, day: number) =>
+        (new Date(year, month, day + 1).getTime() -
+          new Date(year, month, day).getTime()) /
+        3_600_000;
+
+      expect([hoursOf(2027, 2, 28), hoursOf(2027, 9, 31)]).toEqual([23, 25]);
     });
 
     /*
