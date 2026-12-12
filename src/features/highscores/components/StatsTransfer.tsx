@@ -1,3 +1,4 @@
+import { useDailyResults } from "@/features/daily/store";
 import { useSettings } from "@/features/game/store/settings";
 import { cn } from "@/utils/cn";
 import { Download, Upload } from "lucide-react";
@@ -9,6 +10,7 @@ import {
   parseStatsFile,
   statsFileName,
 } from "../transfer";
+import { hasPracticeData, useHighScores } from "../store";
 
 /* As quiet as Clear all scores: few players move between devices (0017). */
 const LINK_CLASS =
@@ -20,6 +22,12 @@ type Status = "imported" | "importFailed" | null;
 export function StatsTransfer() {
   const { t } = useTranslation();
   const isMinimalText = useSettings((state) => state.isMinimalText);
+  const hasDailyResults = useDailyResults(
+    (state) => Object.keys(state.results).length > 0,
+  );
+  const hasPracticeScores = useHighScores(hasPracticeData);
+  // Import stays: a new device, with nothing to export yet, needs it most.
+  const hasStatsToExport = hasDailyResults || hasPracticeScores;
   const fileInput = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<Status>(null);
   const linkClass = cn(
@@ -54,17 +62,19 @@ export function StatsTransfer() {
 
   return (
     <div className="flex items-center gap-3">
-      <button
-        type="button"
-        onClick={handleExport}
-        title={t("highScores.exportTitle")}
-        className={linkClass}
-      >
-        {isMinimalText && <Download aria-hidden className="size-5" />}
-        <span className={isMinimalText ? "sr-only" : undefined}>
-          {t("highScores.export")}
-        </span>
-      </button>
+      {hasStatsToExport && (
+        <button
+          type="button"
+          onClick={handleExport}
+          title={t("highScores.exportTitle")}
+          className={linkClass}
+        >
+          {isMinimalText && <Download aria-hidden className="size-5" />}
+          <span className={isMinimalText ? "sr-only" : undefined}>
+            {t("highScores.export")}
+          </span>
+        </button>
+      )}
       <button
         type="button"
         onClick={() => fileInput.current?.click()}

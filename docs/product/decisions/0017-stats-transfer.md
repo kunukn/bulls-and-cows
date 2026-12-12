@@ -1,6 +1,6 @@
 # 0017 — Stats move between devices as a file, merged on import
 
-- **Updated:** 2026-12-08
+- **Updated:** 2026-12-12
 
 ## Context
 
@@ -10,7 +10,7 @@ Stats live in one browser (0012, 0016). A player with a phone and a laptop has t
 
 **Export** saves the stats as a file; **Import** adds a file's stats to this device's.
 
-- **Quiet, at the foot of High scores.** Two muted text links, Export and Import, in the row with Clear all scores, on both the practice and daily lists; icons in minimal text. Their tooltips say what they're for.
+- **Quiet, at the foot of High scores.** Two muted text links, Export and Import, in the row with Clear all scores, on both the practice and daily lists; icons in minimal text. Their tooltips say what they're for. Export shows only when there's something to export: a finished daily code, a listed run or a counted practice game. Import always shows: a new device, with nothing yet, is where it's needed most.
 - **A file, through the browser's own download and file picker.** `tyrko-stats-<date>.json`. It travels like any file: AirDrop, Files, email, a USB stick.
 - **What's in it:** every finished daily code, and the practice high score lists and stats, swap mode's included. Not games in progress, not settings: those belong to the device.
 - **Import merges, never replaces,** so playing on both devices between transfers loses nothing, and importing the same file twice changes nothing.
@@ -33,4 +33,4 @@ Stats live in one browser (0012, 0016). A player with a phone and a laptop has t
 
 - The format lives in `src/features/highscores/transfer.ts`; the links in `src/features/highscores/components/StatsTransfer.tsx`.
 - A new stats feature should add its own section to the file, with a reader that skips what's invalid.
-- Guarded by `src/features/highscores/transfer.test.ts` (the file's shape, merging each kind of stat, importing twice, and broken or newer files) and `src/features/highscores/components/StatsTransfer.test.tsx` (what the player is told, and that a refused file changes nothing).
+- Guarded by `src/features/highscores/transfer.test.ts` (the file's shape, merging each kind of stat, importing twice, and broken or newer files) and `src/features/highscores/components/StatsTransfer.test.tsx` (what the player is told, when Export shows, and that a refused file changes nothing).

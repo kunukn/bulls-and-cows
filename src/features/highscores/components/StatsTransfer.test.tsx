@@ -1,4 +1,5 @@
 import { useDailyResults } from "@/features/daily/store";
+import { DIFFICULTIES } from "@/features/game/logic";
 import { useSettings } from "@/features/game/store/settings";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -54,4 +55,47 @@ it("says so when it imports a file, and adds its days", async () => {
 
   expect(await screen.findByText("Stats imported")).toBeInTheDocument();
   expect(Object.keys(useDailyResults.getState().results)).toEqual(["10", "11"]);
+});
+
+describe("Export", () => {
+  const queryExport = () => screen.queryByRole("button", { name: "Export" });
+
+  it("is left out while there's nothing to export, and Import stays", () => {
+    render(<StatsTransfer />);
+
+    expect(queryExport()).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Import" })).toBeInTheDocument();
+  });
+
+  it("is offered once a daily code is finished", () => {
+    record(10, { isWon: true, guesses: 4, elapsedMs: 50_000 });
+    render(<StatsTransfer />);
+
+    expect(queryExport()).toBeInTheDocument();
+  });
+
+  it("is offered for practice stats alone, a lost game included", () => {
+    useHighScores.getState().recordGame("classic6", {
+      id: 1,
+      isWon: false,
+      guesses: DIFFICULTIES.classic6.maxGuesses,
+    });
+    render(<StatsTransfer />);
+
+    expect(queryExport()).toBeInTheDocument();
+  });
+
+  it("appears as soon as an import brings stats", async () => {
+    record(10, { isWon: true, guesses: 4, elapsedMs: 50_000 });
+    const exported = JSON.stringify(exportStats());
+    resetStores();
+    render(<StatsTransfer />);
+    expect(queryExport()).not.toBeInTheDocument();
+
+    await pickFile(exported);
+
+    expect(
+      await screen.findByRole("button", { name: "Export" }),
+    ).toBeInTheDocument();
+  });
 });

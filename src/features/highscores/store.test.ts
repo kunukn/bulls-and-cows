@@ -1,5 +1,6 @@
 import { DIFFICULTIES } from "@/features/game/logic";
 import {
+  hasPracticeData,
   MAX_ENTRIES,
   qualifies,
   useHighScores,
@@ -215,5 +216,36 @@ describe("practice stats (0016)", () => {
     recordGame("classic6", finished);
 
     expect(useHighScores.getState().stats.classic6.played).toBe(0);
+  });
+});
+
+describe("hasPracticeData", () => {
+  const hasData = () => hasPracticeData(useHighScores.getState());
+
+  it("is false for a new player", () => {
+    expect(hasData()).toBe(false);
+  });
+
+  it("sees a swap-mode run alone", () => {
+    useHighScores.getState().addEntry("hard8", entry({}), true);
+
+    expect(hasData()).toBe(true);
+  });
+
+  it("sees a counted loss with no listed run", () => {
+    useHighScores
+      .getState()
+      .recordGame("easy", game(false, DIFFICULTIES.easy.maxGuesses), true);
+
+    expect(hasData()).toBe(true);
+  });
+
+  it("is false again after clearing", () => {
+    const { addEntry, recordGame, clear } = useHighScores.getState();
+    addEntry("classic6", entry({}));
+    recordGame("classic6", game(true, 5));
+    clear();
+
+    expect(hasData()).toBe(false);
   });
 });

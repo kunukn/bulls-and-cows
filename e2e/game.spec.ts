@@ -200,6 +200,12 @@ test("High scores counts every finished practice game, once (0016)", async ({
   const main = page.getByRole("main");
   // All zeros say nothing, so a new player sees no stats.
   await expect(main).not.toContainText(/Played/);
+  // Nor anything to clear or export; Import is how a new device starts.
+  const clearAll = page.getByRole("button", { name: "Clear all scores" });
+  const exportStats = page.getByRole("button", { name: "Export" });
+  await expect(clearAll).toBeHidden();
+  await expect(exportStats).toBeHidden();
+  await expect(page.getByRole("button", { name: "Import" })).toBeVisible();
 
   await main.getByRole("link", { name: "Play" }).click();
   // A win counts without a saved name, and a give-up counts as a loss.
@@ -216,10 +222,19 @@ test("High scores counts every finished practice game, once (0016)", async ({
   // The lost game is still on the board after a reload, and isn't recounted.
   await page.reload();
   await expect(main).toContainText(/Played\s*2/);
+  await expect(exportStats).toBeVisible();
+
+  // Clearing belongs to the practice lists, not the daily one (0012).
+  const views = page.getByRole("group", { name: "Choose a list" });
+  await views.getByText("Daily code", { exact: true }).click();
+  await expect(clearAll).toBeHidden();
+  await views.getByText("High scores", { exact: true }).click();
 
   page.once("dialog", (dialog) => dialog.accept());
-  await page.getByRole("button", { name: "Clear all scores" }).click();
+  await clearAll.click();
   await expect(main).not.toContainText(/Played/);
+  await expect(clearAll).toBeHidden();
+  await expect(exportStats).toBeHidden();
 });
 
 test("the High scores switch turns the name prompt off and on", async ({

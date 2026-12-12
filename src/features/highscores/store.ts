@@ -141,6 +141,27 @@ export function statsKey(isSwapMode: boolean): "stats" | "swapStats" {
   return isSwapMode ? "swapStats" : "stats";
 }
 
+type PracticeData = Pick<
+  HighScoresStore,
+  "scores" | "swapScores" | "stats" | "swapStats"
+>;
+
+const hasRuns = (board: Board) =>
+  Object.values(board).some((entries) => entries.length > 0);
+
+const hasGames = (board: StatsBoard) =>
+  Object.values(board).some((stats) => stats.played > 0);
+
+/* Whether there's practice data to clear or export: a listed run or a counted game. */
+export function hasPracticeData(state: PracticeData): boolean {
+  return (
+    hasRuns(state.scores) ||
+    hasRuns(state.swapScores) ||
+    hasGames(state.stats) ||
+    hasGames(state.swapStats)
+  );
+}
+
 export const useHighScores = create<HighScoresStore>()(
   persist(
     (set) => ({

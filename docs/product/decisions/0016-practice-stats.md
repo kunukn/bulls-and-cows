@@ -1,6 +1,6 @@
 # 0016 — Practice games keep stats beside the high scores
 
-- **Updated:** 2026-12-02
+- **Updated:** 2026-12-12
 
 ## Context
 
@@ -15,7 +15,7 @@ Every finished practice game counts towards stats for its difficulty and game ty
 - **Per list.** Each difficulty has its own stats, and swap mode keeps its own apart, like its high score lists (0013).
 - **Whatever the High scores switch says.** The switch only silences the name prompt (0010); stats ask nothing of the player, so they are always kept.
 - **Hidden while empty.** A list with no finished games shows no stats, as on the daily list.
-- **Clear all scores clears them too.** One button wipes the lists and the stats for every difficulty, and its question says so.
+- **Clear all scores clears them too.** One button wipes the lists and the stats for every difficulty, and its question says so. It shows only when there's something to clear: a listed run or a counted game, swap mode's included.
 
 ## Alternatives considered
 

@@ -32,7 +32,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { DailyHistory } from "../components/DailyHistory";
 import { HeaderLabel } from "../components/HeaderLabel";
 import { StatsTransfer } from "../components/StatsTransfer";
-import { boardKey, statsKey, useHighScores } from "../store";
+import { boardKey, hasPracticeData, statsKey, useHighScores } from "../store";
 
 const BOARD_MODES = ["normal", "swap"] as const;
 
@@ -368,7 +368,11 @@ export function HighScores() {
 function ClearScoresButton() {
   const { t } = useTranslation();
   const clear = useHighScores((state) => state.clear);
+  const hasScores = useHighScores(hasPracticeData);
   const isMinimalText = useSettings((state) => state.isMinimalText);
+
+  // Nothing to clear, so no button to press (0016).
+  if (!hasScores) return null;
 
   function handleClear() {
     if (window.confirm(t("highScores.clearConfirm"))) clear();

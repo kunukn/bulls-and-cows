@@ -267,7 +267,10 @@ test("a finished daily code is listed under High scores", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Play today's code" }),
   ).toBeHidden();
-  // One attempt a day: the list offers no way to wipe it and start over.
+  /*
+   * One attempt a day: the list offers no way to wipe it and start over.
+   * With practice scores the daily list still hides it (game.spec.ts).
+   */
   await expect(page.getByRole("button", { name: /Clear/ })).toBeHidden();
 
   // The choice is in the address, so a reload keeps the daily list.
@@ -276,7 +279,9 @@ test("a finished daily code is listed under High scores", async ({ page }) => {
 
   await views.getByText("High scores", { exact: true }).click();
   await expect(row).toBeHidden();
-  await expect(page.getByRole("button", { name: /Clear/ })).toBeVisible();
+  // No practice game yet, so nothing to clear; the daily code still exports.
+  await expect(page.getByRole("button", { name: /Clear/ })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Export" })).toBeVisible();
 });
 
 test("a reader can look up the shared marks before playing", async ({
