@@ -5,7 +5,7 @@ import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { ThreadsIcon } from "@/components/icons/ThreadsIcon";
 import { XIcon } from "@/components/icons/XIcon";
 import { DailyCalendarIcon } from "@/features/daily/components/DailyCalendarIcon";
-import { PEG_CLASS } from "@/features/game/components/Peg";
+import { getPegClass, PEG_CLASS } from "@/features/game/components/Peg";
 import { PegShape } from "@/features/game/components/PegShape";
 import { COLORS } from "@/features/game/logic";
 import { cn } from "@/utils/cn";
@@ -63,7 +63,7 @@ const GROUPS: Group[] = [
   },
   {
     title: "Peg shapes",
-    note: "One silhouette per colour, moulded into the peg head (0004).",
+    note: "One silhouette per colour, moulded into the peg head (0004). Both peg style: on the colour.",
     icons: COLORS.map((color) => ({
       name: color,
       source: "src/features/game/components/PegShape.tsx",
@@ -76,6 +76,25 @@ const GROUPS: Group[] = [
           )}
         >
           <PegShape color={color} className="size-3/5" />
+        </span>
+      ),
+    })),
+  },
+  {
+    title: "Peg shapes, Shape style",
+    note: "The same shapes on ivory, as the Shape peg style draws them: a deeper recess, since the shape alone tells the pegs apart (0004).",
+    icons: COLORS.map((color) => ({
+      name: color,
+      source: "src/features/game/components/PegShape.tsx",
+      render: (className) => (
+        <span
+          className={cn(
+            "grid place-items-center rounded-full",
+            getPegClass(color, "shape"),
+            className,
+          )}
+        >
+          <PegShape color={color} isShapeOnly className="size-3/5" />
         </span>
       ),
     })),
