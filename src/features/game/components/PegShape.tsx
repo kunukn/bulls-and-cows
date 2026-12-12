@@ -58,7 +58,7 @@ export function PegShape({ color, className, isShapeOnly = false }: Props) {
         style={{
           fill: isShapeOnly
             ? "var(--peg-shape-only-fill)"
-            : "rgb(0 0 0 / 0.55)",
+            : "rgb(0 0 0 / 0.72)",
         }}
         stroke="rgb(0 0 0 / 0.3)"
         strokeWidth={0.75}
