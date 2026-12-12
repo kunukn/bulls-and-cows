@@ -91,7 +91,11 @@ export function Peg({ color, className, style }: Props) {
       )}
     >
       {color && pegStyle !== "color" && (
-        <PegShape color={color} className="size-3/5" />
+        <PegShape
+          color={color}
+          isShapeOnly={pegStyle === "shape"}
+          className="size-3/5"
+        />
       )}
     </span>
   );

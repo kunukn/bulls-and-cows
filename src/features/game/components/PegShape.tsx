@@ -24,14 +24,17 @@ const SHAPE_PATHS: Record<Color, string> = {
 type Props = {
   color: Color;
   className?: string;
+  /* Shape peg style: the head is ivory and the shape alone identifies it. */
+  isShapeOnly?: boolean;
 };
 
 /*
  * A shape moulded into the peg head (0001: honest plastic, no printed icon).
  * Drawn as a recess: dark fill, with a light lower lip where the cut edge
- * catches the light.
+ * catches the light. Deeper on ivory (0004): bright ivory on a dark board or
+ * page makes the lighter fill look like faded print rather than a cut.
  */
-export function PegShape({ color, className }: Props) {
+export function PegShape({ color, className, isShapeOnly = false }: Props) {
   const path = SHAPE_PATHS[color];
 
   return (
@@ -48,7 +51,7 @@ export function PegShape({ color, className }: Props) {
       />
       <path
         d={path}
-        fill="rgb(0 0 0 / 0.55)"
+        fill={isShapeOnly ? "rgb(0 0 0 / 0.72)" : "rgb(0 0 0 / 0.55)"}
         stroke="rgb(0 0 0 / 0.3)"
         strokeWidth={0.75}
         strokeLinejoin="round"

@@ -1,6 +1,6 @@
 # 0004 — Peg colours and shapes work for colour-blind players
 
-- **Updated:** 2026-12-10
+- **Updated:** 2026-12-12
 
 ## Context
 
@@ -40,7 +40,7 @@ Orange/green is the worst pair in every top set: dropping green or orange forces
 **Pegs** in Settings has three options: **Colour** (default), **Both** (colour + shape) and **Shape**. In Shape, every colour peg is the same ivory plastic with a thin dark ring, and only the moulded shape tells the pegs apart, on the board, in the revealed code and on the palette buttons.
 
 - **The pairs people confuse most get the most different outlines:** red ▲ / green ✚, cyan ♥ / blue ◆, blue ◆ / purple ☾, purple ☾ / pink 💧, orange ■ / pink 💧 (the closest pair under tritanopia).
-- **Pegs stay round; only the head carries the shape.** The shape is moulded, not printed (0001): a recess drawn as a dark fill with a light lower lip. It adds no motion.
+- **Pegs stay round; only the head carries the shape.** The shape is moulded, not printed (0001): a recess drawn as a dark fill with a light lower lip. The fill is deeper on ivory (Shape) than on colour pegs (Both), in both appearances: on a dark board or page, bright ivory makes a lighter fill read as faded print rather than a cut. It adds no motion.
 - **The palette keeps its shortcut digit** in a corner badge when shapes show.
 
 ## Alternatives considered

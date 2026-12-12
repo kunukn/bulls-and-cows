@@ -87,7 +87,11 @@ export function Palette() {
             )}
           >
             {pegStyle !== "color" && (
-              <PegShape color={color} className="size-3/5" />
+              <PegShape
+                color={color}
+                isShapeOnly={pegStyle === "shape"}
+                className="size-3/5"
+              />
             )}
             {/*
              * Keyboard shortcut, in a corner badge so the head stays clear.
