@@ -54,10 +54,11 @@ export const PEG_CLASS: Record<Color, string> = {
 };
 
 /*
- * Shape-only style (0004): every colour shares one ivory plastic, with a thin
- * ring so the pegs still stand out on light boards and the light app theme.
+ * Shape-only style (0004): every colour shares one neutral plastic (ivory in
+ * light, slate in dark; tokens in index.css), with a thin ring so the pegs
+ * still stand out on light boards and the light app theme.
  */
-const SHAPE_ONLY_PEG_CLASS = "bg-peg-ivory ring-1 ring-black/25";
+const SHAPE_ONLY_PEG_CLASS = "bg-(--peg-shape-only-head) ring-1 ring-black/25";
 
 /* Fill for a colour peg (board and palette) in the chosen peg style. */
 export function getPegClass(color: Color, pegStyle: PegStyle): string {

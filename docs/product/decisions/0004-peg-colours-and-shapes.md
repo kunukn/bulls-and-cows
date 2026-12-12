@@ -37,10 +37,10 @@ Worst pair per vision type for the candidate six-colour sets (OKLab distance ×1
 
 Orange/green is the worst pair in every top set: dropping green or orange forces pink and cyan in together (6.2). Cyan/purple is ≥ 24 under every vision type.
 
-**Pegs** in Settings has three options: **Colour** (default), **Both** (colour + shape) and **Shape**. In Shape, every colour peg is the same ivory plastic with a thin dark ring, and only the moulded shape tells the pegs apart, on the board, in the revealed code and on the palette buttons.
+**Pegs** in Settings has three options: **Colour** (default), **Both** (colour + shape) and **Shape**. In Shape, every colour peg is the same neutral plastic with a thin dark ring, and only the moulded shape tells the pegs apart, on the board, in the revealed code and on the palette buttons. The plastic follows the Appearance (0006), on the board too: **ivory with a dark recess in Light, slate with an ivory recess in Dark.**
 
 - **The pairs people confuse most get the most different outlines:** red ▲ / green ✚, cyan ♥ / blue ◆, blue ◆ / purple ☾, purple ☾ / pink 💧, orange ■ / pink 💧 (the closest pair under tritanopia).
-- **Pegs stay round; only the head carries the shape.** The shape is moulded, not printed (0001): a recess drawn as a dark fill with a light lower lip. The fill is deeper on ivory (Shape) than on colour pegs (Both), in both appearances: on a dark board or page, bright ivory makes a lighter fill read as faded print rather than a cut. It adds no motion.
+- **Pegs stay round; only the head carries the shape.** The shape is moulded, not printed (0001): a recess drawn as a fill with a lower lip that catches the light. On colour pegs (Both) and ivory the fill is dark and the lip light, deeper on ivory (72% black, not 55%) so it reads as a cut rather than faded print. On slate the fill is ivory and the lip dark, since a light lip under a light fill merges into it. It adds no motion.
 - **The palette keeps its shortcut digit** in a corner badge when shapes show.
 
 ## Alternatives considered
@@ -56,13 +56,15 @@ Orange/green is the worst pair in every top set: dropping green or orange forces
 - **Two switches (Shapes, Colours).** Allow colour and shape both off, which leaves the pegs carrying no information. One three-way choice can't reach that state. It is a segmented native radio group, like Appearance (0006).
 - **Greyscale versions of the colours for Shape.** The colours differ in brightness (yellow is much lighter than blue), so greyscale still gives the colour away.
 - **Hollow pegs (outline only).** An outlined circle reads as an empty hole.
-- **A dark neutral peg for Shape.** Blends into the dark boards; ivory stands out on every board, and the ring keeps it visible on Paper and in light mode.
+- **Ivory in Dark appearance too.** The ivory head is the brightest thing on a dark page and glares; even a deeper recess reads as faded print beside it.
+- **Slate in both appearances.** Light-mode players chose a light interface, and ivory with a dark recess already reads well there.
 
 ## Consequences
 
 - `COLORS` in `src/features/game/logic.ts` is in tier order (a difficulty with N colours uses the first N: pink 7th, blue 8th); `paletteFor()` sorts each palette by `RAINBOW_ORDER`.
 - Saved games are checked against their difficulty's palette, so a game holding a colour its palette doesn't offer starts fresh instead of becoming unwinnable.
 - Blue/purple (Classic 8 and Hard only) is the hardest pair; the ◆/☾ outlines carry it.
+- The Shape paints are the `--peg-shape-only-*` tokens in `src/index.css`: plain `:root` overrides, not `light-dark()`, so the board follows the Appearance in dev as in the build.
 - `SHAPE_PATHS` in `src/features/game/components/PegShape.tsx` is a `Record<Color, …>`, so a new colour does not typecheck without a shape.
 - `getPegClass()` in `src/features/game/components/Peg.tsx` is the one place that picks a peg's fill; use it for any new place that draws a colour peg.
 - Test new shapes in a greyscale screenshot: if you can still play with all colour removed, shape alone does the job.

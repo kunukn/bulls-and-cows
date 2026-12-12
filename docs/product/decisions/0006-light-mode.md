@@ -1,6 +1,6 @@
 # 0006 — Light mode for the interface, and always light when printing
 
-- **Updated:** 2026-11-20
+- **Updated:** 2026-12-12
 
 ## Context
 
@@ -21,4 +21,4 @@ An **Appearance** choice in Settings, **Dark** or **Light** (Dark by default), s
 
 - Colours come from tokens in `src/index.css`, each `light-dark(<light>, <dark>)`. `color-scheme` on `<html>` picks the side (`data-color-scheme`, set from the settings store). Components use token classes (`bg-card`, `text-subtle`, `text-muted-foreground`…), not raw `slate-*` classes.
 - Board parts must use `--board-*` tokens. Lightning CSS polyfills `light-dark()` with variables that resolve at `:root`, so an app token inside the board would follow the page scheme.
-- Fixed-colour buttons (green Check, amber Save) and peg overlays stay the same in both modes.
+- Fixed-colour buttons (green Check, amber Save) and peg overlays stay the same in both modes. The exception is Shape pegs (0004): slate in Dark, ivory in Light, on the board too.

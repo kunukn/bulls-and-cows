@@ -82,7 +82,7 @@ const GROUPS: Group[] = [
   },
   {
     title: "Peg shapes, Shape style",
-    note: "The same shapes on ivory, as the Shape peg style draws them: a deeper recess, since the shape alone tells the pegs apart (0004).",
+    note: "The same shapes as the Shape peg style draws them, following the Appearance: ivory with a dark recess in Light, slate with an ivory recess in Dark (0004).",
     icons: COLORS.map((color) => ({
       name: color,
       source: "src/features/game/components/PegShape.tsx",

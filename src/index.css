@@ -32,8 +32,6 @@
   --color-peg-orange: oklch(0.74 0.18 55);
   --color-peg-pink: oklch(0.78 0.14 350);
   --color-peg-cyan: oklch(0.8 0.13 210);
-  /* Shape-only pegs (0004): one ivory plastic, so only the shape tells them apart. */
-  --color-peg-ivory: oklch(0.93 0.03 90);
   /*
    * The hint bull's "something new" dot (0011). A dimmed yellow: warm like a
    * small lamp, but muted and unglowing so it informs rather than alerts.
@@ -277,14 +275,34 @@
   --radius: 0.625rem;
 }
 
+/*
+ * Shape peg style (0004), following the Appearance on the board too: in dark,
+ * a slate head with an ivory recess, so the pegs don't glare on a dark page;
+ * in light, an ivory head with a dark recess. Plain overrides, not
+ * light-dark(): in dev the native light-dark() would follow a light board's
+ * own scheme instead (BUGS.md).
+ */
+:root {
+  --peg-ivory: oklch(0.93 0.03 90);
+  --peg-shape-only-head: oklch(0.372 0.044 257.287); /* slate-700 */
+  --peg-shape-only-fill: var(--peg-ivory);
+  --peg-shape-only-lip: rgb(0 0 0 / 0.55);
+}
+
 :root[data-color-scheme="light"] {
   color-scheme: light;
+  --peg-shape-only-head: var(--peg-ivory);
+  --peg-shape-only-fill: rgb(0 0 0 / 0.72);
+  --peg-shape-only-lip: rgb(255 255 255 / 0.55);
 }
 
 /* Dark ink on white paper, whatever the setting: printers drop backgrounds. */
 @media print {
   :root {
     color-scheme: light;
+    --peg-shape-only-head: var(--peg-ivory);
+    --peg-shape-only-fill: rgb(0 0 0 / 0.72);
+    --peg-shape-only-lip: rgb(255 255 255 / 0.55);
   }
 }
 

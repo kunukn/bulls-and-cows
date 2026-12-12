@@ -24,15 +24,15 @@ const SHAPE_PATHS: Record<Color, string> = {
 type Props = {
   color: Color;
   className?: string;
-  /* Shape peg style: the head is ivory and the shape alone identifies it. */
+  /* Shape peg style: a neutral head, so the shape alone identifies it. */
   isShapeOnly?: boolean;
 };
 
 /*
  * A shape moulded into the peg head (0001: honest plastic, no printed icon).
  * Drawn as a recess: dark fill, with a light lower lip where the cut edge
- * catches the light. Deeper on ivory (0004): bright ivory on a dark board or
- * page makes the lighter fill look like faded print rather than a cut.
+ * catches the light. Shape-only pegs take their paints from the
+ * --peg-shape-only-* tokens in index.css, which follow the Appearance (0004).
  */
 export function PegShape({ color, className, isShapeOnly = false }: Props) {
   const path = SHAPE_PATHS[color];
@@ -46,12 +46,20 @@ export function PegShape({ color, className, isShapeOnly = false }: Props) {
       <path
         d={path}
         transform="translate(0 0.9)"
-        fill="rgb(255 255 255 / 0.55)"
+        style={{
+          fill: isShapeOnly
+            ? "var(--peg-shape-only-lip)"
+            : "rgb(255 255 255 / 0.55)",
+        }}
         strokeLinejoin="round"
       />
       <path
         d={path}
-        fill={isShapeOnly ? "rgb(0 0 0 / 0.72)" : "rgb(0 0 0 / 0.55)"}
+        style={{
+          fill: isShapeOnly
+            ? "var(--peg-shape-only-fill)"
+            : "rgb(0 0 0 / 0.55)",
+        }}
         stroke="rgb(0 0 0 / 0.3)"
         strokeWidth={0.75}
         strokeLinejoin="round"
