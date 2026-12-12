@@ -125,7 +125,7 @@ test("share copies the result without the code", async ({ page, context }) => {
       winningRow,
       "",
       // The main site, wherever the day was played.
-      "https://www.tyrko.app/daily",
+      "https://www.tyrko.app/daily?v=2",
     ].join("\n");
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toBe(resultText("⚫⚫⚫⚫ 🌈"));
