@@ -1,5 +1,4 @@
 import type { Color } from "@/features/game/logic";
-import { useSettings } from "@/features/game/store/settings";
 
 /* Fill classes for the dots, literal so Tailwind's scanner picks them up. */
 const DOT_FILL_CLASS = {
@@ -31,12 +30,10 @@ type Props = {
 
 /*
  * Lucide's CalendarDays with its day dots in peg colours. The dots
- * are a touch bigger than lucide's so the hue reads at 20px. Shape-only
- * pegs (0004) keep them in currentColor, since colour carries nothing there.
+ * are a touch bigger than lucide's so the hue reads at 20px. They stay
+ * coloured in every peg style: they are decoration and carry no meaning.
  */
 export function DailyCalendarIcon({ className }: Props) {
-  const isShapeOnly = useSettings((state) => state.pegStyle === "shape");
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -64,7 +61,7 @@ export function DailyCalendarIcon({ className }: Props) {
               cy={cy}
               r={1.5}
               stroke="none"
-              className={isShapeOnly ? "fill-current" : DOT_FILL_CLASS[color]}
+              className={DOT_FILL_CLASS[color]}
             />
           );
         }),
