@@ -169,16 +169,18 @@ test("Game review marks a finished practice game, and counts codes where there's
   await expect(summary).toBeVisible();
 });
 
-test("high scores offer a new game only once the game is over", async ({
+test("high scores offer Play mid-game and a new game once it is over", async ({
   page,
 }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "High scores" }).click();
-  const newGame = page.getByRole("button", { name: "New game" });
-  // Mid-game, the CTA would throw away the game in progress.
+  const main = page.getByRole("main");
+  const newGame = main.getByRole("button", { name: "New game" });
+  // Mid-game, New game would throw the game in progress away; Play resumes it.
   await expect(newGame).toBeHidden();
 
-  await page.getByRole("link", { name: "Play" }).click();
+  await main.getByRole("link", { name: "Play" }).click();
+  await expect(page).toHaveURL((url) => url.pathname === "/");
   await page.getByRole("button", { name: "Give up" }).click();
   await page.getByRole("menuitem", { name: "Reveal code" }).click();
   await expect(page.getByLabel("Secret code (hidden)")).toBeHidden();
@@ -199,7 +201,7 @@ test("High scores counts every finished practice game, once (0016)", async ({
   // All zeros say nothing, so a new player sees no stats.
   await expect(main).not.toContainText(/Played/);
 
-  await page.getByRole("link", { name: "Play" }).click();
+  await main.getByRole("link", { name: "Play" }).click();
   // A win counts without a saved name, and a give-up counts as a loss.
   await winNewGame(page);
   await page.getByRole("button", { name: "New game" }).click();

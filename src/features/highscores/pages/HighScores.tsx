@@ -28,7 +28,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { DailyHistory } from "../components/DailyHistory";
 import { HeaderLabel } from "../components/HeaderLabel";
 import { StatsTransfer } from "../components/StatsTransfer";
@@ -47,6 +47,12 @@ const VIEW_ICONS: Record<ScoreView, LucideIcon> = {
   practice: Trophy,
   daily: CalendarDays,
 };
+
+// New game and Play take turns in one place, so they share one look.
+const PLAY_CTA_CLASS = cn(
+  ACTION_BUTTON_CLASS,
+  "self-center bg-emerald-600 px-5 py-2.5 font-semibold text-white hover:bg-emerald-500",
+);
 
 /* The top 10 lists for practice games, per difficulty and game type. */
 function PracticeScores() {
@@ -74,7 +80,7 @@ function PracticeScores() {
   const navigate = useNavigate();
   /*
    * Offer a new game only once the current one is over, so the CTA can never
-   * throw away a game in progress (the header's Play link resumes that).
+   * throw away a game in progress; until then the CTA is Play, which resumes it.
    */
   const isGameOver = useGameSelector(
     (snapshot) => snapshot.matches("won") || snapshot.matches("lost"),
@@ -241,21 +247,29 @@ function PracticeScores() {
         </tbody>
       </table>
 
-      {isGameOver && (
+      {isGameOver ? (
         <button
           type="button"
           onClick={handlePlayAgain}
           title={isMinimalText ? t("result.newGame") : undefined}
-          className={cn(
-            ACTION_BUTTON_CLASS,
-            "self-center bg-emerald-600 px-5 py-2.5 font-semibold text-white hover:bg-emerald-500",
-          )}
+          className={PLAY_CTA_CLASS}
         >
           {isMinimalText && <RotateCcw aria-hidden className="size-5" />}
           <span className={isMinimalText ? "sr-only" : undefined}>
             {t("result.newGame")}
           </span>
         </button>
+      ) : (
+        <Link
+          to={paths.play}
+          title={isMinimalText ? t("nav.play") : undefined}
+          className={PLAY_CTA_CLASS}
+        >
+          {isMinimalText && <Gamepad2 aria-hidden className="size-5" />}
+          <span className={isMinimalText ? "sr-only" : undefined}>
+            {t("nav.play")}
+          </span>
+        </Link>
       )}
     </>
   );
