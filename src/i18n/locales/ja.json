@@ -166,7 +166,7 @@
     "backToPractice": "練習",
     "oneTry": "チャンス1回",
     "rows_other": "{{count}}列",
-    "streakRowsToday_other": "{{count}}連勝！今日のコードは列が1つ少ないよ。",
+    "rowFewerToday": "今日のコードは列が1つ少ないよ。",
     "streakRowsBack": "次のコードは列がもとにもどるよ。",
     "streakRowsRule_other": "{{count}}連勝すると、連勝が止まるまで毎日のコードの列が1つ少なくなるよ。",
     "share": "シェア",

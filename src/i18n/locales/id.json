@@ -166,7 +166,7 @@
     "backToPractice": "Latihan",
     "oneTry": "1 kesempatan",
     "rows_other": "{{count}} baris",
-    "streakRowsToday_other": "{{count}} kemenangan beruntun: kode hari ini kurang satu baris.",
+    "rowFewerToday": "Kode hari ini kurang satu baris.",
     "streakRowsBack": "Kode berikutnya dapat barisnya kembali.",
     "streakRowsRule_other": "Setelah {{count}} kemenangan beruntun, kode harian kurang satu baris sampai beruntunnya putus.",
     "share": "Bagikan",

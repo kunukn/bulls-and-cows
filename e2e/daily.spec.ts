@@ -236,9 +236,7 @@ test("10 wins in a row take a row away until the streak ends", async ({
   await page.goto("/daily");
   await page.getByRole("button", { name: "Play today's code" }).click();
   await expect(page.getByText("6 rows")).toBeVisible();
-  await expect(
-    page.getByText("10 wins in a row: today's code has one row fewer."),
-  ).toBeVisible();
+  await expect(page.getByText("Today's code has one row fewer.")).toBeVisible();
   const board = page.getByRole("region", { name: "Board" });
   await expect(board.getByRole("listitem")).toHaveCount(6);
 

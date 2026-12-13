@@ -64,7 +64,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "day-twenty",
-    label: "Day 20: 6 rows, before the first guess (no note after day 11)",
+    label: "Day 20: 6 rows, before the first guess (streak 19)",
     status: "playing",
     rows: [],
     maxGuesses: STREAK_MAX_GUESSES,
@@ -211,10 +211,11 @@ export function StreakRowsPage() {
         </h2>
         <p className="text-sm text-subtle">
           From a 10-day streak, the daily code has 6 rows: the 7th is capped,
-          the header turns ember and says the rows, the first day has a note,
-          and a loss says the next code gets its row back. A made-up code and
-          streak; the board can be played, and nothing is saved. Change the
-          board theme in Settings to see the cap in each material.
+          the header turns ember and says the rows, a line says so before the
+          first guess, and a loss says the next code gets its row back. A
+          made-up code and streak; the board can be played, and nothing is
+          saved. Change the board theme in Settings to see the cap in each
+          material.
         </p>
       </div>
 
