@@ -257,6 +257,8 @@ test("10 wins in a row take a row away until the streak ends", async ({
   }
 
   await expect(page.getByText(/Out of guesses/)).toBeVisible();
+  // The line stays through the game and after it, so the board never moves.
+  await expect(page.getByText("Today's code has 6 rows.")).toBeVisible();
   await expect(
     page.getByText("The next code gets its row back."),
   ).toBeVisible();

@@ -1,4 +1,4 @@
-import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import { DAILY_MAX_GUESSES, dailyNumber } from "@/features/daily/daily";
 import { maxGuessesFor } from "@/features/game/machine";
 import { useGameSelector } from "@/features/game/machine-context";
 import { useSettings } from "@/features/game/store/settings";
@@ -7,10 +7,11 @@ import { Flame, Rows3 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 /*
- * On every day with fewer rows, before the first guess, says the board is a
- * row short. Nothing warns of it the day before, so day 11 is a surprise;
- * the header's flame beside it shows why (0012). Gone once play starts, like
- * the board's start hint. Minimal text shows a rows icon and the count, the
+ * On every day with fewer rows, says how many the board has, for the whole
+ * game and after it, so the board never moves. Nothing warns of it the day
+ * before, so day 11 is a surprise; the header's flame beside it shows why
+ * (0012). Not on yesterday's board kept to share: it isn't today's code.
+ * Minimal text shows a rows icon and the count, the
  * words kept for screen readers and the tooltip, as the level picker's
  * counts do.
  */
@@ -20,12 +21,11 @@ export function StreakRowsNote() {
   const maxGuesses = useGameSelector((snapshot) =>
     maxGuessesFor(snapshot.context),
   );
-  const isUnstarted = useGameSelector(
-    (snapshot) =>
-      snapshot.matches("playing") && snapshot.context.guesses.length === 0,
+  const isToday = useGameSelector(
+    (snapshot) => snapshot.context.dailyNumber === dailyNumber(),
   );
 
-  if (maxGuesses >= DAILY_MAX_GUESSES || !isUnstarted) return null;
+  if (maxGuesses >= DAILY_MAX_GUESSES || !isToday) return null;
 
   const text = t("daily.rowsToday", { count: maxGuesses });
 

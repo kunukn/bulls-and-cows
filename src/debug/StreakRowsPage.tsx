@@ -211,10 +211,10 @@ export function StreakRowsPage() {
         </h2>
         <p className="text-sm text-subtle">
           From a 10-day streak, the daily code has 6 rows: the 7th is capped,
-          the header turns ember, a line says the rows before the first guess,
-          and a loss says the next code gets its row back. A made-up code and
-          streak; the board can be played, and nothing is saved. Change the
-          board theme in Settings to see the cap in each material.
+          the header turns ember, a line above the board says the rows, and a
+          loss says the next code gets its row back. A made-up code and streak;
+          the board can be played, and nothing is saved. Change the board theme
+          in Settings to see the cap in each material.
         </p>
       </div>
 
