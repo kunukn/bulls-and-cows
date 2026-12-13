@@ -21,7 +21,7 @@ export const DAILY_MAX_GUESSES = 7;
  * one-off cache-bust: X cached /daily's old promo card by its exact URL and
  * kept showing it after the page dropped its card tags. The app ignores it.
  */
-export const SHARE_DAILY_URL = "https://www.tyrko.app/daily?v=2";
+export const SHARE_DAILY_URL = "https://www.tyrko.app/daily?share";
 
 const MS_PER_DAY = 86_400_000;
 
