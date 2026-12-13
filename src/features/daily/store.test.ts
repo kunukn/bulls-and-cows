@@ -5,6 +5,7 @@ import {
   STREAK_ROWS_FROM_DAYS,
 } from "./daily";
 import {
+  isFirstStreakRowsDay,
   streakBefore,
   summarize,
   useDailyResults,
@@ -138,5 +139,33 @@ describe("streak rows", () => {
     expect(dailyMaxGuesses(streakBefore({ ...tenWins, 11: loss }, 12))).toBe(
       DAILY_MAX_GUESSES,
     );
+  });
+});
+
+describe("the first day with a row fewer", () => {
+  const wins = (from: number, to: number, maxGuesses?: number) =>
+    Object.fromEntries(
+      Array.from({ length: to - from + 1 }, (_, index) => [
+        from + index,
+        { ...win(), ...(maxGuesses && { maxGuesses }) },
+      ]),
+    );
+
+  it("is day 11 of a streak, and not day 12", () => {
+    const tenWins = wins(1, 10, DAILY_MAX_GUESSES);
+
+    expect(isFirstStreakRowsDay(tenWins, 10)).toBe(false);
+    expect(isFirstStreakRowsDay(tenWins, 11)).toBe(true);
+    expect(
+      isFirstStreakRowsDay(
+        { ...tenWins, 11: { ...win(), maxGuesses: STREAK_MAX_GUESSES } },
+        12,
+      ),
+    ).toBe(false);
+  });
+
+  it("is later for a streak already past 10 when the rule came", () => {
+    // Saved before the rule: no row count on any day.
+    expect(isFirstStreakRowsDay(wins(1, 20), 21)).toBe(true);
   });
 });

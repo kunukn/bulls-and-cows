@@ -1,15 +1,17 @@
+import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
 import {
-  DAILY_MAX_GUESSES,
-  STREAK_ROWS_FROM_DAYS,
-} from "@/features/daily/daily";
-import { streakBefore, useShownDailyResults } from "@/features/daily/store";
+  isFirstStreakRowsDay,
+  streakBefore,
+  useShownDailyResults,
+} from "@/features/daily/store";
 import { maxGuessesFor } from "@/features/game/machine";
 import { useGameSelector } from "@/features/game/machine-context";
 import { Flame } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 /*
- * On the first day with fewer rows, before the first guess, says why the
+ * On the first day with fewer rows (day 11 of a streak, or later for a
+ * streak already past 10), before the first guess, says why the
  * board is a row short: nothing warned the player, so the surprise gets its
  * reason here (0012). Later days have the header's "6 rows" and the plug.
  */
@@ -29,13 +31,14 @@ export function StreakRowsNote() {
 
   if (dailyNumber === null || !hasStreakRows || !isUnstarted) return null;
 
-  const streak = streakBefore(results, dailyNumber);
-  if (streak !== STREAK_ROWS_FROM_DAYS) return null;
+  if (!isFirstStreakRowsDay(results, dailyNumber)) return null;
 
   return (
     <p className="flex items-center justify-center gap-1.5 text-sm font-medium text-streak">
       <Flame aria-hidden className="size-4 shrink-0 fill-current" />
-      {t("daily.streakRowsToday", { count: streak })}
+      {t("daily.streakRowsToday", {
+        count: streakBefore(results, dailyNumber),
+      })}
     </p>
   );
 }

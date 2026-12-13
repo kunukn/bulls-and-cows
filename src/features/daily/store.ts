@@ -1,7 +1,12 @@
 import { createContext, useContext } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { DAILY_MAX_GUESSES, dailyMaxGuesses } from "./daily";
+import {
+  DAILY_MAX_GUESSES,
+  dailyMaxGuesses,
+  STREAK_MAX_GUESSES,
+  STREAK_ROWS_FROM_DAYS,
+} from "./daily";
 
 export type DailyResult = {
   isWon: boolean;
@@ -74,6 +79,21 @@ export function streakBefore(results: DailyResults, day: number): number {
   while (results[day - streak - 1]?.isWon) streak++;
 
   return streak;
+}
+
+/*
+ * The first day with a row fewer: a long enough streak, after a day that
+ * still had all its rows. Not just day 11: a player whose streak was already
+ * past 10 when the rule came, or whose streak came by Import, starts later.
+ * Results from before the rule have no row count: they had 7.
+ */
+export function isFirstStreakRowsDay(
+  results: DailyResults,
+  day: number,
+): boolean {
+  if (streakBefore(results, day) < STREAK_ROWS_FROM_DAYS) return false;
+
+  return results[day - 1]?.maxGuesses !== STREAK_MAX_GUESSES;
 }
 
 /* Rows for the given day's code, from this browser's results (0012). */
