@@ -35,7 +35,10 @@ export function DailyHeader({ number, maxGuesses = DAILY_MAX_GUESSES }: Props) {
   const title = t("daily.numbered", { number });
   const date = formatDate(dailyDate(number).getTime(), i18n.language);
   const practiceLabel = t("daily.backToPractice");
-  // A long streak's day: an ember ring and flame, and the rows said (0012).
+  /*
+   * A long streak's day: an ember ring and flame. The rows are said once,
+   * in the line above the board (0012).
+   */
   const hasStreakRows = maxGuesses < DAILY_MAX_GUESSES;
 
   return (
@@ -97,14 +100,6 @@ export function DailyHeader({ number, maxGuesses = DAILY_MAX_GUESSES }: Props) {
             <span className="font-medium text-foreground">
               {t("daily.oneTry")}
             </span>
-            {hasStreakRows && (
-              <>
-                <span aria-hidden>·</span>
-                <span className="font-medium text-streak">
-                  {t("daily.rows", { count: maxGuesses })}
-                </span>
-              </>
-            )}
           </>
         )}
       </p>

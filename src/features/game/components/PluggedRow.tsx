@@ -17,7 +17,8 @@ type Props = {
  * A row taken away by a long daily streak (0012): its holes are capped with
  * a plate in the secret shield's own plastic, as a real board would be, so
  * the board keeps its height and shows the missing row. Hidden from screen
- * readers: the header says the rows, and a capped row can't be played.
+ * readers: the board's list has its playable rows, the line above the board
+ * says how many, and a capped row can't be played.
  */
 export function PluggedRow({ rowNumber, pegs }: Props) {
   return (

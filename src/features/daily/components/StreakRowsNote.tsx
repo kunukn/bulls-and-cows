@@ -12,19 +12,20 @@ import { useTranslation } from "react-i18next";
  */
 export function StreakRowsNote() {
   const { t } = useTranslation();
-  const isShown = useGameSelector(
+  const maxGuesses = useGameSelector((snapshot) =>
+    maxGuessesFor(snapshot.context),
+  );
+  const isUnstarted = useGameSelector(
     (snapshot) =>
-      maxGuessesFor(snapshot.context) < DAILY_MAX_GUESSES &&
-      snapshot.matches("playing") &&
-      snapshot.context.guesses.length === 0,
+      snapshot.matches("playing") && snapshot.context.guesses.length === 0,
   );
 
-  if (!isShown) return null;
+  if (maxGuesses >= DAILY_MAX_GUESSES || !isUnstarted) return null;
 
   return (
     <p className="flex items-center justify-center gap-1.5 text-sm font-medium text-streak">
       <Flame aria-hidden className="size-4 shrink-0 fill-current" />
-      {t("daily.rowFewerToday")}
+      {t("daily.rowsToday", { count: maxGuesses })}
     </p>
   );
 }

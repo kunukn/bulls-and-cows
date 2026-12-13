@@ -227,7 +227,7 @@ test("10 wins in a row take a row away until the streak ends", async ({
     await expect(page.getByText(/Cracked in 1 guess/)).toBeVisible();
   }
   // Day 11's row fewer is a surprise: the 10th win doesn't announce it.
-  await expect(page.getByText(/one row fewer/)).toBeHidden();
+  await expect(page.getByText(/^Today's code has/)).toBeHidden();
 
   // Day 11: six rows to play, the 7th capped and left out for screen readers.
   await page.clock.setFixedTime(
@@ -235,8 +235,7 @@ test("10 wins in a row take a row away until the streak ends", async ({
   );
   await page.goto("/daily");
   await page.getByRole("button", { name: "Play today's code" }).click();
-  await expect(page.getByText("6 rows")).toBeVisible();
-  await expect(page.getByText("Today's code has one row fewer.")).toBeVisible();
+  await expect(page.getByText("Today's code has 6 rows.")).toBeVisible();
   const board = page.getByRole("region", { name: "Board" });
   await expect(board.getByRole("listitem")).toHaveCount(6);
 
