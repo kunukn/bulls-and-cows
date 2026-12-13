@@ -1,0 +1,1 @@
+var e={play:`/`,daily:`/daily`,highScores:`/highscores`,debug:`/_debug`,debugBullLines:`/_debug/bull-lines`,debugShare:`/_debug/share`,debugShareSimulation:`/_debug/share-simulation`,debugDailyHistory:`/_debug/daily-history`,debugStreakRows:`/_debug/streak-rows`,debugIcons:`/_debug/icons`};export{e as t};
