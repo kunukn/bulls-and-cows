@@ -54,6 +54,16 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugStreakRows} className={linkClass}>
+            Streak rows
+          </Link>
+          <span className="text-sm text-subtle">
+            The daily code for a player on a 10+ day streak, with 6 rows: the
+            first day's note, a game under way, a win, a loss, and the win that
+            earns the 6 rows. Made-up code and streak; nothing is saved.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           <Link to={paths.debugIcons} className={linkClass}>
             Icons
           </Link>

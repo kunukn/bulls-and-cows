@@ -77,6 +77,15 @@ const routes: RouteObject[] = [
         },
       },
       {
+        path: paths.debugStreakRows,
+        HydrateFallback: () => null,
+        lazy: async () => {
+          const { StreakRowsPage } = await import("@/debug/StreakRowsPage");
+
+          return { Component: StreakRowsPage };
+        },
+      },
+      {
         path: paths.debugIcons,
         HydrateFallback: () => null,
         lazy: async () => {
