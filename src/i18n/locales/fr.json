@@ -173,6 +173,13 @@
     "practice": "Partie d'entraînement",
     "backToPractice": "Entraînement",
     "oneTry": "1 essai",
+    "rows_one": "{{count}} ligne",
+    "rows_other": "{{count}} lignes",
+    "streakRowsToday_one": "{{count}} victoire d'affilée : le code du jour a une ligne de moins.",
+    "streakRowsToday_other": "{{count}} victoires d'affilée : le code du jour a une ligne de moins.",
+    "streakRowsBack": "Le prochain code retrouve sa ligne.",
+    "streakRowsRule_one": "Après {{count}} victoire d'affilée, le code du jour a une ligne de moins jusqu'à la fin de la série.",
+    "streakRowsRule_other": "Après {{count}} victoires d'affilée, le code du jour a une ligne de moins jusqu'à la fin de la série.",
     "share": "Partager",
     "copied": "Copié",
     "postOn": "Publier sur {{network}}",
@@ -310,7 +317,8 @@
       "noHints": "Pas d'aide pour le code du jour. Aujourd'hui, c'est toi et tes indices.",
       "nextCode": "Un nouveau code arrive à minuit, chez toi. C'est {{time}}.",
       "seed": "Le code du jour n'est gardé nulle part. Il est calculé à partir de la date (jour n° {{number, number}}), donc chaque appareil a le même.",
-      "rules": "Le code du jour est un code Classique ({{details}}). Les couleurs peuvent se répéter, et tu as {{guesses, number}} essais, un de moins qu'à l'entraînement."
+      "rules": "Le code du jour est un code Classique ({{details}}). Les couleurs peuvent se répéter, et tu as {{guesses, number}} essais, un de moins qu'à l'entraînement.",
+      "rulesStreak": "Le code du jour est un code Classique ({{details}}). Les couleurs peuvent se répéter, et après {{days, number}} victoires d'affilée tu as {{guesses, number}} essais, deux de moins qu'à l'entraînement."
     },
     "facts": {
       "knuth": "En 1977, Donald Knuth a montré qu'on peut trouver n'importe quel code Classique en cinq essais ou moins.",

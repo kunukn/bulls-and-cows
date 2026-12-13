@@ -12,6 +12,7 @@ import {
   DAILY_DIFFICULTY,
   DAILY_MAX_GUESSES,
   msUntilNextDaily,
+  STREAK_ROWS_FROM_DAYS,
 } from "@/features/daily/daily";
 import { summarize, useDailyResults } from "@/features/daily/store";
 import {
@@ -28,6 +29,7 @@ import {
   useGameActorRef,
   useGameSelector,
 } from "@/features/game/machine-context";
+import { maxGuessesFor } from "@/features/game/machine";
 import { useHintsSeen } from "@/features/game/store/hintsSeen";
 import { boardKey, useHighScores } from "@/features/highscores/store";
 import { getIntlLocale } from "@/i18n/languages";
@@ -369,6 +371,10 @@ function formatTimeUntil(ms: number, language: string): string {
 
 function DailyFactText({ fact }: { fact: DailyFact }) {
   const { t, i18n } = useTranslation();
+  // The board's own rows: 6 on a long streak's day (0012).
+  const maxGuesses = useGameSelector((snapshot) =>
+    maxGuessesFor(snapshot.context),
+  );
 
   switch (fact.kind) {
     case "nextCode":
@@ -382,10 +388,15 @@ function DailyFactText({ fact }: { fact: DailyFact }) {
     case "rules": {
       const { pegs, colors } = DIFFICULTIES[DAILY_DIFFICULTY];
 
-      return t("bull.daily.rules", {
-        details: t("difficulty.details", { pegs, colors }),
-        guesses: DAILY_MAX_GUESSES,
-      });
+      const details = t("difficulty.details", { pegs, colors });
+
+      return maxGuesses < DAILY_MAX_GUESSES
+        ? t("bull.daily.rulesStreak", {
+            details,
+            guesses: maxGuesses,
+            days: STREAK_ROWS_FROM_DAYS,
+          })
+        : t("bull.daily.rules", { details, guesses: maxGuesses });
     }
 
     case "codeCount":

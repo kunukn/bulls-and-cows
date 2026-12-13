@@ -1,4 +1,4 @@
-import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import { DAILY_MAX_GUESSES, STREAK_MAX_GUESSES } from "@/features/daily/daily";
 import { useDailyResults } from "@/features/daily/store";
 import { DIFFICULTIES } from "@/features/game/logic";
 import { useHighScores } from "./store";
@@ -332,6 +332,32 @@ describe("reading a file", () => {
     expect(Object.keys(daily().results)).toEqual(["10"]);
     expect(scores().scores.classic6.map(({ id }) => id)).toEqual([1]);
     expect(scores().stats.classic6.played).toBe(0);
+  });
+
+  it("checks a daily guess count against that day's own rows (0012)", () => {
+    // Hand-written: the row counts are the case under test.
+    const result = (guesses: number, maxGuesses: number) => ({
+      isWon: true,
+      guesses,
+      elapsedMs: 1,
+      maxGuesses,
+    });
+    const text = JSON.stringify({
+      kind: "tyrko-stats",
+      version: 1,
+      daily: {
+        results: {
+          10: result(STREAK_MAX_GUESSES, STREAK_MAX_GUESSES),
+          11: result(DAILY_MAX_GUESSES, STREAK_MAX_GUESSES),
+          12: result(3, 5),
+        },
+      },
+      practice: { scores: {}, swapScores: {}, stats: {}, swapStats: {} },
+    });
+
+    importText(text);
+
+    expect(Object.keys(daily().results)).toEqual(["10"]);
   });
 
   it("drops a broken day or entry and keeps the rest", () => {

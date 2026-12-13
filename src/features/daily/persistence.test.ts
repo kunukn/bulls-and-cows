@@ -1,5 +1,5 @@
 import { paletteFor, type Color } from "@/features/game/logic";
-import { gameMachine } from "@/features/game/machine";
+import { gameMachine, maxGuessesFor } from "@/features/game/machine";
 import { GAME_STORAGE_KEY, loadGame } from "@/features/game/persistence";
 import { createActor } from "xstate";
 import {
@@ -8,8 +8,10 @@ import {
   dailyGameInput,
   dailySecret,
   nextDailyEvent,
+  STREAK_MAX_GUESSES,
 } from "./daily";
 import {
+  DAILY_GAME_STORAGE_KEY,
   isPlayedElsewhere,
   loadDailyGame,
   recordDailyResult,
@@ -125,6 +127,34 @@ describe("daily results", () => {
       isWon: true,
       guesses: 2,
     });
+  });
+
+  it("records the rows of a day dealt short by a long streak (0012)", () => {
+    const actor = createActor(gameMachine, {
+      input: dailyGameInput(TODAY, STREAK_MAX_GUESSES),
+    }).start();
+    actor.subscribe(recordDailyResult);
+    for (let turn = 0; turn < STREAK_MAX_GUESSES; turn++) {
+      guess(actor, wrongGuess());
+    }
+
+    expect(useDailyResults.getState().results[TODAY]).toEqual({
+      isWon: false,
+      guesses: STREAK_MAX_GUESSES,
+      elapsedMs: expect.any(Number),
+      maxGuesses: STREAK_MAX_GUESSES,
+    });
+  });
+
+  it("restores a save from before streak rows with 7 rows", () => {
+    guess(startDailyGame(), wrongGuess());
+    const saved = JSON.parse(localStorage.getItem(DAILY_GAME_STORAGE_KEY)!);
+    delete saved.context.dailyMaxGuesses;
+    localStorage.setItem(DAILY_GAME_STORAGE_KEY, JSON.stringify(saved));
+
+    const restored = loadDailyGame(TODAY);
+
+    expect(restored && maxGuessesFor(restored.context)).toBe(DAILY_MAX_GUESSES);
   });
 
   it("records nothing while the game is in progress", () => {

@@ -173,6 +173,13 @@
     "practice": "Übungsspiel",
     "backToPractice": "Üben",
     "oneTry": "1 Versuch",
+    "rows_one": "{{count}} Reihe",
+    "rows_other": "{{count}} Reihen",
+    "streakRowsToday_one": "{{count}} Sieg in Folge: Der heutige Code hat eine Reihe weniger.",
+    "streakRowsToday_other": "{{count}} Siege in Folge: Der heutige Code hat eine Reihe weniger.",
+    "streakRowsBack": "Der nächste Code bekommt seine Reihe zurück.",
+    "streakRowsRule_one": "Nach {{count}} Sieg in Folge hat der Tagescode eine Reihe weniger, bis die Serie reißt.",
+    "streakRowsRule_other": "Nach {{count}} Siegen in Folge hat der Tagescode eine Reihe weniger, bis die Serie reißt.",
     "share": "Teilen",
     "copied": "Kopiert",
     "postOn": "Auf {{network}} posten",
@@ -310,7 +317,8 @@
       "noHints": "Beim Tagescode gibt es keine Tipps. Heute zählen nur du und deine Hinweise.",
       "nextCode": "Um Mitternacht, deiner Zeit, kommt ein neuer Code. Also {{time}}.",
       "seed": "Der Tagescode ist nirgends gespeichert. Er wird aus dem Datum berechnet (Tag Nr. {{number, number}}), darum bekommt jedes Gerät denselben.",
-      "rules": "Der heutige Code ist ein klassischer Code ({{details}}). Farben dürfen doppelt vorkommen, und du hast {{guesses, number}} Versuche, einen weniger als beim Üben."
+      "rules": "Der heutige Code ist ein klassischer Code ({{details}}). Farben dürfen doppelt vorkommen, und du hast {{guesses, number}} Versuche, einen weniger als beim Üben.",
+      "rulesStreak": "Der heutige Code ist ein klassischer Code ({{details}}). Farben dürfen doppelt vorkommen, und nach {{days, number}} Siegen in Folge hast du {{guesses, number}} Versuche, zwei weniger als beim Üben."
     },
     "facts": {
       "knuth": "1977 zeigte Donald Knuth: Jeder klassische Code lässt sich in höchstens fünf Versuchen knacken.",

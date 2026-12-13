@@ -29,6 +29,11 @@ export type GameContext = {
   randomInt: RandomInt;
   /* The day's number in a daily game (0012); null in a practice game. */
   dailyNumber: number | null;
+  /*
+   * The daily code's rows, fixed when the day is dealt: 7, or 6 after a long
+   * streak (0012). Null in a practice game, which has its difficulty's.
+   */
+  dailyMaxGuesses: number | null;
   /* The computer may swap the code after each guess (0013); never daily. */
   isSwapMode: boolean;
 };
@@ -37,6 +42,7 @@ export type GameInput = {
   difficulty: Difficulty;
   randomInt?: RandomInt;
   dailyNumber?: number;
+  dailyMaxGuesses?: number;
   isSwapMode?: boolean;
 };
 
@@ -55,7 +61,13 @@ export type GameEvent =
   /* Practice only, before the first guess is checked (0013). */
   | { type: "SET_SWAP_MODE"; isSwapMode: boolean }
   /* Daily only: move on to a later day's code, dealt by `randomInt`. */
-  | { type: "NEXT_DAILY"; dailyNumber: number; randomInt: RandomInt };
+  | {
+      type: "NEXT_DAILY";
+      dailyNumber: number;
+      randomInt: RandomInt;
+      // The new day's rows; 7 when left out.
+      maxGuesses?: number;
+    };
 
 /* Side-channel notices for the UI; they don't change game state. */
 export type GameEmitted =
@@ -70,11 +82,13 @@ export type GameEmitted =
 
 /* Rows the game has: the daily code's own limit, or its difficulty's (0012). */
 export function maxGuessesFor(
-  context: Pick<GameContext, "difficulty" | "dailyNumber">,
+  context: Pick<GameContext, "difficulty" | "dailyNumber" | "dailyMaxGuesses">,
 ): number {
-  return context.dailyNumber === null
-    ? DIFFICULTIES[context.difficulty].maxGuesses
-    : DAILY_MAX_GUESSES;
+  if (context.dailyNumber === null) {
+    return DIFFICULTIES[context.difficulty].maxGuesses;
+  }
+
+  return context.dailyMaxGuesses ?? DAILY_MAX_GUESSES;
 }
 
 /* Lets the last peg's insert animation land before the row is checked. */
@@ -281,6 +295,7 @@ export const gameMachine = setup({
         ...freshGame(context.difficulty, event.randomInt),
         randomInt: event.randomInt,
         dailyNumber: event.dailyNumber,
+        dailyMaxGuesses: event.maxGuesses ?? DAILY_MAX_GUESSES,
         isSwapMode: false,
       };
     }),
@@ -296,6 +311,10 @@ export const gameMachine = setup({
       ...freshGame(input.difficulty, randomInt),
       randomInt,
       dailyNumber,
+      dailyMaxGuesses:
+        dailyNumber === null
+          ? null
+          : (input.dailyMaxGuesses ?? DAILY_MAX_GUESSES),
       // A daily code is the same for everyone, so it never swaps (0012).
       isSwapMode: dailyNumber === null && (input.isSwapMode ?? false),
     };

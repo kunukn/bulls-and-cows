@@ -1,3 +1,4 @@
+import { DAILY_MAX_GUESSES, STREAK_MAX_GUESSES } from "@/features/daily/daily";
 import type { SnapshotFrom } from "xstate";
 import {
   cryptoRandomInt,
@@ -19,7 +20,9 @@ type StateValue = (typeof STATE_VALUES)[number];
 type SavedGame = {
   version: number;
   value: StateValue;
-  context: Omit<GameContext, "randomInt">;
+  /* Saves from before streak rows have no `dailyMaxGuesses`: they had 7. */
+  context: Omit<GameContext, "randomInt" | "dailyMaxGuesses"> &
+    Partial<Pick<GameContext, "dailyMaxGuesses">>;
 };
 
 type GameSnapshot = SnapshotFrom<typeof gameMachine>;
@@ -59,9 +62,16 @@ export function loadGame(
   }
   if (!isSavedGame(saved)) return undefined;
 
+  const { dailyNumber, dailyMaxGuesses } = saved.context;
+
   return gameMachine.resolveState({
     value: saved.value,
-    context: { ...saved.context, randomInt: cryptoRandomInt },
+    context: {
+      ...saved.context,
+      dailyMaxGuesses:
+        dailyNumber === null ? null : (dailyMaxGuesses ?? DAILY_MAX_GUESSES),
+      randomInt: cryptoRandomInt,
+    },
   });
 }
 
@@ -109,9 +119,18 @@ function isSavedGame(value: unknown): value is SavedGame {
     context.dailyNumber === null || Number.isInteger(context.dailyNumber);
   if (!isDailyNumber) return false;
 
+  const isDailyMaxGuesses =
+    context.dailyMaxGuesses === undefined ||
+    (context.dailyNumber === null
+      ? context.dailyMaxGuesses === null
+      : context.dailyMaxGuesses === DAILY_MAX_GUESSES ||
+        context.dailyMaxGuesses === STREAK_MAX_GUESSES);
+  if (!isDailyMaxGuesses) return false;
+
   const rowLimit = maxGuessesFor({
     difficulty,
     dailyNumber: context.dailyNumber,
+    dailyMaxGuesses: context.dailyMaxGuesses ?? null,
   });
 
   return (

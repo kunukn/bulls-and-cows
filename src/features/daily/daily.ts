@@ -16,6 +16,21 @@ export const DAILY_DIFFICULTY: Difficulty = "classic6";
 export const DAILY_MAX_GUESSES = 7;
 
 /*
+ * A player who has won this many daily codes in a row, up to yesterday, gets
+ * a day with one row fewer: a challenge for the few who keep a long streak.
+ * A loss ends the streak, so the next day is back to 7 rows (0012).
+ */
+export const STREAK_ROWS_FROM_DAYS = 10;
+export const STREAK_MAX_GUESSES = 6;
+
+/* Rows for a day dealt after the given streak of wins (0012). */
+export function dailyMaxGuesses(streakBefore: number): number {
+  return streakBefore >= STREAK_ROWS_FROM_DAYS
+    ? STREAK_MAX_GUESSES
+    : DAILY_MAX_GUESSES;
+}
+
+/*
  * Where a shared result links, whichever site it was played on: the main
  * site, never a mirror or an embed's own address (0012). The query is a
  * one-off cache-bust: X cached /daily's old promo card by its exact URL and
@@ -89,12 +104,19 @@ export function seededRandomInt(seed: number): RandomInt {
   };
 }
 
-/* What the game machine needs to deal the given day's code. */
-export function dailyGameInput(number: number): Required<GameInput> {
+/*
+ * What the game machine needs to deal the given day's code. The rows are
+ * fixed here, at the deal, so a result arriving mid-game can't change them.
+ */
+export function dailyGameInput(
+  number: number,
+  maxGuesses = DAILY_MAX_GUESSES,
+): Required<GameInput> {
   return {
     difficulty: DAILY_DIFFICULTY,
     randomInt: seededRandomInt(number),
     dailyNumber: number,
+    dailyMaxGuesses: maxGuesses,
     // The same code for everyone, so it never swaps (0013).
     isSwapMode: false,
   };
@@ -103,11 +125,13 @@ export function dailyGameInput(number: number): Required<GameInput> {
 /* Asks a daily game to move on to the given day; the machine decides. */
 export function nextDailyEvent(
   number: number,
+  maxGuesses = DAILY_MAX_GUESSES,
 ): Extract<GameEvent, { type: "NEXT_DAILY" }> {
   return {
     type: "NEXT_DAILY",
     dailyNumber: number,
     randomInt: seededRandomInt(number),
+    maxGuesses,
   };
 }
 

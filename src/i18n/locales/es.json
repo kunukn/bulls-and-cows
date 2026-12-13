@@ -173,6 +173,13 @@
     "practice": "Partida de práctica",
     "backToPractice": "Práctica",
     "oneTry": "1 intento",
+    "rows_one": "{{count}} fila",
+    "rows_other": "{{count}} filas",
+    "streakRowsToday_one": "{{count}} victoria seguida: el código de hoy tiene una fila menos.",
+    "streakRowsToday_other": "{{count}} victorias seguidas: el código de hoy tiene una fila menos.",
+    "streakRowsBack": "El próximo código recupera su fila.",
+    "streakRowsRule_one": "Tras {{count}} victoria seguida, el código diario tiene una fila menos hasta que se corte la racha.",
+    "streakRowsRule_other": "Tras {{count}} victorias seguidas, el código diario tiene una fila menos hasta que se corte la racha.",
     "share": "Compartir",
     "copied": "Copiado",
     "postOn": "Publicar en {{network}}",
@@ -310,7 +317,8 @@
       "noHints": "Sin ayudas en el código del día. Hoy, solo tú y tus pistas.",
       "nextCode": "A medianoche, en tu hora, llega un código nuevo. O sea, {{time}}.",
       "seed": "El código de hoy no está guardado en ningún sitio. Se calcula a partir de la fecha (día n.º {{number, number}}), así que es el mismo en todos los dispositivos.",
-      "rules": "El código de hoy es de Clásico ({{details}}). Los colores se pueden repetir y tienes {{guesses, number}} intentos, uno menos que en la práctica."
+      "rules": "El código de hoy es de Clásico ({{details}}). Los colores se pueden repetir y tienes {{guesses, number}} intentos, uno menos que en la práctica.",
+      "rulesStreak": "El código de hoy es de Clásico ({{details}}). Los colores se pueden repetir y, tras {{days, number}} victorias seguidas, tienes {{guesses, number}} intentos, dos menos que en la práctica."
     },
     "facts": {
       "knuth": "En 1977, Donald Knuth demostró que cualquier código de Clásico se puede descifrar en cinco intentos o menos.",

@@ -1,3 +1,4 @@
+import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
 import { DIFFICULTIES } from "@/features/game/logic";
 import { maxGuessesFor } from "@/features/game/machine";
 import {
@@ -11,6 +12,7 @@ import { useHasNewHint } from "@/features/game/useHasNewHint";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/cn";
 import { GuessRow } from "./GuessRow";
+import { PluggedRow } from "./PluggedRow";
 import { SecretTray } from "./SecretTray";
 import { useActiveRow } from "./useActiveRow";
 
@@ -27,16 +29,30 @@ export function Board() {
   const { t } = useTranslation();
   const actor = useGameActorRef();
   useGameSounds();
-  const { difficulty, guesses, current, secret, target, dailyNumber } =
-    useGameSelector((snapshot) => snapshot.context);
+  const {
+    difficulty,
+    guesses,
+    current,
+    secret,
+    target,
+    dailyNumber,
+    dailyMaxGuesses,
+  } = useGameSelector((snapshot) => snapshot.context);
   const isPlaying = useGameSelector((snapshot) => snapshot.matches("playing"));
   const isWon = useGameSelector((snapshot) => snapshot.matches("won"));
   const { pegs, allowRepeats } = DIFFICULTIES[difficulty];
   // A finished board saved under a higher row limit keeps all its rows.
   const rowCount = Math.max(
-    maxGuessesFor({ difficulty, dailyNumber }),
+    maxGuessesFor({ difficulty, dailyNumber, dailyMaxGuesses }),
     guesses.length,
   );
+  /*
+   * A long streak's daily code has a row fewer: the missing rows stay on the
+   * board, capped, so the board keeps its height and shows what was taken
+   * away (0012).
+   */
+  const pluggedRowCount =
+    dailyNumber === null ? 0 : Math.max(DAILY_MAX_GUESSES - rowCount, 0);
   const activeRowRef = useActiveRow(guesses.length);
   const boardTheme = useSettings((state) => state.boardTheme);
   const isHintsEnabled = useSettings((state) => state.isHintsEnabled);
@@ -111,6 +127,13 @@ export function Board() {
             />
           );
         })}
+        {Array.from({ length: pluggedRowCount }, (_, index) => (
+          <PluggedRow
+            key={index}
+            rowNumber={rowCount + index + 1}
+            pegs={pegs}
+          />
+        ))}
       </ol>
     </section>
   );

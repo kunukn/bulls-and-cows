@@ -1,4 +1,8 @@
-import { elapsedMs, type gameMachine } from "@/features/game/machine";
+import {
+  elapsedMs,
+  maxGuessesFor,
+  type gameMachine,
+} from "@/features/game/machine";
 import { loadGame, saveGame } from "@/features/game/persistence";
 import type { SnapshotFrom } from "xstate";
 import { useDailyResults } from "./store";
@@ -54,5 +58,6 @@ export function recordDailyResult(snapshot: GameSnapshot): void {
     isWon: snapshot.matches("won"),
     guesses: guesses.length,
     elapsedMs: elapsedMs(snapshot.context),
+    maxGuesses: maxGuessesFor(snapshot.context),
   });
 }

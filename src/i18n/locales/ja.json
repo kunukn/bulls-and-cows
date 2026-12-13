@@ -165,6 +165,10 @@
     "practice": "練習ゲーム",
     "backToPractice": "練習",
     "oneTry": "チャンス1回",
+    "rows_other": "{{count}}列",
+    "streakRowsToday_other": "{{count}}連勝！今日のコードは列が1つ少ないよ。",
+    "streakRowsBack": "次のコードは列がもとにもどるよ。",
+    "streakRowsRule_other": "{{count}}連勝すると、連勝が止まるまで毎日のコードの列が1つ少なくなるよ。",
     "share": "シェア",
     "copied": "コピーしたよ",
     "postOn": "{{network}}にとうこう",
@@ -299,7 +303,8 @@
       "noHints": "デイリーコードにヒントはなし。今日はきみと手がかりだけのしょうぶだよ。",
       "nextCode": "新しいコードは、きみのところの夜中0時に出るよ。{{time}}だね。",
       "seed": "今日のコードはどこにもしまってないよ。日づけ（{{number, number}}日目）から計算するから、どのスマホやパソコンでも同じになるんだ。",
-      "rules": "今日のコードは「クラシック」のコード（{{details}}）。同じ色ありで、予想は{{guesses, number}}回、練習より1回少ないよ。"
+      "rules": "今日のコードは「クラシック」のコード（{{details}}）。同じ色ありで、予想は{{guesses, number}}回、練習より1回少ないよ。",
+      "rulesStreak": "今日のコードは「クラシック」のコード（{{details}}）。同じ色ありで、{{days, number}}連勝したから予想は{{guesses, number}}回、練習より2回少ないよ。"
     },
     "facts": {
       "knuth": "1977年、ドナルド・クヌースは「クラシック」のコードがどれも5回までにとけることをしめしたんだ。",

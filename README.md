@@ -30,7 +30,7 @@ Bulls & Cows, in the language of the maker.
 | Hard 7     | 5    | 7       | 9       | Yes     |
 | Hard 8     | 5    | 8       | 10      | Yes     |
 
-- <img src="docs/icons/daily-code.svg" width="20" height="20" align="absmiddle" alt="" /> **Daily code** — one code a day, the same for everyone, with one try.
+- <img src="docs/icons/daily-code.svg" width="20" height="20" align="absmiddle" alt="" /> **Daily code** — one code a day, the same for everyone, with one try. After 10 wins in a row, the code has one row fewer.
   Its own streaks and stats, and a spoiler-free result grid to share.
 - <img src="docs/icons/high-scores.svg" width="20" height="20" align="absmiddle" alt="" /> **High scores** — top 10 per difficulty, ranked by fewest guesses, then
   fastest time. Turn off the name prompt in Settings if you only want to play.

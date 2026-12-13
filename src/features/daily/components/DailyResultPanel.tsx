@@ -1,7 +1,7 @@
 import { paths } from "@/app/paths";
 import {
   DAILY_DIFFICULTY,
-  DAILY_MAX_GUESSES,
+  dailyMaxGuesses,
   dailyNumber,
   msUntilNextDaily,
   nextDailyEvent,
@@ -26,13 +26,17 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { summarize, useShownDailyResults } from "@/features/daily/store";
+import {
+  streakBefore,
+  summarize,
+  useShownDailyResults,
+} from "@/features/daily/store";
 import { DailyDistribution } from "./DailyDistribution";
 import { DailyStats } from "./DailyStats";
 import { OutcomeMessage } from "@/features/game/components/ResultPanel";
 import { rateRows } from "@/features/game/gameReview";
 import { DIFFICULTIES } from "@/features/game/logic";
-import { elapsedMs } from "@/features/game/machine";
+import { elapsedMs, maxGuessesFor } from "@/features/game/machine";
 import {
   useGameActorRef,
   useGameSelector,
@@ -45,6 +49,7 @@ import {
   CalendarDays,
   Check,
   CircleHelp,
+  Flame,
   Gamepad2,
   Hourglass,
   Share2,
@@ -303,6 +308,7 @@ export function PracticeLink() {
 
 /* Shown in place of the palette once the daily game is over (0012). */
 export function DailyResultPanel() {
+  const { t } = useTranslation();
   const actor = useGameActorRef();
   const isWon = useGameSelector((snapshot) => snapshot.matches("won"));
   const context = useGameSelector((snapshot) => snapshot.context);
@@ -336,10 +342,18 @@ export function DailyResultPanel() {
    */
   const sharedStreak = summarize(results, sharedDay).currentStreak;
   const guesses = context.guesses.length;
+  const maxGuesses = maxGuessesFor(context);
+  /*
+   * A loss on a long streak's short board gives the row back, and the panel
+   * says so. The 10th win says nothing: day 11's row fewer is a surprise
+   * (0012).
+   */
+  const hasRowBack =
+    dailyMaxGuesses(streakBefore(results, sharedDay + 1)) > maxGuesses;
   const { pegs } = DIFFICULTIES[DAILY_DIFFICULTY];
   const shareInput: ShareInput = {
     dailyNumber: sharedDay,
-    maxGuesses: DAILY_MAX_GUESSES,
+    maxGuesses,
     guesses: context.guesses,
     rows,
     pegs,
@@ -353,19 +367,35 @@ export function DailyResultPanel() {
       <div aria-live="polite">
         <OutcomeMessage
           isWon={isWon}
-          hasGivenUp={!isWon && guesses < DAILY_MAX_GUESSES}
+          hasGivenUp={!isWon && guesses < maxGuesses}
           guesses={guesses}
           elapsedMs={elapsedMs(context)}
           isMinimalText={isMinimalText}
         />
       </div>
 
+      {hasRowBack && (
+        <p className="flex items-center gap-1.5 text-sm font-medium text-streak">
+          <Flame aria-hidden className="size-4 shrink-0 fill-current" />
+          {t("daily.streakRowsBack")}
+        </p>
+      )}
+
       {/*
        * Once the next code is out, playing it is the next step, so it leads
        * the panel; sharing the finished day stays one tap away below (0012).
        */}
       {isNextReady && (
-        <PlayTodayButton onClick={() => actor.send(nextDailyEvent(today))} />
+        <PlayTodayButton
+          onClick={() =>
+            actor.send(
+              nextDailyEvent(
+                today,
+                dailyMaxGuesses(streakBefore(results, today)),
+              ),
+            )
+          }
+        />
       )}
 
       <DailyStats summary={summary} />

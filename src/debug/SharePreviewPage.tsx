@@ -1,6 +1,10 @@
 import { COLUMN_WIDTH_CLASS } from "@/components/layout/Layout";
 import { cn } from "@/utils/cn";
-import { dailyNumber, DAILY_DIFFICULTY } from "@/features/daily/daily";
+import {
+  dailyNumber,
+  DAILY_DIFFICULTY,
+  DAILY_MAX_GUESSES,
+} from "@/features/daily/daily";
 import {
   DailyResultsOverride,
   type DailyResults,
@@ -137,6 +141,7 @@ function finishedGame({ outcome, rows, elapsedMs }: Scenario) {
       finishedAt,
       randomInt: cryptoRandomInt,
       dailyNumber: dailyNumber(),
+      dailyMaxGuesses: DAILY_MAX_GUESSES,
       isSwapMode: false,
     },
   });

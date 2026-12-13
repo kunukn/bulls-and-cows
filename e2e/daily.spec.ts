@@ -210,6 +210,61 @@ test("a board left open for days shares the streak of its own day", async ({
   expect(firstLine).toBe(`tyrko ${sharedNumber} 1/7 · 🔥2`);
 });
 
+test("10 wins in a row take a row away until the streak ends", async ({
+  page,
+}) => {
+  // Ten days won in a row, played as a player would.
+  for (let day = 0; day < 10; day++) {
+    await page.clock.setFixedTime(
+      new Date(DAY.getFullYear(), DAY.getMonth(), DAY.getDate() + day, 12),
+    );
+    await page.goto("/daily");
+    // Yesterday's board stays, to share, until the player moves on (0012).
+    if (day > 0) {
+      await page.getByRole("button", { name: "Play today's code" }).click();
+    }
+    await winDaily(page);
+    await expect(page.getByText(/Cracked in 1 guess/)).toBeVisible();
+  }
+  // Day 11's row fewer is a surprise: the 10th win doesn't announce it.
+  await expect(page.getByText(/one row fewer/)).toBeHidden();
+
+  // Day 11: six rows to play, the 7th capped and left out for screen readers.
+  await page.clock.setFixedTime(
+    new Date(DAY.getFullYear(), DAY.getMonth(), DAY.getDate() + 10, 12),
+  );
+  await page.goto("/daily");
+  await page.getByRole("button", { name: "Play today's code" }).click();
+  await expect(page.getByText("6 rows")).toBeVisible();
+  await expect(
+    page.getByText("10 wins in a row: today's code has one row fewer."),
+  ).toBeVisible();
+  const board = page.getByRole("region", { name: "Board" });
+  await expect(board.getByRole("listitem")).toHaveCount(6);
+
+  // Six wrong rows lose the day, and the next code gets its row back.
+  await page.getByRole("button", { name: /^Add / }).first().click();
+  const secret = await page.evaluate<string[]>(
+    () =>
+      JSON.parse(localStorage.getItem("app:daily-game") ?? "{}").context.secret,
+  );
+  await page.getByRole("button", { name: "Undo" }).click();
+  const wrong = ["red", "orange", "yellow", "green", "cyan", "purple"].find(
+    (color) => !secret.includes(color),
+  );
+  for (let row = 0; row < 6; row++) {
+    for (let slot = 0; slot < 4; slot++) {
+      await page.getByRole("button", { name: `Add ${wrong}` }).click();
+    }
+    await page.getByRole("button", { name: "Check" }).click();
+  }
+
+  await expect(page.getByText(/Out of guesses/)).toBeVisible();
+  await expect(
+    page.getByText("The next code gets its row back."),
+  ).toBeVisible();
+});
+
 test("the Daily code switch hides the way in but keeps the page", async ({
   page,
 }) => {

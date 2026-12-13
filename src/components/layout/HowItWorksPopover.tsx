@@ -7,7 +7,11 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import {
+  DAILY_DIFFICULTY,
+  DAILY_MAX_GUESSES,
+  STREAK_ROWS_FROM_DAYS,
+} from "@/features/daily/daily";
 import { ShareLegend } from "@/features/daily/components/ShareLegend";
 import { DIFFICULTIES, DIFFICULTY_KEYS } from "@/features/game/logic";
 import type { Difficulty } from "@/features/game/logic";
@@ -122,6 +126,9 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
             <p>{t("daily.description")}</p>
             <p className="text-muted-foreground">
               {formatRules(DAILY_DIFFICULTY, DAILY_MAX_GUESSES)}
+            </p>
+            <p className="text-muted-foreground">
+              {t("daily.streakRowsRule", { count: STREAK_ROWS_FROM_DAYS })}
             </p>
           </section>
         )}

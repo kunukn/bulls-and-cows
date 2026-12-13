@@ -1,12 +1,14 @@
 import { createContext, useContext } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { DAILY_MAX_GUESSES } from "./daily";
+import { DAILY_MAX_GUESSES, dailyMaxGuesses } from "./daily";
 
 export type DailyResult = {
   isWon: boolean;
   guesses: number;
   elapsedMs: number;
+  /* The day's rows: 6 after a long streak (0012). Older results had 7. */
+  maxGuesses?: number;
 };
 
 /* Keyed by daily number. A day that was never finished has no entry. */
@@ -61,6 +63,22 @@ export function summarize(results: DailyResults, today: number): DailySummary {
     bestStreak,
     distribution,
   };
+}
+
+/*
+ * Days won in a row before the given day, which decides its rows (0012).
+ * Unlike the summary's streak, the day itself never counts.
+ */
+export function streakBefore(results: DailyResults, day: number): number {
+  let streak = 0;
+  while (results[day - streak - 1]?.isWon) streak++;
+
+  return streak;
+}
+
+/* Rows for the given day's code, from this browser's results (0012). */
+export function dailyMaxGuessesFor(day: number): number {
+  return dailyMaxGuesses(streakBefore(useDailyResults.getState().results, day));
 }
 
 type DailyResultsStore = {

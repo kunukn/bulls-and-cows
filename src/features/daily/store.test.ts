@@ -1,5 +1,15 @@
-import { DAILY_MAX_GUESSES } from "./daily";
-import { summarize, useDailyResults, type DailyResult } from "./store";
+import {
+  DAILY_MAX_GUESSES,
+  dailyMaxGuesses,
+  STREAK_MAX_GUESSES,
+  STREAK_ROWS_FROM_DAYS,
+} from "./daily";
+import {
+  streakBefore,
+  summarize,
+  useDailyResults,
+  type DailyResult,
+} from "./store";
 
 const win = (guesses = 4): DailyResult => ({
   isWon: true,
@@ -99,5 +109,34 @@ describe("daily stats", () => {
     record(7, win());
 
     expect(useDailyResults.getState().results[7]).toEqual(loss);
+  });
+});
+
+/* Days 1–10 won: day 11 is the first with a row fewer (0012). */
+describe("streak rows", () => {
+  const tenWins = Object.fromEntries(
+    Array.from({ length: STREAK_ROWS_FROM_DAYS }, (_, index) => [
+      index + 1,
+      win(),
+    ]),
+  );
+
+  it("counts the wins before a day, not the day itself", () => {
+    expect(streakBefore(tenWins, 11)).toBe(10);
+    expect(streakBefore(tenWins, 10)).toBe(9);
+    expect(streakBefore({ ...tenWins, 11: win() }, 11)).toBe(10);
+  });
+
+  it("is broken by a loss or a missed day", () => {
+    expect(streakBefore({ ...tenWins, 10: loss }, 11)).toBe(0);
+    expect(streakBefore(tenWins, 12)).toBe(0);
+  });
+
+  it("takes a row away from the 10th win in a row, and gives it back after", () => {
+    expect(dailyMaxGuesses(streakBefore(tenWins, 10))).toBe(DAILY_MAX_GUESSES);
+    expect(dailyMaxGuesses(streakBefore(tenWins, 11))).toBe(STREAK_MAX_GUESSES);
+    expect(dailyMaxGuesses(streakBefore({ ...tenWins, 11: loss }, 12))).toBe(
+      DAILY_MAX_GUESSES,
+    );
   });
 });

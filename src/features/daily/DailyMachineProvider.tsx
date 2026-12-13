@@ -5,6 +5,7 @@ import {
 import { useEffect, useState } from "react";
 import { dailyGameInput, dailyNumber, nextDailyEvent } from "./daily";
 import { loadDailyGame, recordDailyResult, saveDailyGame } from "./persistence";
+import { dailyMaxGuessesFor } from "./store";
 
 type Props = {
   children: React.ReactNode;
@@ -22,7 +23,7 @@ export function DailyMachineProvider({ children }: Props) {
   return (
     <GameActorProvider
       options={{
-        input: dailyGameInput(today),
+        input: dailyGameInput(today, dailyMaxGuessesFor(today)),
         snapshot: loadDailyGame(today),
       }}
     >
@@ -52,7 +53,8 @@ function DailySync() {
 
       if (!actorRef.getSnapshot().matches("playing")) return;
 
-      actorRef.send(nextDailyEvent(dailyNumber()));
+      const day = dailyNumber();
+      actorRef.send(nextDailyEvent(day, dailyMaxGuessesFor(day)));
     }
 
     document.addEventListener("visibilitychange", startTodayWhenVisible);

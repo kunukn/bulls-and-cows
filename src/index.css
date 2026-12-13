@@ -209,6 +209,7 @@
   --color-faint: var(--faint);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-streak: var(--streak);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -271,6 +272,11 @@
     oklch(0.666 0.179 58.318),
     oklch(0.828 0.189 84.429)
   ); /* amber-600 / amber-400 */
+  /* Ember: the long streak's fewer rows on the daily code (0012). */
+  --streak: light-dark(
+    oklch(0.553 0.195 38.402),
+    oklch(0.75 0.183 55.934)
+  ); /* orange-700 / orange-400 */
   --dock-shadow: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
   --radius: 0.625rem;
 }

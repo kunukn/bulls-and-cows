@@ -173,6 +173,13 @@
     "practice": "Øvespil",
     "backToPractice": "Øvespil",
     "oneTry": "1 forsøg",
+    "rows_one": "{{count}} række",
+    "rows_other": "{{count}} rækker",
+    "streakRowsToday_one": "{{count}} sejr i træk: Dagens kode har én række mindre.",
+    "streakRowsToday_other": "{{count}} sejre i træk: Dagens kode har én række mindre.",
+    "streakRowsBack": "Den næste kode får sin række tilbage.",
+    "streakRowsRule_one": "Efter {{count}} sejr i træk har dagens kode én række mindre, indtil stimen brydes.",
+    "streakRowsRule_other": "Efter {{count}} sejre i træk har dagens kode én række mindre, indtil stimen brydes.",
     "share": "Del",
     "copied": "Kopieret",
     "postOn": "Slå op på {{network}}",
@@ -310,7 +317,8 @@
       "noHints": "Ingen tips til dagens kode. I dag er det dig og dine spor.",
       "nextCode": "En ny kode kommer ved midnat, din tid. Altså {{time}}.",
       "seed": "Dagens kode er ikke gemt nogen steder. Den regnes ud fra datoen (dag nr. {{number, number}}), så alle enheder får den samme.",
-      "rules": "Dagens kode er en klassisk kode ({{details}}). Farver kan gentages, og du har {{guesses, number}} forsøg, ét mindre end når du øver."
+      "rules": "Dagens kode er en klassisk kode ({{details}}). Farver kan gentages, og du har {{guesses, number}} forsøg, ét mindre end når du øver.",
+      "rulesStreak": "Dagens kode er en klassisk kode ({{details}}). Farver kan gentages, og efter {{days, number}} sejre i træk har du {{guesses, number}} forsøg, to mindre end når du øver."
     },
     "facts": {
       "knuth": "I 1977 viste Donald Knuth, at enhver klassisk kode kan knækkes på højst fem forsøg.",

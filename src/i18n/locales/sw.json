@@ -173,6 +173,13 @@
     "practice": "Mchezo wa mazoezi",
     "backToPractice": "Mazoezi",
     "oneTry": "Mara 1 tu",
+    "rows_one": "safu {{count}}",
+    "rows_other": "safu {{count}}",
+    "streakRowsToday_one": "Ushindi {{count}} mfululizo: msimbo wa leo una safu moja pungufu.",
+    "streakRowsToday_other": "Ushindi {{count}} mfululizo: msimbo wa leo una safu moja pungufu.",
+    "streakRowsBack": "Msimbo unaofuata unarudishiwa safu yake.",
+    "streakRowsRule_one": "Baada ya ushindi {{count}} mfululizo, msimbo wa kila siku una safu moja pungufu hadi mfululizo ukatike.",
+    "streakRowsRule_other": "Baada ya ushindi {{count}} mfululizo, msimbo wa kila siku una safu moja pungufu hadi mfululizo ukatike.",
     "share": "Shiriki",
     "copied": "Imenakiliwa",
     "postOn": "Chapisha kwenye {{network}}",
@@ -310,7 +317,8 @@
       "noHints": "Hakuna vidokezo kwenye msimbo wa leo. Leo ni wewe na dalili zako.",
       "nextCode": "Msimbo mpya huja saa sita usiku, kwa saa za kwako. Yaani {{time}}.",
       "seed": "Msimbo wa leo haujahifadhiwa popote. Hutokana na tarehe (siku #{{number, number}}), kwa hiyo kila kifaa hupata uleule.",
-      "rules": "Msimbo wa leo ni wa Asili ({{details}}). Rangi zinaweza kurudiwa, na una majaribio {{guesses, number}}, moja pungufu kuliko kwenye mazoezi."
+      "rules": "Msimbo wa leo ni wa Asili ({{details}}). Rangi zinaweza kurudiwa, na una majaribio {{guesses, number}}, moja pungufu kuliko kwenye mazoezi.",
+      "rulesStreak": "Msimbo wa leo ni wa Asili ({{details}}). Rangi zinaweza kurudiwa, na baada ya ushindi {{days, number}} mfululizo una majaribio {{guesses, number}}, mawili pungufu kuliko kwenye mazoezi."
     },
     "facts": {
       "knuth": "Mwaka 1977, Donald Knuth alionyesha kuwa msimbo wowote wa Asili unaweza kufumbuliwa kwa majaribio matano au pungufu.",

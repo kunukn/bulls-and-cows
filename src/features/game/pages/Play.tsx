@@ -3,7 +3,9 @@ import { DifficultyPicker } from "@/components/DifficultyPicker";
 import { DailyHeader } from "@/features/daily/components/DailyHeader";
 import { DailyLink } from "@/features/daily/components/DailyLink";
 import { DailyResultPanel } from "@/features/daily/components/DailyResultPanel";
+import { StreakRowsNote } from "@/features/daily/components/StreakRowsNote";
 import { paletteFor, type Difficulty } from "@/features/game/logic";
+import { maxGuessesFor } from "@/features/game/machine";
 import {
   useGameActorRef,
   useGameSelector,
@@ -29,6 +31,9 @@ export function Play() {
     (snapshot) => snapshot.context.dailyNumber,
   );
   const isPlaying = useGameSelector((snapshot) => snapshot.matches("playing"));
+  const maxGuesses = useGameSelector((snapshot) =>
+    maxGuessesFor(snapshot.context),
+  );
   // The game's own mode, not the setting: a switch flipped mid-game waits (0013).
   const isSwapMode = useGameSelector((snapshot) => snapshot.context.isSwapMode);
   const hasProgress = useGameSelector(
@@ -147,7 +152,10 @@ export function Play() {
           />
         </>
       ) : (
-        <DailyHeader number={dailyNumber} />
+        <>
+          <DailyHeader number={dailyNumber} maxGuesses={maxGuesses} />
+          <StreakRowsNote />
+        </>
       )}
       <ConfirmDialog
         isOpen={pendingDifficulty !== null}
