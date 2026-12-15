@@ -8,8 +8,8 @@ export type DailyResult = {
   guesses: number;
   elapsedMs: number;
   /*
-   * The day's rows: 8 with no streak, 7 during one, 6 after a long one
-   * (0012). Older results had 7.
+   * The day's rows: 8, 7 on a streak, 6 on a long one (0012). Older results
+   * don't say, and had 7.
    */
   maxGuesses?: number;
 };
@@ -32,19 +32,12 @@ export type DailySummary = {
  * counters, so a streak can never disagree with the days behind it.
  */
 export function summarize(results: DailyResults, today: number): DailySummary {
-  const wins = Object.entries(results).filter(([, result]) => result.isWon);
-  /*
-   * A bar for every guess count of a normal day, plus one for each longer
-   * win: an extra-row day can be won in 8 (0012).
-   */
-  const barCount = Math.max(
-    DAILY_MAX_GUESSES,
-    ...wins.map(([, result]) => result.guesses),
-  );
-  const distribution: number[] = Array(barCount).fill(0);
+  const distribution: number[] = Array(DAILY_MAX_GUESSES).fill(0);
   const wonDays: number[] = [];
 
-  for (const [day, result] of wins) {
+  for (const [day, result] of Object.entries(results)) {
+    if (!result.isWon) continue;
+
     wonDays.push(Number(day));
     distribution[result.guesses - 1]++;
   }

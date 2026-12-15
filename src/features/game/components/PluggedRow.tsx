@@ -14,7 +14,7 @@ type Props = {
 };
 
 /*
- * A row taken away by a long daily streak (0012): its holes are capped with
+ * A row taken away by a daily streak (0012): its holes are capped with
  * a plate in the secret shield's own plastic, as a real board would be, so
  * the board keeps its height and shows the missing row. Hidden from screen
  * readers: the board's list has its playable rows, the line above the board

@@ -1,11 +1,7 @@
-import {
-  elapsedMs,
-  maxGuessesFor,
-  type gameMachine,
-} from "@/features/game/machine";
+import { elapsedMs, gameMachine, maxGuessesFor } from "@/features/game/machine";
 import { loadGame, saveGame } from "@/features/game/persistence";
 import type { SnapshotFrom } from "xstate";
-import { useDailyResults } from "./store";
+import { dailyMaxGuessesFor, useDailyResults } from "./store";
 
 export const DAILY_GAME_STORAGE_KEY = "app:daily-game";
 
@@ -20,15 +16,27 @@ export function saveDailyGame(snapshot: GameSnapshot): void {
  * Today's saved game, in progress or finished. A finished one is what keeps
  * the day to a single attempt. Yesterday's finished game is kept too, so its
  * result can still be shared until the player starts today's code (0012).
- * An unfinished or older save is left behind.
+ * An unfinished or older save is left behind. Until the first guess, today's
+ * board takes the rows the streak gives now; after it they stay, so an
+ * import mid-game can't add or take away a row (0012).
  */
 export function loadDailyGame(today: number): GameSnapshot | undefined {
   const snapshot = loadGame(DAILY_GAME_STORAGE_KEY);
   if (!snapshot) return undefined;
 
-  const { dailyNumber } = snapshot.context;
-  const isYesterdayFinished =
-    dailyNumber === today - 1 && !snapshot.matches("playing");
+  const { dailyNumber, guesses } = snapshot.context;
+  const isPlaying = snapshot.matches("playing");
+  if (dailyNumber === today && isPlaying && guesses.length === 0) {
+    return gameMachine.resolveState({
+      value: snapshot.value,
+      context: {
+        ...snapshot.context,
+        dailyMaxGuesses: dailyMaxGuessesFor(today),
+      },
+    });
+  }
+
+  const isYesterdayFinished = dailyNumber === today - 1 && !isPlaying;
 
   return dailyNumber === today || isYesterdayFinished ? snapshot : undefined;
 }

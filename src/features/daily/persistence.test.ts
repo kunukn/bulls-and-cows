@@ -4,12 +4,13 @@ import { GAME_STORAGE_KEY, loadGame } from "@/features/game/persistence";
 import { createActor } from "xstate";
 import {
   DAILY_DIFFICULTY,
-  DAILY_MAX_GUESSES,
+  STREAK_MAX_GUESSES,
+  UNRECORDED_MAX_GUESSES,
   dailyGameInput,
   dailySecret,
   nextDailyEvent,
-  NO_STREAK_MAX_GUESSES,
-  STREAK_MAX_GUESSES,
+  DAILY_MAX_GUESSES,
+  LONG_STREAK_MAX_GUESSES,
 } from "./daily";
 import {
   DAILY_GAME_STORAGE_KEY,
@@ -132,35 +133,63 @@ describe("daily results", () => {
 
   it("records the rows of a day dealt short by a long streak (0012)", () => {
     const actor = createActor(gameMachine, {
-      input: dailyGameInput(TODAY, STREAK_MAX_GUESSES),
+      input: dailyGameInput(TODAY, LONG_STREAK_MAX_GUESSES),
     }).start();
     actor.subscribe(recordDailyResult);
-    for (let turn = 0; turn < STREAK_MAX_GUESSES; turn++) {
+    for (let turn = 0; turn < LONG_STREAK_MAX_GUESSES; turn++) {
       guess(actor, wrongGuess());
     }
 
     expect(useDailyResults.getState().results[TODAY]).toEqual({
       isWon: false,
-      guesses: STREAK_MAX_GUESSES,
+      guesses: LONG_STREAK_MAX_GUESSES,
       elapsedMs: expect.any(Number),
-      maxGuesses: STREAK_MAX_GUESSES,
+      maxGuesses: LONG_STREAK_MAX_GUESSES,
     });
   });
 
-  it("restores a day with the extra row while its 8th guess is left (0012)", () => {
+  it("restores a day with 8 rows while its 8th guess is left (0012)", () => {
     const actor = createActor(gameMachine, {
-      input: dailyGameInput(TODAY, NO_STREAK_MAX_GUESSES),
+      input: dailyGameInput(TODAY, DAILY_MAX_GUESSES),
     }).start();
     actor.subscribe(saveDailyGame);
-    for (let turn = 0; turn < NO_STREAK_MAX_GUESSES - 1; turn++) {
+    for (let turn = 0; turn < DAILY_MAX_GUESSES - 1; turn++) {
       guess(actor, wrongGuess());
     }
 
     const restored = loadDailyGame(TODAY);
 
     expect(restored?.value).toBe("playing");
+    expect(restored && maxGuessesFor(restored.context)).toBe(DAILY_MAX_GUESSES);
+  });
+
+  /* Dealt with a streak's 7 rows, then opened by a player without one. */
+  function saveStreakBoard() {
+    const actor = createActor(gameMachine, {
+      input: dailyGameInput(TODAY, STREAK_MAX_GUESSES),
+    }).start();
+    actor.subscribe(saveDailyGame);
+
+    return actor;
+  }
+
+  it("gives an unguessed board the rows the streak gives now, pegs kept (0012)", () => {
+    const [color] = wrongGuess();
+    saveStreakBoard().send({ type: "ADD_PEG", color });
+
+    const restored = loadDailyGame(TODAY);
+
+    expect(restored && maxGuessesFor(restored.context)).toBe(DAILY_MAX_GUESSES);
+    expect(restored?.context.current[0]).toBe(color);
+  });
+
+  it("keeps a board's rows from the first guess on (0012)", () => {
+    guess(saveStreakBoard(), wrongGuess());
+
+    const restored = loadDailyGame(TODAY);
+
     expect(restored && maxGuessesFor(restored.context)).toBe(
-      NO_STREAK_MAX_GUESSES,
+      STREAK_MAX_GUESSES,
     );
   });
 
@@ -172,7 +201,9 @@ describe("daily results", () => {
 
     const restored = loadDailyGame(TODAY);
 
-    expect(restored && maxGuessesFor(restored.context)).toBe(DAILY_MAX_GUESSES);
+    expect(restored && maxGuessesFor(restored.context)).toBe(
+      UNRECORDED_MAX_GUESSES,
+    );
   });
 
   it("records nothing while the game is in progress", () => {

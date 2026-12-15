@@ -3,6 +3,7 @@ import {
   DAILY_MAX_GUESSES,
   dailyDate,
   dailyNumber,
+  LONG_STREAK_MAX_GUESSES,
 } from "@/features/daily/daily";
 import { summarize, useShownDailyResults } from "@/features/daily/store";
 import { useSettings } from "@/features/game/store/settings";
@@ -16,7 +17,7 @@ import { Link } from "react-router";
 
 type Props = {
   number: number;
-  /* The board's rows; fewer than 7 on a long streak's day (0012). */
+  /* The board's rows; 6 on a long streak's day (0012). */
   maxGuesses?: number;
 };
 
@@ -39,13 +40,13 @@ export function DailyHeader({ number, maxGuesses = DAILY_MAX_GUESSES }: Props) {
    * A long streak's day: an ember ring and flame. The rows are said once,
    * in the line above the board (0012).
    */
-  const hasStreakRows = maxGuesses < DAILY_MAX_GUESSES;
+  const isLongStreakDay = maxGuesses <= LONG_STREAK_MAX_GUESSES;
 
   return (
     <header
       className={cn(
         "grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5 rounded-lg bg-secondary px-3 py-2.5 ring-1 ring-border",
-        hasStreakRows && "ring-2 ring-streak/70",
+        isLongStreakDay && "ring-2 ring-streak/70",
       )}
     >
       <DailyCalendarIcon className="row-span-2 size-5" />
@@ -70,12 +71,12 @@ export function DailyHeader({ number, maxGuesses = DAILY_MAX_GUESSES }: Props) {
             title={t("daily.streak")}
             className={cn(
               "flex items-center gap-1 font-semibold tabular-nums",
-              hasStreakRows && "text-streak",
+              isLongStreakDay && "text-streak",
             )}
           >
             <Flame
               aria-hidden
-              className={cn("size-4", hasStreakRows && "fill-current")}
+              className={cn("size-4", isLongStreakDay && "fill-current")}
             />
             <span className="sr-only">{t("daily.streak")}</span>
             {numberFormat.format(currentStreak)}

@@ -11,8 +11,9 @@ import {
 import {
   DAILY_DIFFICULTY,
   DAILY_MAX_GUESSES,
+  STREAK_MAX_GUESSES,
   msUntilNextDaily,
-  STREAK_ROWS_FROM_DAYS,
+  LONG_STREAK_FROM_DAYS,
 } from "@/features/daily/daily";
 import { summarize, useDailyResults } from "@/features/daily/store";
 import {
@@ -371,7 +372,7 @@ function formatTimeUntil(ms: number, language: string): string {
 
 function DailyFactText({ fact }: { fact: DailyFact }) {
   const { t, i18n } = useTranslation();
-  // The board's own rows: 8 with no streak, 6 on a long streak's day (0012).
+  // The board's own rows: 8, 7 on a streak, 6 on a long one (0012).
   const maxGuesses = useGameSelector((snapshot) =>
     maxGuessesFor(snapshot.context),
   );
@@ -390,15 +391,15 @@ function DailyFactText({ fact }: { fact: DailyFact }) {
 
       const details = t("difficulty.details", { pegs, colors });
 
-      if (maxGuesses > DAILY_MAX_GUESSES) {
+      if (maxGuesses >= DAILY_MAX_GUESSES) {
         return t("bull.daily.rulesExtra", { details, guesses: maxGuesses });
       }
 
-      return maxGuesses < DAILY_MAX_GUESSES
+      return maxGuesses < STREAK_MAX_GUESSES
         ? t("bull.daily.rulesStreak", {
             details,
             guesses: maxGuesses,
-            days: STREAK_ROWS_FROM_DAYS,
+            days: LONG_STREAK_FROM_DAYS,
           })
         : t("bull.daily.rules", { details, guesses: maxGuesses });
     }

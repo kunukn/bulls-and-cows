@@ -1,6 +1,6 @@
 import {
   dailyNumber,
-  DAILY_MAX_GUESSES,
+  STREAK_MAX_GUESSES,
   seededRandomInt,
 } from "@/features/daily/daily";
 import {
@@ -30,7 +30,7 @@ const WIN_PERCENT = 90;
  * Seeded from the day, so a reload or another count keeps each day's result.
  */
 function madeUpResults(days: number, isTodayFinished: boolean): DailyResults {
-  const maxGuesses = DAILY_MAX_GUESSES;
+  const maxGuesses = STREAK_MAX_GUESSES;
   const lastDay = isTodayFinished ? dailyNumber() : dailyNumber() - 1;
   const results: DailyResults = {};
   for (let day = lastDay - days + 1; day <= lastDay; day++) {

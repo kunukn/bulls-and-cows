@@ -1,4 +1,7 @@
-import { DAILY_MAX_GUESSES, isDailyRowCount } from "@/features/daily/daily";
+import {
+  isDailyRowCount,
+  UNRECORDED_MAX_GUESSES,
+} from "@/features/daily/daily";
 import type { SnapshotFrom } from "xstate";
 import {
   cryptoRandomInt,
@@ -69,7 +72,9 @@ export function loadGame(
     context: {
       ...saved.context,
       dailyMaxGuesses:
-        dailyNumber === null ? null : (dailyMaxGuesses ?? DAILY_MAX_GUESSES),
+        dailyNumber === null
+          ? null
+          : (dailyMaxGuesses ?? UNRECORDED_MAX_GUESSES),
       randomInt: cryptoRandomInt,
     },
   });

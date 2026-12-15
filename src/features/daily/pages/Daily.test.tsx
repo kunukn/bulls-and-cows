@@ -37,16 +37,52 @@ it("shows an imported day as done instead of dealing its code again", () => {
   expect(screen.queryByRole("region", { name: "Board" })).toBeNull();
 });
 
-it("says an imported loss gives the next code an extra row", () => {
-  useDailyResults
-    .getState()
-    .record(dailyNumber(), { isWon: false, guesses: 7, elapsedMs: 60_000 });
+/* Wins on the given number of days up to yesterday. */
+function winDaysBefore(today: number, count: number) {
+  const { record } = useDailyResults.getState();
+  for (let day = today - count; day < today; day++) {
+    record(day, { isWon: true, guesses: 4, elapsedMs: 60_000 });
+  }
+}
+
+it.each([
+  { maxGuesses: 7, isSaid: true },
+  // Nothing changes: the next code has 8 rows again.
+  { maxGuesses: 8, isSaid: false },
+])(
+  "after a loss on $maxGuesses rows, says the rows are back: $isSaid",
+  ({ maxGuesses, isSaid }) => {
+    useDailyResults.getState().record(dailyNumber(), {
+      isWon: false,
+      guesses: maxGuesses,
+      elapsedMs: 60_000,
+      maxGuesses,
+    });
+
+    renderDaily();
+
+    expect(
+      screen.queryAllByText("The next code is back to 8 rows."),
+    ).toHaveLength(isSaid ? 1 : 0);
+  },
+);
+
+/* Fewer rows without a reason look like a bug (0012). */
+it.each([
+  { streak: 0, line: null },
+  { streak: 1, line: "A streak takes a row away: 7 rows today." },
+  { streak: 10, line: "10 wins in a row: 6 rows today." },
+])("after $streak wins in a row, says: $line", ({ streak, line }) => {
+  // The board's sounds need an AudioContext, which jsdom lacks.
+  useSettings.setState({ isSoundEnabled: false });
+  winDaysBefore(dailyNumber(), streak);
 
   renderDaily();
 
-  expect(
-    screen.getByText("The next code gets an extra row."),
-  ).toBeInTheDocument();
+  const lines = screen.queryAllByText(/rows today/);
+  expect(lines.map((element) => element.textContent)).toEqual(
+    line ? [line] : [],
+  );
 });
 
 /* The line going would move the board under the player's finger (0012). */
@@ -54,14 +90,13 @@ it("keeps the rows line through a game played past midnight", () => {
   vi.useFakeTimers({ now: new Date(2026, 11, 8, 23, 59, 50) });
   // The board's sounds need an AudioContext, which jsdom lacks.
   useSettings.setState({ isSoundEnabled: false });
+  winDaysBefore(dailyNumber(), 1);
   renderDaily();
 
   act(() => vi.advanceTimersByTime(11_000));
   fireEvent.click(screen.getAllByRole("button", { name: /^Add / })[0]);
 
-  expect(
-    screen.getByText("Today's code has an extra row."),
-  ).toBeInTheDocument();
+  expect(screen.getByText(/7 rows today/)).toBeInTheDocument();
 });
 
 it("deals today's code when it hasn't been played", () => {

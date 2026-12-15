@@ -1,4 +1,7 @@
-import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import {
+  DAILY_MAX_GUESSES,
+  UNRECORDED_MAX_GUESSES,
+} from "@/features/daily/daily";
 import { and, assign, emit, enqueueActions, raise, setup } from "xstate";
 import {
   cryptoRandomInt,
@@ -30,8 +33,8 @@ export type GameContext = {
   /* The day's number in a daily game (0012); null in a practice game. */
   dailyNumber: number | null;
   /*
-   * The daily code's rows, fixed when the day is dealt: 7, 8 with no streak,
-   * or 6 after a long one (0012). Null in a practice game, which has its difficulty's.
+   * The daily code's rows, fixed when the day is dealt: 8, 7 on a streak, or
+   * 6 on a long one (0012). Null in a practice game, which has its difficulty's.
    */
   dailyMaxGuesses: number | null;
   /* The computer may swap the code after each guess (0013); never daily. */
@@ -65,7 +68,7 @@ export type GameEvent =
       type: "NEXT_DAILY";
       dailyNumber: number;
       randomInt: RandomInt;
-      // The new day's rows; 7 when left out.
+      // The new day's rows; 8 when left out.
       maxGuesses?: number;
     };
 
@@ -88,7 +91,7 @@ export function maxGuessesFor(
     return DIFFICULTIES[context.difficulty].maxGuesses;
   }
 
-  return context.dailyMaxGuesses ?? DAILY_MAX_GUESSES;
+  return context.dailyMaxGuesses ?? UNRECORDED_MAX_GUESSES;
 }
 
 /* Lets the last peg's insert animation land before the row is checked. */

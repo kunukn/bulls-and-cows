@@ -1,7 +1,8 @@
 import {
-  DAILY_MAX_GUESSES,
-  NO_STREAK_MAX_GUESSES,
   STREAK_MAX_GUESSES,
+  DAILY_MAX_GUESSES,
+  LONG_STREAK_MAX_GUESSES,
+  UNRECORDED_MAX_GUESSES,
 } from "@/features/daily/daily";
 import { useDailyResults } from "@/features/daily/store";
 import { DIFFICULTIES } from "@/features/game/logic";
@@ -306,8 +307,12 @@ describe("reading a file", () => {
       version: 1,
       daily: {
         results: {
-          10: { isWon: true, guesses: DAILY_MAX_GUESSES, elapsedMs: 1 },
-          11: { isWon: true, guesses: DAILY_MAX_GUESSES + 1, elapsedMs: 1 },
+          10: { isWon: true, guesses: UNRECORDED_MAX_GUESSES, elapsedMs: 1 },
+          11: {
+            isWon: true,
+            guesses: UNRECORDED_MAX_GUESSES + 1,
+            elapsedMs: 1,
+          },
         },
       },
       practice: {
@@ -351,11 +356,11 @@ describe("reading a file", () => {
       version: 1,
       daily: {
         results: {
-          10: result(STREAK_MAX_GUESSES, STREAK_MAX_GUESSES),
-          11: result(DAILY_MAX_GUESSES, STREAK_MAX_GUESSES),
+          10: result(LONG_STREAK_MAX_GUESSES, LONG_STREAK_MAX_GUESSES),
+          11: result(STREAK_MAX_GUESSES, LONG_STREAK_MAX_GUESSES),
           12: result(3, 5),
-          13: result(NO_STREAK_MAX_GUESSES, NO_STREAK_MAX_GUESSES),
-          14: result(3, NO_STREAK_MAX_GUESSES + 1),
+          13: result(DAILY_MAX_GUESSES, DAILY_MAX_GUESSES),
+          14: result(3, DAILY_MAX_GUESSES + 1),
         },
       },
       practice: { scores: {}, swapScores: {}, stats: {}, swapStats: {} },

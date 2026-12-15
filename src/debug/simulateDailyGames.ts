@@ -1,6 +1,6 @@
 import {
   DAILY_DIFFICULTY,
-  DAILY_MAX_GUESSES,
+  STREAK_MAX_GUESSES,
   seededRandomInt,
 } from "@/features/daily/daily";
 import {
@@ -38,7 +38,8 @@ export function simulateDailyGames(
     const secret = generateSecret(DAILY_DIFFICULTY, randomInt);
     const guesses: ScoredRow[] = [];
     let possible = allCodes;
-    while (guesses.length < DAILY_MAX_GUESSES) {
+    // A streak day's rows, as in the share-marks research note.
+    while (guesses.length < STREAK_MAX_GUESSES) {
       const guess = possible[randomInt(possible.length)];
       const row = { pegs: guess, ...scoreGuess(secret, guess) };
       guesses.push(row);

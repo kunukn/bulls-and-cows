@@ -1,4 +1,4 @@
-import { dailyNumber } from "@/features/daily/daily";
+import { dailyNumber, UNRECORDED_MAX_GUESSES } from "@/features/daily/daily";
 import { summarize, useShownDailyResults } from "@/features/daily/store";
 import { OutcomeMessage } from "@/features/game/components/ResultPanel";
 import { useSettings } from "@/features/game/store/settings";
@@ -62,7 +62,11 @@ export function DailyDoneElsewhere({ number, onPlayNext }: Props) {
         {t("daily.playedElsewhere")}
       </p>
 
-      <NextRowsNote results={results} day={number} />
+      <NextRowsNote
+        results={results}
+        day={number}
+        maxGuesses={result.maxGuesses ?? UNRECORDED_MAX_GUESSES}
+      />
 
       {isNextReady && <PlayTodayButton onClick={onPlayNext} />}
 

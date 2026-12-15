@@ -47,7 +47,7 @@ export function Board() {
     guesses.length,
   );
   /*
-   * A long streak's daily code has a row fewer: the missing rows stay on the
+   * A streak's daily code has fewer rows: the missing ones stay on the
    * board, capped, so the board keeps its height and shows what was taken
    * away (0012).
    */

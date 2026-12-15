@@ -5,7 +5,6 @@ import {
   dailyNumber,
   msUntilNextDaily,
   nextDailyEvent,
-  NO_STREAK_MAX_GUESSES,
   SHARE_DAILY_URL,
 } from "@/features/daily/daily";
 import { BlueskyIcon } from "@/components/icons/BlueskyIcon";
@@ -310,25 +309,28 @@ export function PracticeLink() {
 
 /* Shown in place of the palette once the daily game is over (0012). */
 /*
- * A loss ends the streak, so the next code gets the extra row, and the
- * finished day says so. The 10th win says nothing: day 11's row fewer is a
- * surprise (0012).
+ * A loss on a streak's board ends the streak, so the next code has all its
+ * rows again, and the finished day says so. Nothing warns of fewer rows
+ * after a win: the day itself gives the reason (0012).
  */
 export function NextRowsNote({
   results,
   day,
+  maxGuesses,
 }: {
   results: DailyResults;
   day: number;
+  // The finished day's rows.
+  maxGuesses: number;
 }) {
   const { t } = useTranslation();
   const nextMaxGuesses = dailyMaxGuesses(streakBefore(results, day + 1));
-  if (nextMaxGuesses !== NO_STREAK_MAX_GUESSES) return null;
+  if (nextMaxGuesses <= maxGuesses) return null;
 
   return (
     <p className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
       <Rows3 aria-hidden className="size-4 shrink-0" />
-      {t("daily.extraRowNext")}
+      {t("daily.rowsBack", { rows: nextMaxGuesses })}
     </p>
   );
 }
@@ -392,7 +394,7 @@ export function DailyResultPanel() {
         />
       </div>
 
-      <NextRowsNote results={results} day={sharedDay} />
+      <NextRowsNote results={results} day={sharedDay} maxGuesses={maxGuesses} />
 
       {/*
        * Once the next code is out, playing it is the next step, so it leads

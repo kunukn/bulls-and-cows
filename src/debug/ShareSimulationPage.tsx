@@ -1,4 +1,4 @@
-import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import { DAILY_DIFFICULTY, STREAK_MAX_GUESSES } from "@/features/daily/daily";
 import { marksIn, shareText } from "@/features/daily/share";
 import { rateRows, type RowRating } from "@/features/game/gameReview";
 import { cryptoRandomInt, DIFFICULTIES } from "@/features/game/logic";
@@ -123,7 +123,7 @@ function sharedGames(seed: number): SharedGame[] {
       const rows = rateRows(DAILY_DIFFICULTY, guesses);
       const text = shareText({
         dailyNumber: index + 1,
-        maxGuesses: DAILY_MAX_GUESSES,
+        maxGuesses: STREAK_MAX_GUESSES,
         guesses,
         rows,
         pegs: PEGS,
@@ -159,7 +159,7 @@ function matches(game: SharedGame, filterId: FilterId): boolean {
 
 // Wins by the guesses they took, from 1 to the daily row limit.
 function winsByGuesses(games: readonly SharedGame[]): number[] {
-  const wins = Array.from({ length: DAILY_MAX_GUESSES }, () => 0);
+  const wins = Array.from({ length: STREAK_MAX_GUESSES }, () => 0);
   for (const { isWon, guessCount } of games) {
     if (isWon) wins[guessCount - 1]++;
   }

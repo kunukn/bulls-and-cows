@@ -3,7 +3,7 @@ import { cn } from "@/utils/cn";
 import {
   dailyNumber,
   DAILY_DIFFICULTY,
-  DAILY_MAX_GUESSES,
+  STREAK_MAX_GUESSES,
 } from "@/features/daily/daily";
 import {
   DailyResultsOverride,
@@ -141,7 +141,7 @@ function finishedGame({ outcome, rows, elapsedMs }: Scenario) {
       finishedAt,
       randomInt: cryptoRandomInt,
       dailyNumber: dailyNumber(),
-      dailyMaxGuesses: DAILY_MAX_GUESSES,
+      dailyMaxGuesses: STREAK_MAX_GUESSES,
       isSwapMode: false,
     },
   });

@@ -1,4 +1,7 @@
-import { DAILY_MAX_GUESSES, STREAK_MAX_GUESSES } from "@/features/daily/daily";
+import {
+  DAILY_MAX_GUESSES,
+  LONG_STREAK_MAX_GUESSES,
+} from "@/features/daily/daily";
 import { createActor } from "xstate";
 import { consistentCodes, DIFFICULTIES, paletteFor, type Color } from "./logic";
 import {
@@ -343,35 +346,22 @@ describe("gameMachine", () => {
     expect(actor.getSnapshot().context.guesses).toHaveLength(maxGuesses);
   });
 
-  it("ends a daily game at the daily row limit, not Classic's", () => {
-    const actor = createActor(gameMachine, {
-      input: { difficulty: "classic6", dailyNumber: 1, randomInt: () => 0 },
-    }).start();
-    for (let turn = 0; turn < DAILY_MAX_GUESSES; turn++) {
-      guess(actor, ["cyan", "cyan", "cyan", "cyan"]);
-    }
-
-    expect(DAILY_MAX_GUESSES).toBeLessThan(DIFFICULTIES.classic6.maxGuesses);
-    expect(actor.getSnapshot().value).toBe("lost");
-    expect(actor.getSnapshot().context.guesses).toHaveLength(DAILY_MAX_GUESSES);
-  });
-
-  it("ends a long streak's daily game a row sooner (0012)", () => {
+  it("ends a streak's daily game at its own row limit, not Classic's (0012)", () => {
     const actor = createActor(gameMachine, {
       input: {
         difficulty: "classic6",
         dailyNumber: 1,
-        dailyMaxGuesses: STREAK_MAX_GUESSES,
+        dailyMaxGuesses: LONG_STREAK_MAX_GUESSES,
         randomInt: () => 0,
       },
     }).start();
-    for (let turn = 0; turn < STREAK_MAX_GUESSES; turn++) {
+    for (let turn = 0; turn < LONG_STREAK_MAX_GUESSES; turn++) {
       guess(actor, ["cyan", "cyan", "cyan", "cyan"]);
     }
 
     expect(actor.getSnapshot().value).toBe("lost");
     expect(actor.getSnapshot().context.guesses).toHaveLength(
-      STREAK_MAX_GUESSES,
+      LONG_STREAK_MAX_GUESSES,
     );
   });
 
@@ -438,14 +428,14 @@ describe("gameMachine, daily game", () => {
     expect(context.guesses).toHaveLength(1);
   });
 
-  it("deals the next day with the rows it is sent, and 7 by default", () => {
+  it("deals the next day with the rows it is sent, and 8 by default", () => {
     const shortDay = startDaily();
-    shortDay.send({ ...nextDay, maxGuesses: STREAK_MAX_GUESSES });
+    shortDay.send({ ...nextDay, maxGuesses: LONG_STREAK_MAX_GUESSES });
     const plainDay = startDaily();
     plainDay.send(nextDay);
 
     expect(maxGuessesFor(shortDay.getSnapshot().context)).toBe(
-      STREAK_MAX_GUESSES,
+      LONG_STREAK_MAX_GUESSES,
     );
     expect(maxGuessesFor(plainDay.getSnapshot().context)).toBe(
       DAILY_MAX_GUESSES,

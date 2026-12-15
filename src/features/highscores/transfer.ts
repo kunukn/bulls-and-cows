@@ -3,7 +3,10 @@ import {
   type DailyResult,
   type DailyResults,
 } from "@/features/daily/store";
-import { DAILY_MAX_GUESSES, isDailyRowCount } from "@/features/daily/daily";
+import {
+  isDailyRowCount,
+  UNRECORDED_MAX_GUESSES,
+} from "@/features/daily/daily";
 import {
   DIFFICULTIES,
   DIFFICULTY_KEYS,
@@ -96,7 +99,7 @@ function isDailyResult(value: unknown): value is DailyResult {
   if (!isRecord(value)) return false;
 
   // Results from before streak rows have no row count: they had 7.
-  const maxGuesses = value.maxGuesses ?? DAILY_MAX_GUESSES;
+  const maxGuesses = value.maxGuesses ?? UNRECORDED_MAX_GUESSES;
 
   return (
     isDailyRowCount(maxGuesses) &&

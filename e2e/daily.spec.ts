@@ -120,7 +120,7 @@ test("share copies the result without the code", async ({ page, context }) => {
    */
   const resultText = (winningRow: string) =>
     [
-      // A first day: no streak yet, so 8 rows (0012).
+      // A first day: no streak yet, so all 8 rows (0012).
       `tyrko ${number} 1/8`,
       "",
       winningRow,
@@ -227,20 +227,20 @@ test("10 wins in a row take a row away until the streak ends", async ({
     await winDaily(page);
     await expect(page.getByText(/Cracked in 1 guess/)).toBeVisible();
   }
-  // Day 11's row fewer is a surprise: the 10th win doesn't announce it.
-  await expect(page.getByText(/^Today's code has/)).toBeHidden();
+  // Day 11's 6 rows are a surprise: the 10th win doesn't announce them.
+  await expect(page.getByText(/6 rows/)).toBeHidden();
 
-  // Day 11: six rows to play, the 7th capped and left out for screen readers.
+  // Day 11: six rows to play, two capped and left out for screen readers.
   await page.clock.setFixedTime(
     new Date(DAY.getFullYear(), DAY.getMonth(), DAY.getDate() + 10, 12),
   );
   await page.goto("/daily");
   await page.getByRole("button", { name: "Play today's code" }).click();
-  await expect(page.getByText("Today's code has 6 rows.")).toBeVisible();
+  await expect(page.getByText("10 wins in a row: 6 rows today.")).toBeVisible();
   const board = page.getByRole("region", { name: "Board" });
   await expect(board.getByRole("listitem")).toHaveCount(6);
 
-  // Six wrong rows lose the day, and the next code gets an extra row.
+  // Six wrong rows lose the day, and the next code has all its rows again.
   await page.getByRole("button", { name: /^Add / }).first().click();
   const secret = await page.evaluate<string[]>(
     () =>
@@ -259,24 +259,30 @@ test("10 wins in a row take a row away until the streak ends", async ({
 
   await expect(page.getByText(/Out of guesses/)).toBeVisible();
   // The line stays through the game and after it, so the board never moves.
-  await expect(page.getByText("Today's code has 6 rows.")).toBeVisible();
+  await expect(page.getByText("10 wins in a row: 6 rows today.")).toBeVisible();
   await expect(
-    page.getByText("The next code gets an extra row."),
+    page.getByText("The next code is back to 8 rows."),
   ).toBeVisible();
 });
 
-test("a first day has an extra row, gone after a win", async ({ page }) => {
+test("a first win takes a row away, and the day says why", async ({ page }) => {
   await page.clock.setFixedTime(DAY);
   await openDaily(page);
   const board = page.getByRole("region", { name: "Board" });
-  await expect(page.getByText("Today's code has an extra row.")).toBeVisible();
+  // 8 rows are the usual day, so nothing is said of them (0012).
   await expect(board.getByRole("listitem")).toHaveCount(8);
+  await expect(page.getByText(/rows today/)).toBeHidden();
+  const firstDay = await board.boundingBox();
   await winDaily(page);
 
   await page.clock.setFixedTime(JUST_AFTER_MIDNIGHT);
   await page.getByRole("button", { name: "Play today's code" }).click();
+  // The 8th row is capped, not gone: the board keeps its height.
   await expect(board.getByRole("listitem")).toHaveCount(7);
-  await expect(page.getByText(/^Today's code has/)).toBeHidden();
+  expect((await board.boundingBox())?.height).toBe(firstDay?.height);
+  await expect(
+    page.getByText("A streak takes a row away: 7 rows today."),
+  ).toBeVisible();
 });
 
 test("the Daily code switch hides the way in but keeps the page", async ({

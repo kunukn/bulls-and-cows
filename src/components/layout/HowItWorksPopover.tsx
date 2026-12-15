@@ -10,7 +10,9 @@ import {
 import {
   DAILY_DIFFICULTY,
   DAILY_MAX_GUESSES,
-  STREAK_ROWS_FROM_DAYS,
+  LONG_STREAK_MAX_GUESSES,
+  STREAK_MAX_GUESSES,
+  LONG_STREAK_FROM_DAYS,
 } from "@/features/daily/daily";
 import { ShareLegend } from "@/features/daily/components/ShareLegend";
 import { DIFFICULTIES, DIFFICULTY_KEYS } from "@/features/game/logic";
@@ -127,9 +129,14 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
             <p className="text-muted-foreground">
               {formatRules(DAILY_DIFFICULTY, DAILY_MAX_GUESSES)}
             </p>
-            <p className="text-muted-foreground">{t("daily.extraRowRule")}</p>
             <p className="text-muted-foreground">
-              {t("daily.streakRowsRule", { count: STREAK_ROWS_FROM_DAYS })}
+              {t("daily.streakRule", { rows: STREAK_MAX_GUESSES })}
+            </p>
+            <p className="text-muted-foreground">
+              {t("daily.longStreakRule", {
+                days: LONG_STREAK_FROM_DAYS,
+                rows: LONG_STREAK_MAX_GUESSES,
+              })}
             </p>
           </section>
         )}

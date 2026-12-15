@@ -1,11 +1,11 @@
 import { COLUMN_WIDTH_CLASS } from "@/components/layout/Layout";
 import {
   DAILY_DIFFICULTY,
-  DAILY_MAX_GUESSES,
+  STREAK_MAX_GUESSES,
   dailyMaxGuesses,
   dailyNumber,
-  NO_STREAK_MAX_GUESSES,
-  STREAK_MAX_GUESSES,
+  DAILY_MAX_GUESSES,
+  LONG_STREAK_MAX_GUESSES,
 } from "@/features/daily/daily";
 import {
   DailyResultsOverride,
@@ -22,9 +22,8 @@ import { cn } from "@/utils/cn";
 import { useState } from "react";
 
 /*
- * Developer page, unlinked: the daily code's rows by streak (0012): 6 for a
- * player on a long streak, from the first day's note to a win and a loss,
- * and 8 for a player with no streak. A made-up code and made-up results through DailyResultsOverride, so
+ * Developer page, unlinked: the daily code's rows by streak (0012): 8 with
+ * none, 7 on one, 6 on a long one, each played, won and lost. A made-up code and made-up results through DailyResultsOverride, so
  * today's real code is never shown or used up and nothing is saved. Copy is
  * English only on purpose (see copilot-instructions.md).
  */
@@ -61,7 +60,7 @@ const SCENARIOS: Scenario[] = [
     label: "Day 11: the first day with 6 rows, before the first guess",
     status: "playing",
     rows: [],
-    maxGuesses: STREAK_MAX_GUESSES,
+    maxGuesses: LONG_STREAK_MAX_GUESSES,
     streakBefore: 10,
   },
   {
@@ -69,7 +68,7 @@ const SCENARIOS: Scenario[] = [
     label: "Day 20: 6 rows, before the first guess (streak 19)",
     status: "playing",
     rows: [],
-    maxGuesses: STREAK_MAX_GUESSES,
+    maxGuesses: LONG_STREAK_MAX_GUESSES,
     streakBefore: 19,
   },
   {
@@ -77,7 +76,7 @@ const SCENARIOS: Scenario[] = [
     label: "6 rows, 3 guesses in (streak 24)",
     status: "playing",
     rows: ["rroo", "yycc", "cyrc"],
-    maxGuesses: STREAK_MAX_GUESSES,
+    maxGuesses: LONG_STREAK_MAX_GUESSES,
     streakBefore: 24,
   },
   {
@@ -85,7 +84,7 @@ const SCENARIOS: Scenario[] = [
     label: "Won in 4 on 6 rows (streak 31)",
     status: "won",
     rows: ["rroo", "yycc", "cyrc", "cryc"],
-    maxGuesses: STREAK_MAX_GUESSES,
+    maxGuesses: LONG_STREAK_MAX_GUESSES,
     streakBefore: 30,
   },
   {
@@ -93,15 +92,15 @@ const SCENARIOS: Scenario[] = [
     label: "Won on the 6th row",
     status: "won",
     rows: ["rroo", "yygg", "ccpp", "rycg", "yrcc", "cryc"],
-    maxGuesses: STREAK_MAX_GUESSES,
+    maxGuesses: LONG_STREAK_MAX_GUESSES,
     streakBefore: 14,
   },
   {
     id: "lost",
-    label: "Lost on 6 rows: the next code gets an extra row",
+    label: "Lost on 6 rows: the next code is back to 8",
     status: "lost",
     rows: ["rroo", "yygg", "ccpp", "rycg", "yrcc", "crcg"],
-    maxGuesses: STREAK_MAX_GUESSES,
+    maxGuesses: LONG_STREAK_MAX_GUESSES,
     streakBefore: 15,
   },
   {
@@ -109,47 +108,47 @@ const SCENARIOS: Scenario[] = [
     label: "10th win in a row, on 7 rows: says nothing of the next day",
     status: "won",
     rows: ["rroo", "yycc", "cyrc", "cryc"],
-    maxGuesses: DAILY_MAX_GUESSES,
+    maxGuesses: STREAK_MAX_GUESSES,
     streakBefore: 9,
   },
   {
     id: "seven",
-    label: "7 rows, streak 5, to compare",
+    label: "7 rows, streak 5",
     status: "playing",
     rows: ["rroo"],
-    maxGuesses: DAILY_MAX_GUESSES,
+    maxGuesses: STREAK_MAX_GUESSES,
     streakBefore: 5,
   },
   {
     id: "lost-seven",
-    label: "Lost on 7 rows (streak 4): the next code gets an extra row",
+    label: "Lost on 7 rows (streak 4): the next code is back to 8",
     status: "lost",
     rows: ["rroo", "yygg", "ccpp", "rycg", "yrcc", "crcg", "ycrc"],
-    maxGuesses: DAILY_MAX_GUESSES,
+    maxGuesses: STREAK_MAX_GUESSES,
     streakBefore: 4,
   },
   {
-    id: "extra-row",
+    id: "no-streak",
     label: "No streak: 8 rows, before the first guess",
     status: "playing",
     rows: [],
-    maxGuesses: NO_STREAK_MAX_GUESSES,
+    maxGuesses: DAILY_MAX_GUESSES,
     streakBefore: 0,
   },
   {
-    id: "extra-row-won",
+    id: "no-streak-won",
     label: "No streak: won on the 8th row",
     status: "won",
     rows: ["rroo", "yygg", "ccpp", "rycg", "yrcc", "crcg", "ycrc", "cryc"],
-    maxGuesses: NO_STREAK_MAX_GUESSES,
+    maxGuesses: DAILY_MAX_GUESSES,
     streakBefore: 0,
   },
   {
-    id: "extra-row-lost",
-    label: "No streak: lost on 8 rows, the next code keeps its extra row",
+    id: "no-streak-lost",
+    label: "No streak: lost on 8 rows, says nothing of the next",
     status: "lost",
     rows: ["rroo", "yygg", "ccpp", "rycg", "yrcc", "crcg", "ycrc", "rcyc"],
-    maxGuesses: NO_STREAK_MAX_GUESSES,
+    maxGuesses: DAILY_MAX_GUESSES,
     streakBefore: 0,
   },
 ];
@@ -243,10 +242,10 @@ export function StreakRowsPage() {
           Streak rows
         </h2>
         <p className="text-sm text-subtle">
-          From a 10-day streak, the daily code has 6 rows: the 7th is capped,
-          the header turns ember and a line above the board says the rows. With
-          no streak it has 8 rows, and a line says the extra row. A loss says
-          the next code gets an extra row. A made-up code and streak; the board
+          The daily code has 8 rows, 7 on a streak and 6 from 10 wins in a row.
+          The rows taken away are capped, and a line above the board says the
+          streak is why; 6 rows also turn the header ember. A loss on fewer rows
+          says the next code is back to 8. A made-up code and streak; the board
           can be played, and nothing is saved. Change the board theme in
           Settings to see the cap in each material.
         </p>

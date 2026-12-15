@@ -22,21 +22,21 @@ test("without marks, every symbol a post can show is explained", () => {
     "🪙",
     "🎲",
     "🔥",
-    "4/7",
+    "4/8",
   ]);
   expect(screen.getByText("A very lucky break")).toBeInTheDocument();
 });
 
 test("the score's example has the post's own rows", () => {
-  render(<ShareLegend maxGuesses={8} />);
+  render(<ShareLegend maxGuesses={6} />);
 
-  expect(listedSymbols()).toContain("4/8");
-  expect(listedSymbols()).not.toContain("4/7");
+  expect(listedSymbols()).toContain("4/6");
+  expect(listedSymbols()).not.toContain("4/8");
 });
 
 test("with marks, only those, beside the circles and counts", () => {
   render(<ShareLegend marks={["unlucky", "lucky"]} />);
 
-  expect(listedSymbols()).toEqual(["⚫", "⚪", "◽", "208", "🍀", "☔", "4/7"]);
+  expect(listedSymbols()).toEqual(["⚫", "⚪", "◽", "208", "🍀", "☔", "4/8"]);
   expect(screen.queryByText("Very bad luck")).not.toBeInTheDocument();
 });

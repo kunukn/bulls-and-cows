@@ -1,9 +1,9 @@
 import {
-  DAILY_MAX_GUESSES,
-  dailyMaxGuesses,
-  NO_STREAK_MAX_GUESSES,
   STREAK_MAX_GUESSES,
-  STREAK_ROWS_FROM_DAYS,
+  dailyMaxGuesses,
+  DAILY_MAX_GUESSES,
+  LONG_STREAK_MAX_GUESSES,
+  LONG_STREAK_FROM_DAYS,
 } from "./daily";
 import {
   streakBefore,
@@ -20,7 +20,7 @@ const win = (guesses = 4): DailyResult => ({
 
 const loss: DailyResult = {
   isWon: false,
-  guesses: DAILY_MAX_GUESSES,
+  guesses: STREAK_MAX_GUESSES,
   elapsedMs: 60_000,
 };
 
@@ -104,14 +104,14 @@ describe("daily stats", () => {
     expect(distribution.reduce((sum, wins) => sum + wins, 0)).toBe(3);
   });
 
-  it("adds a bar for a win on an extra-row day", () => {
+  it("has a bar for a win on the 8th row", () => {
     const { distribution } = summaryAfter(
-      { 1: win(NO_STREAK_MAX_GUESSES), 2: win(3) },
+      { 1: win(DAILY_MAX_GUESSES), 2: win(3) },
       2,
     );
 
-    expect(distribution).toHaveLength(NO_STREAK_MAX_GUESSES);
-    expect(distribution[NO_STREAK_MAX_GUESSES - 1]).toBe(1);
+    expect(distribution).toHaveLength(DAILY_MAX_GUESSES);
+    expect(distribution[DAILY_MAX_GUESSES - 1]).toBe(1);
     expect(distribution[2]).toBe(1);
   });
 
@@ -124,10 +124,10 @@ describe("daily stats", () => {
   });
 });
 
-/* Days 1–10 won: day 11 is the first with a row fewer (0012). */
+/* Days 1–10 won: day 11 is the first with 6 rows (0012). */
 describe("streak rows", () => {
   const tenWins = Object.fromEntries(
-    Array.from({ length: STREAK_ROWS_FROM_DAYS }, (_, index) => [
+    Array.from({ length: LONG_STREAK_FROM_DAYS }, (_, index) => [
       index + 1,
       win(),
     ]),
@@ -144,24 +144,24 @@ describe("streak rows", () => {
     expect(streakBefore(tenWins, 12)).toBe(0);
   });
 
-  it("takes a row away from the 10th win in a row", () => {
-    expect(dailyMaxGuesses(streakBefore(tenWins, 10))).toBe(DAILY_MAX_GUESSES);
-    expect(dailyMaxGuesses(streakBefore(tenWins, 11))).toBe(STREAK_MAX_GUESSES);
+  it("takes a second row away from the 10th win in a row", () => {
+    expect(dailyMaxGuesses(streakBefore(tenWins, 10))).toBe(STREAK_MAX_GUESSES);
+    expect(dailyMaxGuesses(streakBefore(tenWins, 11))).toBe(
+      LONG_STREAK_MAX_GUESSES,
+    );
   });
 
-  it("gives an extra row with no streak: a first day, after a loss or a missed day", () => {
-    expect(dailyMaxGuesses(streakBefore({}, 1))).toBe(NO_STREAK_MAX_GUESSES);
+  it("deals every row with no streak: a first day, after a loss or a missed day", () => {
+    expect(dailyMaxGuesses(streakBefore({}, 1))).toBe(DAILY_MAX_GUESSES);
     expect(dailyMaxGuesses(streakBefore({ ...tenWins, 11: loss }, 12))).toBe(
-      NO_STREAK_MAX_GUESSES,
+      DAILY_MAX_GUESSES,
     );
-    expect(dailyMaxGuesses(streakBefore(tenWins, 12))).toBe(
-      NO_STREAK_MAX_GUESSES,
-    );
+    expect(dailyMaxGuesses(streakBefore(tenWins, 12))).toBe(DAILY_MAX_GUESSES);
   });
 
-  it("is back to the normal rows after one win", () => {
+  it("takes a row away after one win", () => {
     expect(dailyMaxGuesses(streakBefore({ 1: win() }, 2))).toBe(
-      DAILY_MAX_GUESSES,
+      STREAK_MAX_GUESSES,
     );
   });
 });

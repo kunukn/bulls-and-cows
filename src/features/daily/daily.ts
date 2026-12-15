@@ -10,41 +10,43 @@ import type { GameEvent, GameInput } from "@/features/game/machine";
 export const DAILY_DIFFICULTY: Difficulty = "classic6";
 
 /*
- * The daily code gets fewer rows than practice Classic, so it is a real test
- * with one attempt; a careful player still almost never runs out (0012).
+ * A day's rows with no streak, as many as practice Classic: a first day, or
+ * the day after a loss or a missed day. The default, so the app says nothing
+ * of it; fewer rows always come with the reason (0012).
  */
-export const DAILY_MAX_GUESSES = 7;
+export const DAILY_MAX_GUESSES = 8;
+
+/* A streak, from one win, takes a row away: a real test with one try (0012). */
+export const STREAK_MAX_GUESSES = 7;
 
 /*
- * A player who has won this many daily codes in a row, up to yesterday, gets
- * a day with one row fewer: a challenge for the few who keep a long streak.
- * A loss ends the streak, so the next day has the extra row below (0012).
+ * This many daily codes won in a row, up to yesterday, take a second row
+ * away: a challenge for the few who keep a long streak (0012).
  */
-export const STREAK_ROWS_FROM_DAYS = 10;
-export const STREAK_MAX_GUESSES = 6;
+export const LONG_STREAK_FROM_DAYS = 10;
+export const LONG_STREAK_MAX_GUESSES = 6;
 
 /*
- * A player with no streak to keep (a first day, or the day after a loss or a
- * missed day) gets an extra row: a welcome for new players and a way back in
- * after a loss (0012).
+ * The rows of a saved board or result that doesn't say: every daily code had
+ * 7 before the rows followed the streak. Never change it with the rules.
  */
-export const NO_STREAK_MAX_GUESSES = 8;
+export const UNRECORDED_MAX_GUESSES = 7;
 
 /* Rows for a day dealt after the given streak of wins (0012). */
 export function dailyMaxGuesses(streakBefore: number): number {
-  if (streakBefore === 0) return NO_STREAK_MAX_GUESSES;
+  if (streakBefore === 0) return DAILY_MAX_GUESSES;
 
-  return streakBefore >= STREAK_ROWS_FROM_DAYS
-    ? STREAK_MAX_GUESSES
-    : DAILY_MAX_GUESSES;
+  return streakBefore >= LONG_STREAK_FROM_DAYS
+    ? LONG_STREAK_MAX_GUESSES
+    : STREAK_MAX_GUESSES;
 }
 
 /* Whether a saved or imported daily board or result has a row count the rules deal. */
 export function isDailyRowCount(value: unknown): value is number {
   return (
-    value === NO_STREAK_MAX_GUESSES ||
     value === DAILY_MAX_GUESSES ||
-    value === STREAK_MAX_GUESSES
+    value === STREAK_MAX_GUESSES ||
+    value === LONG_STREAK_MAX_GUESSES
   );
 }
 
@@ -124,7 +126,8 @@ export function seededRandomInt(seed: number): RandomInt {
 
 /*
  * What the game machine needs to deal the given day's code. The rows are
- * fixed here, at the deal, so a result arriving mid-game can't change them.
+ * fixed here, at the deal, so a result arriving mid-game can't change them;
+ * loadDailyGame deals them again while nothing has been guessed.
  */
 export function dailyGameInput(
   number: number,

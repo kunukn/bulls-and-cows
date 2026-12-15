@@ -1,4 +1,4 @@
-import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import { STREAK_MAX_GUESSES } from "@/features/daily/daily";
 import { scoreGuess } from "@/features/game/logic";
 import { expect, test } from "vitest";
 import { simulateDailyGames } from "./simulateDailyGames";
@@ -26,7 +26,7 @@ test("a won game ends on its code", () => {
 
 test("a lost game uses every row", () => {
   for (const { guesses } of games.filter(({ isWon }) => !isWon)) {
-    expect(guesses).toHaveLength(DAILY_MAX_GUESSES);
+    expect(guesses).toHaveLength(STREAK_MAX_GUESSES);
   }
 });
 

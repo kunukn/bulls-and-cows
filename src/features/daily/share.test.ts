@@ -7,10 +7,10 @@ import {
 import { rateRows, type RowRating } from "@/features/game/gameReview";
 import { DIFFICULTIES, scoreGuess, type Color } from "@/features/game/logic";
 import { expect, test } from "vitest";
-import { DAILY_DIFFICULTY, DAILY_MAX_GUESSES } from "./daily";
+import { DAILY_DIFFICULTY, STREAK_MAX_GUESSES } from "./daily";
 
 const { pegs: PEGS } = DIFFICULTIES[DAILY_DIFFICULTY];
-const MAX = DAILY_MAX_GUESSES;
+const MAX = STREAK_MAX_GUESSES;
 
 /*
  * Rows of ordinary luck: no mark but the win's own and 🎯 on a row that
