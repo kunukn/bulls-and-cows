@@ -4,6 +4,7 @@ import {
   LONG_STREAK_FROM_DAYS,
   LONG_STREAK_MAX_GUESSES,
 } from "@/features/daily/daily";
+import { useIsStreakDay } from "@/features/daily/store";
 import { maxGuessesFor } from "@/features/game/machine";
 import { useGameSelector } from "@/features/game/machine-context";
 import { useSettings } from "@/features/game/store/settings";
@@ -28,10 +29,12 @@ export function DailyRowsNote() {
     maxGuessesFor(snapshot.context),
   );
   const day = useGameSelector((snapshot) => snapshot.context.dailyNumber);
+  const isStreakDay = useIsStreakDay(day);
   // Read once at mount, so midnight can't move the board under a game.
   const [openedDay] = useState(() => dailyNumber());
 
-  if (maxGuesses >= DAILY_MAX_GUESSES || day === null || day < openedDay) {
+  const isPastDay = day !== null && day < openedDay;
+  if (maxGuesses >= DAILY_MAX_GUESSES || !isStreakDay || isPastDay) {
     return null;
   }
 

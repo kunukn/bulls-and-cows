@@ -32,12 +32,19 @@ export type DailySummary = {
  * counters, so a streak can never disagree with the days behind it.
  */
 export function summarize(results: DailyResults, today: number): DailySummary {
-  const distribution: number[] = Array(DAILY_MAX_GUESSES).fill(0);
+  const wins = Object.entries(results).filter(([, result]) => result.isWon);
+  /*
+   * A bar for every guess count, and more for a win saved when the daily
+   * code had up to 10 rows: counting past the end would make the chart NaN.
+   */
+  const barCount = Math.max(
+    DAILY_MAX_GUESSES,
+    ...wins.map(([, result]) => result.guesses),
+  );
+  const distribution: number[] = Array(barCount).fill(0);
   const wonDays: number[] = [];
 
-  for (const [day, result] of Object.entries(results)) {
-    if (!result.isWon) continue;
-
+  for (const [day, result] of wins) {
     wonDays.push(Number(day));
     distribution[result.guesses - 1]++;
   }
@@ -117,4 +124,15 @@ export function useShownDailyResults(): DailyResults {
   const saved = useDailyResults((state) => state.results);
 
   return override ?? saved;
+}
+
+/*
+ * Whether a streak decides the given day's rows; false in a practice game.
+ * A board with fewer rows isn't proof: one begun in a build that dealt
+ * everyone 7 keeps them, and must not blame a streak (0012).
+ */
+export function useIsStreakDay(day: number | null): boolean {
+  const results = useShownDailyResults();
+
+  return day !== null && streakBefore(results, day) > 0;
 }

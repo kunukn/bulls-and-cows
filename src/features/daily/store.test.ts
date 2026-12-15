@@ -115,6 +115,12 @@ describe("daily stats", () => {
     expect(distribution[2]).toBe(1);
   });
 
+  it("has a bar for an old win from when the daily code had 10 rows", () => {
+    const { distribution } = summaryAfter({ 1: win(9), 2: win(3) }, 2);
+
+    expect(distribution).toEqual([0, 0, 1, 0, 0, 0, 0, 0, 1]);
+  });
+
   it("keeps a day's first result: one attempt per code", () => {
     const { record } = useDailyResults.getState();
     record(7, loss);

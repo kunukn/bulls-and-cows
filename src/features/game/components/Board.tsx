@@ -1,4 +1,5 @@
 import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import { useIsStreakDay } from "@/features/daily/store";
 import { DIFFICULTIES } from "@/features/game/logic";
 import { maxGuessesFor } from "@/features/game/machine";
 import {
@@ -51,8 +52,10 @@ export function Board() {
    * board, capped, so the board keeps its height and shows what was taken
    * away (0012).
    */
-  const pluggedRowCount =
-    dailyNumber === null ? 0 : Math.max(DAILY_MAX_GUESSES - rowCount, 0);
+  const isStreakDay = useIsStreakDay(dailyNumber);
+  const pluggedRowCount = isStreakDay
+    ? Math.max(DAILY_MAX_GUESSES - rowCount, 0)
+    : 0;
   const activeRowRef = useActiveRow(guesses.length);
   const boardTheme = useSettings((state) => state.boardTheme);
   const isHintsEnabled = useSettings((state) => state.isHintsEnabled);

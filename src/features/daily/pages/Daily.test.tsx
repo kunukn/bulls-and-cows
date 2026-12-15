@@ -1,8 +1,16 @@
-import { dailyNumber, dailySecret } from "@/features/daily/daily";
+import {
+  dailyGameInput,
+  dailyNumber,
+  dailySecret,
+  STREAK_MAX_GUESSES,
+} from "@/features/daily/daily";
+import { saveDailyGame } from "@/features/daily/persistence";
 import { useDailyResults } from "@/features/daily/store";
+import { gameMachine } from "@/features/game/machine";
 import { useSettings } from "@/features/game/store/settings";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
+import { createActor } from "xstate";
 import { Daily } from "./Daily";
 
 function renderDaily() {
@@ -84,6 +92,40 @@ it.each([
     line ? [line] : [],
   );
 });
+
+/*
+ * A build from before the rows followed the streak dealt everyone 7, and a
+ * board keeps its rows from the first guess on (0012).
+ */
+it.each([
+  { streak: 0, lines: 0, rowsDrawn: 7 },
+  // With a streak the 8th row is drawn too, capped.
+  { streak: 1, lines: 1, rowsDrawn: 8 },
+])(
+  "blames a streak for a begun 7-row board only if there is one: $streak",
+  ({ streak, lines, rowsDrawn }) => {
+    // The board's sounds need an AudioContext, which jsdom lacks.
+    useSettings.setState({ isSoundEnabled: false });
+    const today = dailyNumber();
+    winDaysBefore(today, streak);
+    const actor = createActor(gameMachine, {
+      input: dailyGameInput(today, STREAK_MAX_GUESSES),
+    }).start();
+    actor.subscribe(saveDailyGame);
+    for (const color of dailySecret(today).map(() => "red" as const)) {
+      actor.send({ type: "ADD_PEG", color });
+    }
+    actor.send({ type: "SUBMIT" });
+
+    renderDaily();
+
+    const board = screen.getByRole("region", { name: "Board" });
+    expect(screen.queryAllByText(/rows today/)).toHaveLength(lines);
+    expect(
+      within(board).getAllByRole("listitem", { hidden: true }),
+    ).toHaveLength(rowsDrawn);
+  },
+);
 
 /* The line going would move the board under the player's finger (0012). */
 it("keeps the rows line through a game played past midnight", () => {
