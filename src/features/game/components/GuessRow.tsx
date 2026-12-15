@@ -61,7 +61,7 @@ export function GuessRow({
       <span
         className={cn(
           NUMBER_COLUMN,
-          "text-right text-xs text-board-label tabular-nums",
+          "text-end text-xs text-board-label tabular-nums",
         )}
       >
         {rowNumber}
