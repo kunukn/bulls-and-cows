@@ -151,7 +151,7 @@
   "daily": {
     "title": "Kode harian",
     "numbered": "Kode harian {{number, number}}",
-    "description": "Satu kode per hari, sama untuk semua orang. Kode Klasik, baris lebih sedikit, satu kesempatan.",
+    "description": "Satu kode per hari, sama untuk semua orang. Kode Klasik, satu kesempatan.",
     "solved": "Terpecahkan",
     "notSolved": "Tidak terpecahkan",
     "playedElsewhere": "Papan kode ini tidak tersimpan di browser ini.",
@@ -166,7 +166,9 @@
     "backToPractice": "Latihan",
     "oneTry": "1 kesempatan",
     "rowsToday_other": "Kode hari ini punya {{count}} baris.",
-    "streakRowsBack": "Kode berikutnya dapat barisnya kembali.",
+    "extraRowToday": "Kode hari ini punya satu baris tambahan.",
+    "extraRowNext": "Kode berikutnya dapat satu baris tambahan.",
+    "extraRowRule": "Kalau belum ada kemenangan beruntun, kode harian punya satu baris tambahan.",
     "streakRowsRule_other": "Setelah {{count}} kemenangan beruntun, kode harian kurang satu baris sampai beruntunnya putus.",
     "share": "Bagikan",
     "copied": "Tersalin",
@@ -303,7 +305,8 @@
       "nextCode": "Kode baru datang tengah malam, waktu setempat. Artinya {{time}}.",
       "seed": "Kode hari ini tidak disimpan di mana pun. Kode ini dihitung dari tanggal (hari ke-{{number, number}}), jadi semua perangkat dapat kode yang sama.",
       "rules": "Kode hari ini adalah kode Klasik ({{details}}). Warna boleh berulang, dan kamu punya {{guesses, number}} tebakan, satu lebih sedikit daripada saat latihan.",
-      "rulesStreak": "Kode hari ini adalah kode Klasik ({{details}}). Warna boleh berulang, dan setelah {{days, number}} kemenangan beruntun kamu punya {{guesses, number}} tebakan, dua lebih sedikit daripada saat latihan."
+      "rulesStreak": "Kode hari ini adalah kode Klasik ({{details}}). Warna boleh berulang, dan setelah {{days, number}} kemenangan beruntun kamu punya {{guesses, number}} tebakan, dua lebih sedikit daripada saat latihan.",
+      "rulesExtra": "Kode hari ini adalah kode Klasik ({{details}}). Warna boleh berulang, dan kamu punya {{guesses, number}} tebakan, sama seperti saat latihan."
     },
     "facts": {
       "knuth": "Pada 1977, Donald Knuth menunjukkan bahwa kode Klasik apa pun bisa dipecahkan dalam paling banyak lima tebakan.",

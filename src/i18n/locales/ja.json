@@ -151,7 +151,7 @@
   "daily": {
     "title": "デイリーコード",
     "numbered": "デイリーコード {{number, number}}",
-    "description": "1日1つ、みんな同じコード。クラシックのコードで、列は少なめ、チャンスは1回。",
+    "description": "1日1つ、みんな同じコード。クラシックのコードで、チャンスは1回。",
     "solved": "とけた",
     "notSolved": "とけなかった",
     "playedElsewhere": "このコードのボードは、このブラウザにセーブされていないよ。",
@@ -166,7 +166,9 @@
     "backToPractice": "練習",
     "oneTry": "チャンス1回",
     "rowsToday_other": "今日のコードは{{count}}列だよ。",
-    "streakRowsBack": "次のコードは列がもとにもどるよ。",
+    "extraRowToday": "今日のコードは列が1つ多いよ。",
+    "extraRowNext": "次のコードは列が1つ多くなるよ。",
+    "extraRowRule": "連勝していないときは、毎日のコードの列が1つ多くなるよ。",
     "streakRowsRule_other": "{{count}}連勝すると、連勝が止まるまで毎日のコードの列が1つ少なくなるよ。",
     "share": "シェア",
     "copied": "コピーしたよ",
@@ -303,7 +305,8 @@
       "nextCode": "新しいコードは、きみのところの夜中0時に出るよ。{{time}}だね。",
       "seed": "今日のコードはどこにもしまってないよ。日づけ（{{number, number}}日目）から計算するから、どのスマホやパソコンでも同じになるんだ。",
       "rules": "今日のコードは「クラシック」のコード（{{details}}）。同じ色ありで、予想は{{guesses, number}}回、練習より1回少ないよ。",
-      "rulesStreak": "今日のコードは「クラシック」のコード（{{details}}）。同じ色ありで、{{days, number}}連勝したから予想は{{guesses, number}}回、練習より2回少ないよ。"
+      "rulesStreak": "今日のコードは「クラシック」のコード（{{details}}）。同じ色ありで、{{days, number}}連勝したから予想は{{guesses, number}}回、練習より2回少ないよ。",
+      "rulesExtra": "今日のコードは「クラシック」のコード（{{details}}）。同じ色ありで、予想は{{guesses, number}}回、練習と同じだよ。"
     },
     "facts": {
       "knuth": "1977年、ドナルド・クヌースは「クラシック」のコードがどれも5回までにとけることをしめしたんだ。",

@@ -1,4 +1,4 @@
-import { DAILY_MAX_GUESSES, STREAK_MAX_GUESSES } from "@/features/daily/daily";
+import { DAILY_MAX_GUESSES, isDailyRowCount } from "@/features/daily/daily";
 import type { SnapshotFrom } from "xstate";
 import {
   cryptoRandomInt,
@@ -123,8 +123,7 @@ function isSavedGame(value: unknown): value is SavedGame {
     context.dailyMaxGuesses === undefined ||
     (context.dailyNumber === null
       ? context.dailyMaxGuesses === null
-      : context.dailyMaxGuesses === DAILY_MAX_GUESSES ||
-        context.dailyMaxGuesses === STREAK_MAX_GUESSES);
+      : isDailyRowCount(context.dailyMaxGuesses));
   if (!isDailyMaxGuesses) return false;
 
   const rowLimit = maxGuessesFor({

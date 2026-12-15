@@ -127,6 +127,7 @@ export function HowItWorksPopover({ isDailyPage }: HowItWorksPopoverProps) {
             <p className="text-muted-foreground">
               {formatRules(DAILY_DIFFICULTY, DAILY_MAX_GUESSES)}
             </p>
+            <p className="text-muted-foreground">{t("daily.extraRowRule")}</p>
             <p className="text-muted-foreground">
               {t("daily.streakRowsRule", { count: STREAK_ROWS_FROM_DAYS })}
             </p>

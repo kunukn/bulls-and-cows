@@ -10,6 +10,8 @@ import { useTranslation } from "react-i18next";
 type ShareLegendProps = {
   // Only these marks; all of them when left out. Circles and counts always.
   marks?: readonly ShareMark[];
+  // The rows in the score's example: a post's own, else a usual day's.
+  maxGuesses?: number;
 };
 
 /*
@@ -17,7 +19,10 @@ type ShareLegendProps = {
  * shows them: the circles and the count on each row, the marks after it,
  * then the score. Symbols come from share.ts, so they match the text.
  */
-export function ShareLegend({ marks = SHARE_MARKS }: ShareLegendProps) {
+export function ShareLegend({
+  marks = SHARE_MARKS,
+  maxGuesses = DAILY_MAX_GUESSES,
+}: ShareLegendProps) {
   const { t } = useTranslation();
   const rows = [
     { symbol: CIRCLE_SYMBOLS.bull, meaning: t("game.legendBull") },
@@ -30,7 +35,7 @@ export function ShareLegend({ marks = SHARE_MARKS }: ShareLegendProps) {
       meaning: t(`daily.shareLegend.${mark}`),
     })),
     {
-      symbol: `4/${DAILY_MAX_GUESSES}`,
+      symbol: `4/${maxGuesses}`,
       meaning: t("daily.shareLegend.score"),
     },
   ];

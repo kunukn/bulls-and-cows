@@ -1,4 +1,8 @@
-import { DAILY_MAX_GUESSES, STREAK_MAX_GUESSES } from "@/features/daily/daily";
+import {
+  DAILY_MAX_GUESSES,
+  NO_STREAK_MAX_GUESSES,
+  STREAK_MAX_GUESSES,
+} from "@/features/daily/daily";
 import { useDailyResults } from "@/features/daily/store";
 import { DIFFICULTIES } from "@/features/game/logic";
 import { useHighScores } from "./store";
@@ -350,6 +354,8 @@ describe("reading a file", () => {
           10: result(STREAK_MAX_GUESSES, STREAK_MAX_GUESSES),
           11: result(DAILY_MAX_GUESSES, STREAK_MAX_GUESSES),
           12: result(3, 5),
+          13: result(NO_STREAK_MAX_GUESSES, NO_STREAK_MAX_GUESSES),
+          14: result(3, NO_STREAK_MAX_GUESSES + 1),
         },
       },
       practice: { scores: {}, swapScores: {}, stats: {}, swapStats: {} },
@@ -357,7 +363,7 @@ describe("reading a file", () => {
 
     importText(text);
 
-    expect(Object.keys(daily().results)).toEqual(["10"]);
+    expect(Object.keys(daily().results)).toEqual(["10", "13"]);
   });
 
   it("drops a broken day or entry and keeps the rest", () => {

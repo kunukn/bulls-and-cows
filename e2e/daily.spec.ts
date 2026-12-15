@@ -120,7 +120,8 @@ test("share copies the result without the code", async ({ page, context }) => {
    */
   const resultText = (winningRow: string) =>
     [
-      `tyrko ${number} 1/7`,
+      // A first day: no streak yet, so 8 rows (0012).
+      `tyrko ${number} 1/8`,
       "",
       winningRow,
       "",
@@ -239,7 +240,7 @@ test("10 wins in a row take a row away until the streak ends", async ({
   const board = page.getByRole("region", { name: "Board" });
   await expect(board.getByRole("listitem")).toHaveCount(6);
 
-  // Six wrong rows lose the day, and the next code gets its row back.
+  // Six wrong rows lose the day, and the next code gets an extra row.
   await page.getByRole("button", { name: /^Add / }).first().click();
   const secret = await page.evaluate<string[]>(
     () =>
@@ -260,8 +261,22 @@ test("10 wins in a row take a row away until the streak ends", async ({
   // The line stays through the game and after it, so the board never moves.
   await expect(page.getByText("Today's code has 6 rows.")).toBeVisible();
   await expect(
-    page.getByText("The next code gets its row back."),
+    page.getByText("The next code gets an extra row."),
   ).toBeVisible();
+});
+
+test("a first day has an extra row, gone after a win", async ({ page }) => {
+  await page.clock.setFixedTime(DAY);
+  await openDaily(page);
+  const board = page.getByRole("region", { name: "Board" });
+  await expect(page.getByText("Today's code has an extra row.")).toBeVisible();
+  await expect(board.getByRole("listitem")).toHaveCount(8);
+  await winDaily(page);
+
+  await page.clock.setFixedTime(JUST_AFTER_MIDNIGHT);
+  await page.getByRole("button", { name: "Play today's code" }).click();
+  await expect(board.getByRole("listitem")).toHaveCount(7);
+  await expect(page.getByText(/^Today's code has/)).toBeHidden();
 });
 
 test("the Daily code switch hides the way in but keeps the page", async ({
@@ -366,7 +381,9 @@ test("after a win, the player can preview the post and its marks", async ({
   await page.getByRole("button", { name: "What the marks mean" }).click();
   const help = page.getByRole("dialog");
   // A first-guess win: one row, marked very lucky (0012).
-  await expect(help.getByText(`tyrko ${number} 1/7`)).toBeVisible();
+  await expect(help.getByText(`tyrko ${number} 1/8`)).toBeVisible();
+  // The score's example has the post's own rows.
+  await expect(help.getByText("4/8", { exact: true })).toBeVisible();
   await expect(
     help.getByText("A very lucky break", { exact: true }),
   ).toBeVisible();

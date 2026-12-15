@@ -159,7 +159,7 @@
   "daily": {
     "title": "Daily code",
     "numbered": "Daily code {{number, number}}",
-    "description": "One code a day, the same for everyone. Classic codes, fewer rows, one try.",
+    "description": "One code a day, the same for everyone. Classic codes, one try.",
     "solved": "Solved",
     "notSolved": "Not solved",
     "playedElsewhere": "The board for this code isn't saved in this browser.",
@@ -175,7 +175,9 @@
     "oneTry": "1 try",
     "rowsToday_one": "Today's code has {{count}} row.",
     "rowsToday_other": "Today's code has {{count}} rows.",
-    "streakRowsBack": "The next code gets its row back.",
+    "extraRowToday": "Today's code has an extra row.",
+    "extraRowNext": "The next code gets an extra row.",
+    "extraRowRule": "With no streak yet, the daily code has an extra row.",
     "streakRowsRule_one": "After {{count}} win in a row, the daily code has one row fewer until the streak ends.",
     "streakRowsRule_other": "After {{count}} wins in a row, the daily code has one row fewer until the streak ends.",
     "share": "Share",
@@ -316,7 +318,8 @@
       "nextCode": "A new code comes at midnight, your time. That's {{time}}.",
       "seed": "Today's code isn't stored anywhere. It's worked out from the date (day #{{number, number}}), so every device gets the same one.",
       "rules": "Today's code is a Classic code ({{details}}). Colours can repeat, and you get {{guesses, number}} guesses, one fewer than in practice.",
-      "rulesStreak": "Today's code is a Classic code ({{details}}). Colours can repeat, and after {{days, number}} wins in a row you get {{guesses, number}} guesses, two fewer than in practice."
+      "rulesStreak": "Today's code is a Classic code ({{details}}). Colours can repeat, and after {{days, number}} wins in a row you get {{guesses, number}} guesses, two fewer than in practice.",
+      "rulesExtra": "Today's code is a Classic code ({{details}}). Colours can repeat, and you get {{guesses, number}} guesses, as many as in practice."
     },
     "facts": {
       "knuth": "In 1977, Donald Knuth showed any Classic code can be cracked in five guesses or fewer.",

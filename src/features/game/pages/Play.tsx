@@ -3,7 +3,7 @@ import { DifficultyPicker } from "@/components/DifficultyPicker";
 import { DailyHeader } from "@/features/daily/components/DailyHeader";
 import { DailyLink } from "@/features/daily/components/DailyLink";
 import { DailyResultPanel } from "@/features/daily/components/DailyResultPanel";
-import { StreakRowsNote } from "@/features/daily/components/StreakRowsNote";
+import { DailyRowsNote } from "@/features/daily/components/DailyRowsNote";
 import { paletteFor, type Difficulty } from "@/features/game/logic";
 import { maxGuessesFor } from "@/features/game/machine";
 import {
@@ -154,7 +154,7 @@ export function Play() {
       ) : (
         <>
           <DailyHeader number={dailyNumber} maxGuesses={maxGuesses} />
-          <StreakRowsNote />
+          <DailyRowsNote />
         </>
       )}
       <ConfirmDialog

@@ -159,7 +159,7 @@
   "daily": {
     "title": "Code du jour",
     "numbered": "Code du jour {{number, number}}",
-    "description": "Un code par jour, le même pour tout le monde. Codes classiques, moins de lignes, un seul essai.",
+    "description": "Un code par jour, le même pour tout le monde. Codes classiques, un seul essai.",
     "solved": "Trouvé",
     "notSolved": "Pas trouvé",
     "playedElsewhere": "La grille de ce code n'est pas gardée dans ce navigateur.",
@@ -175,7 +175,9 @@
     "oneTry": "1 essai",
     "rowsToday_one": "Le code du jour a {{count}} ligne.",
     "rowsToday_other": "Le code du jour a {{count}} lignes.",
-    "streakRowsBack": "Le prochain code retrouve sa ligne.",
+    "extraRowToday": "Le code du jour a une ligne en plus.",
+    "extraRowNext": "Le prochain code aura une ligne en plus.",
+    "extraRowRule": "Sans série en cours, le code du jour a une ligne en plus.",
     "streakRowsRule_one": "Après {{count}} victoire d'affilée, le code du jour a une ligne de moins jusqu'à la fin de la série.",
     "streakRowsRule_other": "Après {{count}} victoires d'affilée, le code du jour a une ligne de moins jusqu'à la fin de la série.",
     "share": "Partager",
@@ -316,7 +318,8 @@
       "nextCode": "Un nouveau code arrive à minuit, chez toi. C'est {{time}}.",
       "seed": "Le code du jour n'est gardé nulle part. Il est calculé à partir de la date (jour n° {{number, number}}), donc chaque appareil a le même.",
       "rules": "Le code du jour est un code Classique ({{details}}). Les couleurs peuvent se répéter, et tu as {{guesses, number}} essais, un de moins qu'à l'entraînement.",
-      "rulesStreak": "Le code du jour est un code Classique ({{details}}). Les couleurs peuvent se répéter, et après {{days, number}} victoires d'affilée tu as {{guesses, number}} essais, deux de moins qu'à l'entraînement."
+      "rulesStreak": "Le code du jour est un code Classique ({{details}}). Les couleurs peuvent se répéter, et après {{days, number}} victoires d'affilée tu as {{guesses, number}} essais, deux de moins qu'à l'entraînement.",
+      "rulesExtra": "Le code du jour est un code Classique ({{details}}). Les couleurs peuvent se répéter, et tu as {{guesses, number}} essais, autant qu'à l'entraînement."
     },
     "facts": {
       "knuth": "En 1977, Donald Knuth a montré qu'on peut trouver n'importe quel code Classique en cinq essais ou moins.",

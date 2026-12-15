@@ -159,7 +159,7 @@
   "daily": {
     "title": "Tagescode",
     "numbered": "Tagescode {{number, number}}",
-    "description": "Ein Code pro Tag, für alle derselbe. Klassische Codes, weniger Reihen, ein Versuch.",
+    "description": "Ein Code pro Tag, für alle derselbe. Klassische Codes, ein Versuch.",
     "solved": "Gelöst",
     "notSolved": "Nicht gelöst",
     "playedElsewhere": "Das Brett für diesen Code ist nicht in diesem Browser gespeichert.",
@@ -175,7 +175,9 @@
     "oneTry": "1 Versuch",
     "rowsToday_one": "Der heutige Code hat {{count}} Reihe.",
     "rowsToday_other": "Der heutige Code hat {{count}} Reihen.",
-    "streakRowsBack": "Der nächste Code bekommt seine Reihe zurück.",
+    "extraRowToday": "Der heutige Code hat eine Extrareihe.",
+    "extraRowNext": "Der nächste Code bekommt eine Extrareihe.",
+    "extraRowRule": "Ohne Serie hat der Tagescode eine Extrareihe.",
     "streakRowsRule_one": "Nach {{count}} Sieg in Folge hat der Tagescode eine Reihe weniger, bis die Serie reißt.",
     "streakRowsRule_other": "Nach {{count}} Siegen in Folge hat der Tagescode eine Reihe weniger, bis die Serie reißt.",
     "share": "Teilen",
@@ -316,7 +318,8 @@
       "nextCode": "Um Mitternacht, deiner Zeit, kommt ein neuer Code. Also {{time}}.",
       "seed": "Der Tagescode ist nirgends gespeichert. Er wird aus dem Datum berechnet (Tag Nr. {{number, number}}), darum bekommt jedes Gerät denselben.",
       "rules": "Der heutige Code ist ein klassischer Code ({{details}}). Farben dürfen doppelt vorkommen, und du hast {{guesses, number}} Versuche, einen weniger als beim Üben.",
-      "rulesStreak": "Der heutige Code ist ein klassischer Code ({{details}}). Farben dürfen doppelt vorkommen, und nach {{days, number}} Siegen in Folge hast du {{guesses, number}} Versuche, zwei weniger als beim Üben."
+      "rulesStreak": "Der heutige Code ist ein klassischer Code ({{details}}). Farben dürfen doppelt vorkommen, und nach {{days, number}} Siegen in Folge hast du {{guesses, number}} Versuche, zwei weniger als beim Üben.",
+      "rulesExtra": "Der heutige Code ist ein klassischer Code ({{details}}). Farben dürfen doppelt vorkommen, und du hast {{guesses, number}} Versuche, so viele wie beim Üben."
     },
     "facts": {
       "knuth": "1977 zeigte Donald Knuth: Jeder klassische Code lässt sich in höchstens fünf Versuchen knacken.",

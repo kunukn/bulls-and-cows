@@ -37,6 +37,33 @@ it("shows an imported day as done instead of dealing its code again", () => {
   expect(screen.queryByRole("region", { name: "Board" })).toBeNull();
 });
 
+it("says an imported loss gives the next code an extra row", () => {
+  useDailyResults
+    .getState()
+    .record(dailyNumber(), { isWon: false, guesses: 7, elapsedMs: 60_000 });
+
+  renderDaily();
+
+  expect(
+    screen.getByText("The next code gets an extra row."),
+  ).toBeInTheDocument();
+});
+
+/* The line going would move the board under the player's finger (0012). */
+it("keeps the rows line through a game played past midnight", () => {
+  vi.useFakeTimers({ now: new Date(2026, 11, 8, 23, 59, 50) });
+  // The board's sounds need an AudioContext, which jsdom lacks.
+  useSettings.setState({ isSoundEnabled: false });
+  renderDaily();
+
+  act(() => vi.advanceTimersByTime(11_000));
+  fireEvent.click(screen.getAllByRole("button", { name: /^Add / })[0]);
+
+  expect(
+    screen.getByText("Today's code has an extra row."),
+  ).toBeInTheDocument();
+});
+
 it("deals today's code when it hasn't been played", () => {
   // jsdom has no AudioContext for the board's sounds.
   useSettings.setState({ isSoundEnabled: false });

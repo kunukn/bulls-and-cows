@@ -159,7 +159,7 @@
   "daily": {
     "title": "Dagens kode",
     "numbered": "Dagens kode {{number, number}}",
-    "description": "Én kode om dagen, den samme for alle. Klassiske koder, færre rækker, ét forsøg.",
+    "description": "Én kode om dagen, den samme for alle. Klassiske koder, ét forsøg.",
     "solved": "Løst",
     "notSolved": "Ikke løst",
     "playedElsewhere": "Pladen til denne kode er ikke gemt i denne browser.",
@@ -175,7 +175,9 @@
     "oneTry": "1 forsøg",
     "rowsToday_one": "Dagens kode har {{count}} række.",
     "rowsToday_other": "Dagens kode har {{count}} rækker.",
-    "streakRowsBack": "Den næste kode får sin række tilbage.",
+    "extraRowToday": "Dagens kode har en ekstra række.",
+    "extraRowNext": "Den næste kode får en ekstra række.",
+    "extraRowRule": "Uden en stime har dagens kode en ekstra række.",
     "streakRowsRule_one": "Efter {{count}} sejr i træk har dagens kode én række mindre, indtil stimen brydes.",
     "streakRowsRule_other": "Efter {{count}} sejre i træk har dagens kode én række mindre, indtil stimen brydes.",
     "share": "Del",
@@ -316,7 +318,8 @@
       "nextCode": "En ny kode kommer ved midnat, din tid. Altså {{time}}.",
       "seed": "Dagens kode er ikke gemt nogen steder. Den regnes ud fra datoen (dag nr. {{number, number}}), så alle enheder får den samme.",
       "rules": "Dagens kode er en klassisk kode ({{details}}). Farver kan gentages, og du har {{guesses, number}} forsøg, ét mindre end når du øver.",
-      "rulesStreak": "Dagens kode er en klassisk kode ({{details}}). Farver kan gentages, og efter {{days, number}} sejre i træk har du {{guesses, number}} forsøg, to mindre end når du øver."
+      "rulesStreak": "Dagens kode er en klassisk kode ({{details}}). Farver kan gentages, og efter {{days, number}} sejre i træk har du {{guesses, number}} forsøg, to mindre end når du øver.",
+      "rulesExtra": "Dagens kode er en klassisk kode ({{details}}). Farver kan gentages, og du har {{guesses, number}} forsøg, lige så mange som når du øver."
     },
     "facts": {
       "knuth": "I 1977 viste Donald Knuth, at enhver klassisk kode kan knækkes på højst fem forsøg.",

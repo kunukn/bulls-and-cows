@@ -5,6 +5,7 @@ import {
   dailyNumber,
   msUntilNextDaily,
   nextDailyEvent,
+  NO_STREAK_MAX_GUESSES,
   SHARE_DAILY_URL,
 } from "@/features/daily/daily";
 import { BlueskyIcon } from "@/components/icons/BlueskyIcon";
@@ -30,6 +31,7 @@ import {
   streakBefore,
   summarize,
   useShownDailyResults,
+  type DailyResults,
 } from "@/features/daily/store";
 import { DailyDistribution } from "./DailyDistribution";
 import { DailyStats } from "./DailyStats";
@@ -49,9 +51,9 @@ import {
   CalendarDays,
   Check,
   CircleHelp,
-  Flame,
   Gamepad2,
   Hourglass,
+  Rows3,
   Share2,
 } from "lucide-react";
 import { useEffect, useMemo, useState, type ComponentType } from "react";
@@ -137,7 +139,7 @@ function ShareButton({ text, isMinimalText }: ShareButtonProps) {
  * the text first shows in the share sheet, with nothing to explain it.
  * Only the marks this post shows; How it works lists them all.
  */
-function ShareHelp({ text }: { text: string }) {
+function ShareHelp({ text, maxGuesses }: { text: string; maxGuesses: number }) {
   const { t } = useTranslation();
   const label = t("daily.shareLegend.button");
 
@@ -171,7 +173,7 @@ function ShareHelp({ text }: { text: string }) {
         >
           {text}
         </p>
-        <ShareLegend marks={marksIn(text)} />
+        <ShareLegend marks={marksIn(text)} maxGuesses={maxGuesses} />
       </PopoverContent>
     </Popover>
   );
@@ -307,8 +309,31 @@ export function PracticeLink() {
 }
 
 /* Shown in place of the palette once the daily game is over (0012). */
-export function DailyResultPanel() {
+/*
+ * A loss ends the streak, so the next code gets the extra row, and the
+ * finished day says so. The 10th win says nothing: day 11's row fewer is a
+ * surprise (0012).
+ */
+export function NextRowsNote({
+  results,
+  day,
+}: {
+  results: DailyResults;
+  day: number;
+}) {
   const { t } = useTranslation();
+  const nextMaxGuesses = dailyMaxGuesses(streakBefore(results, day + 1));
+  if (nextMaxGuesses !== NO_STREAK_MAX_GUESSES) return null;
+
+  return (
+    <p className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+      <Rows3 aria-hidden className="size-4 shrink-0" />
+      {t("daily.extraRowNext")}
+    </p>
+  );
+}
+
+export function DailyResultPanel() {
   const actor = useGameActorRef();
   const isWon = useGameSelector((snapshot) => snapshot.matches("won"));
   const context = useGameSelector((snapshot) => snapshot.context);
@@ -343,13 +368,6 @@ export function DailyResultPanel() {
   const sharedStreak = summarize(results, sharedDay).currentStreak;
   const guesses = context.guesses.length;
   const maxGuesses = maxGuessesFor(context);
-  /*
-   * A loss on a long streak's short board gives the row back, and the panel
-   * says so. The 10th win says nothing: day 11's row fewer is a surprise
-   * (0012).
-   */
-  const hasRowBack =
-    dailyMaxGuesses(streakBefore(results, sharedDay + 1)) > maxGuesses;
   const { pegs } = DIFFICULTIES[DAILY_DIFFICULTY];
   const shareInput: ShareInput = {
     dailyNumber: sharedDay,
@@ -374,12 +392,7 @@ export function DailyResultPanel() {
         />
       </div>
 
-      {hasRowBack && (
-        <p className="flex items-center gap-1.5 text-sm font-medium text-streak">
-          <Flame aria-hidden className="size-4 shrink-0 fill-current" />
-          {t("daily.streakRowsBack")}
-        </p>
-      )}
+      <NextRowsNote results={results} day={sharedDay} />
 
       {/*
        * Once the next code is out, playing it is the next step, so it leads
@@ -410,7 +423,10 @@ export function DailyResultPanel() {
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
         {!isNextReady && <NextDailyCountdown now={now} />}
         <div className="ms-auto flex items-center gap-2">
-          <ShareHelp text={shareText({ ...shareInput, url: "" }).trimEnd()} />
+          <ShareHelp
+            text={shareText({ ...shareInput, url: "" }).trimEnd()}
+            maxGuesses={maxGuesses}
+          />
           <ShareButton
             text={shareText(shareInput)}
             isMinimalText={isMinimalText}

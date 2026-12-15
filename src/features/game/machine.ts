@@ -30,8 +30,8 @@ export type GameContext = {
   /* The day's number in a daily game (0012); null in a practice game. */
   dailyNumber: number | null;
   /*
-   * The daily code's rows, fixed when the day is dealt: 7, or 6 after a long
-   * streak (0012). Null in a practice game, which has its difficulty's.
+   * The daily code's rows, fixed when the day is dealt: 7, 8 with no streak,
+   * or 6 after a long one (0012). Null in a practice game, which has its difficulty's.
    */
   dailyMaxGuesses: number | null;
   /* The computer may swap the code after each guess (0013); never daily. */

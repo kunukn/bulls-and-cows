@@ -159,7 +159,7 @@
   "daily": {
     "title": "Código del día",
     "numbered": "Código del día {{number, number}}",
-    "description": "Un código al día, el mismo para todos. Códigos de Clásico, menos filas, un solo intento.",
+    "description": "Un código al día, el mismo para todos. Códigos de Clásico, un solo intento.",
     "solved": "Resuelto",
     "notSolved": "Sin resolver",
     "playedElsewhere": "El tablero de este código no está guardado en este navegador.",
@@ -175,7 +175,9 @@
     "oneTry": "1 intento",
     "rowsToday_one": "El código de hoy tiene {{count}} fila.",
     "rowsToday_other": "El código de hoy tiene {{count}} filas.",
-    "streakRowsBack": "El próximo código recupera su fila.",
+    "extraRowToday": "El código de hoy tiene una fila extra.",
+    "extraRowNext": "El próximo código tendrá una fila extra.",
+    "extraRowRule": "Sin racha, el código diario tiene una fila extra.",
     "streakRowsRule_one": "Tras {{count}} victoria seguida, el código diario tiene una fila menos hasta que se corte la racha.",
     "streakRowsRule_other": "Tras {{count}} victorias seguidas, el código diario tiene una fila menos hasta que se corte la racha.",
     "share": "Compartir",
@@ -316,7 +318,8 @@
       "nextCode": "A medianoche, en tu hora, llega un código nuevo. O sea, {{time}}.",
       "seed": "El código de hoy no está guardado en ningún sitio. Se calcula a partir de la fecha (día n.º {{number, number}}), así que es el mismo en todos los dispositivos.",
       "rules": "El código de hoy es de Clásico ({{details}}). Los colores se pueden repetir y tienes {{guesses, number}} intentos, uno menos que en la práctica.",
-      "rulesStreak": "El código de hoy es de Clásico ({{details}}). Los colores se pueden repetir y, tras {{days, number}} victorias seguidas, tienes {{guesses, number}} intentos, dos menos que en la práctica."
+      "rulesStreak": "El código de hoy es de Clásico ({{details}}). Los colores se pueden repetir y, tras {{days, number}} victorias seguidas, tienes {{guesses, number}} intentos, dos menos que en la práctica.",
+      "rulesExtra": "El código de hoy es de Clásico ({{details}}). Los colores se pueden repetir y tienes {{guesses, number}} intentos, los mismos que en la práctica."
     },
     "facts": {
       "knuth": "En 1977, Donald Knuth demostró que cualquier código de Clásico se puede descifrar en cinco intentos o menos.",

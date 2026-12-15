@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { DailyDistribution } from "./DailyDistribution";
 import {
   NextDailyCountdown,
+  NextRowsNote,
   PlayTodayButton,
   PracticeLink,
 } from "./DailyResultPanel";
@@ -60,6 +61,8 @@ export function DailyDoneElsewhere({ number, onPlayNext }: Props) {
       <p className="text-sm text-muted-foreground">
         {t("daily.playedElsewhere")}
       </p>
+
+      <NextRowsNote results={results} day={number} />
 
       {isNextReady && <PlayTodayButton onClick={onPlayNext} />}
 

@@ -8,6 +8,7 @@ import {
   dailyGameInput,
   dailySecret,
   nextDailyEvent,
+  NO_STREAK_MAX_GUESSES,
   STREAK_MAX_GUESSES,
 } from "./daily";
 import {
@@ -144,6 +145,23 @@ describe("daily results", () => {
       elapsedMs: expect.any(Number),
       maxGuesses: STREAK_MAX_GUESSES,
     });
+  });
+
+  it("restores a day with the extra row while its 8th guess is left (0012)", () => {
+    const actor = createActor(gameMachine, {
+      input: dailyGameInput(TODAY, NO_STREAK_MAX_GUESSES),
+    }).start();
+    actor.subscribe(saveDailyGame);
+    for (let turn = 0; turn < NO_STREAK_MAX_GUESSES - 1; turn++) {
+      guess(actor, wrongGuess());
+    }
+
+    const restored = loadDailyGame(TODAY);
+
+    expect(restored?.value).toBe("playing");
+    expect(restored && maxGuessesFor(restored.context)).toBe(
+      NO_STREAK_MAX_GUESSES,
+    );
   });
 
   it("restores a save from before streak rows with 7 rows", () => {

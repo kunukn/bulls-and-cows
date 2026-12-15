@@ -27,6 +27,13 @@ test("without marks, every symbol a post can show is explained", () => {
   expect(screen.getByText("A very lucky break")).toBeInTheDocument();
 });
 
+test("the score's example has the post's own rows", () => {
+  render(<ShareLegend maxGuesses={8} />);
+
+  expect(listedSymbols()).toContain("4/8");
+  expect(listedSymbols()).not.toContain("4/7");
+});
+
 test("with marks, only those, beside the circles and counts", () => {
   render(<ShareLegend marks={["unlucky", "lucky"]} />);
 

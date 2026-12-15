@@ -1,4 +1,7 @@
-import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
+import {
+  DAILY_MAX_GUESSES,
+  NO_STREAK_MAX_GUESSES,
+} from "@/features/daily/daily";
 import { createActor } from "xstate";
 import { DIFFICULTIES } from "./logic";
 import { gameMachine } from "./machine";
@@ -139,6 +142,10 @@ describe("game persistence", () => {
     [
       "a daily game in play with every daily row used",
       stored({ guesses: rowsOf(DAILY_MAX_GUESSES), dailyNumber: 3 }),
+    ],
+    [
+      "a daily row count the rules never deal",
+      stored({ dailyNumber: 3, dailyMaxGuesses: NO_STREAK_MAX_GUESSES + 1 }),
     ],
   ])("starts fresh given %s", (_label, stored) => {
     if (stored !== null) localStorage.setItem(GAME_STORAGE_KEY, stored);

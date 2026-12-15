@@ -18,16 +18,34 @@ export const DAILY_MAX_GUESSES = 7;
 /*
  * A player who has won this many daily codes in a row, up to yesterday, gets
  * a day with one row fewer: a challenge for the few who keep a long streak.
- * A loss ends the streak, so the next day is back to 7 rows (0012).
+ * A loss ends the streak, so the next day has the extra row below (0012).
  */
 export const STREAK_ROWS_FROM_DAYS = 10;
 export const STREAK_MAX_GUESSES = 6;
 
+/*
+ * A player with no streak to keep (a first day, or the day after a loss or a
+ * missed day) gets an extra row: a welcome for new players and a way back in
+ * after a loss (0012).
+ */
+export const NO_STREAK_MAX_GUESSES = 8;
+
 /* Rows for a day dealt after the given streak of wins (0012). */
 export function dailyMaxGuesses(streakBefore: number): number {
+  if (streakBefore === 0) return NO_STREAK_MAX_GUESSES;
+
   return streakBefore >= STREAK_ROWS_FROM_DAYS
     ? STREAK_MAX_GUESSES
     : DAILY_MAX_GUESSES;
+}
+
+/* Whether a saved or imported daily board or result has a row count the rules deal. */
+export function isDailyRowCount(value: unknown): value is number {
+  return (
+    value === NO_STREAK_MAX_GUESSES ||
+    value === DAILY_MAX_GUESSES ||
+    value === STREAK_MAX_GUESSES
+  );
 }
 
 /*
