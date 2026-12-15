@@ -1,4 +1,4 @@
-import { dailyNumber } from "@/features/daily/daily";
+import { dailyNumber, dailySecret } from "@/features/daily/daily";
 import { useDailyResults } from "@/features/daily/store";
 import { useSettings } from "@/features/game/store/settings";
 import { act, fireEvent, render, screen } from "@testing-library/react";
@@ -58,6 +58,36 @@ it("keeps the next code done at midnight when it was imported as well", () => {
   renderDaily();
 
   act(() => vi.advanceTimersByTime(3000));
+  fireEvent.click(screen.getByRole("button", { name: "Play today's code" }));
+
+  expect(
+    screen.getByRole("heading", { name: `Daily code ${today + 1}` }),
+  ).toBeInTheDocument();
+  expect(screen.getByText(/Cracked in 4 guesses/)).toBeInTheDocument();
+  expect(screen.queryByRole("region", { name: "Board" })).toBeNull();
+});
+
+/* The same file, imported on a day whose own board was then finished here. */
+it("doesn't deal an imported next code again from a finished board", () => {
+  vi.useFakeTimers({ now: new Date(2026, 11, 8, 23, 59, 50) });
+  // The board's sounds need an AudioContext, which jsdom lacks.
+  useSettings.setState({ isSoundEnabled: false, isAutoSubmit: false });
+  const today = dailyNumber();
+  useDailyResults
+    .getState()
+    .record(today + 1, { isWon: true, guesses: 4, elapsedMs: 60_000 });
+  renderDaily();
+  for (const color of dailySecret(today)) {
+    // The name ends with the colour's keyboard shortcut.
+    fireEvent.click(
+      screen.getByRole("button", { name: new RegExp(`^Add ${color}`) }),
+    );
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Check" }));
+  // Finishing the board records a result too; the board must stay to share.
+  expect(screen.getByRole("region", { name: "Board" })).toBeInTheDocument();
+
+  act(() => vi.advanceTimersByTime(11_000));
   fireEvent.click(screen.getByRole("button", { name: "Play today's code" }));
 
   expect(

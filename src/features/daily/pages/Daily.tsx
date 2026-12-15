@@ -19,8 +19,9 @@ function dayPlayedElsewhere(): number | null {
 /* The play page, run on the daily code's own game (0012). */
 export function Daily() {
   /*
-   * Decided on arrival and at Play today's code, never in between: a game
-   * finished on this page records a result too, and its board must stay.
+   * Decided on arrival and when the page moves on to a new day, never in
+   * between: a game finished on this page records a result too, and its board
+   * must stay.
    * Null once the board is to be shown.
    */
   const [elsewhereDay, setElsewhereDay] = useState(dayPlayedElsewhere);
@@ -38,7 +39,7 @@ export function Daily() {
   }
 
   return (
-    <DailyMachineProvider>
+    <DailyMachineProvider onPlayedElsewhere={setElsewhereDay}>
       <Play />
     </DailyMachineProvider>
   );

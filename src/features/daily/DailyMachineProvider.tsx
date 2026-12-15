@@ -4,10 +4,20 @@ import {
 } from "@/features/game/machine-context";
 import { useEffect, useState } from "react";
 import { dailyGameInput, dailyNumber, nextDailyEvent } from "./daily";
-import { loadDailyGame, recordDailyResult, saveDailyGame } from "./persistence";
+import {
+  isPlayedElsewhere,
+  loadDailyGame,
+  recordDailyResult,
+  saveDailyGame,
+} from "./persistence";
 import { dailyMaxGuessesFor } from "./store";
 
-type Props = {
+type SyncProps = {
+  /* Moved on to a day that already has a result; must be a stable function. */
+  onPlayedElsewhere: (day: number) => void;
+};
+
+type Props = SyncProps & {
   children: React.ReactNode;
 };
 
@@ -16,7 +26,7 @@ type Props = {
  * machine, dealt from the date, with its own save. Components inside read
  * this game through the usual game hooks.
  */
-export function DailyMachineProvider({ children }: Props) {
+export function DailyMachineProvider({ children, onPlayedElsewhere }: Props) {
   // Read once at mount; a later day arrives through NEXT_DAILY.
   const [today] = useState(() => dailyNumber());
 
@@ -27,17 +37,32 @@ export function DailyMachineProvider({ children }: Props) {
         snapshot: loadDailyGame(today),
       }}
     >
-      <DailySync />
+      <DailySync onPlayedElsewhere={onPlayedElsewhere} />
       {children}
     </GameActorProvider>
   );
 }
 
-function DailySync() {
+function DailySync({ onPlayedElsewhere }: SyncProps) {
   const actorRef = useGameActorRef();
 
   useEffect(() => {
     const subscription = actorRef.subscribe((snapshot) => {
+      const { dailyNumber: day } = snapshot.context;
+      /*
+       * An import can hold the next day too, a timezone ahead. Its try is
+       * used, so the board isn't dealt, nor saved over the finished one (0012).
+       */
+      if (
+        day !== null &&
+        snapshot.matches("playing") &&
+        isPlayedElsewhere(day)
+      ) {
+        onPlayedElsewhere(day);
+
+        return;
+      }
+
       saveDailyGame(snapshot);
       recordDailyResult(snapshot);
     });
@@ -63,7 +88,7 @@ function DailySync() {
       subscription.unsubscribe();
       document.removeEventListener("visibilitychange", startTodayWhenVisible);
     };
-  }, [actorRef]);
+  }, [actorRef, onPlayedElsewhere]);
 
   return null;
 }
