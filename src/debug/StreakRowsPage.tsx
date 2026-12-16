@@ -112,6 +112,15 @@ const SCENARIOS: Scenario[] = [
     streakBefore: 9,
   },
   {
+    id: "seven-first",
+    label:
+      "Day 2: the first day with 7 rows, before the first guess (streak 1)",
+    status: "playing",
+    rows: [],
+    maxGuesses: STREAK_MAX_GUESSES,
+    streakBefore: 1,
+  },
+  {
     id: "seven",
     label: "7 rows, streak 5",
     status: "playing",
