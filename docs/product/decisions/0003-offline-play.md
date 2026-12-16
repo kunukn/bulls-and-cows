@@ -1,6 +1,6 @@
 # 0003 — The game works offline and updates silently
 
-- **Updated:** 2026-11-20
+- **Updated:** 2026-12-16
 
 ## Context
 
@@ -11,7 +11,7 @@ The game is fully client-side: secret generation, scoring and high scores all li
 The app is an installable PWA that precaches everything it needs, sounds included, and picks up new deploys without asking.
 
 - **`vite-plugin-pwa` (Workbox `generateSW`)** precaches the build output and `public/sounds/*`, so the first offline launch has audio too.
-- **Silent auto-update** (`registerType: "autoUpdate"`): a new deploy activates on the next load; an open tab checks hourly. No "new version" prompt.
+- **Silent auto-update** (`registerType: "autoUpdate"`): a new deploy activates on the next load; an open tab checks hourly and whenever it comes back into view (at most once a minute), then reloads itself once the new version is installed. No "new version" prompt.
 - **Relative `start_url` / `scope`** so one config serves both `/` and the GitHub Pages subpath.
 
 ## Alternatives considered
