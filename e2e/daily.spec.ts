@@ -236,7 +236,7 @@ test("10 wins in a row take a row away until the streak ends", async ({
   );
   await page.goto("/daily");
   await page.getByRole("button", { name: "Play today's code" }).click();
-  await expect(page.getByText("10 wins in a row: 6 rows today.")).toBeVisible();
+  await expect(page.getByText("Long streak: 6 rows today")).toBeVisible();
   const board = page.getByRole("region", { name: "Board" });
   await expect(board.getByRole("listitem")).toHaveCount(6);
 
@@ -259,10 +259,8 @@ test("10 wins in a row take a row away until the streak ends", async ({
 
   await expect(page.getByText(/Out of guesses/)).toBeVisible();
   // The line stays through the game and after it, so the board never moves.
-  await expect(page.getByText("10 wins in a row: 6 rows today.")).toBeVisible();
-  await expect(
-    page.getByText("The next code is back to 8 rows."),
-  ).toBeVisible();
+  await expect(page.getByText("Long streak: 6 rows today")).toBeVisible();
+  await expect(page.getByText("Next code: 8 rows")).toBeVisible();
 });
 
 test("a first win takes a row away, and the day says why", async ({ page }) => {
@@ -280,9 +278,7 @@ test("a first win takes a row away, and the day says why", async ({ page }) => {
   // The 8th row is capped, not gone: the board keeps its height.
   await expect(board.getByRole("listitem")).toHaveCount(7);
   expect((await board.boundingBox())?.height).toBe(firstDay?.height);
-  await expect(
-    page.getByText("A streak takes a row away: 7 rows today."),
-  ).toBeVisible();
+  await expect(page.getByText("Streak: 7 rows today")).toBeVisible();
 });
 
 test("the Daily code switch hides the way in but keeps the page", async ({

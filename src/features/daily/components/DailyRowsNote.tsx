@@ -1,7 +1,6 @@
 import {
   DAILY_MAX_GUESSES,
   dailyNumber,
-  LONG_STREAK_FROM_DAYS,
   LONG_STREAK_MAX_GUESSES,
 } from "@/features/daily/daily";
 import { useIsStreakDay } from "@/features/daily/store";
@@ -40,10 +39,7 @@ export function DailyRowsNote() {
 
   const text =
     maxGuesses <= LONG_STREAK_MAX_GUESSES
-      ? t("daily.rowsLongStreak", {
-          days: LONG_STREAK_FROM_DAYS,
-          rows: maxGuesses,
-        })
+      ? t("daily.rowsLongStreak", { rows: maxGuesses })
       : t("daily.rowsStreak", { rows: maxGuesses });
 
   return (

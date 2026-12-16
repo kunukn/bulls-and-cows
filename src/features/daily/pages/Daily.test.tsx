@@ -69,17 +69,17 @@ it.each([
 
     renderDaily();
 
-    expect(
-      screen.queryAllByText("The next code is back to 8 rows."),
-    ).toHaveLength(isSaid ? 1 : 0);
+    expect(screen.queryAllByText("Next code: 8 rows")).toHaveLength(
+      isSaid ? 1 : 0,
+    );
   },
 );
 
 /* Fewer rows without a reason look like a bug (0012). */
 it.each([
   { streak: 0, line: null },
-  { streak: 1, line: "A streak takes a row away: 7 rows today." },
-  { streak: 10, line: "10 wins in a row: 6 rows today." },
+  { streak: 1, line: "Streak: 7 rows today" },
+  { streak: 10, line: "Long streak: 6 rows today" },
 ])("after $streak wins in a row, says: $line", ({ streak, line }) => {
   // The board's sounds need an AudioContext, which jsdom lacks.
   useSettings.setState({ isSoundEnabled: false });
