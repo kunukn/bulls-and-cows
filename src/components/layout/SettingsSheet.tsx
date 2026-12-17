@@ -62,6 +62,8 @@ export function SettingsSheet() {
   const setGameReviewEnabled = useSettings(
     (state) => state.setGameReviewEnabled,
   );
+  const isFocusMode = useSettings((state) => state.isFocusMode);
+  const setFocusMode = useSettings((state) => state.setFocusMode);
   const pegStyle = useSettings((state) => state.pegStyle);
   const setPegStyle = useSettings((state) => state.setPegStyle);
   const colorScheme = useSettings((state) => state.colorScheme);
@@ -278,6 +280,25 @@ export function SettingsSheet() {
             value={boardTheme}
             onChange={setBoardTheme}
           />
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor="settings-focus-mode" className="font-medium">
+                {t("common.focusMode")}
+              </label>
+              <Switch
+                id="settings-focus-mode"
+                checked={isFocusMode}
+                onCheckedChange={setFocusMode}
+                aria-describedby="settings-focus-mode-description"
+              />
+            </div>
+            <p
+              id="settings-focus-mode-description"
+              className="text-sm text-muted-foreground"
+            >
+              {t("common.focusModeDescription")}
+            </p>
+          </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
               <label htmlFor="settings-timer" className="font-medium">

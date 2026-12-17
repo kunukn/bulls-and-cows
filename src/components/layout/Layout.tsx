@@ -2,6 +2,7 @@ import { paths } from "@/app/paths";
 import { useSettings } from "@/features/game/store/settings";
 import { cn } from "@/utils/cn";
 import { BullBubble } from "./BullBubble";
+import { GameSelector } from "./GameSelector";
 import { HowItWorksPopover } from "./HowItWorksPopover";
 import { SettingsSheet } from "./SettingsSheet";
 import { Gamepad2, Trophy } from "lucide-react";
@@ -30,6 +31,9 @@ export function Layout() {
   const isPracticePage = useMatch({ path: paths.play, end: true }) !== null;
   const isDailyPage = useMatch(paths.daily) !== null;
   const isPlayPage = isPracticePage || isDailyPage;
+  // Focus mode moves the level picker and daily link up here (0020).
+  const isGameSelectorShown =
+    useSettings((state) => state.isFocusMode) && isPlayPage;
   /*
    * Developer pages are lists and grids read on a desktop: a wide column
    * shows more of them at once. "/*" matches /_debug itself too.
@@ -53,12 +57,20 @@ export function Layout() {
               {isMinimalText ? (
                 <span className="sr-only">{t("app.title")}</span>
               ) : (
-                // Fits beside four header icons at 320px, ~12px to spare.
-                <span>{t("app.title")}</span>
+                /*
+                 * Fits beside four header icons at 320px, ~12px to spare.
+                 * A fifth, the game selector, fits from 360px.
+                 */
+                <span
+                  className={isGameSelectorShown ? "narrow:sr-only" : undefined}
+                >
+                  {t("app.title")}
+                </span>
               )}
             </h1>
           </div>
           <div className="flex items-center gap-1">
+            {isGameSelectorShown && <GameSelector isDailyPage={isDailyPage} />}
             {isPlayPage && <HowItWorksPopover isDailyPage={isDailyPage} />}
             <nav className="flex gap-1">
               {/* Icon-only: the layout is 448px max (512px on desktop, 576px on tall screens), too narrow for every language's

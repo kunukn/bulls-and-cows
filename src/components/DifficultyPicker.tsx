@@ -62,6 +62,53 @@ function familyStars(difficulty: Difficulty): number {
 }
 
 /*
+ * Whether pegs and colours alone would show two of a family's variants the
+ * same (Easy and Easy Mini), so the rows have to be shown too.
+ */
+export function isRowsNeeded(variants: readonly Difficulty[]): boolean {
+  const counts = new Set(
+    variants.map((key) => {
+      const { pegs, colors } = DIFFICULTIES[key];
+
+      return `${pegs}:${colors}`;
+    }),
+  );
+
+  return counts.size < variants.length;
+}
+
+/*
+ * A level's name, or with Minimal text its family's stars (1 Easy, 2
+ * Classic, 3 Hard); the name stays for screen readers + tooltip.
+ */
+export function LevelName({
+  difficulty,
+  className,
+}: {
+  difficulty: Difficulty;
+  className?: string;
+}) {
+  const { t } = useTranslation();
+  const isMinimalText = useSettings((state) => state.isMinimalText);
+  const name = t(`difficulty.${difficulty}`);
+
+  if (!isMinimalText) return <span className={className}>{name}</span>;
+
+  return (
+    <span title={name} className={cn("flex items-center gap-0.5", className)}>
+      {Array.from({ length: familyStars(difficulty) }, (_, star) => (
+        <Star
+          key={star}
+          aria-hidden
+          className="size-3.5 fill-current sm:size-4"
+        />
+      ))}
+      <span className="sr-only">{name}</span>
+    </span>
+  );
+}
+
+/*
  * What a segment shows for a level: its name and counts, or its stars. With
  * stars, rows too where the counts alone would show two variants the same.
  */
@@ -76,25 +123,10 @@ function SegmentContent({
   const isMinimalText = useSettings((state) => state.isMinimalText);
 
   if (isMinimalText) {
-    /*
-     * Stars for the family (1 Easy, 2 Classic, 3 Hard), the counts below
-     * for the variant; the name stays for screen readers + tooltip.
-     */
+    // Stars for the family, the counts below for the variant.
     return (
       <>
-        <span
-          title={t(`difficulty.${difficulty}`)}
-          className="flex h-5 items-center justify-center gap-0.5"
-        >
-          {Array.from({ length: familyStars(difficulty) }, (_, star) => (
-            <Star
-              key={star}
-              aria-hidden
-              className="size-3.5 fill-current sm:size-4"
-            />
-          ))}
-          <span className="sr-only">{t(`difficulty.${difficulty}`)}</span>
-        </span>
+        <LevelName difficulty={difficulty} className="h-5 justify-center" />
         <LevelCounts
           difficulty={difficulty}
           isRowsShown={isRowsShown}
@@ -116,7 +148,7 @@ function SegmentContent({
  * Icon + count instead of words; the words stay for screen readers + tooltip.
  * Rows only where pegs and colours can't tell a family's variants apart.
  */
-function LevelCounts({
+export function LevelCounts({
   difficulty,
   isRowsShown = false,
   className,
@@ -201,14 +233,7 @@ function FamilySegment<Variant extends Difficulty>({
   if (isFamilySelected && value !== shownVariant) setShownVariant(value);
 
   const variant = isFamilySelected ? value : (shownVariant ?? playedVariant);
-  const isRowsShown =
-    new Set(
-      variants.map((key) => {
-        const { pegs, colors } = DIFFICULTIES[key];
-
-        return `${pegs}:${colors}`;
-      }),
-    ).size < variants.length;
+  const isRowsShown = isRowsNeeded(variants);
 
   function handleVariantPick(next: string) {
     if (!isVariant(next) || next === value) return;

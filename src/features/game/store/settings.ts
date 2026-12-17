@@ -65,6 +65,12 @@ type SettingsStore = {
   /* A practice win streak caps rows on the next board (0019). */
   isStreakRowsEnabled: boolean;
   setStreakRowsEnabled: (isStreakRowsEnabled: boolean) => void;
+  /*
+   * The level picker and daily link move into a header menu, leaving the
+   * board alone on the page; off by default (0020).
+   */
+  isFocusMode: boolean;
+  setFocusMode: (isFocusMode: boolean) => void;
   /* Marks and counts on a finished practice board; off by default (0014). */
   isGameReviewEnabled: boolean;
   setGameReviewEnabled: (isGameReviewEnabled: boolean) => void;
@@ -119,6 +125,8 @@ export const useSettings = create<SettingsStore>()(
       isStreakRowsEnabled: false,
       setStreakRowsEnabled: (isStreakRowsEnabled) =>
         set({ isStreakRowsEnabled }),
+      isFocusMode: false,
+      setFocusMode: (isFocusMode) => set({ isFocusMode }),
       isGameReviewEnabled: false,
       setGameReviewEnabled: (isGameReviewEnabled) =>
         set({ isGameReviewEnabled }),

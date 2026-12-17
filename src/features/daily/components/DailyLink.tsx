@@ -15,6 +15,29 @@ const endClass =
 
 /* The way into today's daily code from the practice page (0012). */
 export function DailyLink() {
+  const { t } = useTranslation();
+  const isMinimalText = useSettings((state) => state.isMinimalText);
+
+  return (
+    <Link
+      to={paths.daily}
+      title={
+        isMinimalText
+          ? t("daily.numbered", { number: dailyNumber() })
+          : undefined
+      }
+      className={linkClass}
+    >
+      <DailyLinkContent />
+    </Link>
+  );
+}
+
+/*
+ * Today's number and how it went, inside a link: the page's row above, or
+ * the header's game selector (0020).
+ */
+export function DailyLinkContent() {
   const { t, i18n } = useTranslation();
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const today = dailyNumber();
@@ -23,11 +46,7 @@ export function DailyLink() {
   const StatusIcon = result?.isWon ? CircleCheck : CircleX;
 
   return (
-    <Link
-      to={paths.daily}
-      title={isMinimalText ? title : undefined}
-      className={linkClass}
-    >
+    <>
       <CalendarDays aria-hidden className="size-4 shrink-0" />
       {isMinimalText ? (
         <>
@@ -54,6 +73,6 @@ export function DailyLink() {
           <ChevronRight aria-hidden className="size-4 rtl:-scale-x-100" />
         )}
       </span>
-    </Link>
+    </>
   );
 }

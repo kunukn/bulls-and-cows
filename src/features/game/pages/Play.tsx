@@ -1,20 +1,19 @@
-import { ConfirmDialog } from "@/components/ConfirmDialog";
-import { DifficultyPicker } from "@/components/DifficultyPicker";
+import { DifficultyPicker, LevelName } from "@/components/DifficultyPicker";
 import { DailyHeader } from "@/features/daily/components/DailyHeader";
 import { DailyLink } from "@/features/daily/components/DailyLink";
 import { DailyResultPanel } from "@/features/daily/components/DailyResultPanel";
 import { DailyRowsNote } from "@/features/daily/components/DailyRowsNote";
-import { paletteFor, type Difficulty } from "@/features/game/logic";
+import { paletteFor } from "@/features/game/logic";
 import { maxGuessesFor } from "@/features/game/machine";
-import { newGameEvent } from "@/features/game/newGame";
 import {
   useGameActorRef,
   useGameSelector,
 } from "@/features/game/machine-context";
 import { useSettings } from "@/features/game/store/settings";
+import { useChangeDifficulty } from "@/features/game/useChangeDifficulty";
 import { cn } from "@/utils/cn";
 import { Shuffle } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Board } from "../components/Board";
 import { COW_PEG_CLASS, useBullPegClass } from "../components/FeedbackPegs";
@@ -38,36 +37,18 @@ export function Play() {
   );
   // The game's own mode, not the setting: a switch flipped mid-game waits (0013).
   const isSwapMode = useGameSelector((snapshot) => snapshot.context.isSwapMode);
-  const hasProgress = useGameSelector(
-    (snapshot) => snapshot.context.startedAt > 0,
-  );
-  const setDifficulty = useSettings((state) => state.setDifficulty);
   const isTimerVisible = useSettings((state) => state.isTimerVisible);
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const isDailyEnabled = useSettings((state) => state.isDailyEnabled);
   const isAutoSubmit = useSettings((state) => state.isAutoSubmit);
+  // The header's game selector picks the level instead (0020).
+  const isFocusMode = useSettings((state) => state.isFocusMode);
   const bullPegClass = useBullPegClass();
   // Hidden only while playing; the final time shows once the game ends.
   const isTimerShown = isTimerVisible || !isPlaying;
-  // Difficulty waiting on the abandon dialog; null while it is closed.
-  const [pendingDifficulty, setPendingDifficulty] = useState<Difficulty | null>(
-    null,
-  );
-
-  function startGame(next: Difficulty) {
-    setDifficulty(next);
-    actor.send(newGameEvent(next));
-  }
-
-  function changeDifficulty(next: Difficulty) {
-    if (isPlaying && hasProgress) {
-      setPendingDifficulty(next);
-
-      return;
-    }
-
-    startGame(next);
-  }
+  const { changeDifficulty, abandonDialog } = useChangeDifficulty();
+  // With the picker gone, the info row names the level being played.
+  const isLevelShown = isFocusMode && dailyNumber === null;
 
   /*
    * With Auto check on, a full row is always checked (0008): the last peg
@@ -140,34 +121,33 @@ export function Play() {
   return (
     <div className="flex flex-col gap-4">
       {dailyNumber === null ? (
-        <>
-          {isDailyEnabled && <DailyLink />}
-          <DifficultyPicker
-            name="difficulty"
-            legend={t("difficulty.legend")}
-            value={difficulty}
-            onChange={changeDifficulty}
-          />
-        </>
+        !isFocusMode && (
+          <>
+            {isDailyEnabled && <DailyLink />}
+            <DifficultyPicker
+              name="difficulty"
+              legend={t("difficulty.legend")}
+              value={difficulty}
+              onChange={changeDifficulty}
+            />
+          </>
+        )
       ) : (
         <>
           <DailyHeader number={dailyNumber} maxGuesses={maxGuesses} />
           <DailyRowsNote />
         </>
       )}
-      <ConfirmDialog
-        isOpen={pendingDifficulty !== null}
-        onOpenChange={(isOpen) => {
-          if (!isOpen) setPendingDifficulty(null);
-        }}
-        title={t("game.abandonConfirm")}
-        description={t("game.abandonDescription")}
-        confirmLabel={t("game.abandon")}
-        onConfirm={() => pendingDifficulty && startGame(pendingDifficulty)}
-      />
+      {abandonDialog}
       {/* Minimal text drops the legend; the help popover still explains pegs. */}
-      {(!isMinimalText || isTimerShown || isPlaying) && (
+      {(!isMinimalText || isTimerShown || isPlaying || isLevelShown) && (
         <div className="flex items-center justify-between gap-3 px-1 text-xs text-muted-foreground">
+          {isLevelShown && (
+            <LevelName
+              difficulty={difficulty}
+              className="font-medium whitespace-nowrap text-subtle"
+            />
+          )}
           {!isMinimalText && (
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="flex items-center gap-1.5">
