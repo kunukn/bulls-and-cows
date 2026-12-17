@@ -1,5 +1,11 @@
 import { paths } from "@/app/paths";
-import { isRowsNeeded, LevelCounts } from "@/components/DifficultyPicker";
+import {
+  isRowsNeeded,
+  LEVEL_MENU_NAME_CLASS,
+  LEVEL_MENU_ROW_CLASS,
+  LevelCounts,
+  levelMenuGridClass,
+} from "@/components/DifficultyPicker";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -31,9 +37,6 @@ const FAMILIES: readonly (readonly Difficulty[])[] = [
   CLASSIC_VARIANTS,
   HARD_VARIANTS,
 ];
-
-// 44px rows on touch screens (Apple's minimum target), as in the ▾ menus.
-const ITEM_CLASS = "py-2 pointer-coarse:py-3";
 
 type Props = {
   isDailyPage: boolean;
@@ -104,7 +107,8 @@ export function GameSelector({ isDailyPage }: Props) {
             <>
               <DropdownMenuItem
                 asChild
-                className={`${ITEM_CLASS} gap-4 font-medium`}
+                // As tall as the level rows: 44px on touch screens.
+                className="gap-4 py-2 font-medium pointer-coarse:py-3"
               >
                 <Link to={paths.daily}>
                   <DailyLinkContent />
@@ -113,15 +117,11 @@ export function GameSelector({ isDailyPage }: Props) {
               <DropdownMenuSeparator className="pointer-coarse:my-2" />
             </>
           )}
-          {/*
-           * One grid for every level: name, pegs, colours, rows. Each row is
-           * a subgrid and its counts unwrap into the columns, so the counts
-           * line up down the menu whatever the name or a count's width.
-           */}
+          {/* One grid for every level, so the counts line up down the menu. */}
           <DropdownMenuRadioGroup
             value={ticked}
             onValueChange={handlePick}
-            className="grid grid-cols-[1fr_auto_auto_auto] gap-x-2.5"
+            className={levelMenuGridClass(FAMILIES.some(isRowsNeeded))}
           >
             {FAMILIES.map((variants, index) => {
               const isRowsShown = isRowsNeeded(variants);
@@ -135,9 +135,9 @@ export function GameSelector({ isDailyPage }: Props) {
                     <DropdownMenuRadioItem
                       key={key}
                       value={key}
-                      className={`${ITEM_CLASS} col-span-full grid grid-cols-subgrid gap-x-2.5`}
+                      className={LEVEL_MENU_ROW_CLASS}
                     >
-                      <span className="pe-1.5 font-medium">
+                      <span className={LEVEL_MENU_NAME_CLASS}>
                         {t(`difficulty.${key}`)}
                       </span>
                       <LevelCounts

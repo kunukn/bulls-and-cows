@@ -53,6 +53,28 @@ const SEGMENT_CLASS =
 const SEGMENT_COUNTS_CLASS =
   "justify-center gap-1.5 group-has-[input:checked]:text-subtle sm:gap-2.5";
 
+/*
+ * A menu of levels as one grid: name, pegs, colours, and rows where a
+ * family needs them. Each row is a subgrid (LEVEL_MENU_ROW_CLASS) and its
+ * LevelCounts unwrap into the columns ("contents"), so every count sits
+ * under the same count in the rows above, whatever a name's or a count's
+ * width. The row repeats the gap: a subgrid's own gap would replace it.
+ */
+export function levelMenuGridClass(isRowsShown: boolean): string {
+  return cn(
+    "grid gap-x-2.5",
+    isRowsShown
+      ? "grid-cols-[1fr_auto_auto_auto]"
+      : "grid-cols-[1fr_auto_auto]",
+  );
+}
+
+export const LEVEL_MENU_ROW_CLASS =
+  "col-span-full grid grid-cols-subgrid gap-x-2.5 py-2 pointer-coarse:py-3";
+
+// The gap before the counts, on top of the grid's.
+export const LEVEL_MENU_NAME_CLASS = "pe-1.5 font-medium";
+
 function familyStars(difficulty: Difficulty): number {
   if (isClassicVariant(difficulty)) return 2;
 
@@ -310,19 +332,22 @@ function FamilySegment<Variant extends Difficulty>({
           <DropdownMenuRadioGroup
             value={isFamilySelected ? value : ""}
             onValueChange={handleVariantPick}
+            className={levelMenuGridClass(isRowsShown)}
           >
             {/* Widened from Variant: i18next can't type a generic key. */}
             {variants.map((key: Difficulty) => (
               <DropdownMenuRadioItem
                 key={key}
                 value={key}
-                className="gap-4 py-2 pointer-coarse:py-3"
+                className={LEVEL_MENU_ROW_CLASS}
               >
-                <span className="font-medium">{t(`difficulty.${key}`)}</span>
+                <span className={LEVEL_MENU_NAME_CLASS}>
+                  {t(`difficulty.${key}`)}
+                </span>
                 <LevelCounts
                   difficulty={key}
                   isRowsShown={isRowsShown}
-                  className="ms-auto gap-2.5"
+                  className="contents"
                 />
               </DropdownMenuRadioItem>
             ))}
