@@ -227,6 +227,7 @@
       "coinFlip": "خمّنت الصحيح من بين رمزين",
       "diceRoll": "خمّنت الصحيح من بين ثلاثة أو أربعة رموز",
       "streak": "أيام فوز متتالية",
+      "streakThreads": "أيام فوز متتالية، على Threads",
       "score": "التخمينات المستخدمة. X: لم يُكسر الرمز"
     },
     "monthSummary": "تم حل {{won, number}} من {{played, number}}"

@@ -195,6 +195,7 @@
       "coinFlip": "Acertou entre dois códigos",
       "diceRoll": "Acertou entre três ou quatro códigos",
       "streak": "Dias vencidos seguidos",
+      "streakThreads": "Dias vencidos seguidos, no Threads",
       "score": "Palpites usados. X: não descoberto"
     },
     "monthSummary": "{{won, number}} de {{played, number}} resolvidos"

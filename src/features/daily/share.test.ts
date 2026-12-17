@@ -137,10 +137,20 @@ test("a streak follows the score, as a flame where emoji work", () => {
   expect(heading).toBe(`tyrko 3 2/${MAX} · 🔥5`);
 });
 
-test("the Threads text leaves the streak out: its link breaks the flame", () => {
+test("the Threads text gives the streak as ×: its link breaks the flame", () => {
   const heading = shareText({
     ...RESULT,
     streak: 5,
+    network: "threads",
+  }).split("\n")[0];
+
+  expect(heading).toBe(`tyrko 3 2/${MAX} · ×5`);
+});
+
+test("the Threads text skips a 1-day streak too", () => {
+  const heading = shareText({
+    ...RESULT,
+    streak: 1,
     network: "threads",
   }).split("\n")[0];
 

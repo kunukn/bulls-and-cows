@@ -195,6 +195,7 @@
       "coinFlip": "Gættede rigtigt mellem to koder",
       "diceRoll": "Gættede rigtigt blandt tre eller fire koder",
       "streak": "Dage vundet i træk",
+      "streakThreads": "Dage vundet i træk, på Threads",
       "score": "Gæt brugt. X: ikke knækket"
     },
     "monthSummary": "{{won, number}} af {{played, number}} løst"

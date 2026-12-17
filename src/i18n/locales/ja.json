@@ -187,6 +187,7 @@
       "coinFlip": "ふたつのコードから当てた",
       "diceRoll": "3〜4個のコードから当てた",
       "streak": "連続で勝った日数",
+      "streakThreads": "Threads での連続で勝った日数",
       "score": "使った予想の数。X：解けなかった"
     },
     "monthSummary": "{{played, number}}回中{{won, number}}回とけた"

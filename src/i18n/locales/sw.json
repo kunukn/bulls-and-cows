@@ -195,6 +195,7 @@
       "coinFlip": "Umekisia sahihi kati ya misimbo miwili",
       "diceRoll": "Umekisia sahihi kati ya misimbo mitatu au minne",
       "streak": "Siku za ushindi mfululizo",
+      "streakThreads": "Siku za ushindi mfululizo, kwenye Threads",
       "score": "Makisio yaliyotumika. X: haukufumbuliwa"
     },
     "monthSummary": "Umefumbua {{won, number}} kati ya {{played, number}}"

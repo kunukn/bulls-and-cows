@@ -195,6 +195,7 @@
       "coinFlip": "দুটো কোডের মধ্যে ঠিক আন্দাজ",
       "diceRoll": "তিন-চারটে কোডের মধ্যে ঠিক আন্দাজ",
       "streak": "টানা জেতা দিন",
+      "streakThreads": "টানা জেতা দিন, Threads-এ",
       "score": "কটা অনুমান লাগল। X: কোড ভাঙা যায়নি"
     },
     "monthSummary": "{{played, number}}টির মধ্যে {{won, number}}টি সমাধান"

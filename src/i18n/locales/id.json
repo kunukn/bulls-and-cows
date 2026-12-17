@@ -187,6 +187,7 @@
       "coinFlip": "Tebakan tepat di antara dua kode",
       "diceRoll": "Tebakan tepat di antara tiga atau empat kode",
       "streak": "Hari menang beruntun",
+      "streakThreads": "Hari menang beruntun, di Threads",
       "score": "Tebakan terpakai. X: tidak terpecahkan"
     },
     "monthSummary": "{{won, number}} dari {{played, number}} terpecahkan"

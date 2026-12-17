@@ -41,33 +41,43 @@ export function marksIn(text: string): ShareMark[] {
   );
 }
 
+// The streak's sign where emoji can't go (Threads), in place of 🔥.
+export const TEXT_STREAK_SYMBOL = "×";
+
 type MarkSymbols = typeof MARK_SYMBOLS;
 
 /*
- * The circles, and the marks beside them; null where emoji can't go, which
- * leaves every mark and the streak out.
+ * The circles, the marks beside them (null where emoji can't go, which
+ * leaves every mark out) and the sign before the streak's count.
  */
 type ShareSymbols = {
   bull: string;
   cow: string;
   miss: string;
   marks: MarkSymbols | null;
+  streak: string;
 };
 
 // Emoji are drawn one width apart, so the rows line up as a grid.
-const EMOJI_SYMBOLS: ShareSymbols = { ...CIRCLE_SYMBOLS, marks: MARK_SYMBOLS };
+const EMOJI_SYMBOLS: ShareSymbols = {
+  ...CIRCLE_SYMBOLS,
+  marks: MARK_SYMBOLS,
+  streak: MARK_SYMBOLS.streak,
+};
 
 /*
  * Threads' compose link turns every emoji into "�" (0012). These text
  * shapes come through, and are one width in its font so the rows still line
- * up; the dotted and small circles aren't. No marks and no streak: they are
- * emoji, and Threads goes without them rather than get words in their place.
+ * up; the dotted and small circles aren't. No marks: they are emoji, and
+ * Threads goes without them rather than get words in their place. The
+ * streak keeps its count behind "×", plain text in no language.
  */
 const TEXT_SYMBOLS: ShareSymbols = {
   bull: "●",
   cow: "◎",
   miss: "○",
   marks: null,
+  streak: TEXT_STREAK_SYMBOL,
 };
 
 const NETWORK_SYMBOLS: Partial<Record<ShareNetwork, ShareSymbols>> = {
@@ -196,8 +206,8 @@ function storyMarks(
  * them rather than laid out per slot like a Wordle grid. Then the codes left,
  * except on the winning row, where it's always 1; it gets a mark for how
  * the win came instead, unless it was worked out. Any other row can get a
- * luck mark too. Where emoji can't go, the marks and the streak are left
- * out. No arrow before the count: these lines have no letters to set
+ * luck mark too. Where emoji can't go, the marks are left out and the
+ * streak takes "×". No arrow before the count: these lines have no letters to set
  * their direction, and an arrow wouldn't mirror in Arabic.
  */
 export function shareText({
@@ -221,8 +231,8 @@ export function shareText({
    */
   const heading = `${SHARE_NAME} ${dailyNumber} ${score}`;
   const fullHeading =
-    marks && streak >= SHARED_STREAK_MIN_DAYS
-      ? `${heading} · ${marks.streak}${streak}`
+    streak >= SHARED_STREAK_MIN_DAYS
+      ? `${heading} · ${symbols.streak}${streak}`
       : heading;
   const lines = guesses.map(({ black, white }, index) => {
     const circles =

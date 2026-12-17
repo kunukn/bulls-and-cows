@@ -2,13 +2,17 @@ import {
   CIRCLE_SYMBOLS,
   MARK_SYMBOLS,
   SHARE_MARKS,
+  TEXT_STREAK_SYMBOL,
   type ShareMark,
 } from "@/features/daily/share";
 import { DAILY_MAX_GUESSES } from "@/features/daily/daily";
 import { useTranslation } from "react-i18next";
 
 type ShareLegendProps = {
-  // Only these marks; all of them when left out. Circles and counts always.
+  /*
+   * Only these marks, for a player's own post; every symbol any site's post
+   * can show when left out. Circles and counts always.
+   */
   marks?: readonly ShareMark[];
   // The rows in the score's example: a post's own, else a usual day's.
   maxGuesses?: number;
@@ -20,20 +24,34 @@ type ShareLegendProps = {
  * then the score. Symbols come from share.ts, so they match the text.
  */
 export function ShareLegend({
-  marks = SHARE_MARKS,
+  marks,
   maxGuesses = DAILY_MAX_GUESSES,
 }: ShareLegendProps) {
   const { t } = useTranslation();
+  const listedMarks = marks ?? SHARE_MARKS;
+  /*
+   * A player's own post is the emoji text, so its legend never needs ×;
+   * the full one explains a Threads post too.
+   */
+  const isFullLegend = marks === undefined;
   const rows = [
     { symbol: CIRCLE_SYMBOLS.bull, meaning: t("game.legendBull") },
     { symbol: CIRCLE_SYMBOLS.cow, meaning: t("game.legendCow") },
     { symbol: CIRCLE_SYMBOLS.miss, meaning: t("daily.shareLegend.miss") },
     // A typical first-row count, to show where the number sits.
     { symbol: "208", meaning: t("daily.shareLegend.codesLeft") },
-    ...SHARE_MARKS.filter((mark) => marks.includes(mark)).map((mark) => ({
+    ...SHARE_MARKS.filter((mark) => listedMarks.includes(mark)).map((mark) => ({
       symbol: MARK_SYMBOLS[mark],
       meaning: t(`daily.shareLegend.${mark}`),
     })),
+    ...(isFullLegend
+      ? [
+          {
+            symbol: TEXT_STREAK_SYMBOL,
+            meaning: t("daily.shareLegend.streakThreads"),
+          },
+        ]
+      : []),
     {
       symbol: `4/${maxGuesses}`,
       meaning: t("daily.shareLegend.score"),

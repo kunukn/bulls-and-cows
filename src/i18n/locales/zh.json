@@ -187,6 +187,7 @@
       "coinFlip": "两个密码里猜中了",
       "diceRoll": "三四个密码里猜中了",
       "streak": "连续赢的天数",
+      "streakThreads": "Threads 上：连续赢的天数",
       "score": "用了几次猜测。X：没破解"
     },
     "monthSummary": "已破解 {{won, number}}/{{played, number}}"

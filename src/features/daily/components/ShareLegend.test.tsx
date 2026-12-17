@@ -22,9 +22,17 @@ test("without marks, every symbol a post can show is explained", () => {
     "🪙",
     "🎲",
     "🔥",
+    "×",
     "4/8",
   ]);
   expect(screen.getByText("A very lucky break")).toBeInTheDocument();
+  expect(screen.getByText("Days won in a row, on Threads")).toBeInTheDocument();
+});
+
+test("a player's own post, streak and all, has no ×: it's the emoji text", () => {
+  render(<ShareLegend marks={["streak"]} />);
+
+  expect(listedSymbols()).toEqual(["⚫", "⚪", "◽", "208", "🔥", "4/8"]);
 });
 
 test("the score's example has the post's own rows", () => {

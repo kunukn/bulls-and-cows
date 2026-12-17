@@ -195,6 +195,7 @@
       "coinFlip": "Bien deviné entre deux codes",
       "diceRoll": "Bien deviné parmi trois ou quatre codes",
       "streak": "Jours gagnés d'affilée",
+      "streakThreads": "Jours gagnés d'affilée, sur Threads",
       "score": "Essais utilisés. X : code pas trouvé"
     },
     "monthSummary": "{{won, number}} sur {{played, number}} trouvés"

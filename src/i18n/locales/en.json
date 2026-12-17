@@ -195,6 +195,7 @@
       "coinFlip": "Guessed right between two codes",
       "diceRoll": "Guessed right among three or four codes",
       "streak": "Days won in a row",
+      "streakThreads": "Days won in a row, on Threads",
       "score": "Guesses used. X: not cracked"
     },
     "monthSummary": "{{won, number}} of {{played, number}} solved"

@@ -195,6 +195,7 @@
       "coinFlip": "दो कोड में से सही अंदाज़ा",
       "diceRoll": "तीन-चार कोड में से सही अंदाज़ा",
       "streak": "लगातार जीते दिन",
+      "streakThreads": "लगातार जीते दिन, Threads पर",
       "score": "कितने अंदाज़े लगे। X: कोड नहीं खुला"
     },
     "monthSummary": "{{played, number}} में से {{won, number}} हल"

@@ -195,6 +195,7 @@
       "coinFlip": "Acertaste entre dos códigos",
       "diceRoll": "Acertaste entre tres o cuatro códigos",
       "streak": "Días ganados seguidos",
+      "streakThreads": "Días ganados seguidos, en Threads",
       "score": "Intentos usados. X: sin descifrar"
     },
     "monthSummary": "{{won, number}} de {{played, number}} resueltos"

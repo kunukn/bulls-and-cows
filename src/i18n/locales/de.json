@@ -195,6 +195,7 @@
       "coinFlip": "Richtig geraten zwischen zwei Codes",
       "diceRoll": "Richtig geraten unter drei oder vier Codes",
       "streak": "Tage in Folge gewonnen",
+      "streakThreads": "Tage in Folge gewonnen, auf Threads",
       "score": "Versuche gebraucht. X: nicht geknackt"
     },
     "monthSummary": "{{won, number}} von {{played, number}} gelöst"
