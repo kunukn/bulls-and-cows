@@ -33,7 +33,7 @@ const FAMILIES: readonly (readonly Difficulty[])[] = [
 ];
 
 // 44px rows on touch screens (Apple's minimum target), as in the ▾ menus.
-const ITEM_CLASS = "gap-4 py-2 pointer-coarse:py-3";
+const ITEM_CLASS = "py-2 pointer-coarse:py-3";
 
 type Props = {
   isDailyPage: boolean;
@@ -102,7 +102,10 @@ export function GameSelector({ isDailyPage }: Props) {
         >
           {isDailyEnabled && !isDailyPage && (
             <>
-              <DropdownMenuItem asChild className={`${ITEM_CLASS} font-medium`}>
+              <DropdownMenuItem
+                asChild
+                className={`${ITEM_CLASS} gap-4 font-medium`}
+              >
                 <Link to={paths.daily}>
                   <DailyLinkContent />
                 </Link>
@@ -110,28 +113,37 @@ export function GameSelector({ isDailyPage }: Props) {
               <DropdownMenuSeparator className="pointer-coarse:my-2" />
             </>
           )}
-          <DropdownMenuRadioGroup value={ticked} onValueChange={handlePick}>
+          {/*
+           * One grid for every level: name, pegs, colours, rows. Each row is
+           * a subgrid and its counts unwrap into the columns, so the counts
+           * line up down the menu whatever the name or a count's width.
+           */}
+          <DropdownMenuRadioGroup
+            value={ticked}
+            onValueChange={handlePick}
+            className="grid grid-cols-[1fr_auto_auto_auto] gap-x-2.5"
+          >
             {FAMILIES.map((variants, index) => {
               const isRowsShown = isRowsNeeded(variants);
 
               return (
                 <Fragment key={variants[0]}>
                   {index > 0 && (
-                    <DropdownMenuSeparator className="pointer-coarse:my-2" />
+                    <DropdownMenuSeparator className="col-span-full pointer-coarse:my-2" />
                   )}
                   {variants.map((key) => (
                     <DropdownMenuRadioItem
                       key={key}
                       value={key}
-                      className={ITEM_CLASS}
+                      className={`${ITEM_CLASS} col-span-full grid grid-cols-subgrid gap-x-2.5`}
                     >
-                      <span className="font-medium">
+                      <span className="pe-1.5 font-medium">
                         {t(`difficulty.${key}`)}
                       </span>
                       <LevelCounts
                         difficulty={key}
                         isRowsShown={isRowsShown}
-                        className="ms-auto gap-2.5"
+                        className="contents"
                       />
                     </DropdownMenuRadioItem>
                   ))}
