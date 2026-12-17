@@ -40,10 +40,11 @@ export function isPracticeRowCount(
   value: unknown,
 ): value is number {
   const { maxGuesses } = DIFFICULTIES[difficulty];
+  const fewestRows = Math.max(maxGuesses - 2, FEWEST_ROWS[difficulty] ?? 0);
 
   return (
     Number.isInteger(value) &&
-    (value as number) >= maxGuesses - 2 &&
+    (value as number) >= fewestRows &&
     (value as number) <= maxGuesses
   );
 }

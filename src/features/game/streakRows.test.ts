@@ -1,5 +1,6 @@
 import { DIFFICULTIES, DIFFICULTY_KEYS, type Difficulty } from "./logic";
 import {
+  isPracticeRowCount,
   LONG_STREAK_CAP_WINS,
   practiceRows,
   STREAK_CAP_WINS,
@@ -49,5 +50,12 @@ describe("practiceRows", () => {
       expect(tightest).toBeGreaterThanOrEqual(ALWAYS_WINNABLE_WITHIN[level]);
       expect(tightest).toBeLessThan(DIFFICULTIES[level].maxGuesses);
     }
+  });
+});
+
+describe("isPracticeRowCount", () => {
+  it("takes no row count below the one practiceRows deals on Easy Mini", () => {
+    expect(isPracticeRowCount("easyMini", 5)).toBe(true);
+    expect(isPracticeRowCount("easyMini", 4)).toBe(false);
   });
 });
