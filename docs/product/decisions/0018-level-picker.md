@@ -1,28 +1,33 @@
-# 0018 — The level picker has three segments: Easy, the Classic family and the Hard family
+# 0018 — The level picker has three segments: the Easy, Classic and Hard families
 
-- **Updated:** 2026-12-10
+- **Updated:** 2026-12-17
 
 ## Context
 
-There are seven levels: Easy, Classic, Classic 7, Classic 8, Hard, Hard 7 and Hard 8. The picker sits on the game page and on High scores, in a column that is 336px wide on a 360px phone, the narrowest the app is designed for. One segment per level leaves about 45px each, which doesn't hold "Klassisch 7" or "Classique 7", let alone a longer name. Scrolling the row would hide a level off-screen.
+There are eight levels: Easy, Easy Mini, Classic, Classic 7, Classic 8, Hard, Hard 7 and Hard 8. The picker sits on the game page and on High scores, in a column that is 336px wide on a 360px phone, the narrowest the app is designed for. One segment per level leaves about 45px each, which doesn't hold "Klassisch 7" or "Classique 7", let alone a longer name. Scrolling the row would hide a level off-screen.
 
-Six of the seven come in two families that differ only in colours, with repeats allowed: Classic has 4 pegs, Hard has 5, and each has 6, 7 or 8 colours.
+They come in three families. Easy and Easy Mini are the same puzzle without repeats, on 10 or 6 rows. Classic and Hard differ only in colours, with repeats allowed: Classic has 4 pegs, Hard has 5, and each has 6, 7 or 8 colours.
 
 ## Decision
 
-**Three segments: Easy, the Classic family, the Hard family.**
+**Three segments: the Easy family, the Classic family, the Hard family.**
 
-- **Each family segment is a split button.** It shows one variant: its name and its peg and colour counts.
-  - **Its body starts that variant**, in one tap, like Easy.
+- **Each segment is a split button.** It shows one variant: its name and its peg and colour counts.
+  - **Its body starts that variant**, in one tap.
   - **The ▾ at its inline end opens the family's variants**, each with its counts. Picking one goes straight to it from any level: one new game, and one "Abandon the current game?" at most.
 - **Every unselected segment has its own outline,** with a small gap between segments. Each ▾ sits inside its family's outline, so it can't be taken for the next segment's.
 - **The variant shown is the one last played in that family.** On another level the body still names it, so one tap returns to it. On High scores it is the variant last looked at, and browsing there doesn't change what the game page starts.
-- **The ▾ opens the app's own menu** (the dropdown menu the game menu uses), so every row shows the peg and palette icons, looks the same on every browser and phone, and has taller rows on a touch screen. Only the variant being played is ticked; on another level none is, so every pick is a change.
+- **The ▾ is 24px wide on phones,** 36px from 640px. Three ▾ of 32px left no room in Japanese, even on Easy.
+- **The ▾ opens the app's own menu** (the dropdown menu the game menu uses), so every row shows the peg and palette icons, and a rows icon with the row count where pegs and colours can't tell a family's variants apart (Easy and Easy Mini), looks the same on every browser and phone, and has taller rows on a touch screen. Only the variant being played is ticked; on another level none is, so every pick is a change.
 - **The segments stay a native radio group,** so the arrow keys move between them. Each ▾ is its own Tab stop.
-- **Minimal text** shows stars for the family, 1 for Easy, 2 for Classic, 3 for Hard, with the peg and colour counts below, as with words. One star per level would need up to seven, wider than a segment.
-- **The row fits at 360px in every language,** with both families on their 8-colour variant. Below 360px (old 320px phones, 400% zoom) the ▾ narrows, and a row that still doesn't fit scrolls rather than spilling out of the page.
+- **Minimal text** shows stars for the family, 1 for Easy, 2 for Classic, 3 for Hard, with the peg and colour counts below, as with words, and the rows where the menu shows them, so Easy Mini doesn't look like Easy. One star per level would need up to eight, wider than a segment.
+- **The row fits at 360px in every language,** with every family on its longest variant: Easy Mini, Classic 8, Hard 8. Below 360px (old 320px phones, 400% zoom) a row that doesn't fit scrolls rather than spilling out of the page.
 
 **Classic and Hard keep their names; the variants above them are named after their colour count: Classic 7, Classic 8, Hard 7, Hard 8.** "Classic" is the name players know from the board game, and it stays on the level most of them start with; "Hard" is the next step up, so it starts at 6 colours too. The variants differ from it only in colours, so the number says how many, in every language, and a later variant names itself. The number repeats the palette count below the name; the name has to stand alone on High scores and in How it works.
+
+**Easy Mini is Easy on 6 rows,** for a player who has outgrown Easy's 10 but not its no-repeats puzzle. 6 is the tightest board a careful player almost never loses: about 1 game in 10,000 with a fixed code, 6 in 10,000 against the Sneaky computer; every code can be cracked within 5 guesses ([Easy Mini](../../research/2026-12-17-easy-mini.md)). At 7 rows no careful game was lost, so it would have played like Easy.
+
+**Its name says "smaller", not a number:** a number after a family name counts colours, and Easy already has 6, so "Easy 6" would name Easy itself. The row count sits in the ▾ menu, How it works and the board. Japanese and Russian use shorter names (簡単ミニ with the kanji for easy, Мини) because かんたんミニ and Лёгкий мини don't fit the row at 360px beside Classic 8 and Hard 8.
 
 **Classic 8 is 4 pegs, 8 colours, 8 rows,** the same board height as Classic and Classic 7. Spare rows for a careful player, with a fixed code / against the Sneaky computer (0013), from [4×8](../../research/2026-11-29-four-by-eight.md) and [Hard with 10 rows](../../research/2026-11-29-hard-ten-rows.md):
 
@@ -46,6 +51,13 @@ Hard has more codes than Classic 8 (7,776 against 4,096) and more spare rows, ye
 
 ## Alternatives considered
 
+- **Easy Mini on 7 rows.** A gentler step, but a careful player never lost Easy on 7, so it would differ from Easy only for players who waste guesses.
+- **"Easy 6", "Easy 6R" or "Easy R6" as its name.** Says the rows, but the number reads as colours, as in Classic 7, and "R" is an English abbreviation every language would need its own letter for.
+- **"Mini" alone as its name.** Fits every language, but no longer says it's Easy's puzzle, on High scores or in How it works.
+- **"Easy+".** Short, but says only "more", as Classic+ did.
+- **A fourth segment for Easy Mini.** No ▾ on Easy, but four segments didn't fit the row at 320px even before.
+- **The family name in Easy's body, with the rows in its counts line.** One name to fit, but the counts line with rows was wider than 簡単ミニ, and a player who picked Easy Mini would see "Easy".
+- **Tighter gaps and padding instead of a 24px ▾.** Keeps a wider ▾, but frees about 10px, short of what Japanese and Russian need.
 - **Five segments, one per level.** Everything visible, but the names don't fit at 320px; four segments already filled the row.
 - **A second row of colour counts (6, 7, 8) while Classic is selected.** Every variant visible and one tap away, but the row appears and disappears, and the board jumps about 36px each time.
 - **A flat tray where only the selected segment is filled,** like the app's other segmented controls. Lighter, but with Classic unselected the hairline before the ▾ read as the edge between two segments, and the arrow looked like part of Hard.
@@ -73,11 +85,11 @@ Hard has more codes than Classic 8 (7,776 against 4,096) and more spare rows, ye
 
 ## Consequences
 
-- `CLASSIC_VARIANTS` and `HARD_VARIANTS` in `src/features/game/logic.ts` list the families. A new variant added to one shows up in its ▾; a new level outside them needs a fourth segment, and this record reopened.
-- **Level ids name the family and colour count:** `easy`, `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`. They are saved with the settings, the high scores and stats files (0017); a saved level the game doesn't have falls back to the default.
+- `EASY_VARIANTS`, `CLASSIC_VARIANTS` and `HARD_VARIANTS` in `src/features/game/logic.ts` list the families. A new variant added to one shows up in its ▾; a new level outside them needs a fourth segment, and this record reopened.
+- **Level ids name the family and colour count:** `easy`, `easyMini`, `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`; Easy Mini's colours are Easy's, so its id says what differs. They are saved with the settings, the high scores and stats files (0017); a saved level the game doesn't have falls back to the default.
 - The order of `DIFFICULTIES` is the level order: it sets the star count and the order in How it works.
-- `classicVariant` and `hardVariant` in the settings store are the variants last played. `setDifficulty` writes them, so a change the player turns down doesn't. A player who was on Hard before the family keeps Hard 8 as the one the segment shows (settings v3).
+- `easyVariant`, `classicVariant` and `hardVariant` in the settings store are the variants last played. `setDifficulty` writes them, so a change the player turns down doesn't. A player who was on Hard before the family keeps Hard 8 as the one the segment shows (settings v3).
 - After a pick in the ▾, focus moves to the segment the pick lit, as a tap on its body would, so the arrow keys carry on from there.
 - Blue comes in with Classic 8 and Hard 8; Hard and Hard 7 leave it out (0004).
 - `CAREFUL_AVERAGE` and `ALWAYS_WITHIN` in `src/features/game/bullLines.ts` hold a level's measured numbers; a new level needs them measured (0011).
-- `src/components/DifficultyPicker.test.tsx` covers the split button; `e2e/game.spec.ts` checks that the names stay whole at 360px in Japanese, the widest language, with both families on their 8-colour variant.
+- `src/components/DifficultyPicker.test.tsx` covers the split button; `e2e/game.spec.ts` checks that the names stay whole at 360px in Japanese, the widest language, with every family on its longest variant. A new level name needs that check in Russian too, the next widest.

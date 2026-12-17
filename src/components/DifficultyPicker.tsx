@@ -1,8 +1,10 @@
 import {
   CLASSIC_VARIANTS,
   DIFFICULTIES,
+  EASY_VARIANTS,
   HARD_VARIANTS,
   isClassicVariant,
+  isEasyVariant,
   isHardVariant,
   type Difficulty,
 } from "@/features/game/logic";
@@ -15,7 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/utils/cn";
-import { ChevronDown, Circle, Palette, Star } from "lucide-react";
+import { ChevronDown, Circle, Palette, Rows4, Star } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -44,11 +46,6 @@ const COLOURFUL_PALETTE_CLASS =
 const SEGMENT_CLASS =
   "group flex-1 rounded-md text-center text-sm font-medium whitespace-nowrap text-subtle ring-1 ring-border transition-colors ring-inset has-[input:checked]:ring-transparent has-[input:checked]:bg-control has-[input:checked]:text-foreground has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring";
 
-const PLAIN_SEGMENT_CLASS = cn(
-  SEGMENT_CLASS,
-  "cursor-pointer px-1 py-1.5 sm:px-2",
-);
-
 /* Selected: one step lighter, since muted text fades on the lighter control fill. */
 const SEGMENT_COUNTS_CLASS =
   "justify-center gap-1.5 group-has-[input:checked]:text-subtle sm:gap-2.5";
@@ -61,8 +58,17 @@ function familyStars(difficulty: Difficulty): number {
   return 1;
 }
 
-/* What a segment shows for a level: its name and counts, or its stars. */
-function SegmentContent({ difficulty }: { difficulty: Difficulty }) {
+/*
+ * What a segment shows for a level: its name and counts, or its stars. With
+ * stars, rows too where the counts alone would show two variants the same.
+ */
+function SegmentContent({
+  difficulty,
+  isRowsShown,
+}: {
+  difficulty: Difficulty;
+  isRowsShown: boolean;
+}) {
   const { t } = useTranslation();
   const isMinimalText = useSettings((state) => state.isMinimalText);
 
@@ -86,7 +92,11 @@ function SegmentContent({ difficulty }: { difficulty: Difficulty }) {
           ))}
           <span className="sr-only">{t(`difficulty.${difficulty}`)}</span>
         </span>
-        <LevelCounts difficulty={difficulty} className={SEGMENT_COUNTS_CLASS} />
+        <LevelCounts
+          difficulty={difficulty}
+          isRowsShown={isRowsShown}
+          className={SEGMENT_COUNTS_CLASS}
+        />
       </>
     );
   }
@@ -99,16 +109,21 @@ function SegmentContent({ difficulty }: { difficulty: Difficulty }) {
   );
 }
 
-/* Icon + count instead of words; the words stay for screen readers + tooltip. */
+/*
+ * Icon + count instead of words; the words stay for screen readers + tooltip.
+ * Rows only where pegs and colours can't tell a family's variants apart.
+ */
 function LevelCounts({
   difficulty,
+  isRowsShown = false,
   className,
 }: {
   difficulty: Difficulty;
+  isRowsShown?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation();
-  const { pegs, colors } = DIFFICULTIES[difficulty];
+  const { pegs, colors, maxGuesses } = DIFFICULTIES[difficulty];
 
   return (
     <span
@@ -133,6 +148,18 @@ function LevelCounts({
         <span aria-hidden>{colors}</span>
         <span className="sr-only">{t("difficulty.colors", { colors })}</span>
       </span>
+      {isRowsShown && (
+        <span
+          title={t("help.guesses", { count: maxGuesses })}
+          className="inline-flex items-center gap-1"
+        >
+          <Rows4 aria-hidden className="size-3.5" />
+          <span aria-hidden>{maxGuesses}</span>
+          <span className="sr-only">
+            {t("help.guesses", { count: maxGuesses })}
+          </span>
+        </span>
+      )}
     </span>
   );
 }
@@ -171,6 +198,14 @@ function FamilySegment<Variant extends Difficulty>({
   if (isFamilySelected && value !== shownVariant) setShownVariant(value);
 
   const variant = isFamilySelected ? value : (shownVariant ?? playedVariant);
+  const isRowsShown =
+    new Set(
+      variants.map((key) => {
+        const { pegs, colors } = DIFFICULTIES[key];
+
+        return `${pegs}:${colors}`;
+      }),
+    ).size < variants.length;
 
   function handleVariantPick(next: string) {
     if (!isVariant(next) || next === value) return;
@@ -186,10 +221,7 @@ function FamilySegment<Variant extends Difficulty>({
      * comes on top. The label reaches back over the inline-start padding.
      */
     <div
-      className={cn(
-        SEGMENT_CLASS,
-        "relative flex ps-1 pe-8 sm:ps-2 sm:pe-9 narrow:pe-6",
-      )}
+      className={cn(SEGMENT_CLASS, "relative flex ps-1 pe-6 sm:ps-2 sm:pe-9")}
     >
       <label className="-ms-1 flex-1 cursor-pointer py-1.5 ps-1 sm:-ms-2 sm:ps-2">
         <input
@@ -201,13 +233,13 @@ function FamilySegment<Variant extends Difficulty>({
           onChange={() => onChange(variant)}
           className="sr-only"
         />
-        <SegmentContent difficulty={variant} />
+        <SegmentContent difficulty={variant} isRowsShown={isRowsShown} />
       </label>
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label={menuLabel}
           title={menuLabel}
-          className="absolute inset-y-0 end-0 flex w-8 cursor-pointer items-center justify-center rounded-e-md border-s border-border focus-visible:outline-2 focus-visible:outline-ring sm:w-9 narrow:w-6"
+          className="absolute inset-y-0 end-0 flex w-6 cursor-pointer items-center justify-center rounded-e-md border-s border-border focus-visible:outline-2 focus-visible:outline-ring sm:w-9"
         >
           <ChevronDown
             aria-hidden
@@ -259,7 +291,11 @@ function FamilySegment<Variant extends Difficulty>({
                 className="gap-4 py-2 pointer-coarse:py-3"
               >
                 <span className="font-medium">{t(`difficulty.${key}`)}</span>
-                <LevelCounts difficulty={key} className="ms-auto gap-2.5" />
+                <LevelCounts
+                  difficulty={key}
+                  isRowsShown={isRowsShown}
+                  className="ms-auto gap-2.5"
+                />
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>
@@ -272,29 +308,28 @@ function FamilySegment<Variant extends Difficulty>({
 /*
  * Native radio group styled as a segmented control — arrow-key navigation for
  * free. Three segments, so every level is on screen down to 360px with no
- * scrolling: Easy, the Classic family, the Hard family (0018). Each family is
- * a split button. A long name widens its segment rather than being cut; below
+ * scrolling: the Easy, Classic and Hard families (0018). Each is a split
+ * button. A long name widens its segment rather than being cut; below
  * 360px a row that still doesn't fit scrolls rather than spilling out.
  */
 export function DifficultyPicker({ value, onChange, name, legend }: Props) {
   const { t } = useTranslation();
+  const easyVariant = useSettings((state) => state.easyVariant);
   const classicVariant = useSettings((state) => state.classicVariant);
   const hardVariant = useSettings((state) => state.hardVariant);
 
   return (
     <fieldset className="flex gap-1 overflow-x-auto rounded-lg bg-card p-1">
       <legend className="sr-only">{legend}</legend>
-      <label className={PLAIN_SEGMENT_CLASS}>
-        <input
-          type="radio"
-          name={name}
-          value="easy"
-          checked={value === "easy"}
-          onChange={() => onChange("easy")}
-          className="sr-only"
-        />
-        <SegmentContent difficulty="easy" />
-      </label>
+      <FamilySegment
+        variants={EASY_VARIANTS}
+        isVariant={isEasyVariant}
+        playedVariant={easyVariant}
+        menuLabel={t("difficulty.easyVariant")}
+        value={value}
+        onChange={onChange}
+        name={name}
+      />
       <FamilySegment
         variants={CLASSIC_VARIANTS}
         isVariant={isClassicVariant}

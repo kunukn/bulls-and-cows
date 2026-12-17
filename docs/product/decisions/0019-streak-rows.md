@@ -12,6 +12,7 @@ A careful player cracks Classic in under 5 guesses on average and Classic 8 in u
 
 - **The streak is the one the game counts towards:** its level, and normal or Sneaky, as the stats keep them (0016). Nothing new is stored.
 - **3 wins in a row cap one row, 10 cap two.** Any loss or give-up uncaps them: the next board has every row again.
+- **On Easy Mini, one row at most:** two would leave 4 rows, and no strategy wins every Easy code within 4. The flame still fills at 10.
 - **Against the Sneaky computer, one row at most,** from 3 wins. Sneaky costs about two guesses, so two capped rows would be a wall (table below).
 - **Fixed when the game is dealt,** and saved with it. Flipping the switch, or Sneaky computer, before the first guess deals the game again with the rows of its new streak; after it, the change waits for the next game, as Sneaky does (0013). A Sneaky game never inherits rows from the normal streak.
 - **Capped rows look like the daily code's:** plates in the shield's plastic with a flame, at the bottom of the board (`PluggedRow`). The board keeps its height, and no words are needed.
@@ -23,6 +24,7 @@ A careful player cracks Classic in under 5 guesses on average and Classic 8 in u
 | Level     | Rows | Capped (normal / Sneaky) | Always winnable within |
 | --------- | ---- | ------------------------ | ---------------------- |
 | Easy      | 10   | 8 / 9                    | 5                      |
+| Easy Mini | 6    | 5 / 5                    | 5 (4 is not)           |
 | Classic   | 8    | 6 / 7                    | 5 (4 is not)           |
 | Classic 7 | 8    | 6 / 7                    | 6                      |
 | Classic 8 | 8    | 6 / 7                    | 6 (5 is not)           |
@@ -35,6 +37,7 @@ How often a careful player loses on the tightest board, normal / Sneaky:
 | Level     | Loses          |
 | --------- | -------------- |
 | Easy      | 0 / 0          |
+| Easy Mini | ~3% / ~51%     |
 | Classic   | ~1% / ~0.2%    |
 | Classic 7 | ~5% / ~9%      |
 | Classic 8 | ~13% / ~38%    |
@@ -46,7 +49,7 @@ How often a careful player loses on the tightest board, normal / Sneaky:
 
 ## Alternatives considered
 
-- **A row count picker.** Any level at any rows, but every row count needs its own high scores to compare, seven levels times normal and Sneaky, and a control on the game page.
+- **A row count picker.** Any level at any rows, but every row count needs its own high scores to compare, eight levels times normal and Sneaky, and a control on the game page.
 - **A capped variant in the level menu** ("Classic 8 · 6 rows"). One more row in the ▾ menu, but variants are named after their colour count (0018), and one level's cap says nothing about the others.
 - **One "Expert rows" switch** that caps every game. Simple, but the challenge doesn't grow with the player, and a player who isn't ready loses again and again.
 - **Classic 8 only, without a switch.** No setting to translate, but Classic and Hard players couldn't use it, and players who chose Classic 8 for its colours would find their board shrinking.
@@ -59,7 +62,7 @@ How often a careful player loses on the tightest board, normal / Sneaky:
 
 ## Consequences
 
-- The rule is `practiceRows` in `src/features/game/streakRows.ts`, guarded by `streakRows.test.ts`, which also checks every cap against the table above. `newGameEvent` in `src/features/game/newGame.ts` reads the switch and the streak for every new practice game.
+- The rule is `practiceRows` in `src/features/game/streakRows.ts`, with `FEWEST_ROWS` as the floor for a level that can't lose two rows, guarded by `streakRows.test.ts`, which also checks every cap against the table above. `newGameEvent` in `src/features/game/newGame.ts` reads the switch and the streak for every new practice game.
 - `practiceMaxGuesses` in the game machine's context holds a practice game's rows, as `dailyMaxGuesses` does the daily code's; `maxGuessesFor` reads both, and a saved game keeps them (`persistence.ts`).
 - `ALWAYS_WITHIN` in `src/features/game/bullLines.ts` must not exceed a level's tightest board, and the careful-average hint counts the game's rows, not the level's.
 - `src/features/game/components/PluggedRow.tsx` and `Board.tsx` serve practice games as well as the daily code; `StreakBadge.tsx` is the flame and count.

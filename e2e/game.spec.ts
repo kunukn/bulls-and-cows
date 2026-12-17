@@ -541,8 +541,8 @@ test("the level picker keeps every name whole on a 360px phone", async ({
   page,
 }) => {
   /*
-   * Japanese has the widest names, and both families showing their 8-colour
-   * variant is the widest row (0018).
+   * Japanese has the widest names, and every family showing its longest
+   * variant (Easy Mini, Classic 8, Hard 8) is the widest row (0018).
    */
   await page.addInitScript(() => {
     localStorage.setItem("app:language", JSON.stringify("ja"));
@@ -551,6 +551,7 @@ test("the level picker keeps every name whole on a 360px phone", async ({
       JSON.stringify({
         state: {
           difficulty: "hard8",
+          easyVariant: "easyMini",
           classicVariant: "classic8",
           hardVariant: "hard8",
         },

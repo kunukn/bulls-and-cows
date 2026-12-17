@@ -62,6 +62,7 @@
   "difficulty": {
     "legend": "Сложность",
     "easy": "Лёгкий",
+    "easyMini": "Мини",
     "classic6": "Классика",
     "classic7": "Классика 7",
     "classic8": "Классика 8",
@@ -71,6 +72,7 @@
     "pegs": "Фишек: {{pegs}}",
     "colors": "Цветов: {{colors}}",
     "details": "фишек: {{pegs}} · цветов: {{colors}}",
+    "easyVariant": "Вариант «Лёгкого»",
     "classicVariant": "Вариант «Классики»",
     "hardVariant": "Вариант «Сложного»"
   },

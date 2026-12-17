@@ -62,6 +62,7 @@
   "difficulty": {
     "legend": "Difficulté",
     "easy": "Facile",
+    "easyMini": "Facile mini",
     "classic6": "Classique",
     "classic7": "Classique 7",
     "classic8": "Classique 8",
@@ -71,6 +72,7 @@
     "pegs": "{{pegs}} pions",
     "colors": "{{colors}} couleurs",
     "details": "{{pegs}} pions · {{colors}} couleurs",
+    "easyVariant": "Variante de Facile",
     "classicVariant": "Variante de Classique",
     "hardVariant": "Variante de Difficile"
   },

@@ -62,6 +62,7 @@
   "difficulty": {
     "legend": "লেভেল",
     "easy": "সহজ",
+    "easyMini": "সহজ মিনি",
     "classic6": "ক্লাসিক",
     "classic7": "ক্লাসিক 7",
     "classic8": "ক্লাসিক 8",
@@ -71,6 +72,7 @@
     "pegs": "{{pegs}}টি ঘুঁটি",
     "colors": "{{colors}}টি রং",
     "details": "{{pegs}}টি ঘুঁটি · {{colors}}টি রং",
+    "easyVariant": "সহজের ধরন",
     "classicVariant": "ক্লাসিকের ধরন",
     "hardVariant": "কঠিনের ধরন"
   },

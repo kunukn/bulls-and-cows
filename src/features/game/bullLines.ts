@@ -237,6 +237,7 @@ export function pickChatLine(
  */
 const CAREFUL_AVERAGE: Record<Difficulty, number> = {
   easy: 4.2,
+  easyMini: 4.2,
   classic6: 4.6,
   classic7: 5,
   classic8: 5.4,
@@ -248,11 +249,12 @@ const CAREFUL_AVERAGE: Record<Difficulty, number> = {
 /*
  * One strategy cracks every code of the level within this many guesses, swap
  * mode included (docs/research/2026-11-29-classic-plus.md,
- * 2026-11-29-hard-ten-rows.md, 2026-12-10-hard-family.md and
- * 2026-12-17-streak-rows.md). Classic has Knuth's line instead. Never more
+ * 2026-11-29-hard-ten-rows.md, 2026-12-10-hard-family.md,
+ * 2026-12-17-streak-rows.md and 2026-12-17-easy-mini.md). Classic has Knuth's line instead. Never more
  * than a level's tightest Streak challenge board (0019).
  */
 const ALWAYS_WITHIN: Partial<Record<Difficulty, number>> = {
+  easyMini: 5,
   classic7: 6,
   classic8: 6,
   hard6: 6,
@@ -308,7 +310,7 @@ function levelLines({
   const alwaysWithin = ALWAYS_WITHIN[difficulty];
   if (alwaysWithin) facts.push({ kind: "alwaysWithin", guesses: alwaysWithin });
 
-  if (difficulty === "easy") keys.push(SURE_COLORS_KEY);
+  if (!config.allowRepeats) keys.push(SURE_COLORS_KEY);
   if (difficulty === "classic6") {
     keys.push("bull.facts.knuth");
     if (!isSwapMode) keys.push("bull.facts.perfectAverage");

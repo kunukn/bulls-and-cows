@@ -11,6 +11,7 @@ import {
  */
 const ALWAYS_WINNABLE_WITHIN: Record<Difficulty, number> = {
   easy: 5,
+  easyMini: 5,
   classic6: 5,
   classic7: 6,
   classic8: 6,
@@ -30,6 +31,11 @@ describe("practiceRows", () => {
     expect(practiceRows("classic8", false, LONG_STREAK_CAP_WINS - 1)).toBe(7);
     expect(practiceRows("classic8", false, LONG_STREAK_CAP_WINS)).toBe(6);
     expect(practiceRows("hard8", false, LONG_STREAK_CAP_WINS + 20)).toBe(8);
+  });
+
+  it("caps one row at most where two would leave the board unwinnable", () => {
+    expect(practiceRows("easyMini", false, STREAK_CAP_WINS)).toBe(5);
+    expect(practiceRows("easyMini", false, LONG_STREAK_CAP_WINS)).toBe(5);
   });
 
   it("caps one row at most against the Sneaky computer", () => {

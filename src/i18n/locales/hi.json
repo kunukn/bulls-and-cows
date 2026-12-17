@@ -62,6 +62,7 @@
   "difficulty": {
     "legend": "कठिनाई",
     "easy": "आसान",
+    "easyMini": "आसान मिनी",
     "classic6": "क्लासिक",
     "classic7": "क्लासिक 7",
     "classic8": "क्लासिक 8",
@@ -71,6 +72,7 @@
     "pegs": "{{pegs}} खूँटियाँ",
     "colors": "{{colors}} रंग",
     "details": "{{pegs}} खूँटियाँ · {{colors}} रंग",
+    "easyVariant": "आसान का प्रकार",
     "classicVariant": "क्लासिक का प्रकार",
     "hardVariant": "कठिन का प्रकार"
   },

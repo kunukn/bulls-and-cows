@@ -62,6 +62,7 @@
   "difficulty": {
     "legend": "Kiwango",
     "easy": "Rahisi",
+    "easyMini": "Rahisi Ndogo",
     "classic6": "Asili",
     "classic7": "Asili 7",
     "classic8": "Asili 8",
@@ -71,6 +72,7 @@
     "pegs": "kete {{pegs}}",
     "colors": "rangi {{colors}}",
     "details": "kete {{pegs}} · rangi {{colors}}",
+    "easyVariant": "Aina ya Rahisi",
     "classicVariant": "Aina ya Asili",
     "hardVariant": "Aina ya Ngumu"
   },

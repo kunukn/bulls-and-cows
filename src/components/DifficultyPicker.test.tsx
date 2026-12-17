@@ -5,7 +5,9 @@ import {
   CLASSIC_VARIANTS,
   DIFFICULTIES,
   DIFFICULTY_KEYS,
+  EASY_VARIANTS,
   HARD_VARIANTS,
+  isEasyVariant,
   isHardVariant,
   type Difficulty,
 } from "@/features/game/logic";
@@ -65,25 +67,95 @@ function getSegment(difficulty: Difficulty) {
   });
 }
 
-function getVariantButton(family: "classic" | "hard" = "classic") {
-  return screen.getByRole("button", {
-    name:
-      family === "hard"
-        ? en.difficulty.hardVariant
-        : en.difficulty.classicVariant,
-  });
+type Family = "easy" | "classic" | "hard";
+
+const VARIANT_MENU_LABELS: Record<Family, string> = {
+  easy: en.difficulty.easyVariant,
+  classic: en.difficulty.classicVariant,
+  hard: en.difficulty.hardVariant,
+};
+
+function getVariantButton(family: Family = "classic") {
+  return screen.getByRole("button", { name: VARIANT_MENU_LABELS[family] });
+}
+
+function familyOf(variant: Difficulty): Family {
+  if (isEasyVariant(variant)) return "easy";
+
+  return isHardVariant(variant) ? "hard" : "classic";
 }
 
 /* Opens its family's ▾ menu and returns the row for a variant. */
 async function openVariant(variant: Difficulty) {
-  await userEvent.click(
-    getVariantButton(isHardVariant(variant) ? "hard" : "classic"),
-  );
+  await userEvent.click(getVariantButton(familyOf(variant)));
 
   return screen.getByRole("menuitemradio", {
     name: isNamed(variant),
   });
 }
+
+describe("the Easy segment", () => {
+  it.each(EASY_VARIANTS)(
+    "is the selected one on %s, and names it",
+    async (variant) => {
+      renderPicker(variant);
+
+      expect(getSegment(variant)).toBeChecked();
+      expect(getSegment("classic6")).not.toBeChecked();
+      expect(await openVariant(variant)).toBeChecked();
+    },
+  );
+
+  it("starts Easy for a new player", async () => {
+    const onChange = renderPicker("classic6");
+
+    await userEvent.click(getSegment("easy"));
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("easy");
+  });
+
+  it("goes back to Easy Mini when it was played last", async () => {
+    useSettings.getState().setDifficulty("easyMini");
+    useSettings.getState().setDifficulty("hard6");
+    const onChange = renderPicker("hard6");
+
+    await userEvent.click(getSegment("easyMini"));
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("easyMini");
+  });
+
+  it("tells its variants apart by their rows, as their counts are the same", async () => {
+    renderPicker("classic6");
+
+    for (const variant of EASY_VARIANTS) {
+      const item = await openVariant(variant);
+
+      expect(item).toHaveAccessibleName(
+        expect.stringContaining(
+          en.help.guesses_other.replace(
+            "{{count}}",
+            String(DIFFICULTIES[variant].maxGuesses),
+          ),
+        ),
+      );
+      await userEvent.keyboard("{Escape}");
+    }
+  });
+
+  it("names its rows when words are swapped for stars", () => {
+    useSettings.getState().setMinimalText(true);
+    renderPicker("easyMini");
+
+    expect(getSegment("easyMini")).toHaveAccessibleName(
+      expect.stringContaining(
+        en.help.guesses_other.replace(
+          "{{count}}",
+          String(DIFFICULTIES.easyMini.maxGuesses),
+        ),
+      ),
+    );
+  });
+});
 
 describe("the Classic segment", () => {
   it.each(CLASSIC_VARIANTS)(
@@ -246,6 +318,7 @@ it("reaches every level, as a segment or in a variant menu", async () => {
     .map<string>((radio) => radio.value);
 
   for (const [family, variants] of [
+    ["easy", EASY_VARIANTS],
     ["classic", CLASSIC_VARIANTS],
     ["hard", HARD_VARIANTS],
   ] as const) {
@@ -286,6 +359,7 @@ it("keeps every control's name when words are swapped for stars", () => {
   expect(getSegment("easy")).toBeInTheDocument();
   expect(getSegment("classic8")).toBeChecked();
   expect(getSegment("hard6")).toBeInTheDocument();
+  expect(getVariantButton("easy")).toBeInTheDocument();
   expect(getVariantButton()).toBeInTheDocument();
   expect(getVariantButton("hard")).toBeInTheDocument();
 });

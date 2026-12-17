@@ -19,6 +19,7 @@ export type Board = Record<Difficulty, HighScoreEntry[]>;
 
 const emptyBoard = (): Board => ({
   easy: [],
+  easyMini: [],
   classic6: [],
   classic7: [],
   classic8: [],
@@ -59,6 +60,7 @@ function emptyStats(difficulty: Difficulty): PracticeStats {
 
 const emptyStatsBoard = (): StatsBoard => ({
   easy: emptyStats("easy"),
+  easyMini: emptyStats("easyMini"),
   classic6: emptyStats("classic6"),
   classic7: emptyStats("classic7"),
   classic8: emptyStats("classic8"),

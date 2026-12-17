@@ -86,6 +86,14 @@ test("a saved difficulty survives rehydrate", async () => {
   expect(useSettings.getState().difficulty).toBe("hard7");
 });
 
+test("remembers Easy Mini when it was played last, through a game on Classic", () => {
+  useSettings.getState().setDifficulty("easyMini");
+  useSettings.getState().setDifficulty("classic7");
+
+  expect(useSettings.getState().difficulty).toBe("classic7");
+  expect(useSettings.getState().easyVariant).toBe("easyMini");
+});
+
 test("the picker's Classic segment starts Classic for new players (0018)", () => {
   expect(useSettings.getState().classicVariant).toBe("classic6");
 });
@@ -116,6 +124,7 @@ test("a saved level the game doesn't have falls back to the defaults", async () 
     JSON.stringify({
       state: {
         difficulty: "classicPlus",
+        easyVariant: "easySmall",
         classicVariant: "classic",
         hardVariant: "hard",
       },
@@ -126,6 +135,7 @@ test("a saved level the game doesn't have falls back to the defaults", async () 
   await useSettings.persist.rehydrate();
 
   expect(useSettings.getState().difficulty).toBe("easy");
+  expect(useSettings.getState().easyVariant).toBe("easy");
   expect(useSettings.getState().classicVariant).toBe("classic6");
   expect(useSettings.getState().hardVariant).toBe("hard6");
 });

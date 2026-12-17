@@ -62,6 +62,7 @@
   "difficulty": {
     "legend": "难度",
     "easy": "简单",
+    "easyMini": "简单迷你",
     "classic6": "经典",
     "classic7": "经典 7",
     "classic8": "经典 8",
@@ -71,6 +72,7 @@
     "pegs": "{{pegs}} 个位置",
     "colors": "{{colors}} 种颜色",
     "details": "{{pegs}} 个位置 · {{colors}} 种颜色",
+    "easyVariant": "简单版本",
     "classicVariant": "经典版本",
     "hardVariant": "困难版本"
   },

@@ -4,9 +4,11 @@ import { BOARD_THEMES, type BoardTheme } from "@/features/game/boardThemes";
 import {
   isClassicVariant,
   isDifficulty,
+  isEasyVariant,
   isHardVariant,
   type ClassicVariant,
   type Difficulty,
+  type EasyVariant,
   type HardVariant,
 } from "@/features/game/logic";
 
@@ -23,9 +25,11 @@ type SettingsStore = {
   difficulty: Difficulty;
   setDifficulty: (difficulty: Difficulty) => void;
   /*
-   * The Classic variant last played: the one the level picker's middle
-   * segment starts (0018).
+   * The Easy variant last played: the one the level picker's first segment
+   * starts (0018).
    */
+  easyVariant: EasyVariant;
+  /* The Classic variant last played, for the picker's middle segment (0018). */
   classicVariant: ClassicVariant;
   /* The Hard variant last played, for the picker's last segment (0018). */
   hardVariant: HardVariant;
@@ -77,7 +81,9 @@ export const useSettings = create<SettingsStore>()(
       // Easy for first-time visitors; a saved choice still wins on rehydrate.
       difficulty: "easy",
       setDifficulty: (difficulty) => {
-        if (isClassicVariant(difficulty)) {
+        if (isEasyVariant(difficulty)) {
+          set({ difficulty, easyVariant: difficulty });
+        } else if (isClassicVariant(difficulty)) {
           set({ difficulty, classicVariant: difficulty });
         } else if (isHardVariant(difficulty)) {
           set({ difficulty, hardVariant: difficulty });
@@ -85,6 +91,7 @@ export const useSettings = create<SettingsStore>()(
           set({ difficulty });
         }
       },
+      easyVariant: "easy",
       classicVariant: "classic6",
       hardVariant: "hard6",
       boardTheme: "neon",
@@ -141,6 +148,9 @@ export const useSettings = create<SettingsStore>()(
           difficulty: isDifficulty(state.difficulty)
             ? state.difficulty
             : current.difficulty,
+          easyVariant: isEasyVariant(state.easyVariant)
+            ? state.easyVariant
+            : current.easyVariant,
           classicVariant: isClassicVariant(state.classicVariant)
             ? state.classicVariant
             : current.classicVariant,

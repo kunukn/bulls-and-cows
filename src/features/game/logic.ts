@@ -19,6 +19,7 @@ export type Color = (typeof COLORS)[number];
 
 export type Difficulty =
   | "easy"
+  | "easyMini"
   | "classic6"
   | "classic7"
   | "classic8"
@@ -38,6 +39,16 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
     pegs: 4,
     colors: 6,
     maxGuesses: 10,
+    allowRepeats: false,
+  },
+  /*
+   * Easy's puzzle on 6 rows: the fewest where careful play almost never
+   * loses (about 1 game in 10,000), and 5 always suffice (0018).
+   */
+  easyMini: {
+    pegs: 4,
+    colors: 6,
+    maxGuesses: 6,
     allowRepeats: false,
   },
   classic6: {
@@ -90,6 +101,21 @@ export const DIFFICULTY_KEYS = Object.keys(DIFFICULTIES) as Difficulty[];
 
 export function isDifficulty(value: string): value is Difficulty {
   return DIFFICULTY_KEYS.some((difficulty) => difficulty === value);
+}
+
+/*
+ * The levels without repeats: the same puzzle on 10 or 6 rows. The level
+ * picker shows them as one segment (0018).
+ */
+export const EASY_VARIANTS = [
+  "easy",
+  "easyMini",
+] as const satisfies readonly Difficulty[];
+
+export type EasyVariant = (typeof EASY_VARIANTS)[number];
+
+export function isEasyVariant(value: string): value is EasyVariant {
+  return EASY_VARIANTS.some((variant) => variant === value);
 }
 
 /*
