@@ -44,9 +44,12 @@ const COLOURFUL_PALETTE_CLASS =
  * family segment reads as belonging to the segment it sits next to.
  */
 const SEGMENT_CLASS =
-  "group flex-1 rounded-md text-center text-sm font-medium whitespace-nowrap text-subtle ring-1 ring-border transition-colors ring-inset has-[input:checked]:ring-transparent has-[input:checked]:bg-control has-[input:checked]:text-foreground has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring";
+  "group flex-1 rounded-md text-center text-sm font-medium whitespace-nowrap text-subtle ring-1 ring-border transition-colors ring-inset has-[input:checked]:bg-selected has-[input:checked]:text-selected-foreground has-[input:checked]:ring-2 has-[input:checked]:ring-selected-ring has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring";
 
-/* Selected: one step lighter, since muted text fades on the lighter control fill. */
+/*
+ * Selected: one step lighter, since muted text fades on the selected fill.
+ * Slate, not the selected tint: a sky peg dot would read as a blue peg.
+ */
 const SEGMENT_COUNTS_CLASS =
   "justify-center gap-1.5 group-has-[input:checked]:text-subtle sm:gap-2.5";
 

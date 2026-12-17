@@ -125,7 +125,7 @@ export function SettingsSheet() {
               {COLOR_SCHEMES.map((scheme) => (
                 <label
                   key={scheme}
-                  className="flex-1 cursor-pointer rounded-md px-2 py-1.5 text-center text-sm font-medium text-subtle transition-colors has-checked:bg-control has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
+                  className="flex-1 cursor-pointer rounded-md px-2 py-1.5 text-center text-sm font-medium text-subtle transition-colors ring-inset has-checked:bg-selected has-checked:text-selected-foreground has-checked:ring-2 has-checked:ring-selected-ring has-focus-visible:outline-2 has-focus-visible:outline-ring"
                 >
                   <input
                     type="radio"
@@ -156,7 +156,7 @@ export function SettingsSheet() {
               {PEG_STYLES.map((style) => (
                 <label
                   key={style}
-                  className="flex-1 cursor-pointer rounded-md px-2 py-1.5 text-center text-sm font-medium text-subtle transition-colors has-checked:bg-control has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
+                  className="flex-1 cursor-pointer rounded-md px-2 py-1.5 text-center text-sm font-medium text-subtle transition-colors ring-inset has-checked:bg-selected has-checked:text-selected-foreground has-checked:ring-2 has-checked:ring-selected-ring has-focus-visible:outline-2 has-focus-visible:outline-ring"
                 >
                   <input
                     type="radio"

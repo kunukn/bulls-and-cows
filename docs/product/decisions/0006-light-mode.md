@@ -1,6 +1,6 @@
 # 0006 — Light mode for the interface, and always light when printing
 
-- **Updated:** 2026-12-12
+- **Updated:** 2026-12-17
 
 ## Context
 
@@ -20,5 +20,6 @@ An **Appearance** choice in Settings, **Dark** or **Light** (Dark by default), s
 ## Consequences
 
 - Colours come from tokens in `src/index.css`, each `light-dark(<light>, <dark>)`. `color-scheme` on `<html>` picks the side (`data-color-scheme`, set from the settings store). Components use token classes (`bg-card`, `text-subtle`, `text-muted-foreground`…), not raw `slate-*` classes.
+- The checked option of a radio group (segmented controls, board theme cards) uses the `--selected` tokens: in Light a sky tint with a sky edge, since a darker grey on white reads as disabled; in Dark a lighter slate, which reads as lit.
 - Board parts must use `--board-*` tokens. Lightning CSS polyfills `light-dark()` with variables that resolve at `:root`, in dev and in the build (`css.transformer` in `vite.config.ts`), so an app token inside the board would follow the page scheme.
 - Fixed-colour buttons (green Check, amber Save) and peg overlays stay the same in both modes. The exception is Shape pegs (0004): slate in Dark, ivory in Light, on the board too.
