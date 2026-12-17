@@ -6,6 +6,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useGameActorRef } from "@/features/game/machine-context";
+import { newGameEvent } from "@/features/game/newGame";
 import { useSettings } from "@/features/game/store/settings";
 import { ChevronDown, Eye, Flag, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -40,10 +41,7 @@ export function GameMenu() {
         {/* New game first: the item that keeps the code secret is the easy reach. */}
         <DropdownMenuItem
           onSelect={() =>
-            actor.send({
-              type: "NEW_GAME",
-              isSwapMode: useSettings.getState().isSwapEnabled,
-            })
+            actor.send(newGameEvent(actor.getSnapshot().context.difficulty))
           }
           className={touchItemClass}
         >

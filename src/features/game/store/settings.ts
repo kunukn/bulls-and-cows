@@ -58,6 +58,9 @@ type SettingsStore = {
   /* The computer may swap the code after each guess, never lying (0013). */
   isSwapEnabled: boolean;
   setSwapEnabled: (isSwapEnabled: boolean) => void;
+  /* A practice win streak caps rows on the next board (0019). */
+  isStreakRowsEnabled: boolean;
+  setStreakRowsEnabled: (isStreakRowsEnabled: boolean) => void;
   /* Marks and counts on a finished practice board; off by default (0014). */
   isGameReviewEnabled: boolean;
   setGameReviewEnabled: (isGameReviewEnabled: boolean) => void;
@@ -106,6 +109,9 @@ export const useSettings = create<SettingsStore>()(
       setPinkBull: (isPinkBull) => set({ isPinkBull }),
       isSwapEnabled: false,
       setSwapEnabled: (isSwapEnabled) => set({ isSwapEnabled }),
+      isStreakRowsEnabled: false,
+      setStreakRowsEnabled: (isStreakRowsEnabled) =>
+        set({ isStreakRowsEnabled }),
       isGameReviewEnabled: false,
       setGameReviewEnabled: (isGameReviewEnabled) =>
         set({ isGameReviewEnabled }),

@@ -185,6 +185,7 @@ function scenarioGame({ status, rows, maxGuesses }: Scenario) {
       randomInt: cryptoRandomInt,
       dailyNumber: dailyNumber(),
       dailyMaxGuesses: maxGuesses,
+      practiceMaxGuesses: null,
       isSwapMode: false,
     },
   });

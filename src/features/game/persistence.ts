@@ -11,6 +11,7 @@ import {
   type Difficulty,
 } from "./logic";
 import { gameMachine, maxGuessesFor, type GameContext } from "./machine";
+import { isPracticeRowCount } from "./streakRows";
 
 export const GAME_STORAGE_KEY = "app:game";
 /* Bump when the saved shape changes; other versions are dropped, not migrated. */
@@ -23,9 +24,16 @@ type StateValue = (typeof STATE_VALUES)[number];
 type SavedGame = {
   version: number;
   value: StateValue;
-  /* Saves from before streak rows have no `dailyMaxGuesses`: they had 7. */
-  context: Omit<GameContext, "randomInt" | "dailyMaxGuesses"> &
-    Partial<Pick<GameContext, "dailyMaxGuesses">>;
+  /*
+   * Saves from before streak rows have no `dailyMaxGuesses`: they had 7.
+   * Saves from before Streak challenge have no `practiceMaxGuesses`: they
+   * had every row (0019).
+   */
+  context: Omit<
+    GameContext,
+    "randomInt" | "dailyMaxGuesses" | "practiceMaxGuesses"
+  > &
+    Partial<Pick<GameContext, "dailyMaxGuesses" | "practiceMaxGuesses">>;
 };
 
 type GameSnapshot = SnapshotFrom<typeof gameMachine>;
@@ -65,7 +73,7 @@ export function loadGame(
   }
   if (!isSavedGame(saved)) return undefined;
 
-  const { dailyNumber, dailyMaxGuesses } = saved.context;
+  const { dailyNumber, dailyMaxGuesses, practiceMaxGuesses } = saved.context;
 
   return gameMachine.resolveState({
     value: saved.value,
@@ -75,6 +83,7 @@ export function loadGame(
         dailyNumber === null
           ? null
           : (dailyMaxGuesses ?? UNRECORDED_MAX_GUESSES),
+      practiceMaxGuesses: practiceMaxGuesses ?? null,
       randomInt: cryptoRandomInt,
     },
   });
@@ -131,10 +140,18 @@ function isSavedGame(value: unknown): value is SavedGame {
       : isDailyRowCount(context.dailyMaxGuesses));
   if (!isDailyMaxGuesses) return false;
 
+  const isPracticeMaxGuesses =
+    context.practiceMaxGuesses === undefined ||
+    context.practiceMaxGuesses === null ||
+    (context.dailyNumber === null &&
+      isPracticeRowCount(difficulty, context.practiceMaxGuesses));
+  if (!isPracticeMaxGuesses) return false;
+
   const rowLimit = maxGuessesFor({
     difficulty,
     dailyNumber: context.dailyNumber,
     dailyMaxGuesses: context.dailyMaxGuesses ?? null,
+    practiceMaxGuesses: context.practiceMaxGuesses ?? null,
   });
 
   return (

@@ -33,6 +33,8 @@
     "gameReviewDescription": "Après une partie d'entraînement, montre comment chaque essai a utilisé tes indices. Sur un écran large, montre aussi les codes restants.",
     "swapColors": "Ordinateur rusé",
     "swapColorsDescription": "L’ordinateur joue contre toi. Après chaque essai, il peut changer de code pour t’échapper. Mais il reste loyal : chaque code qu’il choisit colle à tous tes pions. Avant ton premier essai, ça change aussi cette partie. Après, ça attend ta prochaine partie.",
+    "streakRows": "Défi série",
+    "streakRowsDescription": "Après {{wins, number}} victoires d’affilée dans une difficulté, ses plateaux ont une ligne de moins, et deux de moins après {{longWins, number}}. Une défaite rend toutes les lignes. Avec l’ordinateur rusé, une de moins au plus.",
     "pegStyle": "Pions",
     "pegStyleDescription": "Les formes aident à reconnaître les couleurs. Avec les formes seules, c’est plus dur.",
     "pegStyles": {

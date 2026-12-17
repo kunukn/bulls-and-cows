@@ -3,13 +3,13 @@ import {
   useGameActorRef,
   useGameSelector,
 } from "@/features/game/machine-context";
-import { DIFFICULTIES } from "@/features/game/logic";
 import {
   countVerdicts,
   GUESS_VERDICTS,
   type GameReview,
 } from "@/features/game/gameReview";
-import { elapsedMs } from "@/features/game/machine";
+import { elapsedMs, maxGuessesFor } from "@/features/game/machine";
+import { newGameEvent } from "@/features/game/newGame";
 import { useSettings } from "@/features/game/store/settings";
 import { useGameReview } from "@/features/game/useGameReview";
 import {
@@ -190,9 +190,7 @@ export function ResultPanel() {
     >
       <OutcomeMessage
         isWon={isWon}
-        hasGivenUp={
-          !isWon && run.guesses < DIFFICULTIES[context.difficulty].maxGuesses
-        }
+        hasGivenUp={!isWon && run.guesses < maxGuessesFor(context)}
         guesses={run.guesses}
         elapsedMs={run.elapsedMs}
         isMinimalText={isMinimalText}
@@ -254,10 +252,7 @@ export function ResultPanel() {
       <button
         type="button"
         onClick={() =>
-          actor.send({
-            type: "NEW_GAME",
-            isSwapMode: useSettings.getState().isSwapEnabled,
-          })
+          actor.send(newGameEvent(actor.getSnapshot().context.difficulty))
         }
         title={isMinimalText ? newGameLabel : undefined}
         className={cn(

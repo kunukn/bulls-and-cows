@@ -577,3 +577,38 @@ test("the level picker keeps every name whole on a 360px phone", async ({
     ),
   ).toBe(true);
 });
+
+test("Streak challenge caps a row after 3 wins in a row, and a loss gives it back (0019)", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("switch", { name: "Streak challenge" }).click();
+  await page.keyboard.press("Escape");
+
+  const board = page.getByRole("region", { name: "Board" });
+  const streak = page.getByTitle("Streak");
+  // A new player starts on Easy, with every row.
+  await expect(board.getByRole("listitem")).toHaveCount(10);
+  await expect(streak).toBeHidden();
+
+  for (let win = 1; win <= 3; win++) {
+    if (win > 1) await page.getByRole("button", { name: "New game" }).click();
+    await winNewGame(page);
+    await expect(streak).toContainText(String(win));
+  }
+
+  // Nine rows to play; the capped one is left out for screen readers.
+  await page.getByRole("button", { name: "New game" }).click();
+  await expect(board.getByRole("listitem")).toHaveCount(9);
+
+  // A reload keeps the board's rows.
+  await page.reload();
+  await expect(board.getByRole("listitem")).toHaveCount(9);
+
+  await page.getByRole("button", { name: "Give up" }).click();
+  await page.getByRole("menuitem", { name: "Reveal code" }).click();
+  await expect(streak).toBeHidden();
+  await page.getByRole("button", { name: "New game" }).click();
+  await expect(board.getByRole("listitem")).toHaveCount(10);
+});

@@ -22,6 +22,7 @@ right spot) and **cows** (white: right colour, wrong spot).
   a JSON file, merged on import (`src/features/highscores/transfer.ts`;
   decision 0017).
 - **Daily code:** one code per local calendar day, the same for every player, seeded from the date (no server). Classic codes with 8 rows (`DAILY_MAX_GUESSES`), 7 on a streak (`STREAK_MAX_GUESSES`), 6 after 10 wins in a row (`LONG_STREAK_MAX_GUESSES`); fixed from the first guess, one attempt, its own save and stats. Lives in [`src/features/daily/`](../src/features/daily/daily.ts); rules in decision 0012. Played on every site (tyrko.app, the GitHub Pages mirror, the itch.io embed), each with its own save; a shared result always links to tyrko.app (`SHARE_DAILY_URL`).
+- **Streak challenge:** an opt-in Settings switch: in practice, 3 wins in a row on a level cap one row on its next board, 10 cap two (one at most against the Sneaky computer); a loss gives them back. Every capped board stays winnable. Rule in [`src/features/game/streakRows.ts`](../src/features/game/streakRows.ts); decision 0019.
 - **Pages:** game (`/`), daily code (`/daily`) and high scores (`/highscores`; `?view=daily` lists the finished daily codes). History routing (`createBrowserRouter`); the GitHub Pages mirror builds with hash routing (`VITE_USE_HISTORY_ROUTING=0` in `deploy.yml`) because it has no SPA fallback.
 
 Pure rules (secret generation, scoring) live in `logic.ts`. The XState machine

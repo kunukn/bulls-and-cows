@@ -6,6 +6,7 @@ import { DailyResultPanel } from "@/features/daily/components/DailyResultPanel";
 import { DailyRowsNote } from "@/features/daily/components/DailyRowsNote";
 import { paletteFor, type Difficulty } from "@/features/game/logic";
 import { maxGuessesFor } from "@/features/game/machine";
+import { newGameEvent } from "@/features/game/newGame";
 import {
   useGameActorRef,
   useGameSelector,
@@ -20,6 +21,7 @@ import { COW_PEG_CLASS, useBullPegClass } from "../components/FeedbackPegs";
 import { GameMenu } from "../components/GameMenu";
 import { Palette } from "../components/Palette";
 import { ResultPanel } from "../components/ResultPanel";
+import { StreakBadge } from "../components/StreakBadge";
 import { Timer } from "../components/Timer";
 
 export function Play() {
@@ -54,11 +56,7 @@ export function Play() {
 
   function startGame(next: Difficulty) {
     setDifficulty(next);
-    actor.send({
-      type: "NEW_GAME",
-      difficulty: next,
-      isSwapMode: useSettings.getState().isSwapEnabled,
-    });
+    actor.send(newGameEvent(next));
   }
 
   function changeDifficulty(next: Difficulty) {
@@ -188,6 +186,7 @@ export function Play() {
             </span>
           )}
           <span className="ms-auto flex items-center gap-3">
+            {dailyNumber === null && <StreakBadge />}
             {isSwapMode && (
               <span
                 title={t("common.swapColorsDescription")}

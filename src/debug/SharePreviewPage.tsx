@@ -142,6 +142,7 @@ function finishedGame({ outcome, rows, elapsedMs }: Scenario) {
       randomInt: cryptoRandomInt,
       dailyNumber: dailyNumber(),
       dailyMaxGuesses: STREAK_MAX_GUESSES,
+      practiceMaxGuesses: null,
       isSwapMode: false,
     },
   });

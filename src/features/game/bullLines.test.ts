@@ -30,14 +30,19 @@ const fourCows: Guess = { pegs: [a, b, c, d], black: 0, white: 4 };
 // Two bulls, no cows on four colours: settles no fact (see hints.test.ts).
 const silentGuess: Guess = { pegs: [a, b, c, d], black: 2, white: 0 };
 
-const hintSituation = (overrides: Partial<HintSituation>): HintSituation => ({
-  difficulty: "classic6",
-  guesses: [],
-  current: emptyRow,
-  isSwapMode: false,
-  best: null,
-  ...overrides,
-});
+const hintSituation = (overrides: Partial<HintSituation>): HintSituation => {
+  const difficulty = overrides.difficulty ?? "classic6";
+
+  return {
+    difficulty,
+    guesses: [],
+    current: emptyRow,
+    isSwapMode: false,
+    maxGuesses: DIFFICULTIES[difficulty].maxGuesses,
+    best: null,
+    ...overrides,
+  };
+};
 
 /* Every line a picker could say, by trying each pair of random choices. */
 function allLines(pick: (randomInt: RandomInt) => BullLine): BullLine[] {
@@ -264,6 +269,15 @@ describe("pickHintLine before the first guess (facts about the level)", () => {
       expect(average?.maxGuesses).toBe(maxGuesses);
       expect(average?.guesses).toBeLessThan(maxGuesses);
     }
+  });
+
+  it("counts the rows a Streak challenge board has left (0019)", () => {
+    const maxGuesses = DIFFICULTIES.classic8.maxGuesses - 2;
+    const average = levelFactsOf(
+      openingLines({ difficulty: "classic8", maxGuesses }),
+    ).find((fact) => fact.kind === "carefulAverage");
+
+    expect(average?.maxGuesses).toBe(maxGuesses);
   });
 
   it("drops the fixed-code numbers in swap mode: the first guess never wins there", () => {

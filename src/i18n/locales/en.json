@@ -33,6 +33,8 @@
     "gameReviewDescription": "After a practice game, marks how each guess used your clues. Wide screens also show the codes left.",
     "swapColors": "Sneaky computer",
     "swapColorsDescription": "The computer plays against you. After each guess, it may switch its code to dodge you. It still plays fair: every code it picks fits all your pegs. Before your first guess, this changes the current game too; after that, it waits for your next game.",
+    "streakRows": "Streak challenge",
+    "streakRowsDescription": "After {{wins, number}} wins in a row on a level, its boards have one row fewer; after {{longWins, number}}, two fewer. A loss brings every row back. With the Sneaky computer, one fewer at most.",
     "pegStyle": "Pegs",
     "pegStyleDescription": "Shapes help tell colours apart. Shape only is a harder way to play.",
     "pegStyles": {

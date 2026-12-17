@@ -4,7 +4,7 @@ import {
 } from "@/features/daily/daily";
 import { createActor } from "xstate";
 import { DIFFICULTIES } from "./logic";
-import { gameMachine } from "./machine";
+import { gameMachine, maxGuessesFor } from "./machine";
 import { GAME_STORAGE_KEY, loadGame, saveGame } from "./persistence";
 
 const sequence = (values: number[]) => {
@@ -94,6 +94,24 @@ describe("game persistence", () => {
     expect(loadGame()!.context.isSwapMode).toBe(true);
   });
 
+  it("restores a capped practice game's rows (0019)", () => {
+    const rows = DIFFICULTIES.classic6.maxGuesses - 2;
+    const actor = createActor(gameMachine, {
+      input: { difficulty: "classic6", practiceMaxGuesses: rows },
+    }).start();
+    saveGame(actor.getSnapshot());
+
+    expect(maxGuessesFor(loadGame()!.context)).toBe(rows);
+  });
+
+  it("gives a save from before Streak challenge every row", () => {
+    localStorage.setItem(GAME_STORAGE_KEY, stored({}));
+
+    expect(maxGuessesFor(loadGame()!.context)).toBe(
+      DIFFICULTIES.classic6.maxGuesses,
+    );
+  });
+
   it("keeps a saved slot target", () => {
     const actor = createActor(gameMachine, {
       input: { difficulty: "classic6", randomInt: sequence([0]) },
@@ -146,6 +164,17 @@ describe("game persistence", () => {
     [
       "a daily row count the rules never deal",
       stored({ dailyNumber: 3, dailyMaxGuesses: DAILY_MAX_GUESSES + 1 }),
+    ],
+    [
+      "a practice row count Streak challenge never deals",
+      stored({ practiceMaxGuesses: DIFFICULTIES.classic6.maxGuesses - 3 }),
+    ],
+    [
+      "a capped game in play with every capped row used",
+      stored({
+        practiceMaxGuesses: DIFFICULTIES.classic6.maxGuesses - 2,
+        guesses: rowsOf(DIFFICULTIES.classic6.maxGuesses - 2),
+      }),
     ],
   ])("starts fresh given %s", (_label, stored) => {
     if (stored !== null) localStorage.setItem(GAME_STORAGE_KEY, stored);

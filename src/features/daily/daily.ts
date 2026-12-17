@@ -132,7 +132,7 @@ export function seededRandomInt(seed: number): RandomInt {
 export function dailyGameInput(
   number: number,
   maxGuesses = DAILY_MAX_GUESSES,
-): Required<GameInput> {
+): Required<Omit<GameInput, "practiceMaxGuesses">> {
   return {
     difficulty: DAILY_DIFFICULTY,
     randomInt: seededRandomInt(number),

@@ -33,6 +33,8 @@
     "gameReviewDescription": "Tras una partida de práctica, muestra cómo usó tus pistas cada intento. En pantallas anchas, también los códigos restantes.",
     "swapColors": "IA astuta",
     "swapColorsDescription": "La IA juega contra ti. Después de cada intento, puede cambiar su código para esquivarte. Aun así juega limpio: cada código que elige encaja con todas tus fichas. Antes de tu primer intento, esto cambia también esta partida. Después, espera a la próxima.",
+    "streakRows": "Reto de racha",
+    "streakRowsDescription": "Tras {{wins, number}} victorias seguidas en una dificultad, sus tableros tienen una fila menos; tras {{longWins, number}}, dos menos. Una derrota te devuelve todas las filas. Con la IA astuta, una menos como mucho.",
     "pegStyle": "Fichas",
     "pegStyleDescription": "Las formas ayudan a distinguir los colores. Solo con formas es más difícil.",
     "pegStyles": {

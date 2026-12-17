@@ -26,6 +26,23 @@ const START_HINT_KEYS = {
   },
 } as const;
 
+/* The rows a board would have without a streak's caps. */
+function uncappedRowCount({
+  isPractice,
+  isCapped,
+  maxGuesses,
+  rowCount,
+}: {
+  isPractice: boolean;
+  isCapped: boolean;
+  maxGuesses: number;
+  rowCount: number;
+}): number {
+  if (!isCapped) return rowCount;
+
+  return isPractice ? maxGuesses : DAILY_MAX_GUESSES;
+}
+
 export function Board() {
   const { t } = useTranslation();
   const actor = useGameActorRef();
@@ -38,24 +55,36 @@ export function Board() {
     target,
     dailyNumber,
     dailyMaxGuesses,
+    practiceMaxGuesses,
   } = useGameSelector((snapshot) => snapshot.context);
   const isPlaying = useGameSelector((snapshot) => snapshot.matches("playing"));
   const isWon = useGameSelector((snapshot) => snapshot.matches("won"));
-  const { pegs, allowRepeats } = DIFFICULTIES[difficulty];
+  const { pegs, allowRepeats, maxGuesses } = DIFFICULTIES[difficulty];
   // A finished board saved under a higher row limit keeps all its rows.
   const rowCount = Math.max(
-    maxGuessesFor({ difficulty, dailyNumber, dailyMaxGuesses }),
+    maxGuessesFor({
+      difficulty,
+      dailyNumber,
+      dailyMaxGuesses,
+      practiceMaxGuesses,
+    }),
     guesses.length,
   );
   /*
-   * A streak's daily code has fewer rows: the missing ones stay on the
-   * board, capped, so the board keeps its height and shows what was taken
-   * away (0012).
+   * A streak's daily code, or a practice game capped by Streak challenge,
+   * has fewer rows: the missing ones stay on the board, capped, so the
+   * board keeps its height and shows what was taken away (0012, 0019).
    */
   const isStreakDay = useIsStreakDay(dailyNumber);
-  const pluggedRowCount = isStreakDay
-    ? Math.max(DAILY_MAX_GUESSES - rowCount, 0)
-    : 0;
+  const pluggedRowCount = Math.max(
+    uncappedRowCount({
+      isPractice: dailyNumber === null,
+      isCapped: practiceMaxGuesses !== null || isStreakDay,
+      maxGuesses,
+      rowCount,
+    }) - rowCount,
+    0,
+  );
   const activeRowRef = useActiveRow(guesses.length);
   const boardTheme = useSettings((state) => state.boardTheme);
   const isHintsEnabled = useSettings((state) => state.isHintsEnabled);

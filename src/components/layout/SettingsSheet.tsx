@@ -15,6 +15,10 @@ import {
   PEG_STYLES,
   useSettings,
 } from "@/features/game/store/settings";
+import {
+  LONG_STREAK_CAP_WINS,
+  STREAK_CAP_WINS,
+} from "@/features/game/streakRows";
 import { LanguageSelect } from "@/i18n/LanguageSelect";
 import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { Settings } from "lucide-react";
@@ -47,6 +51,10 @@ export function SettingsSheet() {
   const isDailyEnabled = useSettings((state) => state.isDailyEnabled);
   const setDailyEnabled = useSettings((state) => state.setDailyEnabled);
   const isSwapEnabled = useSettings((state) => state.isSwapEnabled);
+  const isStreakRowsEnabled = useSettings((state) => state.isStreakRowsEnabled);
+  const setStreakRowsEnabled = useSettings(
+    (state) => state.setStreakRowsEnabled,
+  );
   const setSwapEnabled = useSettings((state) => state.setSwapEnabled);
   const isPinkBull = useSettings((state) => state.isPinkBull);
   const setPinkBull = useSettings((state) => state.setPinkBull);
@@ -306,6 +314,28 @@ export function SettingsSheet() {
               className="text-sm text-muted-foreground"
             >
               {t("common.swapColorsDescription")}
+            </p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor="settings-streak-rows" className="font-medium">
+                {t("common.streakRows")}
+              </label>
+              <Switch
+                id="settings-streak-rows"
+                checked={isStreakRowsEnabled}
+                onCheckedChange={setStreakRowsEnabled}
+                aria-describedby="settings-streak-rows-description"
+              />
+            </div>
+            <p
+              id="settings-streak-rows-description"
+              className="text-sm text-muted-foreground"
+            >
+              {t("common.streakRowsDescription", {
+                wins: STREAK_CAP_WINS,
+                longWins: LONG_STREAK_CAP_WINS,
+              })}
             </p>
           </div>
           <div className="flex flex-col gap-2">

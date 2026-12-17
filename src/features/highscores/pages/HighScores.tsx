@@ -10,6 +10,7 @@ import {
   useGameActorRef,
   useGameSelector,
 } from "@/features/game/machine-context";
+import { newGameEvent } from "@/features/game/newGame";
 import { useSettings } from "@/features/game/store/settings";
 import { ACTION_BUTTON_CLASS } from "@/components/actionButton";
 import { DailyDistribution } from "@/features/daily/components/DailyDistribution";
@@ -111,10 +112,7 @@ function PracticeScores() {
   }
 
   function handlePlayAgain() {
-    actor.send({
-      type: "NEW_GAME",
-      isSwapMode: useSettings.getState().isSwapEnabled,
-    });
+    actor.send(newGameEvent(actor.getSnapshot().context.difficulty));
     navigate(paths.play);
   }
 

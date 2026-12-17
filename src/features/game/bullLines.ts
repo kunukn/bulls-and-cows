@@ -144,6 +144,8 @@ export type HintSituation = {
   guesses: readonly Guess[];
   current: readonly (Color | null)[];
   isSwapMode: boolean;
+  /* The board's rows: fewer than the level's when a streak caps some (0019). */
+  maxGuesses: number;
   /* The player's best win on this level and play mode, if they have one. */
   best: { guesses: number; elapsedMs: number } | null;
 };
@@ -246,13 +248,13 @@ const CAREFUL_AVERAGE: Record<Difficulty, number> = {
 /*
  * One strategy cracks every code of the level within this many guesses, swap
  * mode included (docs/research/2026-11-29-classic-plus.md,
- * 2026-11-29-four-by-eight.md, 2026-11-29-hard-ten-rows.md and
- * 2026-12-10-hard-family.md). Classic has
- * Knuth's line instead, and Easy has no such result yet.
+ * 2026-11-29-hard-ten-rows.md, 2026-12-10-hard-family.md and
+ * 2026-12-17-streak-rows.md). Classic has Knuth's line instead. Never more
+ * than a level's tightest Streak challenge board (0019).
  */
 const ALWAYS_WITHIN: Partial<Record<Difficulty, number>> = {
   classic7: 6,
-  classic8: 7,
+  classic8: 6,
   hard6: 6,
   hard7: 7,
   hard8: 8,
@@ -276,8 +278,12 @@ function countCodes({ pegs, colors, allowRepeats }: DifficultyConfig): number {
 function levelLines({
   difficulty,
   isSwapMode,
+  maxGuesses,
   best,
-}: Pick<HintSituation, "difficulty" | "isSwapMode" | "best">): BullLine[] {
+}: Pick<
+  HintSituation,
+  "difficulty" | "isSwapMode" | "maxGuesses" | "best"
+>): BullLine[] {
   const config = DIFFICULTIES[difficulty];
   const codes = countCodes(config);
   const facts: LevelFact[] = [{ kind: "codeCount", codes }];
@@ -289,7 +295,7 @@ function levelLines({
       {
         kind: "carefulAverage",
         guesses: CAREFUL_AVERAGE[difficulty],
-        maxGuesses: config.maxGuesses,
+        maxGuesses,
       },
     );
   }
@@ -320,7 +326,7 @@ function levelLines({
  * now, and would otherwise be one voice among a dozen kinds.
  */
 export function pickHintLine(
-  { difficulty, guesses, current, isSwapMode, best }: HintSituation,
+  { difficulty, guesses, current, isSwapMode, maxGuesses, best }: HintSituation,
   previous: BullLine | null,
   randomInt: RandomInt = cryptoRandomInt,
 ): BullLine {
@@ -331,7 +337,10 @@ export function pickHintLine(
     );
 
     return pickFrom(
-      [toStatic(tipKeys), levelLines({ difficulty, isSwapMode, best })],
+      [
+        toStatic(tipKeys),
+        levelLines({ difficulty, isSwapMode, maxGuesses, best }),
+      ],
       previous,
       randomInt,
     );

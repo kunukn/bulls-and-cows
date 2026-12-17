@@ -582,3 +582,57 @@ describe("gameMachine, swap mode (0013)", () => {
     expect(actor.getSnapshot().value).toBe("won");
   });
 });
+
+describe("gameMachine, Streak challenge rows (0019)", () => {
+  const fullRows = DIFFICULTIES.classic6.maxGuesses;
+  const miss: Color[] = ["cyan", "cyan", "cyan", "cyan"];
+
+  it("ends a capped game on its last row, not the level's", () => {
+    const actor = startGame();
+    actor.send({ type: "NEW_GAME", maxGuesses: fullRows - 2 });
+    for (let row = 1; row < fullRows - 2; row++) guess(actor, miss);
+    expect(actor.getSnapshot().value).toBe("playing");
+
+    guess(actor, miss);
+    const { value, context } = actor.getSnapshot();
+    expect(value).toBe("lost");
+    expect(context.guesses).toHaveLength(fullRows - 2);
+  });
+
+  it("gives every row back to a new game dealt without a cap", () => {
+    const actor = startGame();
+    actor.send({ type: "NEW_GAME", maxGuesses: fullRows - 1 });
+    actor.send({ type: "NEW_GAME" });
+
+    expect(maxGuessesFor(actor.getSnapshot().context)).toBe(fullRows);
+  });
+
+  it("deals the rows again with the mode, until a guess is checked", () => {
+    const actor = startGame();
+    actor.send({ type: "NEW_GAME", maxGuesses: fullRows - 2 });
+    actor.send({
+      type: "SET_SWAP_MODE",
+      isSwapMode: true,
+      maxGuesses: fullRows - 1,
+    });
+    expect(maxGuessesFor(actor.getSnapshot().context)).toBe(fullRows - 1);
+
+    guess(actor, miss);
+    actor.send({ type: "SET_SWAP_MODE", isSwapMode: false });
+    expect(maxGuessesFor(actor.getSnapshot().context)).toBe(fullRows - 1);
+  });
+
+  it("never caps a daily code's rows", () => {
+    const actor = createActor(gameMachine, {
+      input: {
+        difficulty: "classic6",
+        randomInt: () => 0,
+        dailyNumber: 1,
+        dailyMaxGuesses: DAILY_MAX_GUESSES,
+        practiceMaxGuesses: 6,
+      },
+    }).start();
+
+    expect(maxGuessesFor(actor.getSnapshot().context)).toBe(DAILY_MAX_GUESSES);
+  });
+});

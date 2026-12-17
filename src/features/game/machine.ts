@@ -37,6 +37,12 @@ export type GameContext = {
    * 6 on a long one (0012). Null in a practice game, which has its difficulty's.
    */
   dailyMaxGuesses: number | null;
+  /*
+   * A practice game's rows when Streak challenge caps some, fixed when the
+   * game is dealt (0019). Null for every row of its difficulty, and in a
+   * daily game.
+   */
+  practiceMaxGuesses: number | null;
   /* The computer may swap the code after each guess (0013); never daily. */
   isSwapMode: boolean;
 };
@@ -46,6 +52,8 @@ export type GameInput = {
   randomInt?: RandomInt;
   dailyNumber?: number;
   dailyMaxGuesses?: number;
+  /* A practice game's capped rows (0019); every row when left out. */
+  practiceMaxGuesses?: number;
   isSwapMode?: boolean;
 };
 
@@ -60,9 +68,18 @@ export type GameEvent =
   | { type: "AUTO_SUBMIT" }
   | { type: "GIVE_UP" }
   /* Practice only: a daily code gets one attempt (0012). */
-  | { type: "NEW_GAME"; difficulty?: Difficulty; isSwapMode?: boolean }
-  /* Practice only, before the first guess is checked (0013). */
-  | { type: "SET_SWAP_MODE"; isSwapMode: boolean }
+  | {
+      type: "NEW_GAME";
+      difficulty?: Difficulty;
+      isSwapMode?: boolean;
+      // Capped rows (0019); every row when left out.
+      maxGuesses?: number;
+    }
+  /*
+   * Practice only, before the first guess is checked (0013). Deals the
+   * rows again too, as Streak challenge counts each mode apart (0019).
+   */
+  | { type: "SET_SWAP_MODE"; isSwapMode: boolean; maxGuesses?: number }
   /* Daily only: move on to a later day's code, dealt by `randomInt`. */
   | {
       type: "NEXT_DAILY";
@@ -85,10 +102,15 @@ export type GameEmitted =
 
 /* Rows the game has: the daily code's own limit, or its difficulty's (0012). */
 export function maxGuessesFor(
-  context: Pick<GameContext, "difficulty" | "dailyNumber" | "dailyMaxGuesses">,
+  context: Pick<
+    GameContext,
+    "difficulty" | "dailyNumber" | "dailyMaxGuesses" | "practiceMaxGuesses"
+  >,
 ): number {
   if (context.dailyNumber === null) {
-    return DIFFICULTIES[context.difficulty].maxGuesses;
+    return (
+      context.practiceMaxGuesses ?? DIFFICULTIES[context.difficulty].maxGuesses
+    );
   }
 
   return context.dailyMaxGuesses ?? UNRECORDED_MAX_GUESSES;
@@ -281,7 +303,12 @@ export const gameMachine = setup({
     }),
     markFinished: assign({ finishedAt: () => Date.now() }),
     setSwapMode: assign(({ event }) =>
-      event.type === "SET_SWAP_MODE" ? { isSwapMode: event.isSwapMode } : {},
+      event.type === "SET_SWAP_MODE"
+        ? {
+            isSwapMode: event.isSwapMode,
+            practiceMaxGuesses: event.maxGuesses ?? null,
+          }
+        : {},
     ),
     resetGame: assign(({ context, event }) => {
       if (event.type !== "NEW_GAME") return {};
@@ -289,6 +316,7 @@ export const gameMachine = setup({
       return {
         ...freshGame(event.difficulty ?? context.difficulty, context.randomInt),
         isSwapMode: event.isSwapMode ?? context.isSwapMode,
+        practiceMaxGuesses: event.maxGuesses ?? null,
       };
     }),
     startNextDaily: assign(({ context, event }) => {
@@ -299,6 +327,7 @@ export const gameMachine = setup({
         randomInt: event.randomInt,
         dailyNumber: event.dailyNumber,
         dailyMaxGuesses: event.maxGuesses ?? DAILY_MAX_GUESSES,
+        practiceMaxGuesses: null,
         isSwapMode: false,
       };
     }),
@@ -318,6 +347,8 @@ export const gameMachine = setup({
         dailyNumber === null
           ? null
           : (input.dailyMaxGuesses ?? DAILY_MAX_GUESSES),
+      practiceMaxGuesses:
+        dailyNumber === null ? (input.practiceMaxGuesses ?? null) : null,
       // A daily code is the same for everyone, so it never swaps (0012).
       isSwapMode: dailyNumber === null && (input.isSwapMode ?? false),
     };

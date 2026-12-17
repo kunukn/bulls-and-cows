@@ -163,7 +163,17 @@ export function BullBubble(props: Props) {
     const scores = useHighScores.getState()[boardKey(isSwapMode)];
     const best = scores[difficulty].at(0) ?? null;
     setLine(
-      pickHintLine({ difficulty, guesses, current, isSwapMode, best }, line),
+      pickHintLine(
+        {
+          difficulty,
+          guesses,
+          current,
+          isSwapMode,
+          maxGuesses: maxGuessesFor(snapshot.context),
+          best,
+        },
+        line,
+      ),
     );
     // Asking the hint bull counts as having seen what there is.
     markSeen(startedAt, newsworthyHintKeys(difficulty, guesses));

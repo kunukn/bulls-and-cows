@@ -3,6 +3,7 @@ import { createActorContext } from "@xstate/react";
 import { useEffect } from "react";
 import type { SnapshotFrom } from "xstate";
 import { gameMachine } from "./machine";
+import { nextPracticeRows } from "./newGame";
 import { loadGame, saveGame } from "./persistence";
 import { useSettings } from "./store/settings";
 
@@ -28,7 +29,11 @@ export function GameMachineProvider({ children }: Props) {
   return (
     <GameContext.Provider
       options={{
-        input: { difficulty, isSwapMode: isSwapEnabled },
+        input: {
+          difficulty,
+          isSwapMode: isSwapEnabled,
+          practiceMaxGuesses: nextPracticeRows(difficulty, isSwapEnabled),
+        },
         snapshot: loadGame(),
       }}
     >
@@ -74,8 +79,10 @@ function recordPracticeGame(snapshot: SnapshotFrom<typeof gameMachine>) {
 }
 
 /*
- * The swap switch also changes the game on screen until its first guess is
- * checked; the machine ignores it after that, and in a daily game (0013).
+ * The Sneaky computer and Streak challenge switches also change the game on
+ * screen until its first guess is checked; the machine ignores them after
+ * that, and in a daily game (0013). Either one deals the rows again, from
+ * the streak of the mode now in play (0019).
  */
 function SwapModeSync() {
   const actorRef = useGameActorRef();
@@ -83,11 +90,18 @@ function SwapModeSync() {
   useEffect(
     () =>
       useSettings.subscribe((state, previous) => {
-        if (state.isSwapEnabled === previous.isSwapEnabled) return;
+        if (
+          state.isSwapEnabled === previous.isSwapEnabled &&
+          state.isStreakRowsEnabled === previous.isStreakRowsEnabled
+        ) {
+          return;
+        }
 
+        const { difficulty } = actorRef.getSnapshot().context;
         actorRef.send({
           type: "SET_SWAP_MODE",
           isSwapMode: state.isSwapEnabled,
+          maxGuesses: nextPracticeRows(difficulty, state.isSwapEnabled),
         });
       }),
     [actorRef],

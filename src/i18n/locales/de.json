@@ -33,6 +33,8 @@
     "gameReviewDescription": "Zeigt nach einem Übungsspiel, wie jeder Tipp deine Hinweise genutzt hat. Auf breiten Bildschirmen auch, wie viele Codes übrig waren.",
     "swapColors": "Gerissener Computer",
     "swapColorsDescription": "Der Computer spielt gegen dich. Nach jedem Versuch darf er seinen Code wechseln, um dir auszuweichen. Er bleibt aber fair: Jeder Code, den er wählt, passt zu all deinen Stiften. Vor deinem ersten Versuch gilt es auch für dieses Spiel. Danach erst ab deinem nächsten Spiel.",
+    "streakRows": "Serien-Challenge",
+    "streakRowsDescription": "Nach {{wins, number}} Siegen in Folge auf einer Schwierigkeit hat das Brett eine Reihe weniger, nach {{longWins, number}} zwei. Eine Niederlage bringt alle Reihen zurück. Mit dem gerissenen Computer höchstens eine weniger.",
     "pegStyle": "Stifte",
     "pegStyleDescription": "Formen helfen dir, die Farben zu unterscheiden. Nur mit Formen ist es schwerer.",
     "pegStyles": {

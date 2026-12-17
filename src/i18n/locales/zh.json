@@ -33,6 +33,8 @@
     "gameReviewDescription": "练习游戏结束后，标出每次猜测是否用好了你的线索。宽屏幕上还会显示剩余密码数。",
     "swapColors": "狡猾的电脑",
     "swapColorsDescription": "电脑是你的对手。每次猜完后，它可以换掉密码来躲开你。但它很公平：它选的每个密码都符合你所有的提示钉。第一次猜之前，本局也会生效；之后从下一局开始。",
+    "streakRows": "连胜挑战",
+    "streakRowsDescription": "同一难度连胜 {{wins, number}} 局后，棋盘少一行；连胜 {{longWins, number}} 局后，少两行。输一局，所有行就都回来。对战狡猾的电脑时，最多少一行。",
     "pegStyle": "棋子",
     "pegStyleDescription": "形状能帮你分清颜色。只看形状会更难。",
     "pegStyles": {
