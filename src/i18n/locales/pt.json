@@ -34,7 +34,7 @@
     "swapColors": "Computador espertinho",
     "swapColorsDescription": "O computador joga contra você. Depois de cada palpite, ele pode trocar o código para escapar de você. Mas ele joga limpo: todo código que escolhe combina com todos os seus pinos. Antes do seu primeiro palpite, isso muda este jogo também. Depois, só vale no próximo jogo.",
     "streakRows": "Desafio de sequência",
-    "streakRowsDescription": "Depois de {{wins, number}} vitórias seguidas numa dificuldade, os tabuleiros dela têm uma linha a menos; depois de {{longWins, number}}, duas a menos. Uma derrota devolve todas as linhas. Com o computador espertinho, no máximo uma a menos.",
+    "streakRowsDescription": "Depois de {{wins, number}} vitórias seguidas numa dificuldade, os tabuleiros dela têm uma linha a menos; depois de {{longWins, number}}, duas a menos. Uma derrota devolve todas as linhas. Com o computador espertinho ou no {{level}}, no máximo uma a menos.",
     "pegStyle": "Pinos",
     "pegStyleDescription": "As formas ajudam a diferenciar as cores. Só com formas é mais difícil.",
     "pegStyles": {

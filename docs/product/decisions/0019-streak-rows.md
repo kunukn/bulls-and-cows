@@ -66,6 +66,6 @@ How often a careful player loses on the tightest board, normal / Sneaky:
 - `practiceMaxGuesses` in the game machine's context holds a practice game's rows, as `dailyMaxGuesses` does the daily code's; `maxGuessesFor` reads both, and a saved game keeps them (`persistence.ts`).
 - `ALWAYS_WITHIN` in `src/features/game/bullLines.ts` must not exceed a level's tightest board, and the careful-average hint counts the game's rows, not the level's.
 - `src/features/game/components/PluggedRow.tsx` and `Board.tsx` serve practice games as well as the daily code; `StreakBadge.tsx` is the flame and count.
-- The switch's label and description are `common.streakRows` and `common.streakRowsDescription` in every locale file; the streak count reuses `daily.streak` for screen readers.
+- The switch's label and description are `common.streakRows` and `common.streakRowsDescription` in every locale file; the description names Easy Mini through `{{level}}`, so it follows the level's name; the streak count reuses `daily.streak` for screen readers.
 - `e2e/game.spec.ts` plays three wins, a capped board, a reload and a loss.
 - [`min-rows.ts`](../../research/min-rows.ts) and [`streak-rows.ts`](../../research/streak-rows.ts) check a new level's or a new row limit's caps before they ship.

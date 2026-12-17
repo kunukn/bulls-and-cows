@@ -335,6 +335,8 @@ export function SettingsSheet() {
               {t("common.streakRowsDescription", {
                 wins: STREAK_CAP_WINS,
                 longWins: LONG_STREAK_CAP_WINS,
+                // The level that caps one row at most, as named in the picker.
+                level: t("difficulty.easyMini"),
               })}
             </p>
           </div>

@@ -34,7 +34,7 @@
     "swapColors": "Komputer licik",
     "swapColorsDescription": "Komputer bermain melawanmu. Setelah tiap tebakan, komputer boleh mengganti kodenya untuk mengelak darimu. Tapi tetap adil: setiap kode yang dipilihnya cocok dengan semua pasakmu. Sebelum tebakan pertamamu, ini juga berlaku di permainan ini. Setelah itu, baru berlaku di permainan berikutnya.",
     "streakRows": "Tantangan beruntun",
-    "streakRowsDescription": "Setelah {{wins, number}} kemenangan beruntun di satu tingkat kesulitan, papannya berkurang satu baris; setelah {{longWins, number}}, dua baris. Kalah sekali, semua baris kembali. Dengan komputer licik, paling banyak berkurang satu.",
+    "streakRowsDescription": "Setelah {{wins, number}} kemenangan beruntun di satu tingkat kesulitan, papannya berkurang satu baris; setelah {{longWins, number}}, dua baris. Kalah sekali, semua baris kembali. Dengan komputer licik atau di {{level}}, paling banyak berkurang satu.",
     "pegStyle": "Pasak",
     "pegStyleDescription": "Bentuk membantu membedakan warna. Bermain dengan bentuk saja lebih sulit.",
     "pegStyles": {

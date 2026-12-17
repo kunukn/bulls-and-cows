@@ -34,7 +34,7 @@
     "swapColors": "Kompyuta mjanja",
     "swapColorsDescription": "Kompyuta inacheza dhidi yako. Baada ya kila jaribio, inaweza kubadili msimbo wake ili ikukwepe. Bado inacheza kwa haki: kila msimbo inaouchagua unalingana na kete zako zote. Kabla ya jaribio lako la kwanza, hubadilisha mchezo huu pia. Baada ya hapo, husubiri mchezo wako unaofuata.",
     "streakRows": "Changamoto ya mfululizo",
-    "streakRowsDescription": "Baada ya ushindi {{wins, number}} mfululizo kwenye kiwango kimoja, ubao wake una safu moja pungufu; baada ya {{longWins, number}}, mbili pungufu. Ukishindwa, safu zote zinarudi. Na kompyuta mjanja, inapungua safu moja tu.",
+    "streakRowsDescription": "Baada ya ushindi {{wins, number}} mfululizo kwenye kiwango kimoja, ubao wake una safu moja pungufu; baada ya {{longWins, number}}, mbili pungufu. Ukishindwa, safu zote zinarudi. Na kompyuta mjanja au kwenye {{level}}, inapungua safu moja tu.",
     "pegStyle": "Kete",
     "pegStyleDescription": "Maumbo husaidia kutofautisha rangi. Umbo pekee ni njia ngumu zaidi ya kucheza.",
     "pegStyles": {

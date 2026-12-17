@@ -34,7 +34,7 @@
     "swapColors": "いじわるコンピューター",
     "swapColorsDescription": "コンピューターはきみの相手だよ。予想のたびに、コードをかえてにげるかも。でもルールは守るよ。えらぶコードは、いつもきみのピンにぜんぶあうよ。さいしょの予想の前なら、このゲームにもきくよ。そのあとは次のゲームから。",
     "streakRows": "連勝チャレンジ",
-    "streakRowsDescription": "同じむずかしさで{{wins, number}}連勝すると、ボードが1列へるよ。{{longWins, number}}連勝で2列へるよ。負けると全部の列がもどるよ。いじわるコンピューターだと、へるのは1列までだよ。",
+    "streakRowsDescription": "同じむずかしさで{{wins, number}}連勝すると、ボードが1列へるよ。{{longWins, number}}連勝で2列へるよ。負けると全部の列がもどるよ。いじわるコンピューターや{{level}}だと、へるのは1列までだよ。",
     "pegStyle": "ピン",
     "pegStyleDescription": "形があると色を見分けやすいよ。形だけだとむずかしくなるよ。",
     "pegStyles": {

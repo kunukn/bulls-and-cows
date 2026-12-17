@@ -34,7 +34,7 @@
     "swapColors": "Snedig computer",
     "swapColorsDescription": "Computeren spiller imod dig. Efter hvert gæt må den skifte sin kode for at undvige dig. Den spiller stadig fair: Hver kode, den vælger, passer med alle dine pinde. Før dit første gæt gælder det også dette spil. Derefter først fra dit næste spil.",
     "streakRows": "Stime-udfordring",
-    "streakRowsDescription": "Efter {{wins, number}} sejre i træk på en sværhedsgrad har pladen én række mindre, efter {{longWins, number}} to. Et nederlag giver alle rækker tilbage. Med den snedige computer højst én mindre.",
+    "streakRowsDescription": "Efter {{wins, number}} sejre i træk på en sværhedsgrad har pladen én række mindre, efter {{longWins, number}} to. Et nederlag giver alle rækker tilbage. Med den snedige computer eller på {{level}} højst én mindre.",
     "pegStyle": "Pinde",
     "pegStyleDescription": "Former gør det lettere at kende farverne fra hinanden. Kun former er sværere.",
     "pegStyles": {
