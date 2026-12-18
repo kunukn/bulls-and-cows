@@ -127,8 +127,8 @@ function PracticeScores() {
       {isModePickerShown && (
         <fieldset>
           <legend className="sr-only">{t("highScores.modeLegend")}</legend>
-          {/* Native radio group as a segmented control, like SettingsSheet. */}
-          <div className="flex rounded-lg bg-background p-1 ring-1 ring-border">
+          {/* Native radio group as a segmented control, like the view picker. */}
+          <div className="flex rounded-lg bg-card p-1">
             {BOARD_MODES.map((option) => (
               <label
                 key={option}
