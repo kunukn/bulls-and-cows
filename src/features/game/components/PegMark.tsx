@@ -1,4 +1,4 @@
-import { type Color, paletteFor } from "@/features/game/logic";
+import { type COLORS, type Color, paletteFor } from "@/features/game/logic";
 import { useGameSelector } from "@/features/game/machine-context";
 import type { PegStyle } from "@/features/game/store/settings";
 import { type ReactNode, useId } from "react";
@@ -103,6 +103,12 @@ type MouldedMarkProps = {
   children: ReactNode;
   /* On a colour peg instead of the neutral plastic. */
   isOnColor: boolean;
+  /*
+   * What the mark says, as text in the DOM, where tests read it. Nothing
+   * reads it out or shows it as a tooltip: the svg is aria-hidden and takes
+   * no pointer.
+   */
+  title?: string;
 };
 
 /*
@@ -111,7 +117,7 @@ type MouldedMarkProps = {
  * (0004). The art is a mask with one paint poured through it: the paints are
  * see-through, so overlapping parts drawn directly would show darker patches.
  */
-function MouldedMark({ children, isOnColor }: MouldedMarkProps) {
+function MouldedMark({ children, isOnColor, title }: MouldedMarkProps) {
   const maskId = useId();
 
   return (
@@ -120,6 +126,7 @@ function MouldedMark({ children, isOnColor }: MouldedMarkProps) {
       viewBox="0 0 24 24"
       className="pointer-events-none size-7/10"
     >
+      {title && <title>{title}</title>}
       <mask
         id={maskId}
         maskUnits="userSpaceOnUse"
@@ -152,16 +159,27 @@ function MouldedMark({ children, isOnColor }: MouldedMarkProps) {
   );
 }
 
-/*
- * Optical centring, in viewBox units, set by eye. textAnchor centres a
- * digit's advance box, which is not where the digit's weight sits.
- */
-const DIGIT_NUDGES: Partial<Record<number, number>> = {
-  1: 0.0,
-  2: 0.0,
-  3: 0.0,
-  4: 0.0,
+/* One path per colour, so a new colour does not typecheck without a digit. */
+type DigitStrokes<Palette extends readonly unknown[]> = {
+  readonly [Index in keyof Palette]: string;
 };
+
+/*
+ * The digits 1 to 8 as one pen stroke each in a 24×24 box, in a neat school
+ * hand: a stick 1, an open 4, a 7 without a crossbar. Drawn instead of set in
+ * a font so they match the pets and look the same on every device (0004).
+ * Each is centred by eye, not on its box.
+ */
+const DIGIT_STROKES: DigitStrokes<typeof COLORS> = [
+  "M12 4v16",
+  "M7.5 8.5a4.5 4.5 0 0 1 9 0c0 2.5-2 4.5-9 11.5h9.5",
+  "M7.5 4h9l-5 6.5c3.5 0 5.5 2 5.5 4.75S14.5 20 12 20c-2 0-3.7-.8-4.8-2.3",
+  "M10.5 4 6.5 14.5h11M14.5 7v13",
+  "M16 4H9l-.8 7c1.2-.9 2.6-1.3 4-1.3 3 0 5 2.2 5 5.1S15 20 12 20c-2 0-3.7-.8-4.8-2.3",
+  "M15 4c-4.5 3-7.5 6.5-7.5 11a4.5 5 0 0 0 9 0 4.5 5 0 0 0-9 0",
+  "M7.5 4h9.5L10.5 20",
+  "M12 11.8a3.9 3.9 0 1 0 0-7.8 3.9 3.9 0 0 0 0 7.8zm0 0a4.5 4.1 0 1 0 0 8.2 4.5 4.1 0 0 0 0-8.2z",
+];
 
 type PegDigitProps = {
   digit: number;
@@ -170,20 +188,20 @@ type PegDigitProps = {
 
 /*
  * A digit moulded into a peg head. Apart from PegNumber so it can be drawn
- * without a game, as the icons page does.
+ * without a game, as the icons page does. The pen is wider than the pets':
+ * a digit has far less ink, so their pen looks thin on it.
  */
 export function PegDigit({ digit, isOnColor }: PegDigitProps) {
   return (
-    <MouldedMark isOnColor={isOnColor}>
-      <text
-        x={12 + (DIGIT_NUDGES[digit] ?? 0)}
-        y={20}
-        textAnchor="middle"
-        fill="white"
-        className="font-sans text-[23px] font-extrabold"
-      >
-        {digit}
-      </text>
+    <MouldedMark isOnColor={isOnColor} title={String(digit)}>
+      <path
+        d={DIGIT_STROKES[digit - 1]}
+        fill="none"
+        stroke="white"
+        strokeWidth={3}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </MouldedMark>
   );
 }
