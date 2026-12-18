@@ -37,7 +37,17 @@ export function GameMenu() {
         </span>
         <ChevronDown className="size-3.5" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-auto">
+      {/*
+       * Always below the button, and capped by CSS: the iPadOS Home Screen
+       * app misreports the viewport, as HowItWorksPopover explains. 15.5rem:
+       * the button's bottom edge at the top of the page (14.125rem), the
+       * menu's offset, and a 16px gutter at the bottom edge.
+       */}
+      <DropdownMenuContent
+        align="end"
+        collisionPadding={{ top: 10_000 }}
+        className="max-h-[calc(100svh-15.5rem)] w-auto"
+      >
         {/* New game first: the item that keeps the code secret is the easy reach. */}
         <DropdownMenuItem
           onSelect={() =>

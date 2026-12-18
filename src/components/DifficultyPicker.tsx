@@ -296,9 +296,16 @@ function FamilySegment<Variant extends Difficulty>({
             className="size-4 transition-transform in-data-[state=open]:rotate-180"
           />
         </DropdownMenuTrigger>
+        {/*
+         * Always below the ▾, and capped by CSS: the iPadOS Home Screen app
+         * misreports the viewport, as HowItWorksPopover explains. 12rem: the
+         * ▾'s bottom edge at the top of the page (10.75rem), the menu's
+         * offset, and a 16px gutter at the bottom edge.
+         */}
         <DropdownMenuContent
           align="end"
-          className="w-auto"
+          collisionPadding={{ top: 10_000 }}
+          className="max-h-[calc(100svh-12rem)] w-auto"
           onPointerDownOutside={() => {
             isPointerClose.current = true;
           }}
