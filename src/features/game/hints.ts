@@ -180,7 +180,11 @@ export function deduceHints(
     ),
   );
 
-  if (hints.length === 0) return [];
+  /*
+   * No fact to tell. On Easy 4 that is common, as the colours aren't news,
+   * but every guess of four different ones rules codes out: say how many fit.
+   */
+  if (hints.length === 0 && !isEveryColorUsed(difficulty)) return [];
 
   hints.push(
     codes.length === 1

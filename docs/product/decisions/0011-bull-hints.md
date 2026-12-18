@@ -17,7 +17,7 @@ There are two bulls with separate jobs, so they never say the same thing. Each o
   - slots: settled, a shortlist of two or three colours, or a colour ruled out, and where to look for a colour that's in;
   - how many codes still fit.
 - **It checks the row being built.** A peg whose colour is out or can't sit in that slot, a colour placed twice on Easy, pegs that don't fit the clues together, a full row that breaks a clue (and which row), or a row that still fits. These come first and then alternate with board facts, because they are what the player can act on right now.
-- When the clues settle nothing yet, the shield bull says so.
+- When the clues settle nothing yet, the shield bull says so. On Easy 4 it says how many codes still fit instead: there a guess often settles no slot, yet leaves only a few of the 24 codes.
 - Hints never name the whole code, even when only one code fits.
 - Hints are free: they don't change the score, the clock or high scores.
 - No hint kind crowds out the others. A random pick chooses the kind first, then a fact of that kind.

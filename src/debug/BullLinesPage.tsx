@@ -1,12 +1,12 @@
 import { paths } from "@/app/paths";
 import { BullLineText } from "@/components/layout/BullBubble";
 import {
+  ALL_COLORS_KEY,
   CALM_KEYS,
   DAILY_KEYS,
   FACT_KEYS,
   LOST_KEYS,
   QUIP_KEYS,
-  ALL_COLORS_KEY,
   SURE_COLORS_KEY,
   TIP_KEYS,
   WON_KEYS,

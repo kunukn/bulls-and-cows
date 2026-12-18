@@ -386,6 +386,19 @@ describe("deduceHints: never wrong", () => {
   );
 });
 
+describe("deduceHints on Easy 4, where every colour is in", () => {
+  const [p, q, r, s] = paletteFor("easy4");
+
+  it("counts the codes left when a guess settles no slot", () => {
+    // Two in place, two swapped: 6 of the 24 orders fit, any colour anywhere.
+    const guesses = [scored([p, q, r, s], [p, q, s, r])];
+
+    expect(deduceHints("easy4", guesses, [])).toEqual([
+      { kind: "codesLeft", count: 6 },
+    ]);
+  });
+});
+
 describe("newsworthyHintKeys", () => {
   it("lights the dot for proven colours, not for slot exclusions or the count", () => {
     const keys = newsworthyHintKeys("classic6", fourCows);

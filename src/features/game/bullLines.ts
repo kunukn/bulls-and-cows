@@ -94,8 +94,8 @@ const FIND_COLORS_TIP_KEYS: ReadonlySet<(typeof TIP_KEYS)[number]> = new Set([
 ]);
 
 /*
- * Easy and Easy Mini only: their code uses four of six colours, and so does a row of four
- * different colours, so the two share at least two.
+ * Easy and Easy Mini only: their code uses four of six colours, and so does
+ * a row of four different colours, so the two share at least two.
  */
 export const SURE_COLORS_KEY = "bull.level.sureColors";
 
