@@ -2,7 +2,7 @@ import { type Color, paletteFor } from "@/features/game/logic";
 import { useGameSelector } from "@/features/game/machine-context";
 import type { PegStyle } from "@/features/game/store/settings";
 import { type ReactNode, useId } from "react";
-import { PegShape } from "./PegShape";
+import { ON_COLOR_FILL, ON_COLOR_LIP, PegShape } from "./PegShape";
 
 /* Path data in a 24×24 box. */
 type PetArt = {
@@ -101,15 +101,17 @@ const PETS: Record<Color, PetArt> = {
 type MouldedMarkProps = {
   /* Drawn in white; only its outline counts. */
   children: ReactNode;
+  /* On a colour peg instead of the neutral plastic. */
+  isOnColor: boolean;
 };
 
 /*
- * A mark moulded into a neutral peg head, with PegShape's recess: the lower
- * lip first, then the same mark on top, in the Shape style's paints (0004).
- * The art is a mask with one paint poured through it: the paints are
+ * A mark moulded into a peg head, with PegShape's recess: the lower lip
+ * first, then the same mark on top, in PegShape's paints for that head
+ * (0004). The art is a mask with one paint poured through it: the paints are
  * see-through, so overlapping parts drawn directly would show darker patches.
  */
-function MouldedMark({ children }: MouldedMarkProps) {
+function MouldedMark({ children, isOnColor }: MouldedMarkProps) {
   const maskId = useId();
 
   return (
@@ -133,14 +135,18 @@ function MouldedMark({ children }: MouldedMarkProps) {
           width={24}
           height={24}
           mask={`url(#${maskId})`}
-          style={{ fill: "var(--peg-shape-only-lip)" }}
+          style={{
+            fill: isOnColor ? ON_COLOR_LIP : "var(--peg-shape-only-lip)",
+          }}
         />
       </g>
       <rect
         width={24}
         height={24}
         mask={`url(#${maskId})`}
-        style={{ fill: "var(--peg-shape-only-fill)" }}
+        style={{
+          fill: isOnColor ? ON_COLOR_FILL : "var(--peg-shape-only-fill)",
+        }}
       />
     </svg>
   );
@@ -151,23 +157,28 @@ function MouldedMark({ children }: MouldedMarkProps) {
  * digit's advance box, which is not where the digit's weight sits.
  */
 const DIGIT_NUDGES: Partial<Record<number, number>> = {
-  1: -0.1,
-  2: 0.1,
-  3: 0.1,
+  1: 0.0,
+  2: 0.0,
+  3: 0.0,
   4: -0.2,
+};
+
+type MarkProps = {
+  color: Color;
+  isOnColor: boolean;
 };
 
 /*
  * The colour's shortcut digit on the level in play, so it follows the palette
  * instead of the colour: pink is 7 on Classic 7 and 8 on Classic 8 (0004).
  */
-function PegNumber({ color }: { color: Color }) {
+function PegNumber({ color, isOnColor }: MarkProps) {
   const number = useGameSelector(
     (snapshot) => paletteFor(snapshot.context.difficulty).indexOf(color) + 1,
   );
 
   return (
-    <MouldedMark>
+    <MouldedMark isOnColor={isOnColor}>
       <text
         x={12 + (DIGIT_NUDGES[number] ?? 0)}
         y={20}
@@ -181,11 +192,11 @@ function PegNumber({ color }: { color: Color }) {
   );
 }
 
-function PegPet({ color }: { color: Color }) {
+function PegPet({ color, isOnColor }: MarkProps) {
   const { strokes, fills, nudge: [nudgeX, nudgeY] = [0, 0] } = PETS[color];
 
   return (
-    <MouldedMark>
+    <MouldedMark isOnColor={isOnColor}>
       <g transform={`translate(${nudgeX} ${nudgeY})`}>
         <path
           d={strokes}
@@ -221,10 +232,16 @@ export function PegMark({ color, pegStyle }: Props) {
     case "shape":
       return <PegShape color={color} isShapeOnly className="size-3/5" />;
 
+    case "colorNumbers":
+      return <PegNumber color={color} isOnColor />;
+
+    case "colorPets":
+      return <PegPet color={color} isOnColor />;
+
     case "numbers":
-      return <PegNumber color={color} />;
+      return <PegNumber color={color} isOnColor={false} />;
 
     case "pets":
-      return <PegPet color={color} />;
+      return <PegPet color={color} isOnColor={false} />;
   }
 }

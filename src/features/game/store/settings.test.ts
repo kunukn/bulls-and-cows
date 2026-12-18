@@ -1,4 +1,10 @@
-import { useSettings } from "./settings";
+import {
+  getPegMark,
+  isNeutralPegStyle,
+  PEG_STYLES,
+  toPegStyle,
+  useSettings,
+} from "./settings";
 
 /* Each test starts as a new player: no save, store back to its defaults. */
 beforeEach(() => {
@@ -153,4 +159,18 @@ test("a saved peg style the game doesn't have falls back to colour", async () =>
 
 test("pegs show colour only for new players", () => {
   expect(useSettings.getState().pegStyle).toBe("color");
+});
+
+// Two styles sharing a mark and a colour would leave one out of the picker.
+test.each(PEG_STYLES)(
+  "the picker's mark and colour lead back to the peg style %s",
+  (pegStyle) => {
+    expect(toPegStyle(getPegMark(pegStyle), !isNeutralPegStyle(pegStyle))).toBe(
+      pegStyle,
+    );
+  },
+);
+
+test("plain pegs keep their colour: without it they carry nothing (0004)", () => {
+  expect(toPegStyle("plain", false)).toBe("color");
 });

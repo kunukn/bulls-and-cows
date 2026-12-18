@@ -40,13 +40,13 @@
     "streakRowsDescription": "Nach {{wins, number}} Siegen in Folge auf einer Schwierigkeit hat das Brett eine Reihe weniger, nach {{longWins, number}} zwei. Eine Niederlage bringt alle Reihen zurück. Mit dem gerissenen Computer oder auf {{levels, list}} höchstens eine weniger.",
     "pegStyle": "Stifte",
     "pegStyleDescription": "Formen helfen dir, die Farben zu unterscheiden. Ohne Farben ist es schwerer.",
-    "pegStyles": {
-      "color": "Farbe",
-      "colorShape": "Beides",
+    "pegMarks": {
+      "plain": "Glatt",
       "shape": "Form",
       "numbers": "Zahlen",
       "pets": "Haustiere"
     },
+    "pegColor": "Farbe",
     "boardTheme": "Spielbrett",
     "boardThemes": {
       "wood": "Holz",

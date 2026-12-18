@@ -40,13 +40,13 @@
     "streakRowsDescription": "Baada ya ushindi {{wins, number}} mfululizo kwenye kiwango kimoja, ubao wake una safu moja pungufu; baada ya {{longWins, number}}, mbili pungufu. Ukishindwa, safu zote zinarudi. Na kompyuta mjanja au kwenye {{levels, list}}, inapungua safu moja tu.",
     "pegStyle": "Kete",
     "pegStyleDescription": "Maumbo husaidia kutofautisha rangi. Kucheza bila rangi ni kugumu zaidi.",
-    "pegStyles": {
-      "color": "Rangi",
-      "colorShape": "Vyote",
+    "pegMarks": {
+      "plain": "Kawaida",
       "shape": "Umbo",
       "numbers": "Nambari",
       "pets": "Wanyama"
     },
+    "pegColor": "Rangi",
     "boardTheme": "Ubao",
     "boardThemes": {
       "wood": "Mbao",

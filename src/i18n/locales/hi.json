@@ -40,13 +40,13 @@
     "streakRowsDescription": "एक ही कठिनाई पर लगातार {{wins, number}} जीत के बाद, बोर्ड में एक पंक्ति कम होती है; {{longWins, number}} के बाद, दो कम। एक हार से सारी पंक्तियाँ लौट आती हैं। चालाक कंप्यूटर के साथ या {{levels, list}} पर, ज़्यादा से ज़्यादा एक कम।",
     "pegStyle": "खूँटियाँ",
     "pegStyleDescription": "आकार से रंग पहचानना आसान होता है। बिना रंग के खेलना ज़्यादा मुश्किल है।",
-    "pegStyles": {
-      "color": "रंग",
-      "colorShape": "दोनों",
+    "pegMarks": {
+      "plain": "सादा",
       "shape": "आकार",
       "numbers": "अंक",
       "pets": "पालतू जानवर"
     },
+    "pegColor": "रंग",
     "boardTheme": "बोर्ड",
     "boardThemes": {
       "wood": "लकड़ी",

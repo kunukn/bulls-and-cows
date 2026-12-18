@@ -40,13 +40,13 @@
     "streakRowsDescription": "同じむずかしさで{{wins, number}}連勝すると、ボードが1列へるよ。{{longWins, number}}連勝で2列へるよ。負けると全部の列がもどるよ。いじわるコンピューターや{{levels, list}}だと、へるのは1列までだよ。",
     "pegStyle": "ピン",
     "pegStyleDescription": "形があると色を見分けやすいよ。色がないとむずかしくなるよ。",
-    "pegStyles": {
-      "color": "色",
-      "colorShape": "両方",
+    "pegMarks": {
+      "plain": "無地",
       "shape": "形",
       "numbers": "数字",
       "pets": "ペット"
     },
+    "pegColor": "色",
     "boardTheme": "ボード",
     "boardThemes": {
       "wood": "木",

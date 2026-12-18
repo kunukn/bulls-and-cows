@@ -17,12 +17,15 @@ export const COLOR_SCHEMES = ["dark", "light"] as const;
 export type ColorScheme = (typeof COLOR_SCHEMES)[number];
 
 /*
- * How colour pegs are told apart: by hue, by hue and a moulded shape, or on
- * neutral plastic by a shape, a number or a pet alone (0004).
+ * How colour pegs are told apart: by hue, by a moulded mark (a shape, a number
+ * or a pet), or by both. Without hue every peg is the same neutral plastic
+ * (0004).
  */
 export const PEG_STYLES = [
   "color",
   "colorShape",
+  "colorNumbers",
+  "colorPets",
   "shape",
   "numbers",
   "pets",
@@ -30,9 +33,46 @@ export const PEG_STYLES = [
 
 export type PegStyle = (typeof PEG_STYLES)[number];
 
+/* What a peg's head carries. A plain head carries nothing. */
+export const PEG_MARKS = ["plain", "shape", "numbers", "pets"] as const;
+
+export type PegMarkKind = (typeof PEG_MARKS)[number];
+
+/* A Record, so a new peg style doesn't typecheck until it is placed here. */
+const PEG_STYLE_PARTS: Record<
+  PegStyle,
+  { mark: PegMarkKind; isColored: boolean }
+> = {
+  color: { mark: "plain", isColored: true },
+  colorShape: { mark: "shape", isColored: true },
+  colorNumbers: { mark: "numbers", isColored: true },
+  colorPets: { mark: "pets", isColored: true },
+  shape: { mark: "shape", isColored: false },
+  numbers: { mark: "numbers", isColored: false },
+  pets: { mark: "pets", isColored: false },
+};
+
+export function getPegMark(pegStyle: PegStyle): PegMarkKind {
+  return PEG_STYLE_PARTS[pegStyle].mark;
+}
+
 /* Every peg is the same plastic, so a colour's name means nothing to the player. */
 export function isNeutralPegStyle(pegStyle: PegStyle): boolean {
-  return pegStyle !== "color" && pegStyle !== "colorShape";
+  return !PEG_STYLE_PARTS[pegStyle].isColored;
+}
+
+/*
+ * The peg style for a mark with or without colour. Only plain pegs without
+ * colour match no style: they would carry nothing, so they keep it (0004).
+ */
+export function toPegStyle(mark: PegMarkKind, isColored: boolean): PegStyle {
+  const style = PEG_STYLES.find((pegStyle) => {
+    const parts = PEG_STYLE_PARTS[pegStyle];
+
+    return parts.mark === mark && parts.isColored === isColored;
+  });
+
+  return style ?? "color";
 }
 
 type SettingsStore = {

@@ -40,13 +40,13 @@
     "streakRowsDescription": "Setelah {{wins, number}} kemenangan beruntun di satu tingkat kesulitan, papannya berkurang satu baris; setelah {{longWins, number}}, dua baris. Kalah sekali, semua baris kembali. Dengan komputer licik atau di {{levels, list}}, paling banyak berkurang satu.",
     "pegStyle": "Pasak",
     "pegStyleDescription": "Bentuk membantu membedakan warna. Bermain tanpa warna lebih sulit.",
-    "pegStyles": {
-      "color": "Warna",
-      "colorShape": "Keduanya",
+    "pegMarks": {
+      "plain": "Polos",
       "shape": "Bentuk",
       "numbers": "Angka",
       "pets": "Hewan"
     },
+    "pegColor": "Warna",
     "boardTheme": "Papan",
     "boardThemes": {
       "wood": "Kayu",

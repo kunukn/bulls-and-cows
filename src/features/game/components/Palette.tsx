@@ -4,7 +4,7 @@ import {
   useGameActorRef,
   useGameSelector,
 } from "@/features/game/machine-context";
-import { useSettings } from "@/features/game/store/settings";
+import { getPegMark, useSettings } from "@/features/game/store/settings";
 import { cn } from "@/utils/cn";
 import { CornerDownLeft, Delete } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -92,7 +92,7 @@ export function Palette() {
              * Hidden on touch screens, like the shortcuts in How it works,
              * and on number pegs, where the head already shows it.
              */}
-            {pegStyle !== "numbers" && (
+            {getPegMark(pegStyle) !== "numbers" && (
               <span
                 aria-hidden
                 className="absolute -end-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-slate-900 text-xs font-bold text-slate-200 ring-1 ring-slate-600 pointer-coarse:hidden"

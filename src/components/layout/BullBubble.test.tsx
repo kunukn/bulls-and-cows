@@ -128,7 +128,7 @@ describe("colours in a hint", () => {
       </GameActorProvider>,
     ).container;
 
-  it.each(["color", "colorShape"] as const)(
+  it.each(["color", "colorShape", "colorNumbers", "colorPets"] as const)(
     "are named when the pegs have colour (%s)",
     (pegStyle) => {
       useSettings.setState({ pegStyle });

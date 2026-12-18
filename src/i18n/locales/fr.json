@@ -40,13 +40,13 @@
     "streakRowsDescription": "Après {{wins, number}} victoires d’affilée dans une difficulté, ses plateaux ont une ligne de moins, et deux de moins après {{longWins, number}}. Une défaite rend toutes les lignes. Avec l’ordinateur rusé ou au niveau {{levels, list}}, une de moins au plus.",
     "pegStyle": "Pions",
     "pegStyleDescription": "Les formes aident à reconnaître les couleurs. Sans couleurs, c’est plus dur.",
-    "pegStyles": {
-      "color": "Couleur",
-      "colorShape": "Les deux",
+    "pegMarks": {
+      "plain": "Uni",
       "shape": "Forme",
       "numbers": "Chiffres",
       "pets": "Animaux"
     },
+    "pegColor": "Couleur",
     "boardTheme": "Plateau",
     "boardThemes": {
       "wood": "Bois",

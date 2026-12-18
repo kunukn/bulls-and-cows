@@ -40,13 +40,13 @@
     "streakRowsDescription": "Depois de {{wins, number}} vitórias seguidas numa dificuldade, os tabuleiros dela têm uma linha a menos; depois de {{longWins, number}}, duas a menos. Uma derrota devolve todas as linhas. Com o computador espertinho ou no {{levels, list}}, no máximo uma a menos.",
     "pegStyle": "Pinos",
     "pegStyleDescription": "As formas ajudam a diferenciar as cores. Sem cores é mais difícil.",
-    "pegStyles": {
-      "color": "Cor",
-      "colorShape": "Os dois",
+    "pegMarks": {
+      "plain": "Liso",
       "shape": "Forma",
       "numbers": "Números",
       "pets": "Bichinhos"
     },
+    "pegColor": "Cor",
     "boardTheme": "Tabuleiro",
     "boardThemes": {
       "wood": "Madeira",

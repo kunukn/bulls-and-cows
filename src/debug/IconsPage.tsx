@@ -120,6 +120,25 @@ const GROUPS: Group[] = [
     })),
   },
   {
+    title: "Peg pets, on colour",
+    note: "The same pets with Colour on, in the dark recess the shapes have on colour pegs (0004).",
+    icons: COLORS.map((color) => ({
+      name: color,
+      source: "src/features/game/components/PegMark.tsx",
+      render: (className) => (
+        <span
+          className={cn(
+            "grid place-items-center rounded-full",
+            getPegClass(color, "colorPets"),
+            className,
+          )}
+        >
+          <PegMark color={color} pegStyle="colorPets" />
+        </span>
+      ),
+    })),
+  },
+  {
     title: "Logos",
     note: "Other companies' marks, for the share buttons and the source link.",
     icons: [

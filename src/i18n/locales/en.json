@@ -40,13 +40,13 @@
     "streakRowsDescription": "After {{wins, number}} wins in a row on a level, its boards have one row fewer; after {{longWins, number}}, two fewer. A loss brings every row back. With the Sneaky computer or on {{levels, list}}, one fewer at most.",
     "pegStyle": "Pegs",
     "pegStyleDescription": "Shapes help tell colours apart. Without colours it's harder.",
-    "pegStyles": {
-      "color": "Colour",
-      "colorShape": "Both",
+    "pegMarks": {
+      "plain": "Plain",
       "shape": "Shape",
       "numbers": "Numbers",
       "pets": "Pets"
     },
+    "pegColor": "Colour",
     "boardTheme": "Board",
     "boardThemes": {
       "wood": "Wood",

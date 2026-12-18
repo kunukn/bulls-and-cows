@@ -21,6 +21,10 @@ const SHAPE_PATHS: Record<Color, string> = {
   pink: "M12 3c-3 4.5-6.5 8-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 11 15 7.5 12 3z",
 };
 
+/* Paints for a mark on a colour peg: a dark recess, a light lower lip (0004). */
+export const ON_COLOR_FILL = "rgb(0 0 0 / 0.72)";
+export const ON_COLOR_LIP = "rgb(255 255 255 / 0.55)";
+
 type Props = {
   color: Color;
   className?: string;
@@ -47,18 +51,14 @@ export function PegShape({ color, className, isShapeOnly = false }: Props) {
         d={path}
         transform="translate(0 0.9)"
         style={{
-          fill: isShapeOnly
-            ? "var(--peg-shape-only-lip)"
-            : "rgb(255 255 255 / 0.55)",
+          fill: isShapeOnly ? "var(--peg-shape-only-lip)" : ON_COLOR_LIP,
         }}
         strokeLinejoin="round"
       />
       <path
         d={path}
         style={{
-          fill: isShapeOnly
-            ? "var(--peg-shape-only-fill)"
-            : "rgb(0 0 0 / 0.72)",
+          fill: isShapeOnly ? "var(--peg-shape-only-fill)" : ON_COLOR_FILL,
         }}
         stroke="rgb(0 0 0 / 0.3)"
         strokeWidth={0.75}

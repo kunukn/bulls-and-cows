@@ -40,13 +40,13 @@
     "streakRowsDescription": "同一难度连胜 {{wins, number}} 局后，棋盘少一行；连胜 {{longWins, number}} 局后，少两行。输一局，所有行就都回来。对战狡猾的电脑或玩{{levels, list}}时，最多少一行。",
     "pegStyle": "棋子",
     "pegStyleDescription": "形状能帮你分清颜色。没有颜色会更难。",
-    "pegStyles": {
-      "color": "颜色",
-      "colorShape": "两者",
+    "pegMarks": {
+      "plain": "纯色",
       "shape": "形状",
       "numbers": "数字",
       "pets": "宠物"
     },
+    "pegColor": "颜色",
     "boardTheme": "棋盘",
     "boardThemes": {
       "wood": "木纹",

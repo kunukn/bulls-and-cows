@@ -40,13 +40,13 @@
     "streakRowsDescription": "একই লেভেলে টানা {{wins, number}}টি জয়ের পর বোর্ডে একটি সারি কম থাকে; {{longWins, number}}টির পর দুটি কম। একবার হারলে সব সারি ফিরে আসে। চালাক কম্পিউটারের সঙ্গে বা {{levels, list}} লেভেলে বড়জোর একটি কম।",
     "pegStyle": "ঘুঁটি",
     "pegStyleDescription": "আকার দেখে রং আলাদা করা সহজ হয়। রং ছাড়া খেলা বেশি কঠিন।",
-    "pegStyles": {
-      "color": "রং",
-      "colorShape": "দুটোই",
+    "pegMarks": {
+      "plain": "সাদামাটা",
       "shape": "আকার",
       "numbers": "সংখ্যা",
       "pets": "পোষা প্রাণী"
     },
+    "pegColor": "রং",
     "boardTheme": "বোর্ড",
     "boardThemes": {
       "wood": "কাঠ",
