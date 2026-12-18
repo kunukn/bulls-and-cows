@@ -68,8 +68,8 @@ export function DebugPage() {
             Icons
           </Link>
           <span className="text-sm text-subtle">
-            Every icon drawn for this project: the bull, the peg shapes and
-            pets, the logos and, in pnpm dev, the README's.
+            Every icon drawn for this project: the bull, the peg shapes, numbers
+            and pets, the logos and, in pnpm dev, the README's.
           </span>
         </li>
         <li className="flex flex-col gap-0.5">

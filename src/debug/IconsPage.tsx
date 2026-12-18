@@ -6,9 +6,9 @@ import { ThreadsIcon } from "@/components/icons/ThreadsIcon";
 import { XIcon } from "@/components/icons/XIcon";
 import { DailyCalendarIcon } from "@/features/daily/components/DailyCalendarIcon";
 import { getPegClass, PEG_CLASS } from "@/features/game/components/Peg";
-import { PegMark } from "@/features/game/components/PegMark";
+import { PegDigit, PegMark } from "@/features/game/components/PegMark";
 import { PegShape } from "@/features/game/components/PegShape";
-import { COLORS } from "@/features/game/logic";
+import { COLORS, paletteFor } from "@/features/game/logic";
 import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
@@ -33,6 +33,9 @@ type Group = {
 
 // Close to the size the app draws them at, then large enough to inspect.
 const SIZE_CLASSES = ["size-6", "size-10"];
+
+// The level with every colour, so its palette shows every digit a peg can have.
+const NUMBER_PALETTE = paletteFor("classic8");
 
 const GROUPS: Group[] = [
   {
@@ -96,6 +99,44 @@ const GROUPS: Group[] = [
           )}
         >
           <PegShape color={color} isShapeOnly className="size-3/5" />
+        </span>
+      ),
+    })),
+  },
+  {
+    title: "Peg numbers",
+    note: "A number is the colour's place on the level in play, so these are digits, not colours (0004). On the Numbers peg style's plastic.",
+    icons: NUMBER_PALETTE.map((color, index) => ({
+      name: String(index + 1),
+      source: "src/features/game/components/PegMark.tsx",
+      render: (className) => (
+        <span
+          className={cn(
+            "grid place-items-center rounded-full",
+            getPegClass(color, "numbers"),
+            className,
+          )}
+        >
+          <PegDigit digit={index + 1} isOnColor={false} />
+        </span>
+      ),
+    })),
+  },
+  {
+    title: "Peg numbers, on colour",
+    note: "The same digits with Colour on, on the colours that have them on Classic 8.",
+    icons: NUMBER_PALETTE.map((color, index) => ({
+      name: `${index + 1} ${color}`,
+      source: "src/features/game/components/PegMark.tsx",
+      render: (className) => (
+        <span
+          className={cn(
+            "grid place-items-center rounded-full",
+            getPegClass(color, "colorNumbers"),
+            className,
+          )}
+        >
+          <PegDigit digit={index + 1} isOnColor />
         </span>
       ),
     })),

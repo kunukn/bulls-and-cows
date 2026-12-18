@@ -163,6 +163,31 @@ const DIGIT_NUDGES: Partial<Record<number, number>> = {
   4: -0.2,
 };
 
+type PegDigitProps = {
+  digit: number;
+  isOnColor: boolean;
+};
+
+/*
+ * A digit moulded into a peg head. Apart from PegNumber so it can be drawn
+ * without a game, as the icons page does.
+ */
+export function PegDigit({ digit, isOnColor }: PegDigitProps) {
+  return (
+    <MouldedMark isOnColor={isOnColor}>
+      <text
+        x={12 + (DIGIT_NUDGES[digit] ?? 0)}
+        y={20}
+        textAnchor="middle"
+        fill="white"
+        className="font-sans text-[23px] font-extrabold"
+      >
+        {digit}
+      </text>
+    </MouldedMark>
+  );
+}
+
 type MarkProps = {
   color: Color;
   isOnColor: boolean;
@@ -173,23 +198,11 @@ type MarkProps = {
  * instead of the colour: pink is 7 on Classic 7 and 8 on Classic 8 (0004).
  */
 function PegNumber({ color, isOnColor }: MarkProps) {
-  const number = useGameSelector(
+  const digit = useGameSelector(
     (snapshot) => paletteFor(snapshot.context.difficulty).indexOf(color) + 1,
   );
 
-  return (
-    <MouldedMark isOnColor={isOnColor}>
-      <text
-        x={12 + (DIGIT_NUDGES[number] ?? 0)}
-        y={20}
-        textAnchor="middle"
-        fill="white"
-        className="font-sans text-[23px] font-extrabold"
-      >
-        {number}
-      </text>
-    </MouldedMark>
-  );
+  return <PegDigit digit={digit} isOnColor={isOnColor} />;
 }
 
 function PegPet({ color, isOnColor }: MarkProps) {
