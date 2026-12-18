@@ -24,7 +24,8 @@ import {
   type DailyFact,
   type LevelFact,
 } from "@/features/game/bullLines";
-import { newsworthyHintKeys } from "@/features/game/hints";
+import { type Hint, newsworthyHintKeys } from "@/features/game/hints";
+import { HintText, placeholderFor } from "@/components/layout/HintText";
 import { DIFFICULTIES, type Color } from "@/features/game/logic";
 import {
   useGameActorRef,
@@ -32,10 +33,12 @@ import {
 } from "@/features/game/machine-context";
 import { maxGuessesFor } from "@/features/game/machine";
 import { useHintsSeen } from "@/features/game/store/hintsSeen";
+import { isNeutralPegStyle, useSettings } from "@/features/game/store/settings";
 import { boardKey, useHighScores } from "@/features/highscores/store";
 import { getIntlLocale } from "@/i18n/languages";
 import { cn } from "@/utils/cn";
 import { formatDuration } from "@/utils/format";
+import type { TFunction } from "i18next";
 import { XIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -270,7 +273,6 @@ const OR_LIST = {
 /* Also rendered by the bull-lines debug page (src/debug), to show real output. */
 export function BullLineText({ line }: { line: BullLine }) {
   const { t } = useTranslation();
-  const colorName = (color: Color) => t(`colors.${color}`);
 
   if (line.kind === "static") return t(line.key);
 
@@ -280,7 +282,24 @@ export function BullLineText({ line }: { line: BullLine }) {
 
   if (line.kind === "level") return <LevelFactText fact={line.fact} />;
 
-  const { hint } = line;
+  return <HintLineText hint={line.hint} />;
+}
+
+function HintLineText({ hint }: { hint: Hint }) {
+  const { t } = useTranslation();
+  const isNeutral = useSettings((state) => isNeutralPegStyle(state.pegStyle));
+  // Neutral pegs have no colour to name, so the hint draws the peg (0011).
+  const colorName = (color: Color) =>
+    isNeutral ? placeholderFor(color) : t(`colors.${color}`);
+
+  return <HintText text={hintSentence(hint, t, colorName)} />;
+}
+
+function hintSentence(
+  hint: Hint,
+  t: TFunction,
+  colorName: (color: Color) => string,
+): string {
   switch (hint.kind) {
     case "absent":
       return t("bull.hints.absent", { color: colorName(hint.color) });

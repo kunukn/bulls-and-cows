@@ -1,6 +1,6 @@
 # 0011 — The bull gives hints from the player's own clues
 
-- **Updated:** 2026-12-01
+- **Updated:** 2026-12-18
 
 ## Context
 
@@ -18,6 +18,7 @@ There are two bulls with separate jobs, so they never say the same thing. Each o
   - how many codes still fit.
 - **It checks the row being built.** A peg whose colour is out or can't sit in that slot, a colour placed twice on Easy, pegs that don't fit the clues together, a full row that breaks a clue (and which row), or a row that still fits. These come first and then alternate with board facts, because they are what the player can act on right now.
 - When the clues settle nothing yet, the shield bull says so. On Easy 4 it says how many codes still fit instead: there a guess often settles no slot, yet leaves only a few of the 24 codes.
+- **With neutral pegs, hints draw the peg.** In Shape, Numbers and Pets (0004) no peg is red, so "No red in the code" helps nobody. A small peg takes the place of the colour's name; screen readers still get the name, as everywhere else.
 - Hints never name the whole code, even when only one code fits.
 - Hints are free: they don't change the score, the clock or high scores.
 - No hint kind crowds out the others. A random pick chooses the kind first, then a fact of that kind.
@@ -29,6 +30,7 @@ There are two bulls with separate jobs, so they never say the same thing. Each o
 
 ## Alternatives considered
 
+- **Naming the shape or pet** ("No cat in the code"). Reads well in English, but needs 16 more names in 14 languages, with genders and cases that the hint sentences don't handle.
 - **Colour-only hints.** Gentler, but slot facts are what players actually get stuck on.
 - **Revealing the code when one fits.** Ends the puzzle for the player. "Only one code fits" keeps the last step theirs.
 - **Marking hinted scores, or hints that cost a guess.** Fairer for high scores, but it needs a store migration or a rules change, and it turns a friendly mascot into a penalty.
@@ -53,4 +55,5 @@ There are two bulls with separate jobs, so they never say the same thing. Each o
 - Facts are exact for the codes that are left, so a hint is never wrong. A property test checks every hint against the real secret over seeded games on each difficulty (`hints.test.ts`).
 - "Your row fits your clues" makes the bull a checker: a patient player can test pegs one at a time. That's accepted, because it only confirms what the clues already prove.
 - The level's code counts are worked out from `DIFFICULTIES`. The careful-play averages and the "always within" limits are simulated ([research](../../research/README.md)) and typed into `bullLines.ts`, so they need a rerun when a level's pegs, colours or repeats change.
+- A drawn peg goes through `t()` as a placeholder character (`src/components/layout/HintText.tsx`), so each language's word order and lists place it, and the hint strings stay the same for every peg style.
 - Line choice and its fairness rules live in `src/features/game/bullLines.ts`: `pickChatLine` for the header bull, `pickHintLine` for the shield bull, `pickDailyLine` for the shield bull on the daily code. The bubble is `src/components/layout/BullBubble.tsx`, and `e2e/game.spec.ts` covers the click flow.

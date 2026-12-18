@@ -15,6 +15,7 @@ import {
   type LevelFact,
 } from "@/features/game/bullLines";
 import { isRowHint, type Hint } from "@/features/game/hints";
+import { GameActorProvider } from "@/features/game/machine-context";
 import { LANGUAGES } from "@/i18n/languages";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -340,7 +341,16 @@ function Bull({ title, labels, groups }: BullProps) {
             {group.lines.map((line, index) => (
               <li key={index} className="flex flex-col gap-0.5 px-3 py-2">
                 <span>
-                  <BullLineText line={line} />
+                  {line.kind === "hint" ? (
+                    // The samples use all eight colours, so number pegs need a level that has them.
+                    <GameActorProvider
+                      options={{ input: { difficulty: "classic8" } }}
+                    >
+                      <BullLineText line={line} />
+                    </GameActorProvider>
+                  ) : (
+                    <BullLineText line={line} />
+                  )}
                 </span>
                 <code className="text-xs break-all text-subtle" dir="ltr">
                   {keyOf(line)}

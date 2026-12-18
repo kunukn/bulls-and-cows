@@ -6,6 +6,7 @@ import {
   GameActorProvider,
   useGameActorRef,
 } from "@/features/game/machine-context";
+import { useSettings } from "@/features/game/store/settings";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { i18n, loadLanguage } from "@/i18n";
 import { MemoryRouter } from "react-router";
@@ -39,6 +40,7 @@ function renderShieldBull() {
 
 beforeEach(() => {
   localStorage.clear();
+  useSettings.setState(useSettings.getInitialState(), true);
 });
 
 describe("shield bull bubble", () => {
@@ -110,5 +112,35 @@ describe("level facts in the bubble", () => {
     expect(textOf({ kind: "yourBest", guesses: 4, elapsedMs: 42_000 })).toBe(
       "Your best on this level: Cracked in 4 guesses · 0:42",
     );
+  });
+});
+
+describe("colours in a hint", () => {
+  const renderHint = () =>
+    render(
+      <GameActorProvider options={{ input: { difficulty: "classic7" } }}>
+        <BullLineText
+          line={{
+            kind: "hint",
+            hint: { kind: "slotIsOneOf", slot: 4, colors: ["red", "pink"] },
+          }}
+        />
+      </GameActorProvider>,
+    ).container;
+
+  it.each(["color", "colorShape"] as const)(
+    "are named when the pegs have colour (%s)",
+    (pegStyle) => {
+      useSettings.setState({ pegStyle });
+
+      expect(renderHint()).toHaveTextContent("Slot 4 is red or pink.");
+    },
+  );
+
+  // The digit is the drawn peg; the name after it is for screen readers.
+  it("are drawn as pegs when the pegs have none, in the list's own place", () => {
+    useSettings.setState({ pegStyle: "numbers" });
+
+    expect(renderHint()).toHaveTextContent("Slot 4 is 1red or 7pink.");
   });
 });
