@@ -160,7 +160,7 @@ const DIGIT_NUDGES: Partial<Record<number, number>> = {
   1: 0.0,
   2: 0.0,
   3: 0.0,
-  4: -0.2,
+  4: 0.0,
 };
 
 type PegDigitProps = {
