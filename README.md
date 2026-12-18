@@ -25,6 +25,7 @@ Bulls & Cows, in the language of the maker.
 | Easy 4     | 4    | 4       | 6       | No      |
 | Easy       | 4    | 6       | 10      | No      |
 | Easy Mini  | 4    | 6       | 6       | No      |
+| Classic 4  | 4    | 4       | 8       | Yes     |
 | Classic    | 4    | 6       | 8       | Yes     |
 | Classic 7  | 4    | 7       | 8       | Yes     |
 | Classic 8  | 4    | 8       | 8       | Yes     |

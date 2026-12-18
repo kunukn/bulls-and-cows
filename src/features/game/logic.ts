@@ -21,6 +21,7 @@ export type Difficulty =
   | "easy4"
   | "easy"
   | "easyMini"
+  | "classic4"
   | "classic6"
   | "classic7"
   | "classic8"
@@ -62,6 +63,16 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
     colors: 6,
     maxGuesses: 6,
     allowRepeats: false,
+  },
+  /*
+   * Easy 4's colours with repeats: the gentlest level where a colour can
+   * come twice. 8 rows, so the Classic levels differ only in colours (0018).
+   */
+  classic4: {
+    pegs: 4,
+    colors: 4,
+    maxGuesses: 8,
+    allowRepeats: true,
   },
   classic6: {
     pegs: 4,
@@ -137,6 +148,7 @@ export function isEasyVariant(value: string): value is EasyVariant {
  * offer. The level picker shows them as one segment (0018).
  */
 export const CLASSIC_VARIANTS = [
+  "classic4",
   "classic6",
   "classic7",
   "classic8",

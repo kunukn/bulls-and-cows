@@ -87,9 +87,16 @@ const REPEATS_TIP_KEY = "bull.tips.doubles";
 
 /* About finding which colours are in: no help on Easy 4, where all are. */
 const FIND_COLORS_TIP_KEYS: ReadonlySet<(typeof TIP_KEYS)[number]> = new Set([
-  "bull.tips.differentColors",
   "bull.tips.noMatches",
   "bull.tips.countPegs",
+]);
+
+/*
+ * Need a colour left over after a row of different ones. On Easy 4 and
+ * Classic 4 such a row holds every colour, so it can't show which are in.
+ */
+const SPARE_COLOR_TIP_KEYS: ReadonlySet<(typeof TIP_KEYS)[number]> = new Set([
+  "bull.tips.differentColors",
   "bull.tips.newColor",
 ]);
 
@@ -252,6 +259,7 @@ const CAREFUL_AVERAGE: Record<Difficulty, number> = {
   easy4: 3.6,
   easy: 4.2,
   easyMini: 4.2,
+  classic4: 3.7,
   classic6: 4.6,
   classic7: 5,
   classic8: 5.4,
@@ -264,13 +272,14 @@ const CAREFUL_AVERAGE: Record<Difficulty, number> = {
  * One strategy cracks every code of the level within this many guesses, swap
  * mode included (docs/research/2026-11-29-classic-plus.md,
  * 2026-11-29-hard-ten-rows.md, 2026-12-10-hard-family.md,
- * 2026-12-17-streak-rows.md, 2026-12-17-easy-mini.md and
- * 2026-12-18-easy-4.md). Classic has Knuth's line instead. Never more than a
- * level's tightest Streak challenge board (0019).
+ * 2026-12-17-streak-rows.md, 2026-12-17-easy-mini.md, 2026-12-18-easy-4.md
+ * and 2026-12-18-classic-4.md). Classic has Knuth's line instead. Never more
+ * than a level's tightest Streak challenge board (0019).
  */
 const ALWAYS_WITHIN: Partial<Record<Difficulty, number>> = {
   easy4: 5,
   easyMini: 5,
+  classic4: 4,
   classic7: 6,
   classic8: 6,
   hard6: 6,
@@ -350,12 +359,14 @@ export function pickHintLine(
   randomInt: RandomInt = cryptoRandomInt,
 ): BullLine {
   if (guesses.length === 0) {
-    const { allowRepeats } = DIFFICULTIES[difficulty];
+    const { pegs, colors, allowRepeats } = DIFFICULTIES[difficulty];
+    const hasSpareColor = colors > pegs;
     const isColorSearch = !isEveryColorUsed(difficulty);
     const tipKeys = TIP_KEYS.filter(
       (key) =>
         (allowRepeats || key !== REPEATS_TIP_KEY) &&
-        (isColorSearch || !FIND_COLORS_TIP_KEYS.has(key)),
+        (isColorSearch || !FIND_COLORS_TIP_KEYS.has(key)) &&
+        (hasSpareColor || !SPARE_COLOR_TIP_KEYS.has(key)),
     );
 
     return pickFrom(

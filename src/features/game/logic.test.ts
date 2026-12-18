@@ -71,6 +71,10 @@ describe("paletteFor", () => {
     expect(paletteFor("classic6")).not.toContain("blue");
   });
 
+  it("gives Classic 4 the same four colours, in the same order, as Easy 4", () => {
+    expect(paletteFor("classic4")).toEqual(paletteFor("easy4"));
+  });
+
   it("gives Classic 8 the same eight colours, in the same order, as Hard", () => {
     expect(paletteFor("classic8")).toEqual(paletteFor("hard8"));
   });
@@ -102,6 +106,7 @@ describe("generateSecret", () => {
   });
 
   it("is deterministic with an injected RNG", () => {
+    expect(generateSecret("classic4", () => 0)).toEqual(codeOf("RRRR"));
     expect(generateSecret("classic6", () => 0)).toEqual(codeOf("RRRR"));
     expect(generateSecret("easy", () => 0)).toEqual(codeOf("ROYG"));
   });

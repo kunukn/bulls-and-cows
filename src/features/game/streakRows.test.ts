@@ -8,12 +8,14 @@ import {
 
 /*
  * The fewest rows that perfect play needs, from research
- * (docs/research/2026-12-17-streak-rows.md, 2026-12-18-easy-4.md): the spec every cap must meet.
+ * (docs/research/2026-12-17-streak-rows.md, 2026-12-18-easy-4.md,
+ * 2026-12-18-classic-4.md): the spec every cap must meet.
  */
 const ALWAYS_WINNABLE_WITHIN: Record<Difficulty, number> = {
   easy4: 5,
   easy: 5,
   easyMini: 5,
+  classic4: 4,
   classic6: 5,
   classic7: 6,
   classic8: 6,

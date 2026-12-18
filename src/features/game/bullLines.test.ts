@@ -263,7 +263,28 @@ describe("pickHintLine before the first guess (facts about the level)", () => {
     expect(easy4).toContain("bull.tips.fitClues");
   });
 
+  it("warns about doubles on Classic 4, where four colours aren't always all in", () => {
+    const keys = keysOf(openingLines({ difficulty: "classic4" }));
+
+    expect(keys).toContain("bull.tips.doubles");
+    expect(keys).not.toContain(ALL_COLORS_KEY);
+  });
+
+  it("gives no tip on Classic 4 that needs a fifth colour", () => {
+    const classic4 = keysOf(openingLines({ difficulty: "classic4" }));
+    const classic6 = keysOf(openingLines({ difficulty: "classic6" }));
+
+    for (const key of ["bull.tips.differentColors", "bull.tips.newColor"]) {
+      expect(classic4).not.toContain(key);
+      expect(classic6).toContain(key);
+    }
+    // Still true there: a colour can be missing, and a row can show it.
+    expect(classic4).toContain("bull.tips.noMatches");
+    expect(classic4).toContain("bull.tips.countPegs");
+  });
+
   it.each([
+    "classic4",
     "classic6",
     "classic7",
     "classic8",

@@ -26,6 +26,7 @@ A careful player cracks Classic in under 5 guesses on average and Classic 8 in u
 | Easy 4    | 6    | 5 / 5                    | 5 (4 by doubling colours) |
 | Easy      | 10   | 8 / 9                    | 5                         |
 | Easy Mini | 6    | 5 / 5                    | 5 (4 is not)              |
+| Classic 4 | 8    | 6 / 7                    | 4 (3 is not)              |
 | Classic   | 8    | 6 / 7                    | 5 (4 is not)              |
 | Classic 7 | 8    | 6 / 7                    | 6                         |
 | Classic 8 | 8    | 6 / 7                    | 6 (5 is not)              |
@@ -40,6 +41,7 @@ How often a careful player loses on the tightest board, normal / Sneaky:
 | Easy 4    | ~4% / 0        |
 | Easy      | 0 / 0          |
 | Easy Mini | ~3% / ~51%     |
+| Classic 4 | ~0.01% / 0     |
 | Classic   | ~1% / ~0.2%    |
 | Classic 7 | ~5% / ~9%      |
 | Classic 8 | ~13% / ~38%    |
@@ -51,7 +53,7 @@ How often a careful player loses on the tightest board, normal / Sneaky:
 
 ## Alternatives considered
 
-- **A row count picker.** Any level at any rows, but every row count needs its own high scores to compare, nine levels times normal and Sneaky, and a control on the game page.
+- **A row count picker.** Any level at any rows, but every row count needs its own high scores to compare, ten levels times normal and Sneaky, and a control on the game page.
 - **A capped variant in the level menu** ("Classic 8 · 6 rows"). One more row in the ▾ menu, but variants are named after their colour count (0018), and one level's cap says nothing about the others.
 - **One "Expert rows" switch** that caps every game. Simple, but the challenge doesn't grow with the player, and a player who isn't ready loses again and again.
 - **Classic 8 only, without a switch.** No setting to translate, but Classic and Hard players couldn't use it, and players who chose Classic 8 for its colours would find their board shrinking.
