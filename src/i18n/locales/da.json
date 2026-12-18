@@ -39,11 +39,13 @@
     "streakRows": "Stime-udfordring",
     "streakRowsDescription": "Efter {{wins, number}} sejre i træk på en sværhedsgrad har pladen én række mindre, efter {{longWins, number}} to. Et nederlag giver alle rækker tilbage. Med den snedige computer eller på {{levels, list}} højst én mindre.",
     "pegStyle": "Pinde",
-    "pegStyleDescription": "Former gør det lettere at kende farverne fra hinanden. Kun former er sværere.",
+    "pegStyleDescription": "Former gør det lettere at kende farverne fra hinanden. Uden farver er det sværere.",
     "pegStyles": {
       "color": "Farve",
       "colorShape": "Begge",
-      "shape": "Form"
+      "shape": "Form",
+      "numbers": "Tal",
+      "pets": "Kæledyr"
     },
     "boardTheme": "Spillebræt",
     "boardThemes": {

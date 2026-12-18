@@ -9,7 +9,7 @@ import { cn } from "@/utils/cn";
 import { CornerDownLeft, Delete } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getPegClass } from "./Peg";
-import { PegShape } from "./PegShape";
+import { PegMark } from "./PegMark";
 
 /*
  * min-w, with the shared min-h, keeps the tap target the same size whether
@@ -86,23 +86,20 @@ export function Palette() {
               "relative grid aspect-square w-full place-items-center rounded-full shadow-[inset_0_-3px_4px_rgb(0_0_0/0.35)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95 disabled:cursor-not-allowed disabled:opacity-40",
             )}
           >
-            {pegStyle !== "color" && (
-              <PegShape
-                color={color}
-                isShapeOnly={pegStyle === "shape"}
-                className="size-3/5"
-              />
-            )}
+            <PegMark color={color} pegStyle={pegStyle} />
             {/*
              * Keyboard shortcut, in a corner badge so the head stays clear.
-             * Hidden on touch screens, like the shortcuts in How it works.
+             * Hidden on touch screens, like the shortcuts in How it works,
+             * and on number pegs, where the head already shows it.
              */}
-            <span
-              aria-hidden
-              className="absolute -end-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-slate-900 text-xs font-bold text-slate-200 ring-1 ring-slate-600 pointer-coarse:hidden"
-            >
-              {index + 1}
-            </span>
+            {pegStyle !== "numbers" && (
+              <span
+                aria-hidden
+                className="absolute -end-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-slate-900 text-xs font-bold text-slate-200 ring-1 ring-slate-600 pointer-coarse:hidden"
+              >
+                {index + 1}
+              </span>
+            )}
           </button>
         ))}
       </div>

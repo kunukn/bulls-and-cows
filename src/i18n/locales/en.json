@@ -39,11 +39,13 @@
     "streakRows": "Streak challenge",
     "streakRowsDescription": "After {{wins, number}} wins in a row on a level, its boards have one row fewer; after {{longWins, number}}, two fewer. A loss brings every row back. With the Sneaky computer or on {{levels, list}}, one fewer at most.",
     "pegStyle": "Pegs",
-    "pegStyleDescription": "Shapes help tell colours apart. Shape only is a harder way to play.",
+    "pegStyleDescription": "Shapes help tell colours apart. Without colours it's harder.",
     "pegStyles": {
       "color": "Colour",
       "colorShape": "Both",
-      "shape": "Shape"
+      "shape": "Shape",
+      "numbers": "Numbers",
+      "pets": "Pets"
     },
     "boardTheme": "Board",
     "boardThemes": {

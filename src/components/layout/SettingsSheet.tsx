@@ -1,4 +1,5 @@
 import { BoardThemePicker } from "@/components/BoardThemePicker";
+import { PegStylePicker } from "@/components/PegStylePicker";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -10,11 +11,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
-import {
-  COLOR_SCHEMES,
-  PEG_STYLES,
-  useSettings,
-} from "@/features/game/store/settings";
+import { COLOR_SCHEMES, useSettings } from "@/features/game/store/settings";
 import {
   LONG_STREAK_CAP_WINS,
   STREAK_CAP_WINS,
@@ -148,37 +145,7 @@ export function SettingsSheet() {
               {t("common.appearanceDescription")}
             </p>
           </fieldset>
-          <fieldset
-            className="flex flex-col gap-2"
-            aria-describedby="settings-peg-style-description"
-          >
-            <legend className="mb-2 font-medium">{t("common.pegStyle")}</legend>
-            {/* Three options in one group, so colour and shape can't both be off (0004). */}
-            <div className="flex rounded-lg bg-background p-1 ring-1 ring-border">
-              {PEG_STYLES.map((style) => (
-                <label
-                  key={style}
-                  className="flex-1 cursor-pointer rounded-md px-2 py-1.5 text-center text-sm font-medium text-subtle transition-colors ring-inset has-checked:bg-selected has-checked:text-selected-foreground has-checked:ring-2 has-checked:ring-selected-ring has-focus-visible:outline-2 has-focus-visible:outline-ring"
-                >
-                  <input
-                    type="radio"
-                    name="settings-peg-style"
-                    value={style}
-                    checked={pegStyle === style}
-                    onChange={() => setPegStyle(style)}
-                    className="sr-only"
-                  />
-                  {t(`common.pegStyles.${style}`)}
-                </label>
-              ))}
-            </div>
-            <p
-              id="settings-peg-style-description"
-              className="text-sm text-muted-foreground"
-            >
-              {t("common.pegStyleDescription")}
-            </p>
-          </fieldset>
+          <PegStylePicker value={pegStyle} onChange={setPegStyle} />
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
               <label htmlFor="settings-sound" className="font-medium">

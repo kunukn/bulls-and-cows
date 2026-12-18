@@ -16,10 +16,24 @@ export const COLOR_SCHEMES = ["dark", "light"] as const;
 
 export type ColorScheme = (typeof COLOR_SCHEMES)[number];
 
-/* How colour pegs are told apart: hue, hue + moulded shape, or shape only (0004). */
-export const PEG_STYLES = ["color", "colorShape", "shape"] as const;
+/*
+ * How colour pegs are told apart: by hue, by hue and a moulded shape, or on
+ * neutral plastic by a shape, a number or a pet alone (0004).
+ */
+export const PEG_STYLES = [
+  "color",
+  "colorShape",
+  "shape",
+  "numbers",
+  "pets",
+] as const;
 
 export type PegStyle = (typeof PEG_STYLES)[number];
+
+/* Every peg is the same plastic, so a colour's name means nothing to the player. */
+export function isNeutralPegStyle(pegStyle: PegStyle): boolean {
+  return pegStyle !== "color" && pegStyle !== "colorShape";
+}
 
 type SettingsStore = {
   difficulty: Difficulty;
@@ -145,8 +159,8 @@ export const useSettings = create<SettingsStore>()(
        */
       migrate: () => ({}) as SettingsStore,
       /*
-       * A saved level or board theme the game doesn't have (renamed or
-       * removed) falls back to the default instead of breaking the page.
+       * A saved level, board theme or peg style the game doesn't have (renamed
+       * or removed) falls back to the default instead of breaking the page.
        */
       merge: (persisted, current) => {
         const state = { ...current, ...(persisted as Partial<SettingsStore>) };
@@ -168,6 +182,9 @@ export const useSettings = create<SettingsStore>()(
           boardTheme: BOARD_THEMES.includes(state.boardTheme)
             ? state.boardTheme
             : current.boardTheme,
+          pegStyle: PEG_STYLES.includes(state.pegStyle)
+            ? state.pegStyle
+            : current.pegStyle,
         };
       },
     },

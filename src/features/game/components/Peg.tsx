@@ -1,7 +1,11 @@
 import { COLORS, type Color } from "@/features/game/logic";
-import { type PegStyle, useSettings } from "@/features/game/store/settings";
+import {
+  isNeutralPegStyle,
+  type PegStyle,
+  useSettings,
+} from "@/features/game/store/settings";
 import { cn } from "@/utils/cn";
-import { PegShape } from "./PegShape";
+import { PegMark } from "./PegMark";
 import { PEG_SIZE } from "./rowLayout";
 
 /* Insert animations (keyframes in index.css); literal for Tailwind's scanner. */
@@ -54,15 +58,15 @@ export const PEG_CLASS: Record<Color, string> = {
 };
 
 /*
- * Shape-only style (0004): every colour shares one neutral plastic (ivory in
+ * Neutral styles (Shape, Numbers, Pets; 0004): every colour shares one neutral plastic (ivory in
  * light, slate in dark; tokens in index.css), with a thin ring so the pegs
  * still stand out on light boards and the light app theme.
  */
-const SHAPE_ONLY_PEG_CLASS = "bg-(--peg-shape-only-head) ring-1 ring-black/25";
+const NEUTRAL_PEG_CLASS = "bg-(--peg-shape-only-head) ring-1 ring-black/25";
 
 /* Fill for a colour peg (board and palette) in the chosen peg style. */
 export function getPegClass(color: Color, pegStyle: PegStyle): string {
-  return pegStyle === "shape" ? SHAPE_ONLY_PEG_CLASS : PEG_CLASS[color];
+  return isNeutralPegStyle(pegStyle) ? NEUTRAL_PEG_CLASS : PEG_CLASS[color];
 }
 
 type Props = {
@@ -91,13 +95,7 @@ export function Peg({ color, className, style }: Props) {
         className,
       )}
     >
-      {color && pegStyle !== "color" && (
-        <PegShape
-          color={color}
-          isShapeOnly={pegStyle === "shape"}
-          className="size-3/5"
-        />
-      )}
+      {color && <PegMark color={color} pegStyle={pegStyle} />}
     </span>
   );
 }

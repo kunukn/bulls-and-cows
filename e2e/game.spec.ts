@@ -486,6 +486,33 @@ test("light mode lightens the app but not the board", async ({ page }) => {
   ).toBe(boardBackground);
 });
 
+test("pet pegs take the colour off the pegs, and the choice is kept", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const red = page.getByRole("button", { name: "Add red" });
+  const yellow = page.getByRole("button", { name: "Add yellow" });
+  expect(await getBackgroundLightness(red)).not.toBe(
+    await getBackgroundLightness(yellow),
+  );
+
+  await page.getByRole("button", { name: "Settings" }).click();
+  // The radio input is visually hidden; click its label like a player would.
+  await page
+    .getByRole("group", { name: "Pegs" })
+    .getByText("Pets", { exact: true })
+    .click();
+  await page.keyboard.press("Escape");
+  await page.reload();
+
+  await expect(red).toBeVisible();
+  expect(await getBackgroundLightness(red)).toBe(
+    await getBackgroundLightness(yellow),
+  );
+  await page.getByRole("button", { name: "Settings" }).click();
+  await expect(page.getByRole("radio", { name: "Pets" })).toBeChecked();
+});
+
 test("printing is light even in dark mode", async ({ page }) => {
   await page.goto("/");
   await page.emulateMedia({ media: "print" });

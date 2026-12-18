@@ -39,11 +39,13 @@
     "streakRows": "Reto de racha",
     "streakRowsDescription": "Tras {{wins, number}} victorias seguidas en una dificultad, sus tableros tienen una fila menos; tras {{longWins, number}}, dos menos. Una derrota te devuelve todas las filas. Con la IA astuta o en {{levels, list}}, una menos como mucho.",
     "pegStyle": "Fichas",
-    "pegStyleDescription": "Las formas ayudan a distinguir los colores. Solo con formas es más difícil.",
+    "pegStyleDescription": "Las formas ayudan a distinguir los colores. Sin colores es más difícil.",
     "pegStyles": {
       "color": "Color",
       "colorShape": "Ambos",
-      "shape": "Forma"
+      "shape": "Forma",
+      "numbers": "Números",
+      "pets": "Mascotas"
     },
     "boardTheme": "Tablero",
     "boardThemes": {

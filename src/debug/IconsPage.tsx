@@ -6,6 +6,7 @@ import { ThreadsIcon } from "@/components/icons/ThreadsIcon";
 import { XIcon } from "@/components/icons/XIcon";
 import { DailyCalendarIcon } from "@/features/daily/components/DailyCalendarIcon";
 import { getPegClass, PEG_CLASS } from "@/features/game/components/Peg";
+import { PegMark } from "@/features/game/components/PegMark";
 import { PegShape } from "@/features/game/components/PegShape";
 import { COLORS } from "@/features/game/logic";
 import { cn } from "@/utils/cn";
@@ -95,6 +96,25 @@ const GROUPS: Group[] = [
           )}
         >
           <PegShape color={color} isShapeOnly className="size-3/5" />
+        </span>
+      ),
+    })),
+  },
+  {
+    title: "Peg pets",
+    note: "One pet per colour, as the Pets peg style draws them on the same plastic (0004).",
+    icons: COLORS.map((color) => ({
+      name: color,
+      source: "src/features/game/components/PegMark.tsx",
+      render: (className) => (
+        <span
+          className={cn(
+            "grid place-items-center rounded-full",
+            getPegClass(color, "pets"),
+            className,
+          )}
+        >
+          <PegMark color={color} pegStyle="pets" />
         </span>
       ),
     })),

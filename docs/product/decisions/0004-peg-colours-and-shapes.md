@@ -4,7 +4,7 @@
 
 ## Context
 
-The code is made only of colours. Players with colour blindness mix up pairs such as red/green, blue/purple and purple/pink, and then cannot read their own guesses. Hue alone fails them because the colours they confuse often look about equally bright. Some players also want to play with shape alone: as a harder challenge, or because hue gives them no help at all.
+The code is made only of colours. Players with colour blindness mix up pairs such as red/green, blue/purple and purple/pink, and then cannot read their own guesses. Hue alone fails them because the colours they confuse often look about equally bright. Some players also want to play without hue: as a harder challenge, for fun, or because it gives them no help at all.
 
 ## Decision
 
@@ -39,11 +39,16 @@ Worst pair per vision type for the candidate six-colour sets (OKLab distance ×1
 
 Orange/green is the worst pair in every top set: dropping green or orange forces pink and cyan in together (6.2). Cyan/purple is ≥ 24 under every vision type.
 
-**Pegs** in Settings has three options: **Colour** (default), **Both** (colour + shape) and **Shape**. In Shape, every colour peg is the same neutral plastic with a thin dark ring, and only the moulded shape tells the pegs apart, on the board, in the revealed code and on the palette buttons. The plastic follows the Appearance (0006), on the board too: **ivory with a dark recess in Light, slate with an ivory recess in Dark.**
+**Pegs** in Settings has five options: **Colour** (default), **Both** (colour + shape), **Shape**, **Numbers** and **Pets**. They are tiles that each show three real pegs, since a name like "Both" says little and five words don't fit in one row of a phone's drawer.
+
+In the last three, every colour peg is the same neutral plastic with a thin dark ring, and only the moulded mark tells the pegs apart, on the board, in the revealed code, on the palette buttons and in hints (0011). The plastic follows the Appearance (0006), on the board too: **ivory with a dark recess in Light, slate with an ivory recess in Dark.**
 
 - **The pairs people confuse most get the most different outlines:** red ▲ / green ✚, cyan ♥ / blue ◆, blue ◆ / purple ☾, purple ☾ / pink 💧, orange ■ / pink 💧 (the closest pair under tritanopia).
 - **Pegs stay round; only the head carries the shape.** The shape is moulded, not printed (0001): a recess drawn as a fill with a lower lip that catches the light. On colour pegs (Both) and ivory the fill is 72% black and the lip light: at 55% the shape read as faded print, and purple, red and blue fell to about 3:1 against the peg (purple 2.8). At 72% every colour clears 3:1 (purple 3.7, red 4.1, blue 4.2). On slate the fill is ivory and the lip dark, since a light lip under a light fill merges into it. It adds no motion.
-- **The palette keeps its shortcut digit** in a corner badge when shapes show.
+- **A number is the colour's shortcut digit on that level**, so it can differ between levels like the digit does (pink is 7 on Classic 7, 8 on Classic 8). Digits are Western in every language, like the timer.
+- **A pet belongs to a colour on every level**, like a shape: red cat, orange dog, yellow budgie, green turtle, cyan fish, blue snail, purple rabbit, pink mouse. Easy 4, the level for kids, gets the pets named first.
+- **Pets are line drawings** at 7/10 of the peg, where shapes take 3/5: at 3/5 the lines get too thin on a phone's 32px peg, and at 4/5 they crowd the rim.
+- **The palette keeps its shortcut digit** in a corner badge when shapes or pets show. Number pegs don't need it.
 
 ## Alternatives considered
 
@@ -55,7 +60,11 @@ Orange/green is the worst pair in every top set: dropping green or orange forces
 - **Non-round pegs** (the whole peg is a square or a star). Gives the clearest outline, but the holes on the board are round and the pegs would no longer fit them.
 - **Circle, hexagon, octagon, ✖.** At peg size the first three blur into a circle (and a circle reads as an empty hole); ✖ is ✚ rotated.
 - **A colour-blind palette instead of shapes.** Helps one kind of colour blindness at most and changes the look for everyone. Shape works for every kind, and in greyscale too.
-- **Two switches (Shapes, Colours).** Allow colour and shape both off, which leaves the pegs carrying no information. One three-way choice can't reach that state. It is a segmented native radio group, like Appearance (0006).
+- **Weather** (sun, cloud, lightning). The clearest pictures of all, but shared daily results already use ☔, ⛈️ and 🌈 for luck (0012), so the same signs would mean two things.
+- **Dice pips.** Suit the plastic, but 6, 7 and 8 pips need a second look at 32px, and they say the same as Numbers.
+- **Fruit.** Several are round and look alike without colour: apple, pear, strawberry.
+- **A fixed number per colour.** Stays the same across levels, but then a peg's number and its key disagree, and a level's numbers can skip one.
+- **Two switches (Shapes, Colours).** Allow colour and shape both off, which leaves the pegs carrying no information. One choice can't reach that state. It is a native radio group, like Board theme (0007).
 - **Greyscale versions of the colours for Shape.** The colours differ in brightness (yellow is much lighter than blue), so greyscale still gives the colour away.
 - **Hollow pegs (outline only).** An outlined circle reads as an empty hole.
 - **Ivory in Dark appearance too.** The ivory head is the brightest thing on a dark page and glares; even a deeper recess reads as faded print beside it.
@@ -66,10 +75,10 @@ Orange/green is the worst pair in every top set: dropping green or orange forces
 - `COLORS` in `src/features/game/logic.ts` is in tier order (a difficulty with N colours uses the first N: pink 7th, blue 8th); `paletteFor()` sorts each palette by `RAINBOW_ORDER`.
 - Saved games are checked against their difficulty's palette, so a game holding a colour its palette doesn't offer starts fresh instead of becoming unwinnable.
 - Blue/purple (Classic 8 and Hard only) is the hardest pair; the ◆/☾ outlines carry it.
-- The Shape paints are the `--peg-shape-only-*` tokens in `src/index.css`: plain `:root` overrides, switched with the Appearance like the app tokens.
-- `SHAPE_PATHS` in `src/features/game/components/PegShape.tsx` is a `Record<Color, …>`, so a new colour does not typecheck without a shape.
-- `getPegClass()` in `src/features/game/components/Peg.tsx` is the one place that picks a peg's fill; use it for any new place that draws a colour peg.
+- The neutral pegs' paints are the `--peg-shape-only-*` tokens in `src/index.css`: plain `:root` overrides, switched with the Appearance like the app tokens.
+- `SHAPE_PATHS` in `src/features/game/components/PegShape.tsx` is a `Record<Color, …>`, so a new colour does not typecheck without a shape. `PETS` in `PegMark.tsx` works the same way.
+- `getPegClass()` in `src/features/game/components/Peg.tsx` picks a peg's fill and `PegMark` (`PegMark.tsx`) draws what is on it; use both for any new place that draws a colour peg.
 - Test new shapes in a greyscale screenshot: if you can still play with all colour removed, shape alone does the job.
 - Feedback pegs have no shapes; they are told apart by light vs dark, not by hue.
-- Screen-reader labels use colour names ("Add red") in every peg style: colour stays the peg's identity in the game, and no shape names need translating.
+- Screen-reader labels use colour names ("Add red") in every peg style: colour stays the peg's identity in the game, and no shape or pet names need translating.
 - High scores don't record the peg style; it is a display choice.

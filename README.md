@@ -48,7 +48,7 @@ Bulls & Cows, in the language of the maker.
 - <img src="docs/icons/sneaky-computer.svg" width="20" height="20" align="absmiddle" alt="" /> **Sneaky computer** — the computer may switch its code after each guess
   to dodge you. It plays fair: every code it picks fits all your pegs.
 - <img src="docs/icons/make-it-yours.svg" width="20" height="20" align="absmiddle" alt="" /> **Make it yours** — six board themes, dark or light mode, pegs by colour,
-  shape or both (colour-blind friendly), pink bulls, minimal text, sound,
+  shape or both (colour-blind friendly), or as numbers or pets, pink bulls, minimal text, sound,
   auto check and an optional timer.
 - <img src="docs/icons/works-offline.svg" width="20" height="20" align="absmiddle" alt="" /> **Works offline** — installable app; scores and settings are stored
   locally in your browser. Export your stats to a file and import them on
