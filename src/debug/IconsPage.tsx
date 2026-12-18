@@ -31,8 +31,8 @@ type Group = {
   icons: Icon[];
 };
 
-// The size the app draws most of them at, then large enough to inspect.
-const SIZE_CLASSES = ["size-5", "size-10"];
+// Close to the size the app draws them at, then large enough to inspect.
+const SIZE_CLASSES = ["size-6", "size-10"];
 
 const GROUPS: Group[] = [
   {
