@@ -87,4 +87,5 @@ With Colour off, every colour peg is the same neutral plastic with a thin dark r
 - Test new shapes in a greyscale screenshot: if you can still play with all colour removed, shape alone does the job.
 - Feedback pegs have no shapes; they are told apart by light vs dark, not by hue.
 - Screen-reader labels use colour names ("Add red") in every peg style: colour stays the peg's identity in the game, and no shape or pet names need translating.
+- Help text says "peg" and "repeats", not "colour", so one wording holds for every peg style. Level sizes ("6 colours") and screen-reader labels keep "colour". How it works calls the feedback pegs "small", to tell them from the pegs the player places.
 - High scores don't record the peg style; it is a display choice.
