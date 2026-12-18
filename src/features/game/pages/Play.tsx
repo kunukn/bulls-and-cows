@@ -170,7 +170,7 @@ export function Play() {
             {isSwapMode && (
               <span
                 title={t("common.swapColorsDescription")}
-                className="flex items-center gap-1 rounded-full bg-warning/15 px-2 py-0.5 font-medium text-warning"
+                className="flex items-center gap-1 rounded-full bg-warning/15 px-2 py-0.5 font-medium text-warning-text"
               >
                 <Shuffle aria-hidden className="size-3.5" />
                 <span className={isMinimalText ? "sr-only" : undefined}>
