@@ -279,13 +279,13 @@
     var(--slate-100)
   ); /* sky-900 */
   --selected-ring: light-dark(
-    oklch(0.828 0.111 230.318),
+    oklch(0.951 0.026 236.824),
     transparent
-  ); /* sky-300 */
+  ); /* sky-100 */
   --selected-outline: light-dark(
-    oklch(0.828 0.111 230.318),
+    oklch(0.951 0.026 236.824),
     var(--slate-300)
-  ); /* sky-300 */
+  ); /* sky-100 */
   /* Secondary text and icon buttons: between foreground and muted. */
   --subtle: light-dark(var(--slate-700), var(--slate-300));
   /* Decorative icons that should recede. */
