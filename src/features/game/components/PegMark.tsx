@@ -10,6 +10,11 @@ type PetArt = {
   strokes: string;
   /* Filled areas: eyes, noses, beaks. */
   fills?: string;
+  /*
+   * Optical centring, in viewBox units, set by eye: a drawing centred on its
+   * box looks off when its weight sits to one side, like the turtle's shell.
+   */
+  nudge?: [x: number, y: number];
 };
 
 function dot(x: number, y: number, radius: number): string {
@@ -48,17 +53,20 @@ const PETS: Record<Color, PetArt> = {
     strokes:
       "M7.5 8a4.8 4.8 0 0 1 9.5-1c.4 3 2 4.5 2 8 0 2.5 0 4 .8 6.5-3.5-.5-5-1.8-6.3-3.5C9.5 17.5 7.5 14 7.5 8zM12.5 11.5c0 2.5 1 4 3 5",
     fills: `${dot(11.7, 7.3, 1.2)}M7.8 6 3.8 9.8 7.8 11.3z`,
+    nudge: [-0.7, -0.4],
   },
   // Turtle: a dome on two feet, head out in front.
   green: {
     strokes:
       "M2.5 16a7.3 7.8 0 0 1 14.6 0zM17.1 16h1.7c3.7 0 3.7-5.5.7-5.5-1.6 0-2.4 1-2.6 2.3M6 16v3.5M13.5 16v3.5",
     fills: "M9.8 10.5l2.6 2.8h-5.2z",
+    nudge: [0, -1.8],
   },
   // Fish: one almond and a tail fin.
   cyan: {
     strokes: "M2.5 12C5.5 6 12 5 16.5 12 12 19 5.5 18 2.5 12zM16.5 12l5-5v10z",
     fills: dot(7.5, 11, 1.4),
+    nudge: [-0.3, 0],
   },
   // Rabbit: two long ears above a round face.
   purple: {
@@ -67,6 +75,7 @@ const PETS: Record<Color, PetArt> = {
       [9.9, 15],
       [14.1, 15],
     ])}M10.8 17.3h2.4L12 18.7z`,
+    nudge: [0, 0.4],
   },
   // Mouse: big round ears, narrow chin.
   pink: {
@@ -75,10 +84,17 @@ const PETS: Record<Color, PetArt> = {
       [9.8, 13.3],
       [14.2, 13.3],
     ])}${dot(12, 18.6, 1.4)}`,
+    nudge: [0, 0.3],
   },
-  // Snail: coiled shell on a flat foot, two feelers.
+  /*
+   * Snake: an S, a head and a forked tongue. The eye is a hole: dot() winds
+   * the other way from the head's outline.
+   */
   blue: {
-    strokes: `${dot(14.5, 11.5, 6)}M14.5 11.5a1.5 1.5 0 1 1 2.5 1.2M21.5 19.5H8c-3 0-4.2-1.8-4.2-4.5V10M3.8 10 2 6M3.8 10l2-4`,
+    strokes:
+      "M3.5 16c0 2.2 1.2 3.5 3.5 3.5h5a3.5 3.5 0 0 0 0-7h-2a3.5 3.5 0 0 1 0-7h3.5",
+    fills: `M12.6 5.5c0-1.6 1.6-2.8 3.7-2.8s3.7 1.2 3.7 2.8-1.6 2.8-3.7 2.8-3.7-1.2-3.7-2.8z${dot(17.4, 4.9, 0.8)}M19.8 5.35h1.5l1.5-1.05.4.6-1.3.8 1.3.8-.4.6-1.5-1.05h-1.5z`,
+    nudge: [-0.2, 0.4],
   },
 };
 
@@ -166,19 +182,21 @@ function PegNumber({ color }: { color: Color }) {
 }
 
 function PegPet({ color }: { color: Color }) {
-  const { strokes, fills } = PETS[color];
+  const { strokes, fills, nudge: [nudgeX, nudgeY] = [0, 0] } = PETS[color];
 
   return (
     <MouldedMark>
-      <path
-        d={strokes}
-        fill="none"
-        stroke="white"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d={fills} fill="white" />
+      <g transform={`translate(${nudgeX} ${nudgeY})`}>
+        <path
+          d={strokes}
+          fill="none"
+          stroke="white"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d={fills} fill="white" />
+      </g>
     </MouldedMark>
   );
 }
