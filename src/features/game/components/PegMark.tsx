@@ -131,6 +131,17 @@ function MouldedMark({ children }: MouldedMarkProps) {
 }
 
 /*
+ * Optical centring, in viewBox units, set by eye. textAnchor centres a
+ * digit's advance box, which is not where the digit's weight sits.
+ */
+const DIGIT_NUDGES: Partial<Record<number, number>> = {
+  1: -0.1,
+  2: 0.1,
+  3: 0.1,
+  4: -0.2,
+};
+
+/*
  * The colour's shortcut digit on the level in play, so it follows the palette
  * instead of the colour: pink is 7 on Classic 7 and 8 on Classic 8 (0004).
  */
@@ -142,7 +153,7 @@ function PegNumber({ color }: { color: Color }) {
   return (
     <MouldedMark>
       <text
-        x={12}
+        x={12 + (DIGIT_NUDGES[number] ?? 0)}
         y={20}
         textAnchor="middle"
         fill="white"
