@@ -111,7 +111,7 @@ function cardHtml(appImage: Buffer): string {
   .cow { background: radial-gradient(circle at 35% 30%, #fff, #cbd5e1 75%); }
   .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
-    padding: 6px 14px; border-radius: 999px; font-size: 16px; color: #e2e8f0;
+    padding: 6px 12px; border-radius: 999px; font-size: 16px; color: #e2e8f0;
     background: rgb(30 41 59 / 0.7); border: 1px solid rgb(71 85 105 / 0.6);
   }
   .url { margin-top: 30px; font-size: 24px; font-weight: 700; color: #22d3ee; }
