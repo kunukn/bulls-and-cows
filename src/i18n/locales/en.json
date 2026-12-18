@@ -37,7 +37,7 @@
     "swapColors": "Sneaky computer",
     "swapColorsDescription": "The computer plays against you. After each guess, it may switch its code to dodge you. It still plays fair: every code it picks fits all your pegs. Before your first guess, this changes the current game too; after that, it waits for your next game.",
     "streakRows": "Streak challenge",
-    "streakRowsDescription": "After {{wins, number}} wins in a row on a level, its boards have one row fewer; after {{longWins, number}}, two fewer. A loss brings every row back. With the Sneaky computer or on {{level}}, one fewer at most.",
+    "streakRowsDescription": "After {{wins, number}} wins in a row on a level, its boards have one row fewer; after {{longWins, number}}, two fewer. A loss brings every row back. With the Sneaky computer or on {{levels, list}}, one fewer at most.",
     "pegStyle": "Pegs",
     "pegStyleDescription": "Shapes help tell colours apart. Shape only is a harder way to play.",
     "pegStyles": {
@@ -64,6 +64,7 @@
   },
   "difficulty": {
     "legend": "Difficulty",
+    "easy4": "Easy 4",
     "easy": "Easy",
     "easyMini": "Easy Mini",
     "classic6": "Classic",
@@ -339,6 +340,7 @@
       "repeatShare": "About {{share, number(style: percent)}} of the codes on this level use a colour more than once.",
       "alwaysWithin": "Played well, every code on this level can be cracked in {{guesses, number}} guesses or fewer.",
       "sureColors": "Pick four different colours, and at least two of them are in the code.",
+      "allColors": "All four colours are in the code. Just find the right spot for each.",
       "yourBest": "Your best on this level: {{result}}"
     },
     "stats": {

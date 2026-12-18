@@ -15,6 +15,8 @@ Rules, in priority order:
 3. **The seventh colour (Classic 7) is pink, not blue.** Blue would bring in blue/purple, the worst pair in the palette, a level sooner than it has to come. Blue is the eighth colour (Classic 8, Hard). Pink's close pairs (purple, orange) already have the most different outlines.
 4. **Every palette is sorted like a rainbow**, so a colour's digit can differ between difficulties.
 
+Easy 4 uses the first four, red, orange, yellow and green, with the same digits as Easy.
+
 | Colour | Shape    | Easy / Classic | Classic 7 | Classic 8 / Hard |
 | ------ | -------- | -------------- | --------- | ---------------- |
 | red    | triangle | 1              | 1         | 1                |

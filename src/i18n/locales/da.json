@@ -37,7 +37,7 @@
     "swapColors": "Snedig computer",
     "swapColorsDescription": "Computeren spiller imod dig. Efter hvert gæt må den skifte sin kode for at undvige dig. Den spiller stadig fair: Hver kode, den vælger, passer med alle dine pinde. Før dit første gæt gælder det også dette spil. Derefter først fra dit næste spil.",
     "streakRows": "Stime-udfordring",
-    "streakRowsDescription": "Efter {{wins, number}} sejre i træk på en sværhedsgrad har pladen én række mindre, efter {{longWins, number}} to. Et nederlag giver alle rækker tilbage. Med den snedige computer eller på {{level}} højst én mindre.",
+    "streakRowsDescription": "Efter {{wins, number}} sejre i træk på en sværhedsgrad har pladen én række mindre, efter {{longWins, number}} to. Et nederlag giver alle rækker tilbage. Med den snedige computer eller på {{levels, list}} højst én mindre.",
     "pegStyle": "Pinde",
     "pegStyleDescription": "Former gør det lettere at kende farverne fra hinanden. Kun former er sværere.",
     "pegStyles": {
@@ -64,6 +64,7 @@
   },
   "difficulty": {
     "legend": "Sværhedsgrad",
+    "easy4": "Let 4",
     "easy": "Let",
     "easyMini": "Let mini",
     "classic6": "Klassisk",
@@ -339,6 +340,7 @@
       "repeatShare": "Omkring {{share, number(style: percent)}} af koderne på denne sværhedsgrad har en farve med flere gange.",
       "alwaysWithin": "Spillet godt kan enhver kode på denne sværhedsgrad knækkes på højst {{guesses, number}} forsøg.",
       "sureColors": "Vælg fire forskellige farver, så er mindst to af dem med i koden.",
+      "allColors": "Alle fire farver er med i koden. Find bare den rigtige plads til hver.",
       "yourBest": "Dit bedste på denne sværhedsgrad: {{result}}"
     },
     "stats": {

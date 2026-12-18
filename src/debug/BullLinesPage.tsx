@@ -6,6 +6,7 @@ import {
   FACT_KEYS,
   LOST_KEYS,
   QUIP_KEYS,
+  ALL_COLORS_KEY,
   SURE_COLORS_KEY,
   TIP_KEYS,
   WON_KEYS,
@@ -90,7 +91,7 @@ const PRACTICE_SHIELD_GROUPS: Group[] = [
         { kind: "yourBest", guesses: 4, elapsedMs: 42_000 },
         { kind: "yourBest", guesses: 1, elapsedMs: 9_000 },
       ]),
-      ...toStatic([SURE_COLORS_KEY, ...FACT_KEYS]),
+      ...toStatic([SURE_COLORS_KEY, ALL_COLORS_KEY, ...FACT_KEYS]),
     ],
   },
   {

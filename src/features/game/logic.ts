@@ -18,6 +18,7 @@ export const COLORS = [
 export type Color = (typeof COLORS)[number];
 
 export type Difficulty =
+  | "easy4"
   | "easy"
   | "easyMini"
   | "classic6"
@@ -35,6 +36,17 @@ export type DifficultyConfig = {
 };
 
 export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
+  /*
+   * For kids and players learning the game: every code uses all four
+   * colours, so only their order is secret. A careful player never lost it
+   * in 6 rows (0018).
+   */
+  easy4: {
+    pegs: 4,
+    colors: 4,
+    maxGuesses: 6,
+    allowRepeats: false,
+  },
   easy: {
     pegs: 4,
     colors: 6,
@@ -104,10 +116,12 @@ export function isDifficulty(value: string): value is Difficulty {
 }
 
 /*
- * The levels without repeats: the same puzzle on 10 or 6 rows. The level
- * picker shows them as one segment (0018).
+ * The levels without repeats: Easy 4 with four colours, then the same
+ * six-colour puzzle on 10 or 6 rows. The level picker shows them as one
+ * segment (0018).
  */
 export const EASY_VARIANTS = [
+  "easy4",
   "easy",
   "easyMini",
 ] as const satisfies readonly Difficulty[];
@@ -145,6 +159,16 @@ export type HardVariant = (typeof HARD_VARIANTS)[number];
 
 export function isHardVariant(value: string): value is HardVariant {
   return HARD_VARIANTS.some((variant) => variant === value);
+}
+
+/*
+ * Whether every code uses every colour on offer (Easy 4), so which colours
+ * are in is known from the start and only their order is secret.
+ */
+export function isEveryColorUsed(difficulty: Difficulty): boolean {
+  const { pegs, colors, allowRepeats } = DIFFICULTIES[difficulty];
+
+  return !allowRepeats && colors === pegs;
 }
 
 export type Feedback = { black: number; white: number };

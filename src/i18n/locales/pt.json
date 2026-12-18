@@ -37,7 +37,7 @@
     "swapColors": "Computador espertinho",
     "swapColorsDescription": "O computador joga contra você. Depois de cada palpite, ele pode trocar o código para escapar de você. Mas ele joga limpo: todo código que escolhe combina com todos os seus pinos. Antes do seu primeiro palpite, isso muda este jogo também. Depois, só vale no próximo jogo.",
     "streakRows": "Desafio de sequência",
-    "streakRowsDescription": "Depois de {{wins, number}} vitórias seguidas numa dificuldade, os tabuleiros dela têm uma linha a menos; depois de {{longWins, number}}, duas a menos. Uma derrota devolve todas as linhas. Com o computador espertinho ou no {{level}}, no máximo uma a menos.",
+    "streakRowsDescription": "Depois de {{wins, number}} vitórias seguidas numa dificuldade, os tabuleiros dela têm uma linha a menos; depois de {{longWins, number}}, duas a menos. Uma derrota devolve todas as linhas. Com o computador espertinho ou no {{levels, list}}, no máximo uma a menos.",
     "pegStyle": "Pinos",
     "pegStyleDescription": "As formas ajudam a diferenciar as cores. Só com formas é mais difícil.",
     "pegStyles": {
@@ -64,6 +64,7 @@
   },
   "difficulty": {
     "legend": "Dificuldade",
+    "easy4": "Fácil 4",
     "easy": "Fácil",
     "easyMini": "Fácil mini",
     "classic6": "Clássico",
@@ -339,6 +340,7 @@
       "repeatShare": "Cerca de {{share, number(style: percent)}} dos códigos deste nível repetem alguma cor.",
       "alwaysWithin": "Jogando bem, dá para descobrir qualquer código deste nível em {{guesses, number}} palpites ou menos.",
       "sureColors": "Escolha quatro cores diferentes: pelo menos duas estão no código.",
+      "allColors": "As quatro cores estão no código. Só falta achar o lugar certo de cada uma.",
       "yourBest": "Seu melhor jogo neste nível: {{result}}"
     },
     "stats": {

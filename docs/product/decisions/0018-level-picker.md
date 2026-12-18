@@ -1,12 +1,12 @@
 # 0018 — The level picker has three segments: the Easy, Classic and Hard families
 
-- **Updated:** 2026-12-17
+- **Updated:** 2026-12-18
 
 ## Context
 
-There are eight levels: Easy, Easy Mini, Classic, Classic 7, Classic 8, Hard, Hard 7 and Hard 8. The picker sits on the game page and on High scores, in a column that is 336px wide on a 360px phone, the narrowest the app is designed for. One segment per level leaves about 45px each, which doesn't hold "Klassisch 7" or "Classique 7", let alone a longer name. Scrolling the row would hide a level off-screen.
+There are nine levels: Easy 4, Easy, Easy Mini, Classic, Classic 7, Classic 8, Hard, Hard 7 and Hard 8. The picker sits on the game page and on High scores, in a column that is 336px wide on a 360px phone, the narrowest the app is designed for. One segment per level leaves about 45px each, which doesn't hold "Klassisch 7" or "Classique 7", let alone a longer name. Scrolling the row would hide a level off-screen.
 
-They come in three families. Easy and Easy Mini are the same puzzle without repeats, on 10 or 6 rows. Classic and Hard differ only in colours, with repeats allowed: Classic has 4 pegs, Hard has 5, and each has 6, 7 or 8 colours.
+They come in three families. Easy never repeats a colour: Easy 4 has four colours on 6 rows, Easy and Easy Mini are the same six-colour puzzle on 10 or 6 rows. Classic and Hard differ only in colours, with repeats allowed: Classic has 4 pegs, Hard has 5, and each has 6, 7 or 8 colours.
 
 ## Decision
 
@@ -21,9 +21,13 @@ They come in three families. Easy and Easy Mini are the same puzzle without repe
 - **The ▾ opens the app's own menu** (the dropdown menu the game menu uses), so every row shows the peg and palette icons, and a rows icon with the row count where pegs and colours can't tell a family's variants apart (Easy and Easy Mini), looks the same on every browser and phone, and has taller rows on a touch screen. Only the variant being played is ticked; on another level none is, so every pick is a change.
 - **The segments stay a native radio group,** so the arrow keys move between them. Each ▾ is its own Tab stop.
 - **Minimal text** shows stars for the family, 1 for Easy, 2 for Classic, 3 for Hard, with the peg and colour counts below, as with words, and the rows where the menu shows them, so Easy Mini doesn't look like Easy. One star per level would need up to eight, wider than a segment.
-- **The row fits at 360px in every language,** with every family on its longest variant: Easy Mini, Classic 8, Hard 8. Below 360px (old 320px phones, 400% zoom) a row that doesn't fit scrolls rather than spilling out of the page.
+- **The row fits at 360px in every language,** with every family on its longest variant: Easy 4 or Easy Mini, Classic 8, Hard 8. Below 360px (old 320px phones, 400% zoom) a row that doesn't fit scrolls rather than spilling out of the page.
 
 **Classic and Hard keep their names; the variants above them are named after their colour count: Classic 7, Classic 8, Hard 7, Hard 8.** "Classic" is the name players know from the board game, and it stays on the level most of them start with; "Hard" is the next step up, so it starts at 6 colours too. The variants differ from it only in colours, so the number says how many, in every language, and a later variant names itself. The number repeats the palette count below the name; the name has to stand alone on High scores and in How it works.
+
+**Easy 4 is 4 pegs, 4 colours, 6 rows, no repeats,** for kids and anyone learning the game. Every code uses all four colours, so only their order is secret: the player practises bulls and cows, right spot against wrong spot, before having to find which colours are in. Easy is the next step for that. A careful player never lost it, Sneaky computer included, and every code can be cracked within 5 guesses ([Easy 4](../../research/2026-12-18-easy-4.md)). It comes first in the ▾ as the gentlest level and the one with the fewest colours; new players still start on Easy. Its name follows the rule above: the number counts colours.
+
+- **The bull says so:** "All four colours are in the code." It drops the tips about finding colours, and no hint reports them as news (0011).
 
 **Easy Mini is Easy on 6 rows,** for a player who has outgrown Easy's 10 but not its no-repeats puzzle. 6 is the tightest board a careful player almost never loses: about 1 game in 10,000 with a fixed code, 6 in 10,000 against the Sneaky computer; every code can be cracked within 5 guesses ([Easy Mini](../../research/2026-12-17-easy-mini.md)). At 7 rows no careful game was lost, so it would have played like Easy.
 
@@ -51,6 +55,8 @@ Hard has more codes than Classic 8 (7,776 against 4,096) and more spare rows, ye
 
 ## Alternatives considered
 
+- **Easy 4 with repeats.** 256 codes instead of 24, and cows that tell more, but Easy would no longer mean "no colour twice", the family's one rule.
+- **Five colours instead of four.** One colour is always missing, so finding colours stays part of the game, but that is one more thing to learn at once, and it plays close to Easy Mini.
 - **Easy Mini on 7 rows.** A gentler step, but a careful player never lost Easy on 7, so it would differ from Easy only for players who waste guesses.
 - **"Easy 6", "Easy 6R" or "Easy R6" as its name.** Says the rows, but the number reads as colours, as in Classic 7, and "R" is an English abbreviation every language would need its own letter for.
 - **"Mini" alone as its name.** Fits every language, but no longer says it's Easy's puzzle, on High scores or in How it works.
@@ -86,10 +92,10 @@ Hard has more codes than Classic 8 (7,776 against 4,096) and more spare rows, ye
 ## Consequences
 
 - `EASY_VARIANTS`, `CLASSIC_VARIANTS` and `HARD_VARIANTS` in `src/features/game/logic.ts` list the families. A new variant added to one shows up in its ▾; a new level outside them needs a fourth segment, and this record reopened.
-- **Level ids name the family and colour count:** `easy`, `easyMini`, `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`; Easy Mini's colours are Easy's, so its id says what differs. They are saved with the settings, the high scores and stats files (0017); a saved level the game doesn't have falls back to the default.
+- **Level ids name the family and colour count:** `easy4`, `easy`, `easyMini`, `classic6`, `classic7`, `classic8`, `hard6`, `hard7`, `hard8`; Easy Mini's colours are Easy's, so its id says what differs. They are saved with the settings, the high scores and stats files (0017); a saved level the game doesn't have falls back to the default.
 - The order of `DIFFICULTIES` is the level order: it sets the star count and the order in How it works.
 - `easyVariant`, `classicVariant` and `hardVariant` in the settings store are the variants last played. `setDifficulty` writes them, so a change the player turns down doesn't. A player who was on Hard before the family keeps Hard 8 as the one the segment shows (settings v3).
 - After a pick in the ▾, focus moves to the segment the pick lit, as a tap on its body would, so the arrow keys carry on from there.
 - Blue comes in with Classic 8 and Hard 8; Hard and Hard 7 leave it out (0004).
 - `CAREFUL_AVERAGE` and `ALWAYS_WITHIN` in `src/features/game/bullLines.ts` hold a level's measured numbers; a new level needs them measured (0011).
-- `src/components/DifficultyPicker.test.tsx` covers the split button; `e2e/game.spec.ts` checks that the names stay whole at 360px in Japanese, the widest language, with every family on its longest variant. A new level name needs that check in Russian too, the next widest.
+- `src/components/DifficultyPicker.test.tsx` covers the split button; `e2e/game.spec.ts` checks that the names stay whole at 360px in Japanese, the widest language, and Russian, the next widest, with Classic and Hard on their longest variants and Easy on each of its two long names. A new level name needs that check too.

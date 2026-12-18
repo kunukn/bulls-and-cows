@@ -37,7 +37,7 @@
     "swapColors": "IA astuta",
     "swapColorsDescription": "La IA juega contra ti. Después de cada intento, puede cambiar su código para esquivarte. Aun así juega limpio: cada código que elige encaja con todas tus fichas. Antes de tu primer intento, esto cambia también esta partida. Después, espera a la próxima.",
     "streakRows": "Reto de racha",
-    "streakRowsDescription": "Tras {{wins, number}} victorias seguidas en una dificultad, sus tableros tienen una fila menos; tras {{longWins, number}}, dos menos. Una derrota te devuelve todas las filas. Con la IA astuta o en {{level}}, una menos como mucho.",
+    "streakRowsDescription": "Tras {{wins, number}} victorias seguidas en una dificultad, sus tableros tienen una fila menos; tras {{longWins, number}}, dos menos. Una derrota te devuelve todas las filas. Con la IA astuta o en {{levels, list}}, una menos como mucho.",
     "pegStyle": "Fichas",
     "pegStyleDescription": "Las formas ayudan a distinguir los colores. Solo con formas es más difícil.",
     "pegStyles": {
@@ -64,6 +64,7 @@
   },
   "difficulty": {
     "legend": "Dificultad",
+    "easy4": "Fácil 4",
     "easy": "Fácil",
     "easyMini": "Fácil mini",
     "classic6": "Clásico",
@@ -339,6 +340,7 @@
       "repeatShare": "Cerca del {{share, number(style: percent)}} de los códigos de este nivel repiten algún color.",
       "alwaysWithin": "Jugando bien, cualquier código de este nivel se puede descifrar en {{guesses, number}} intentos o menos.",
       "sureColors": "Elige cuatro colores distintos: al menos dos están en el código.",
+      "allColors": "Los cuatro colores están en el código. Solo encuentra el sitio de cada uno.",
       "yourBest": "Tu mejor partida en este nivel: {{result}}"
     },
     "stats": {

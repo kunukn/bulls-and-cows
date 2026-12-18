@@ -1,4 +1,5 @@
 import {
+  ALL_COLORS_KEY,
   DAILY_KEYS,
   pickChatLine,
   pickDailyLine,
@@ -241,6 +242,25 @@ describe("pickHintLine before the first guess (facts about the level)", () => {
     expect(keysOf(openingLines({ difficulty: "easy" }))).toContain(
       SURE_COLORS_KEY,
     );
+  });
+
+  it("tells a learner on Easy 4 that every colour is in, not how to find them", () => {
+    const easy4 = keysOf(openingLines({ difficulty: "easy4" }));
+    const easy = keysOf(openingLines({ difficulty: "easy" }));
+
+    expect(easy4).toContain(ALL_COLORS_KEY);
+    expect(easy).not.toContain(ALL_COLORS_KEY);
+    for (const key of [
+      SURE_COLORS_KEY,
+      "bull.tips.differentColors",
+      "bull.tips.noMatches",
+      "bull.tips.countPegs",
+      "bull.tips.newColor",
+    ]) {
+      expect(easy4).not.toContain(key);
+      expect(easy).toContain(key);
+    }
+    expect(easy4).toContain("bull.tips.fitClues");
   });
 
   it.each([

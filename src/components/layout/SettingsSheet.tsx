@@ -356,8 +356,10 @@ export function SettingsSheet() {
               {t("common.streakRowsDescription", {
                 wins: STREAK_CAP_WINS,
                 longWins: LONG_STREAK_CAP_WINS,
-                // The level that caps one row at most, as named in the picker.
-                level: t("difficulty.easyMini"),
+                // The levels that cap one row at most, as named in the picker.
+                levels: [t("difficulty.easy4"), t("difficulty.easyMini")],
+                // "a or b" instead of i18next's default "a and b".
+                formatParams: { levels: { type: "disjunction" } },
               })}
             </p>
           </div>

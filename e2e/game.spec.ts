@@ -537,47 +537,58 @@ test("the level picker's menu goes straight to Classic 8, asking once before it 
   await expect(rowSummary).toHaveCount(0);
 });
 
-test("the level picker keeps every name whole on a 360px phone", async ({
-  page,
-}) => {
-  /*
-   * Japanese has the widest names, and every family showing its longest
-   * variant (Easy Mini, Classic 8, Hard 8) is the widest row (0018).
-   */
-  await page.addInitScript(() => {
-    localStorage.setItem("app:language", JSON.stringify("ja"));
-    localStorage.setItem(
-      "app:settings",
-      JSON.stringify({
-        state: {
-          difficulty: "hard8",
-          easyVariant: "easyMini",
-          classicVariant: "classic8",
-          hardVariant: "hard8",
-        },
-        version: 2,
-      }),
+/*
+ * Japanese has the widest names, Russian the next widest, and every family
+ * showing its longest variant is the widest row. Which Easy name is longest
+ * depends on the language (0018).
+ */
+for (const [language, easyVariant] of [
+  ["ja", "easy4"],
+  ["ja", "easyMini"],
+  ["ru", "easy4"],
+  ["ru", "easyMini"],
+] as const) {
+  test(`the level picker keeps every name whole on a 360px phone (${language}, ${easyVariant})`, async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      ([savedLanguage, savedVariant]) => {
+        localStorage.setItem("app:language", JSON.stringify(savedLanguage));
+        localStorage.setItem(
+          "app:settings",
+          JSON.stringify({
+            state: {
+              difficulty: "hard8",
+              easyVariant: savedVariant,
+              classicVariant: "classic8",
+              hardVariant: "hard8",
+            },
+            version: 2,
+          }),
+        );
+      },
+      [language, easyVariant] as const,
     );
+    await page.setViewportSize({ width: 600, height: 900 });
+    await page.goto("/");
+    const picker = page
+      .getByRole("group")
+      .filter({ has: page.getByRole("radio") });
+    const roomyHeight = (await picker.boundingBox())?.height;
+
+    await page.setViewportSize({ width: 360, height: 900 });
+
+    // No name folds onto a second line, and nothing is pushed off the side.
+    expect((await picker.boundingBox())?.height).toBe(roomyHeight);
+    expect(
+      await picker.evaluate(
+        (element) =>
+          element.scrollWidth <= element.clientWidth &&
+          document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
   });
-  await page.setViewportSize({ width: 600, height: 900 });
-  await page.goto("/");
-  const picker = page
-    .getByRole("group")
-    .filter({ has: page.getByRole("radio") });
-  const roomyHeight = (await picker.boundingBox())?.height;
-
-  await page.setViewportSize({ width: 360, height: 900 });
-
-  // No name folds onto a second line, and nothing is pushed off the side.
-  expect((await picker.boundingBox())?.height).toBe(roomyHeight);
-  expect(
-    await picker.evaluate(
-      (element) =>
-        element.scrollWidth <= element.clientWidth &&
-        document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true);
-});
+}
 
 test("Streak challenge caps a row after 3 wins in a row, and a loss gives it back (0019)", async ({
   page,

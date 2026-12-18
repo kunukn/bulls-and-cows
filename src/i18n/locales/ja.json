@@ -37,7 +37,7 @@
     "swapColors": "いじわるコンピューター",
     "swapColorsDescription": "コンピューターはきみの相手だよ。予想のたびに、コードをかえてにげるかも。でもルールは守るよ。えらぶコードは、いつもきみのピンにぜんぶあうよ。さいしょの予想の前なら、このゲームにもきくよ。そのあとは次のゲームから。",
     "streakRows": "連勝チャレンジ",
-    "streakRowsDescription": "同じむずかしさで{{wins, number}}連勝すると、ボードが1列へるよ。{{longWins, number}}連勝で2列へるよ。負けると全部の列がもどるよ。いじわるコンピューターや{{level}}だと、へるのは1列までだよ。",
+    "streakRowsDescription": "同じむずかしさで{{wins, number}}連勝すると、ボードが1列へるよ。{{longWins, number}}連勝で2列へるよ。負けると全部の列がもどるよ。いじわるコンピューターや{{levels, list}}だと、へるのは1列までだよ。",
     "pegStyle": "ピン",
     "pegStyleDescription": "形があると色を見分けやすいよ。形だけだとむずかしくなるよ。",
     "pegStyles": {
@@ -64,6 +64,7 @@
   },
   "difficulty": {
     "legend": "むずかしさ",
+    "easy4": "簡単 4",
     "easy": "かんたん",
     "easyMini": "簡単ミニ",
     "classic6": "クラシック",
@@ -328,6 +329,7 @@
       "repeatShare": "このレベルのコードの{{share, number(style: percent)}}くらいは、同じ色が2こ以上入っているよ。",
       "alwaysWithin": "うまくあそべば、このレベルのコードはどれも{{guesses, number}}回までにとけるよ。",
       "sureColors": "ちがう色を4つえらぶと、そのうち2つ以上はかならずコードに入っているよ。",
+      "allColors": "4つの色はぜんぶコードに入っているよ。それぞれの正しい場所を見つけてね。",
       "yourBest": "このレベルのベスト：{{result}}"
     },
     "stats": {

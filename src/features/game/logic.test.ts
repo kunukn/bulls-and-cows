@@ -93,6 +93,14 @@ describe("generateSecret", () => {
     }
   });
 
+  it("uses each of the four colours once on Easy 4", () => {
+    for (let run = 0; run < 50; run++) {
+      expect(generateSecret("easy4").toSorted()).toEqual(
+        codeOf("ROYG").toSorted(),
+      );
+    }
+  });
+
   it("is deterministic with an injected RNG", () => {
     expect(generateSecret("classic6", () => 0)).toEqual(codeOf("RRRR"));
     expect(generateSecret("easy", () => 0)).toEqual(codeOf("ROYG"));

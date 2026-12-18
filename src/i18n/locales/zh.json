@@ -37,7 +37,7 @@
     "swapColors": "狡猾的电脑",
     "swapColorsDescription": "电脑是你的对手。每次猜完后，它可以换掉密码来躲开你。但它很公平：它选的每个密码都符合你所有的提示钉。第一次猜之前，本局也会生效；之后从下一局开始。",
     "streakRows": "连胜挑战",
-    "streakRowsDescription": "同一难度连胜 {{wins, number}} 局后，棋盘少一行；连胜 {{longWins, number}} 局后，少两行。输一局，所有行就都回来。对战狡猾的电脑或玩{{level}}时，最多少一行。",
+    "streakRowsDescription": "同一难度连胜 {{wins, number}} 局后，棋盘少一行；连胜 {{longWins, number}} 局后，少两行。输一局，所有行就都回来。对战狡猾的电脑或玩{{levels, list}}时，最多少一行。",
     "pegStyle": "棋子",
     "pegStyleDescription": "形状能帮你分清颜色。只看形状会更难。",
     "pegStyles": {
@@ -64,6 +64,7 @@
   },
   "difficulty": {
     "legend": "难度",
+    "easy4": "简单 4",
     "easy": "简单",
     "easyMini": "简单迷你",
     "classic6": "经典",
@@ -328,6 +329,7 @@
       "repeatShare": "这个模式里大约 {{share, number(style: percent)}} 的密码有重复的颜色。",
       "alwaysWithin": "玩得好的话，这个模式的任何密码都能在 {{guesses, number}} 次以内猜出。",
       "sureColors": "选四种不同的颜色，其中至少有两种在密码里。",
+      "allColors": "四种颜色都在密码里，只要找出每种颜色的正确位置。",
       "yourBest": "你在这个模式的最好成绩：{{result}}"
     },
     "stats": {

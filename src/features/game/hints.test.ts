@@ -413,6 +413,16 @@ describe("newsworthyHintKeys", () => {
     expect(keys.length).toBeGreaterThan(0);
   });
 
+  it("doesn't count the colours on Easy 4 as news: every code has all four", () => {
+    const [p, q, r, s] = paletteFor("easy4");
+    const guesses = [scored([p, q, r, s], [p, q, s, r])];
+
+    expect(
+      deduceHints("easy4", guesses, []).map((hint) => hint.kind),
+    ).not.toContain("present");
+    expect(newsworthyHintKeys("easy4", guesses)).toEqual([]);
+  });
+
   it("lights the dot for a proven count", () => {
     const keys = newsworthyHintKeys("classic6", [
       { pegs: [a, a, a, a], black: 2, white: 0 },

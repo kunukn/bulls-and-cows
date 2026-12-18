@@ -8,9 +8,10 @@ import {
 
 /*
  * The fewest rows that perfect play needs, from research
- * (docs/research/2026-12-17-streak-rows.md): the spec every cap must meet.
+ * (docs/research/2026-12-17-streak-rows.md, 2026-12-18-easy-4.md): the spec every cap must meet.
  */
 const ALWAYS_WINNABLE_WITHIN: Record<Difficulty, number> = {
+  easy4: 5,
   easy: 5,
   easyMini: 5,
   classic6: 5,
@@ -34,10 +35,13 @@ describe("practiceRows", () => {
     expect(practiceRows("hard8", false, LONG_STREAK_CAP_WINS + 20)).toBe(8);
   });
 
-  it("caps one row at most where two would leave the board unwinnable", () => {
-    expect(practiceRows("easyMini", false, STREAK_CAP_WINS)).toBe(5);
-    expect(practiceRows("easyMini", false, LONG_STREAK_CAP_WINS)).toBe(5);
-  });
+  it.each(["easy4", "easyMini"] as const)(
+    "caps one row at most on %s, where two would leave too few to win",
+    (level) => {
+      expect(practiceRows(level, false, STREAK_CAP_WINS)).toBe(5);
+      expect(practiceRows(level, false, LONG_STREAK_CAP_WINS)).toBe(5);
+    },
+  );
 
   it("caps one row at most against the Sneaky computer", () => {
     expect(practiceRows("classic8", true, STREAK_CAP_WINS)).toBe(7);
@@ -54,8 +58,11 @@ describe("practiceRows", () => {
 });
 
 describe("isPracticeRowCount", () => {
-  it("takes no row count below the one practiceRows deals on Easy Mini", () => {
-    expect(isPracticeRowCount("easyMini", 5)).toBe(true);
-    expect(isPracticeRowCount("easyMini", 4)).toBe(false);
-  });
+  it.each(["easy4", "easyMini"] as const)(
+    "takes no row count below the one practiceRows deals on %s",
+    (level) => {
+      expect(isPracticeRowCount(level, 5)).toBe(true);
+      expect(isPracticeRowCount(level, 4)).toBe(false);
+    },
+  );
 });

@@ -124,7 +124,7 @@ describe("the Easy segment", () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith("easyMini");
   });
 
-  it("tells its variants apart by their rows, as their counts are the same", async () => {
+  it("shows every variant's rows, as Easy and Easy Mini have the same counts", async () => {
     renderPicker("classic6");
 
     for (const variant of EASY_VARIANTS) {

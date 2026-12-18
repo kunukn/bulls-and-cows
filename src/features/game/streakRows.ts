@@ -8,10 +8,13 @@ export const LONG_STREAK_CAP_WINS = 10;
 
 /*
  * The fewest rows a level is always winnable in, where two rows fewer would
- * go below it: Easy Mini's 6 rows can lose one, not two
- * (docs/research/2026-12-17-easy-mini.md).
+ * go below it: the 6 rows of Easy 4 and Easy Mini can lose one, not two
+ * (docs/research/2026-12-18-easy-4.md, 2026-12-17-easy-mini.md). Easy 4 can
+ * be won within 4, but only by doubling colours in a guess, which a player
+ * still learning won't think of.
  */
 const FEWEST_ROWS: Partial<Record<Difficulty, number>> = {
+  easy4: 5,
   easyMini: 5,
 };
 

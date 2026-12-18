@@ -37,7 +37,7 @@
     "swapColors": "Ordinateur rusé",
     "swapColorsDescription": "L’ordinateur joue contre toi. Après chaque essai, il peut changer de code pour t’échapper. Mais il reste loyal : chaque code qu’il choisit colle à tous tes pions. Avant ton premier essai, ça change aussi cette partie. Après, ça attend ta prochaine partie.",
     "streakRows": "Défi série",
-    "streakRowsDescription": "Après {{wins, number}} victoires d’affilée dans une difficulté, ses plateaux ont une ligne de moins, et deux de moins après {{longWins, number}}. Une défaite rend toutes les lignes. Avec l’ordinateur rusé ou au niveau {{level}}, une de moins au plus.",
+    "streakRowsDescription": "Après {{wins, number}} victoires d’affilée dans une difficulté, ses plateaux ont une ligne de moins, et deux de moins après {{longWins, number}}. Une défaite rend toutes les lignes. Avec l’ordinateur rusé ou au niveau {{levels, list}}, une de moins au plus.",
     "pegStyle": "Pions",
     "pegStyleDescription": "Les formes aident à reconnaître les couleurs. Avec les formes seules, c’est plus dur.",
     "pegStyles": {
@@ -64,6 +64,7 @@
   },
   "difficulty": {
     "legend": "Difficulté",
+    "easy4": "Facile 4",
     "easy": "Facile",
     "easyMini": "Facile mini",
     "classic6": "Classique",
@@ -339,6 +340,7 @@
       "repeatShare": "Dans environ {{share, number(style: percent)}} des codes de ce niveau, une couleur revient plusieurs fois.",
       "alwaysWithin": "En jouant bien, on peut trouver n'importe quel code de ce niveau en {{guesses, number}} essais ou moins.",
       "sureColors": "Choisis quatre couleurs différentes : au moins deux sont dans le code.",
+      "allColors": "Les quatre couleurs sont dans le code. Trouve juste la bonne place de chacune.",
       "yourBest": "Ton record à ce niveau : {{result}}"
     },
     "stats": {

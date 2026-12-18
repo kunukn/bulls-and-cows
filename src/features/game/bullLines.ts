@@ -3,6 +3,7 @@ import { deduceHints, isRowHint, type Hint } from "./hints";
 import {
   cryptoRandomInt,
   DIFFICULTIES,
+  isEveryColorUsed,
   type Color,
   type Difficulty,
   type DifficultyConfig,
@@ -84,11 +85,22 @@ export const FACT_KEYS = [
 /* Only true where colours can repeat, so Easy never hears it. */
 const REPEATS_TIP_KEY = "bull.tips.doubles";
 
+/* About finding which colours are in: no help on Easy 4, where all are. */
+const FIND_COLORS_TIP_KEYS: ReadonlySet<(typeof TIP_KEYS)[number]> = new Set([
+  "bull.tips.differentColors",
+  "bull.tips.noMatches",
+  "bull.tips.countPegs",
+  "bull.tips.newColor",
+]);
+
 /*
- * Easy only: its code uses four of six colours, and so does a row of four
+ * Easy and Easy Mini only: their code uses four of six colours, and so does a row of four
  * different colours, so the two share at least two.
  */
 export const SURE_COLORS_KEY = "bull.level.sureColors";
+
+/* Easy 4 only, for players learning the game: all that's left is the order. */
+export const ALL_COLORS_KEY = "bull.level.allColors";
 
 type StaticKey =
   | (typeof QUIP_KEYS)[number]
@@ -98,7 +110,8 @@ type StaticKey =
   | (typeof CALM_KEYS)[number]
   | (typeof DAILY_KEYS)[number]
   | (typeof FACT_KEYS)[number]
-  | typeof SURE_COLORS_KEY;
+  | typeof SURE_COLORS_KEY
+  | typeof ALL_COLORS_KEY;
 
 /* Daily lines worked out at click time: they carry what they say. */
 export type DailyFact =
@@ -236,6 +249,7 @@ export function pickChatLine(
  * change (docs/research/2026-11-28-difficulty-and-row-limits.md).
  */
 const CAREFUL_AVERAGE: Record<Difficulty, number> = {
+  easy4: 3.6,
   easy: 4.2,
   easyMini: 4.2,
   classic6: 4.6,
@@ -250,10 +264,12 @@ const CAREFUL_AVERAGE: Record<Difficulty, number> = {
  * One strategy cracks every code of the level within this many guesses, swap
  * mode included (docs/research/2026-11-29-classic-plus.md,
  * 2026-11-29-hard-ten-rows.md, 2026-12-10-hard-family.md,
- * 2026-12-17-streak-rows.md and 2026-12-17-easy-mini.md). Classic has Knuth's line instead. Never more
- * than a level's tightest Streak challenge board (0019).
+ * 2026-12-17-streak-rows.md, 2026-12-17-easy-mini.md and
+ * 2026-12-18-easy-4.md). Classic has Knuth's line instead. Never more than a
+ * level's tightest Streak challenge board (0019).
  */
 const ALWAYS_WITHIN: Partial<Record<Difficulty, number>> = {
+  easy4: 5,
   easyMini: 5,
   classic7: 6,
   classic8: 6,
@@ -310,7 +326,8 @@ function levelLines({
   const alwaysWithin = ALWAYS_WITHIN[difficulty];
   if (alwaysWithin) facts.push({ kind: "alwaysWithin", guesses: alwaysWithin });
 
-  if (!config.allowRepeats) keys.push(SURE_COLORS_KEY);
+  if (isEveryColorUsed(difficulty)) keys.push(ALL_COLORS_KEY);
+  else if (!config.allowRepeats) keys.push(SURE_COLORS_KEY);
   if (difficulty === "classic6") {
     keys.push("bull.facts.knuth");
     if (!isSwapMode) keys.push("bull.facts.perfectAverage");
@@ -334,8 +351,11 @@ export function pickHintLine(
 ): BullLine {
   if (guesses.length === 0) {
     const { allowRepeats } = DIFFICULTIES[difficulty];
+    const isColorSearch = !isEveryColorUsed(difficulty);
     const tipKeys = TIP_KEYS.filter(
-      (key) => allowRepeats || key !== REPEATS_TIP_KEY,
+      (key) =>
+        (allowRepeats || key !== REPEATS_TIP_KEY) &&
+        (isColorSearch || !FIND_COLORS_TIP_KEYS.has(key)),
     );
 
     return pickFrom(

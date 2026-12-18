@@ -9,7 +9,8 @@ computer picks a secret colour code; the player has a limited number of guesses
 to crack it. After each guess the board shows **bulls** (black: right colour,
 right spot) and **cows** (white: right colour, wrong spot).
 
-- **Difficulties:** `easy`, `easyMini` (Easy Mini: Easy on 6 rows),
+- **Difficulties:** `easy4` (Easy 4: 4 colours on 6 rows, for kids and
+  learners), `easy`, `easyMini` (Easy Mini: Easy on 6 rows),
   `classic6` (Classic), `classic7` (Classic 7), `classic8` (Classic 8),
   `hard6` (Hard), `hard7` (Hard 7) and `hard8` (Hard 8). The level picker
   shows three segments, the Easy, Classic and Hard families, each a split

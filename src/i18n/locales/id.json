@@ -37,7 +37,7 @@
     "swapColors": "Komputer licik",
     "swapColorsDescription": "Komputer bermain melawanmu. Setelah tiap tebakan, komputer boleh mengganti kodenya untuk mengelak darimu. Tapi tetap adil: setiap kode yang dipilihnya cocok dengan semua pasakmu. Sebelum tebakan pertamamu, ini juga berlaku di permainan ini. Setelah itu, baru berlaku di permainan berikutnya.",
     "streakRows": "Tantangan beruntun",
-    "streakRowsDescription": "Setelah {{wins, number}} kemenangan beruntun di satu tingkat kesulitan, papannya berkurang satu baris; setelah {{longWins, number}}, dua baris. Kalah sekali, semua baris kembali. Dengan komputer licik atau di {{level}}, paling banyak berkurang satu.",
+    "streakRowsDescription": "Setelah {{wins, number}} kemenangan beruntun di satu tingkat kesulitan, papannya berkurang satu baris; setelah {{longWins, number}}, dua baris. Kalah sekali, semua baris kembali. Dengan komputer licik atau di {{levels, list}}, paling banyak berkurang satu.",
     "pegStyle": "Pasak",
     "pegStyleDescription": "Bentuk membantu membedakan warna. Bermain dengan bentuk saja lebih sulit.",
     "pegStyles": {
@@ -64,6 +64,7 @@
   },
   "difficulty": {
     "legend": "Tingkat kesulitan",
+    "easy4": "Mudah 4",
     "easy": "Mudah",
     "easyMini": "Mudah Mini",
     "classic6": "Klasik",
@@ -328,6 +329,7 @@
       "repeatShare": "Sekitar {{share, number(style: percent)}} kode di tingkat ini punya warna yang berulang.",
       "alwaysWithin": "Kalau bermain dengan baik, kode apa pun di tingkat ini bisa dipecahkan dalam paling banyak {{guesses, number}} tebakan.",
       "sureColors": "Pilih empat warna berbeda: paling sedikit dua di antaranya ada di kode.",
+      "allColors": "Keempat warna ada di kode. Tinggal cari tempat yang benar untuk tiap warna.",
       "yourBest": "Rekormu di tingkat ini: {{result}}"
     },
     "stats": {

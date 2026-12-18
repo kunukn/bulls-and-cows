@@ -1,6 +1,7 @@
 import {
   consistentCodes,
   DIFFICULTIES,
+  isEveryColorUsed,
   isScoredLike,
   paletteFor,
   type Color,
@@ -104,7 +105,10 @@ export function deduceHints(
   const present = palette.filter((color) => fewestOf(color) >= 1);
 
   for (const color of absent) hints.push({ kind: "absent", color });
-  if (present.length > 0) hints.push({ kind: "present", colors: present });
+  // On Easy 4 every colour is in from the start, so no guess proves it.
+  if (present.length > 0 && !isEveryColorUsed(difficulty)) {
+    hints.push({ kind: "present", colors: present });
+  }
 
   /*
    * How many pegs of a colour. Skipped where colours can't repeat (Easy, or a
