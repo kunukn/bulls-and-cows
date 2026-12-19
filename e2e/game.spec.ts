@@ -496,8 +496,6 @@ test("pet pegs keep their colour until it is turned off, and the choice is kept"
   const colorSwitch = pegs.getByRole("switch", { name: "Colour" });
 
   await page.getByRole("button", { name: "Settings" }).click();
-  // Plain pegs carry nothing but colour, so it can't be turned off (0004).
-  await expect(colorSwitch).toBeDisabled();
   // The radio input is visually hidden; click its label like a player would.
   await pegs.getByText("Pets", { exact: true }).click();
   // The drawer hides the page from role queries, so close it to measure.
@@ -517,6 +515,31 @@ test("pet pegs keep their colour until it is turned off, and the choice is kept"
   );
   await page.getByRole("button", { name: "Settings" }).click();
   await expect(page.getByRole("radio", { name: "Pets" })).toBeChecked();
+  await expect(colorSwitch).not.toBeChecked();
+});
+
+test("plain pegs turn into different greys without colour, and the choice is kept", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const red = page.getByRole("button", { name: "Add red" });
+  const orange = page.getByRole("button", { name: "Add orange" });
+  const colorSwitch = page
+    .getByRole("group", { name: "Pegs" })
+    .getByRole("switch", { name: "Colour" });
+
+  await page.getByRole("button", { name: "Settings" }).click();
+  await colorSwitch.click();
+  await page.reload();
+
+  // Zero chroma: no hue is left to tell the pegs apart (0004).
+  await expect(red).toHaveCSS("background-color", /^oklch\(\S+ 0 0\)$/);
+  await expect(orange).toHaveCSS("background-color", /^oklch\(\S+ 0 0\)$/);
+  expect(await getBackgroundLightness(red)).toBeLessThan(
+    await getBackgroundLightness(orange),
+  );
+  await page.getByRole("button", { name: "Settings" }).click();
+  await expect(page.getByRole("radio", { name: "Plain" })).toBeChecked();
   await expect(colorSwitch).not.toBeChecked();
 });
 

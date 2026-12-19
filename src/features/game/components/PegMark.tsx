@@ -250,11 +250,12 @@ type Props = {
 
 /*
  * What a peg's head carries in the chosen peg style: nothing, a shape, a
- * number or a pet. Goes with getPegClass(), which picks the head's plastic.
+ * number or a pet. Goes with getPegFill(), which picks the head's plastic.
  */
 export function PegMark({ color, pegStyle }: Props) {
   switch (pegStyle) {
     case "color":
+    case "grey":
       return null;
 
     case "colorShape":

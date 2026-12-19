@@ -5,7 +5,7 @@ import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { ThreadsIcon } from "@/components/icons/ThreadsIcon";
 import { XIcon } from "@/components/icons/XIcon";
 import { DailyCalendarIcon } from "@/features/daily/components/DailyCalendarIcon";
-import { getPegClass, PEG_CLASS } from "@/features/game/components/Peg";
+import { getPegFill, PEG_CLASS } from "@/features/game/components/Peg";
 import { PegDigit, PegMark } from "@/features/game/components/PegMark";
 import { PegShape } from "@/features/game/components/PegShape";
 import { COLORS, paletteFor } from "@/features/game/logic";
@@ -35,7 +35,8 @@ type Group = {
 const SIZE_CLASSES = ["size-6", "size-10"];
 
 // The level with every colour, so its palette shows every digit a peg can have.
-const NUMBER_PALETTE = paletteFor("classic8");
+const FULL_LEVEL = "classic8";
+const NUMBER_PALETTE = paletteFor(FULL_LEVEL);
 
 const GROUPS: Group[] = [
   {
@@ -94,13 +95,31 @@ const GROUPS: Group[] = [
         <span
           className={cn(
             "grid place-items-center rounded-full",
-            getPegClass(color, "shape"),
+            getPegFill(color, "shape", FULL_LEVEL).className,
             className,
           )}
         >
           <PegShape color={color} isShapeOnly className="size-3/5" />
         </span>
       ),
+    })),
+  },
+  {
+    title: "Peg greys",
+    note: "Plain pegs without colour: even steps over the level's palette, so these are Classic 8's, the closest together (0004).",
+    icons: NUMBER_PALETTE.map((color, index) => ({
+      name: `${index + 1} ${color}`,
+      source: "src/features/game/components/Peg.tsx",
+      render: (className) => {
+        const fill = getPegFill(color, "grey", FULL_LEVEL);
+
+        return (
+          <span
+            style={fill.style}
+            className={cn("rounded-full", fill.className, className)}
+          />
+        );
+      },
     })),
   },
   {
@@ -113,7 +132,7 @@ const GROUPS: Group[] = [
         <span
           className={cn(
             "grid place-items-center rounded-full",
-            getPegClass(color, "numbers"),
+            getPegFill(color, "numbers", FULL_LEVEL).className,
             className,
           )}
         >
@@ -132,7 +151,7 @@ const GROUPS: Group[] = [
         <span
           className={cn(
             "grid place-items-center rounded-full",
-            getPegClass(color, "colorNumbers"),
+            getPegFill(color, "colorNumbers", FULL_LEVEL).className,
             className,
           )}
         >
@@ -151,7 +170,7 @@ const GROUPS: Group[] = [
         <span
           className={cn(
             "grid place-items-center rounded-full",
-            getPegClass(color, "pets"),
+            getPegFill(color, "pets", FULL_LEVEL).className,
             className,
           )}
         >
@@ -170,7 +189,7 @@ const GROUPS: Group[] = [
         <span
           className={cn(
             "grid place-items-center rounded-full",
-            getPegClass(color, "colorPets"),
+            getPegFill(color, "colorPets", FULL_LEVEL).className,
             className,
           )}
         >

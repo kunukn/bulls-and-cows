@@ -45,18 +45,29 @@ test("picking another mark keeps colour on", async () => {
   expect(onChange).toHaveBeenCalledWith("colorPets");
 });
 
-test("plain pegs get their colour back (0004)", async () => {
+test("plain pegs turn grey without colour (0004)", async () => {
+  const onChange = renderPicker("color");
+
+  await userEvent.click(getColorSwitch());
+
+  expect(onChange).toHaveBeenCalledWith("grey");
+});
+
+test("picking plain pegs keeps colour off", async () => {
   const onChange = renderPicker("shape");
 
   await userEvent.click(getTile(en.common.pegMarks.plain));
 
-  expect(onChange).toHaveBeenCalledWith("color");
+  expect(onChange).toHaveBeenCalledWith("grey");
 });
 
-test("plain pegs lock colour on (0004)", () => {
-  renderPicker("color");
+test("grey pegs show as plain and get their colour back", async () => {
+  const onChange = renderPicker("grey");
 
   expect(getTile(en.common.pegMarks.plain)).toBeChecked();
-  expect(getColorSwitch()).toBeChecked();
-  expect(getColorSwitch()).toBeDisabled();
+  expect(getColorSwitch()).not.toBeChecked();
+
+  await userEvent.click(getColorSwitch());
+
+  expect(onChange).toHaveBeenCalledWith("color");
 });

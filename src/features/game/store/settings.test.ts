@@ -1,6 +1,7 @@
 import {
   getPegMark,
   isNeutralPegStyle,
+  PEG_MARKS,
   PEG_STYLES,
   toPegStyle,
   useSettings,
@@ -171,6 +172,13 @@ test.each(PEG_STYLES)(
   },
 );
 
-test("plain pegs keep their colour: without it they carry nothing (0004)", () => {
-  expect(toPegStyle("plain", false)).toBe("color");
+test("every mark can be had with and without colour", () => {
+  for (const mark of PEG_MARKS) {
+    for (const isColored of [true, false]) {
+      const style = toPegStyle(mark, isColored);
+
+      expect(getPegMark(style)).toBe(mark);
+      expect(isNeutralPegStyle(style)).toBe(!isColored);
+    }
+  }
 });

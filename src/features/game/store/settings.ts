@@ -18,14 +18,15 @@ export type ColorScheme = (typeof COLOR_SCHEMES)[number];
 
 /*
  * How colour pegs are told apart: by hue, by a moulded mark (a shape, a number
- * or a pet), or by both. Without hue every peg is the same neutral plastic
- * (0004).
+ * or a pet), or by both. Without hue, marked pegs are all the same neutral
+ * plastic, and plain ones are told apart by how light their grey is (0004).
  */
 export const PEG_STYLES = [
   "color",
   "colorShape",
   "colorNumbers",
   "colorPets",
+  "grey",
   "shape",
   "numbers",
   "pets",
@@ -47,6 +48,7 @@ const PEG_STYLE_PARTS: Record<
   colorShape: { mark: "shape", isColored: true },
   colorNumbers: { mark: "numbers", isColored: true },
   colorPets: { mark: "pets", isColored: true },
+  grey: { mark: "plain", isColored: false },
   shape: { mark: "shape", isColored: false },
   numbers: { mark: "numbers", isColored: false },
   pets: { mark: "pets", isColored: false },
@@ -56,15 +58,12 @@ export function getPegMark(pegStyle: PegStyle): PegMarkKind {
   return PEG_STYLE_PARTS[pegStyle].mark;
 }
 
-/* Every peg is the same plastic, so a colour's name means nothing to the player. */
+/* No peg shows its hue, so a colour's name means nothing to the player. */
 export function isNeutralPegStyle(pegStyle: PegStyle): boolean {
   return !PEG_STYLE_PARTS[pegStyle].isColored;
 }
 
-/*
- * The peg style for a mark with or without colour. Only plain pegs without
- * colour match no style: they would carry nothing, so they keep it (0004).
- */
+/* The peg style for a mark with or without colour. */
 export function toPegStyle(mark: PegMarkKind, isColored: boolean): PegStyle {
   const style = PEG_STYLES.find((pegStyle) => {
     const parts = PEG_STYLE_PARTS[pegStyle];
@@ -72,6 +71,7 @@ export function toPegStyle(mark: PegMarkKind, isColored: boolean): PegStyle {
     return parts.mark === mark && parts.isColored === isColored;
   });
 
+  // Never missing: settings.test.ts checks every mark both ways.
   return style ?? "color";
 }
 

@@ -8,7 +8,7 @@ import { getPegMark, useSettings } from "@/features/game/store/settings";
 import { cn } from "@/utils/cn";
 import { CornerDownLeft, Delete } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { getPegClass } from "./Peg";
+import { getPegFill } from "./Peg";
 import { PegMark } from "./PegMark";
 
 /*
@@ -65,43 +65,48 @@ export function Palette() {
         }
         className="grid grid-cols-[repeat(var(--colors),minmax(0,var(--peg)))] justify-center [--peg:2.75rem] desk:[--peg:3rem] big:[--peg:3.5rem]"
       >
-        {palette.map((color, index) => (
-          <button
-            key={color}
-            type="button"
-            disabled={!hasTarget}
-            onClick={() =>
-              actor.send({
-                type: "ADD_PEG",
-                color,
-                isAutoSubmit: useSettings.getState().isAutoSubmit,
-              })
-            }
-            aria-label={t("game.addColor", {
-              color: t(`colors.${color}`),
-              key: index + 1,
-            })}
-            className={cn(
-              getPegClass(color, pegStyle),
-              "relative grid aspect-square w-full place-items-center rounded-full shadow-[inset_0_-3px_4px_rgb(0_0_0/0.35)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95 disabled:cursor-not-allowed disabled:opacity-40",
-            )}
-          >
-            <PegMark color={color} pegStyle={pegStyle} />
-            {/*
-             * Keyboard shortcut, in a corner badge so the head stays clear.
-             * Hidden on touch screens, like the shortcuts in How it works,
-             * and on number pegs, where the head already shows it.
-             */}
-            {getPegMark(pegStyle) !== "numbers" && (
-              <span
-                aria-hidden
-                className="absolute -end-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-slate-900 text-xs font-bold text-slate-200 ring-1 ring-slate-600 pointer-coarse:hidden"
-              >
-                {index + 1}
-              </span>
-            )}
-          </button>
-        ))}
+        {palette.map((color, index) => {
+          const fill = getPegFill(color, pegStyle, difficulty);
+
+          return (
+            <button
+              key={color}
+              type="button"
+              disabled={!hasTarget}
+              onClick={() =>
+                actor.send({
+                  type: "ADD_PEG",
+                  color,
+                  isAutoSubmit: useSettings.getState().isAutoSubmit,
+                })
+              }
+              aria-label={t("game.addColor", {
+                color: t(`colors.${color}`),
+                key: index + 1,
+              })}
+              style={fill.style}
+              className={cn(
+                fill.className,
+                "relative grid aspect-square w-full place-items-center rounded-full shadow-[inset_0_-3px_4px_rgb(0_0_0/0.35)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95 disabled:cursor-not-allowed disabled:opacity-40",
+              )}
+            >
+              <PegMark color={color} pegStyle={pegStyle} />
+              {/*
+               * Keyboard shortcut, in a corner badge so the head stays clear.
+               * Hidden on touch screens, like the shortcuts in How it works,
+               * and on number pegs, where the head already shows it.
+               */}
+              {getPegMark(pegStyle) !== "numbers" && (
+                <span
+                  aria-hidden
+                  className="absolute -end-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-slate-900 text-xs font-bold text-slate-200 ring-1 ring-slate-600 pointer-coarse:hidden"
+                >
+                  {index + 1}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
       {/* Wide gap: Undo and Check are opposite actions, easy to mis-tap. */}
       <div className="flex justify-center gap-6">

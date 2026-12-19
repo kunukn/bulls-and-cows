@@ -1,4 +1,10 @@
-import { COLORS, type Color } from "@/features/game/logic";
+import {
+  COLORS,
+  type Color,
+  type Difficulty,
+  paletteFor,
+} from "@/features/game/logic";
+import { useGameSelector } from "@/features/game/machine-context";
 import {
   isNeutralPegStyle,
   type PegStyle,
@@ -58,15 +64,62 @@ export const PEG_CLASS: Record<Color, string> = {
 };
 
 /*
- * Neutral styles (Shape, Numbers, Pets; 0004): every colour shares one neutral plastic (ivory in
- * light, slate in dark; tokens in index.css), with a thin ring so the pegs
- * still stand out on light boards and the light app theme.
+ * Marked pegs without colour (Shape, Numbers, Pets; 0004): every colour shares
+ * one neutral plastic (ivory in light, slate in dark; tokens in index.css),
+ * with a thin ring so the pegs still stand out on light boards and the light
+ * app theme.
  */
 const NEUTRAL_PEG_CLASS = "bg-(--peg-shape-only-head) ring-1 ring-black/25";
 
+/*
+ * Plain pegs without colour (0004). The ring is a mid grey, so it shows around
+ * the darkest peg on a dark board and around the lightest on a light one.
+ */
+const GREY_PEG_CLASS = "ring-1 ring-zinc-500";
+
+/*
+ * OKLCH lightness of a level's first and last grey. Any darker and the first
+ * blends into the Classic board, leaving only its ring, like an empty hole.
+ */
+const GREY_DARKEST = 0.35;
+const GREY_LIGHTEST = 0.97;
+
+/*
+ * Even steps over the level's own palette, dark to light, so a level with few
+ * colours gets greys that are far apart. The colours' real brightness would
+ * make red, blue and purple look the same.
+ */
+function getPegGrey(color: Color, difficulty: Difficulty): string {
+  const palette = paletteFor(difficulty);
+  const step = (GREY_LIGHTEST - GREY_DARKEST) / (palette.length - 1);
+  const lightness = GREY_DARKEST + palette.indexOf(color) * step;
+
+  return `oklch(${lightness.toFixed(3)} 0 0)`;
+}
+
+type PegFill = {
+  className: string;
+  style?: React.CSSProperties;
+};
+
 /* Fill for a colour peg (board and palette) in the chosen peg style. */
-export function getPegClass(color: Color, pegStyle: PegStyle): string {
-  return isNeutralPegStyle(pegStyle) ? NEUTRAL_PEG_CLASS : PEG_CLASS[color];
+export function getPegFill(
+  color: Color,
+  pegStyle: PegStyle,
+  difficulty: Difficulty,
+): PegFill {
+  if (pegStyle === "grey") {
+    return {
+      className: GREY_PEG_CLASS,
+      style: { backgroundColor: getPegGrey(color, difficulty) },
+    };
+  }
+
+  return {
+    className: isNeutralPegStyle(pegStyle)
+      ? NEUTRAL_PEG_CLASS
+      : PEG_CLASS[color],
+  };
 }
 
 type Props = {
@@ -78,19 +131,18 @@ type Props = {
 
 export function Peg({ color, className, style }: Props) {
   const pegStyle = useSettings((state) => state.pegStyle);
+  const difficulty = useGameSelector((snapshot) => snapshot.context.difficulty);
+  const fill = color && getPegFill(color, pegStyle, difficulty);
 
   return (
     <span
       aria-hidden
-      style={style}
+      style={{ ...fill?.style, ...style }}
       className={cn(
         PEG_SIZE,
         "grid place-items-center rounded-full",
-        color
-          ? cn(
-              getPegClass(color, pegStyle),
-              "shadow-[inset_0_-3px_4px_rgb(0_0_0/0.35)]",
-            )
+        fill
+          ? cn(fill.className, "shadow-[inset_0_-3px_4px_rgb(0_0_0/0.35)]")
           : "bg-board-hole shadow-[inset_0_2px_4px_var(--board-hole-shade)] ring-1 ring-board-hole-ring",
         className,
       )}
