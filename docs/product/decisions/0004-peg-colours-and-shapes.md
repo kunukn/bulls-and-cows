@@ -49,7 +49,7 @@ The same for four-colour sets. The chosen one has the best worst pair of all 70:
 
 **The pegs are about equally strong, so none outshines the rest.** Strength is OKLCH chroma. Cyan can't go much above 0.14 on an sRGB screen, so the strong colours come down instead: the strongest, red, purple and blue, have 0.18, 1.4 times the weakest, cyan at 0.13. Red was once 0.24 and dominated, most of all on the four-colour levels. Less chroma alone moves colours closer together, so each peg also got a small nudge in lightness and hue that keeps the pairs apart.
 
-**Pegs** in Settings is picked in two parts: a **mark** (**Plain**, the default, **Shape**, **Numbers** or **Pets**) and a **Colour** switch, on by default. The marks are tiles that each show three real pegs as the switch leaves them, so the player sees the combination before choosing it. Every combination can be played.
+**Pegs** in Settings is picked in two parts: a **mark** (**Plain**, **Shape**, **Numbers** or **Pets**, the default) and a **Colour** switch, on by default. The marks are tiles that each show three real pegs as the switch leaves them, so the player sees the combination before choosing it. Every combination can be played.
 
 **Plain pegs without Colour are greys**, told apart only by how light they are. The level's palette runs from dark to light in even steps, so Easy 4 gets four greys far apart and Hard 8 eight close ones. A colour's grey can therefore differ between levels, like its number. A thin mid-grey ring keeps the darkest peg from reading as an empty hole on dark boards, and the lightest from fading into light ones. The greys are the same in both Appearances.
 

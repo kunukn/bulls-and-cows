@@ -184,7 +184,7 @@ export const useSettings = create<SettingsStore>()(
       isGameReviewEnabled: false,
       setGameReviewEnabled: (isGameReviewEnabled) =>
         set({ isGameReviewEnabled }),
-      pegStyle: "color",
+      pegStyle: "colorPets",
       setPegStyle: (pegStyle) => set({ pegStyle }),
       colorScheme: "dark",
       setColorScheme: (colorScheme) => set({ colorScheme }),

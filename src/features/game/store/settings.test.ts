@@ -147,7 +147,7 @@ test("a saved level the game doesn't have falls back to the defaults", async () 
   expect(useSettings.getState().hardVariant).toBe("hard6");
 });
 
-test("a saved peg style the game doesn't have falls back to colour", async () => {
+test("a saved peg style the game doesn't have falls back to the default", async () => {
   localStorage.setItem(
     "app:settings",
     JSON.stringify({ state: { pegStyle: "weather" }, version: 2 }),
@@ -155,11 +155,11 @@ test("a saved peg style the game doesn't have falls back to colour", async () =>
 
   await useSettings.persist.rehydrate();
 
-  expect(useSettings.getState().pegStyle).toBe("color");
+  expect(useSettings.getState().pegStyle).toBe("colorPets");
 });
 
-test("pegs show colour only for new players", () => {
-  expect(useSettings.getState().pegStyle).toBe("color");
+test("new players get coloured pets", () => {
+  expect(useSettings.getState().pegStyle).toBe("colorPets");
 });
 
 // Two styles sharing a mark and a colour would leave one out of the picker.
