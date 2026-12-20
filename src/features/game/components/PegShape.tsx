@@ -9,15 +9,16 @@ import { cn } from "@/utils/cn";
  * where its digit differs.
  *
  * Sized to look equally big, not to fill the box: √(area × convex hull area)
- * is about 160 for each, so a solid square is drawn smaller than a star. The
- * triangle (148) and the moon (141) are set lower by eye: at 160 their height
- * made them look too big. Scale the path, not the svg, to keep the outline
- * and lip even.
+ * is about 160 for most, so a solid heart is drawn smaller than a star. Three
+ * are set apart from that. A triangle looks about 19% bigger than a square of
+ * the same area (0004), so it has 0.8 of the square's: 135 to 169. The moon
+ * (141) is lower by eye, for its height. Scale the path, not the svg, to keep
+ * the outline and lip even.
  */
 const SHAPE_PATHS: Record<Color, string> = {
   // Raised: halfway between box-centred and centroid-centred.
-  red: "M12 1.95 21 18.35H3z",
-  orange: "M5.7 5.7h12.6v12.6H5.7z",
+  red: "M12 2.4 20.6 18.07H3.4z",
+  orange: "M5.5 5.5h13v13h-13z",
   yellow:
     "M12 3l2.35 6.26 6.69.3-5.24 4.18 1.78 6.45L12 16.5l-5.58 3.69 1.78-6.45-5.24-4.18 6.69-.3z",
   green: "M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z",
