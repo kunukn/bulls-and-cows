@@ -26,6 +26,9 @@ const START_HINT_KEYS = {
   },
 } as const;
 
+/* Classic's rows: the most that fit the big: step on a portrait iPad Air. */
+const SHORT_BOARD_MAX_ROWS = 8;
+
 /* The rows a board would have without a streak's caps. */
 function uncappedRowCount({
   isPractice,
@@ -106,6 +109,10 @@ export function Board() {
     <section
       aria-label={t("game.board")}
       data-board-theme={boardTheme}
+      // Raises the height the big: step needs (index.css).
+      data-tall-board={
+        rowCount + pluggedRowCount > SHORT_BOARD_MAX_ROWS || undefined
+      }
       className="rounded-2xl p-3 shadow-lg shadow-board-drop board-surface"
     >
       <SecretTray

@@ -10,11 +10,25 @@
 @custom-variant desk (@media (min-width: 40rem) and (min-height: 50rem));
 
 /*
- * Second step-up for tall screens such as a portrait iPad Pro 13" (1032×1376,
- * ~1290 tall in Safari): bigger pegs and a wider column, sized so hard's 10
- * rows still fit. Registered after desk so its utilities win where both match.
+ * Second step-up for tall screens: bigger pegs and a wider column (576px with
+ * padding, so any portrait iPad is wide enough). How tall depends on the
+ * board, which marks itself `data-tall-board` above 8 rows: 8 rows need
+ * ~1030px here, so 66rem lets a portrait iPad Air 11" (~1090 in Safari) step
+ * up; 10 rows need ~1150px, so 75rem keeps hard on desk there. Pages without
+ * a board take the lower bar. Registered after desk so its utilities win
+ * where both match.
  */
-@custom-variant big (@media (min-width: 64rem) and (min-height: 75rem));
+@custom-variant big {
+  @media (min-width: 40rem) and (min-height: 66rem) {
+    &:where(:root:not(:has([data-tall-board])) *) {
+      @slot;
+    }
+  }
+
+  @media (min-width: 40rem) and (min-height: 75rem) {
+    @slot;
+  }
+}
 
 /*
  * Step-down for the narrowest screens only (iPad Slide Over, old 320px
