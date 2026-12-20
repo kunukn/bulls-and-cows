@@ -52,11 +52,9 @@ export function isDailyRowCount(value: unknown): value is number {
 
 /*
  * Where a shared result links, whichever site it was played on: the main
- * site, never a mirror or an embed's own address (0012). The query is a
- * one-off cache-bust: X cached /daily's old promo card by its exact URL and
- * kept showing it after the page dropped its card tags. The app ignores it.
+ * site, never a mirror or an embed's own address (0012).
  */
-export const SHARE_DAILY_URL = "https://www.tyrko.app/daily?share";
+export const SHARE_DAILY_URL = "https://www.tyrko.app/daily";
 
 const MS_PER_DAY = 86_400_000;
 
