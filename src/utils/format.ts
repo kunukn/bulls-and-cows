@@ -1,8 +1,15 @@
 import { getIntlLocale } from "@/i18n/languages";
 
+/*
+ * The longest time shown, "999:59". Time away from the page counts, so a
+ * board left open for days would otherwise outgrow its column. Only the
+ * display is capped: stored times stay exact, so ranking is unaffected.
+ */
+const MAX_SHOWN_SECONDS = 999 * 60 + 59;
+
 /* 83_400 → "1:23" */
 export function formatDuration(ms: number): string {
-  const totalSeconds = Math.floor(ms / 1000);
+  const totalSeconds = Math.min(Math.floor(ms / 1000), MAX_SHOWN_SECONDS);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = String(totalSeconds % 60).padStart(2, "0");
 
