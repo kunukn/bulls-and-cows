@@ -26,8 +26,8 @@ function dots(radius: number, centers: [x: number, y: number][]): string {
 }
 
 /*
- * One pet per colour, the same on every level, like the shapes. The most
- * popular pet comes first in rainbow order, so every palette is sorted (0004).
+ * One pet per colour, the same on every level, like the shapes: the eight most
+ * popular pets, roughly by popularity in rainbow order (0004).
  */
 const PETS: Record<Color, PetArt> = {
   // Dog: ears that hang down beside a long muzzle.
@@ -70,20 +70,20 @@ const PETS: Record<Color, PetArt> = {
     ])}M10.8 17.3h2.4L12 18.7z`,
     nudge: [0, 0.4],
   },
-  // Guinea pig: a footless loaf from the side, one line for its coat patch.
+  // Guinea pig: a long loaf from the side, nose in front, on two short feet.
   blue: {
     strokes:
-      "M2 14.2C2 11.4 4 9.2 7 8.4 13 5.4 22 6.8 22 13.8c0 3.2-1.8 5-4.6 5H6c-2.6 0-4-1.8-4-4.6zM7 8.4C6.4 5.6 8 4 10.6 4.4c.8 1 .8 2 .4 2.9M14.5 7c-1.8 4-1.8 7.6 0 11.6",
-    fills: dot(6.6, 12.8, 1.3),
+      "M2.4 13.4C2.8 10.4 5 8 8.2 7.2 14.4 5.4 21.8 7.6 21.8 13.6c0 3-1.6 4.8-4.2 4.8H6.6c-2.6 0-4.6-2-4.2-5zM8 7.2C7.4 4 10 2.2 13.4 3.2c1 1.4.8 2.6-.2 3.4M7.4 18.6v1.6M16.8 18.6v1.6",
+    fills: `${dot(6.8, 12, 1.3)}${dot(2.5, 13, 1.5)}`,
   },
-  // Hamster: a small head over two full cheeks.
+  // Hamster: one pear-shaped face, widest at its full cheeks.
   purple: {
     strokes:
-      "M6 11.2C5.8 7.4 8.3 5 12 5s6.2 2.4 6 6.2c2.5.3 4 2.2 4 4.5 0 2.8-2.2 4.8-5 4.8-2.2 0-4-1-5-2.7-1 1.7-2.8 2.7-5 2.7-2.8 0-5-2-5-4.8 0-2.3 1.5-4.2 4-4.5zM6.2 8.6C3.6 7.6 4 3.5 6.8 3.5c1 0 1.8.5 2.2 1.4M17.8 8.6c2.6-1 2.2-5.1-.6-5.1-1 0-1.8.5-2.2 1.4",
+      "M12 5c3.6 0 6 2 6.5 5 .3 1.8 3.3 2.6 3.3 5.8 0 3.2-3.8 4.7-9.8 4.7s-9.8-1.5-9.8-4.7c0-3.2 3-4 3.3-5.8.5-3 2.9-5 6.5-5zM6.2 8C4 7 4 3.5 6.6 3.5c1.2 0 2 .6 2.4 1.8M17.8 8c2.2-1 2.2-4.5-.4-4.5-1.2 0-2 .6-2.4 1.8",
     fills: `${dots(1.2, [
-      [9.3, 10.4],
-      [14.7, 10.4],
-    ])}M10.5 13.2h3L12 14.9z`,
+      [9, 11.4],
+      [15, 11.4],
+    ])}M10.4 14.4h3.2L12 16.3z`,
   },
   // Turtle: a dome on two feet, head out in front.
   pink: {
