@@ -139,6 +139,7 @@ export function ResultPanel() {
   );
   const lastName = useHighScores((state) => state.lastName);
   const addEntry = useHighScores((state) => state.addEntry);
+  const forgetLastName = useHighScores((state) => state.forgetLastName);
   const isMinimalText = useSettings((state) => state.isMinimalText);
   const isHighScoresEnabled = useSettings((state) => state.isHighScoresEnabled);
   const review = useGameReview();
@@ -181,6 +182,14 @@ export function ResultPanel() {
     );
     const mode = context.isSwapMode ? "&mode=swap" : "";
     navigate(`${paths.highScores}?difficulty=${context.difficulty}${mode}`);
+  }
+
+  function handleNewGame() {
+    // Moving on with the field emptied also drops the suggested name (0010).
+    if (canRecord && !isNameUnsaved) {
+      forgetLastName();
+    }
+    actor.send(newGameEvent(actor.getSnapshot().context.difficulty));
   }
 
   return (
@@ -251,9 +260,7 @@ export function ResultPanel() {
 
       <button
         type="button"
-        onClick={() =>
-          actor.send(newGameEvent(actor.getSnapshot().context.difficulty))
-        }
+        onClick={handleNewGame}
         title={isMinimalText ? newGameLabel : undefined}
         className={cn(
           // Both looks keep the shared height, so typing a name moves nothing.

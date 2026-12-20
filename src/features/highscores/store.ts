@@ -125,6 +125,7 @@ type HighScoresStore = {
    * time, so this alone keeps a reloaded finished game from counting twice.
    */
   lastRecordedId: number;
+  /* Fills in the name field on the next win; empty when there's none. */
   lastName: string;
   addEntry: (
     difficulty: Difficulty,
@@ -136,6 +137,7 @@ type HighScoresStore = {
     result: PracticeResult,
     isSwapMode?: boolean,
   ) => void;
+  forgetLastName: () => void;
   clear: () => void;
 };
 
@@ -206,6 +208,7 @@ export const useHighScores = create<HighScoresStore>()(
             lastRecordedId: result.id,
           };
         }),
+      forgetLastName: () => set({ lastName: "" }),
       /*
        * Keeps `lastRecordedId`: a finished game still on screen must not
        * count again after the stats are cleared.

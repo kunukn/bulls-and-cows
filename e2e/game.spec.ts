@@ -303,6 +303,32 @@ test("a typed name turns New game into Play without saving, without a jump", asy
   await expect(page.getByText("No scores yet")).toBeVisible();
 });
 
+test("New game with the suggested name emptied stops suggesting it (0010)", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await winNewGame(page);
+  const nameField = page.getByRole("textbox", { name: "Your name" });
+  await nameField.fill("Ada");
+  await page.getByRole("button", { name: "Save score" }).click();
+  await expect(page.getByRole("cell", { name: "Ada" })).toBeVisible();
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "New game" }).click();
+  await winNewGame(page);
+  await expect(nameField).toHaveValue("Ada");
+
+  // Skipping one score keeps the name for the next.
+  await page.getByRole("button", { name: "Play without saving" }).click();
+  await winNewGame(page);
+  await expect(nameField).toHaveValue("Ada");
+
+  await nameField.fill("");
+  await page.getByRole("button", { name: "New game" }).click();
+  await winNewGame(page);
+  await expect(nameField).toHaveValue("");
+});
+
 test("saving a score leaves for High scores without flashing the saved panel", async ({
   page,
 }) => {
