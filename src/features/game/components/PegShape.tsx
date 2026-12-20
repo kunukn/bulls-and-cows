@@ -12,9 +12,8 @@ const SHAPE_PATHS: Record<Color, string> = {
   // Raised 1 unit: halfway between box-centred and centroid-centred.
   red: "M12 2.5 20.5 18H3.5z",
   orange: "M5 5h14v14H5z",
-  // Raised 1 unit: its points centre half a unit low, and the lip adds weight.
   yellow:
-    "M12 2l2.35 6.26 6.69.3-5.24 4.18 1.78 6.45L12 15.5l-5.58 3.69 1.78-6.45-5.24-4.18 6.69-.3z",
+    "M12 3l2.35 6.26 6.69.3-5.24 4.18 1.78 6.45L12 16.5l-5.58 3.69 1.78-6.45-5.24-4.18 6.69-.3z",
   green: "M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z",
   cyan: "M12 21s-9-5.5-9-11.5a4.5 4.5 0 0 1 9-1.5 4.5 4.5 0 0 1 9 1.5C21 15.5 12 21 12 21z",
   blue: "M12 3 21 12 12 21 3 12z",
