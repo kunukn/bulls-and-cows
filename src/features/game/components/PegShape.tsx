@@ -7,17 +7,23 @@ import { cn } from "@/utils/cn";
  * outlines: red ▲ / green ✚, cyan ♥ / blue ◆, blue ◆ / purple ☾,
  * purple ☾ / pink 💧. A colour keeps its shape on every difficulty, even
  * where its digit differs.
+ *
+ * Sized to look equally big, not to fill the box: √(area × convex hull area)
+ * is about 160 for each, so a solid square is drawn smaller than a star. The
+ * triangle (148) and the moon (141) are set lower by eye: at 160 their height
+ * made them look too big. Scale the path, not the svg, to keep the outline
+ * and lip even.
  */
 const SHAPE_PATHS: Record<Color, string> = {
-  // Raised 1 unit: halfway between box-centred and centroid-centred.
-  red: "M12 2.5 20.5 18H3.5z",
-  orange: "M5 5h14v14H5z",
+  // Raised: halfway between box-centred and centroid-centred.
+  red: "M12 1.95 21 18.35H3z",
+  orange: "M5.7 5.7h12.6v12.6H5.7z",
   yellow:
     "M12 3l2.35 6.26 6.69.3-5.24 4.18 1.78 6.45L12 16.5l-5.58 3.69 1.78-6.45-5.24-4.18 6.69-.3z",
   green: "M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z",
-  cyan: "M12 21s-9-5.5-9-11.5a4.5 4.5 0 0 1 9-1.5 4.5 4.5 0 0 1 9 1.5C21 15.5 12 21 12 21z",
+  cyan: "M12 19.65s-7.65-4.675-7.65-9.775a3.825 3.825 0 0 1 7.65-1.275 3.825 3.825 0 0 1 7.65 1.275C19.65 14.975 12 19.65 12 19.65z",
   blue: "M12 3 21 12 12 21 3 12z",
-  purple: "M17 3.8a8.5 8.5 0 1 0 0 16.4 9.5 9.5 0 0 1 0-16.4z",
+  purple: "M17.5 3.14a9.18 9.18 0 1 0 0 17.72 10.26 10.26 0 0 1 0-17.72z",
   pink: "M12 3c-3 4.5-6.5 8-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 11 15 7.5 12 3z",
 };
 
