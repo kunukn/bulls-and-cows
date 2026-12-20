@@ -5,10 +5,10 @@
       .tile { fill: #f1f5f9; }
       .edge { stroke: #cbd5e1; }
       .line { stroke: #0f172a; }
-      .f-green { fill: #009d3a; }
-      .f-orange { fill: #ee5f00; }
-      .f-yellow { fill: #ebb500; }
-      .f-cyan { fill: #0098b7; }
+      .f-green { fill: #009d54; }
+      .f-orange { fill: #ea6000; }
+      .f-yellow { fill: #e9b300; }
+      .f-cyan { fill: #2099bf; }
       .f-purple { fill: #8836e1; }
     }
   </style>
@@ -19,11 +19,11 @@
     <path d="M16 2v3"/>
     <rect x="3" y="3" width="18" height="18" rx="2"/>
     <path d="M3 9h18"/>
-    <circle class="f-green" cx="8" cy="13" r="1.5" fill="#20c45f" stroke="none"/>
-    <circle class="f-orange" cx="12" cy="13" r="1.5" fill="#fe860f" stroke="none"/>
-    <circle class="f-yellow" cx="16" cy="13" r="1.5" fill="#fdd506" stroke="none"/>
-    <circle class="f-green" cx="8" cy="17" r="1.5" fill="#20c45f" stroke="none"/>
-    <circle class="f-cyan" cx="12" cy="17" r="1.5" fill="#2fd4ec" stroke="none"/>
-    <circle class="f-purple" cx="16" cy="17" r="1.5" fill="#9754ed" stroke="none"/>
+    <circle class="f-green" cx="8" cy="13" r="1.5" fill="#16c577" stroke="none"/>
+    <circle class="f-orange" cx="12" cy="13" r="1.5" fill="#fb8503" stroke="none"/>
+    <circle class="f-yellow" cx="16" cy="13" r="1.5" fill="#fbd304" stroke="none"/>
+    <circle class="f-green" cx="8" cy="17" r="1.5" fill="#16c577" stroke="none"/>
+    <circle class="f-cyan" cx="12" cy="17" r="1.5" fill="#3dd5f6" stroke="none"/>
+    <circle class="f-purple" cx="16" cy="17" r="1.5" fill="#825dd8" stroke="none"/>
   </svg>
 </svg>

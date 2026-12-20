@@ -5,13 +5,13 @@
       .tile { fill: #f1f5f9; }
       .edge { stroke: #cbd5e1; }
       .line { stroke: #0f172a; }
-      .s-cyan { stroke: #0098b7; }
+      .s-cyan { stroke: #2099bf; }
     }
   </style>
   <rect class="tile" width="32" height="32" rx="7" fill="#0f172a"/>
   <rect class="edge" x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
   <svg class="line" x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path class="s-cyan" d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" stroke="#2fd4ec"/>
+    <path class="s-cyan" d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" stroke="#3dd5f6"/>
     <circle cx="12" cy="12" r="10"/>
   </svg>
 </svg>

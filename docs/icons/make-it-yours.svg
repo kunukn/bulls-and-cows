@@ -5,19 +5,19 @@
       .tile { fill: #f1f5f9; }
       .edge { stroke: #cbd5e1; }
       .line { stroke: #0f172a; }
-      .f-blue { fill: #0568e9; }
-      .f-green { fill: #009d3a; }
-      .f-yellow { fill: #ebb500; }
-      .f-red { fill: #e42a2b; }
+      .f-blue { fill: #007ae0; }
+      .f-green { fill: #009d54; }
+      .f-yellow { fill: #e9b300; }
+      .f-red { fill: #cf4138; }
     }
   </style>
   <rect class="tile" width="32" height="32" rx="7" fill="#0f172a"/>
   <rect class="edge" x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
   <svg class="line" x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/>
-    <circle class="f-blue" cx="6.5" cy="12.5" r="1.5" fill="#3581f6" stroke="none"/>
-    <circle class="f-green" cx="8.5" cy="7.5" r="1.5" fill="#20c45f" stroke="none"/>
-    <circle class="f-yellow" cx="13.5" cy="6.5" r="1.5" fill="#fdd506" stroke="none"/>
-    <circle class="f-red" cx="17.5" cy="10.5" r="1.5" fill="#e42a2b" stroke="none"/>
+    <circle class="f-blue" cx="6.5" cy="12.5" r="1.5" fill="#2990f8" stroke="none"/>
+    <circle class="f-green" cx="8.5" cy="7.5" r="1.5" fill="#16c577" stroke="none"/>
+    <circle class="f-yellow" cx="13.5" cy="6.5" r="1.5" fill="#fbd304" stroke="none"/>
+    <circle class="f-red" cx="17.5" cy="10.5" r="1.5" fill="#cf4138" stroke="none"/>
   </svg>
 </svg>

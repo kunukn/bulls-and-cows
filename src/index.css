@@ -24,14 +24,14 @@
 @custom-variant narrow (@media (width < 22.5rem));
 
 @theme {
-  --color-peg-red: oklch(0.595 0.22 27);
-  --color-peg-blue: oklch(0.62 0.19 259);
-  --color-peg-green: oklch(0.72 0.19 150);
-  --color-peg-yellow: oklch(0.88 0.18 95);
-  --color-peg-purple: oklch(0.6 0.22 300);
-  --color-peg-orange: oklch(0.74 0.18 55);
-  --color-peg-pink: oklch(0.78 0.14 350);
-  --color-peg-cyan: oklch(0.8 0.13 210);
+  --color-peg-red: oklch(0.579 0.18 28);
+  --color-peg-blue: oklch(0.65 0.18 253);
+  --color-peg-green: oklch(0.725 0.172 156);
+  --color-peg-yellow: oklch(0.874 0.179 95);
+  --color-peg-purple: oklch(0.578 0.18 294);
+  --color-peg-orange: oklch(0.734 0.179 56);
+  --color-peg-pink: oklch(0.793 0.136 353);
+  --color-peg-cyan: oklch(0.81 0.13 216);
   /*
    * The hint bull's "something new" dot (0011). A dimmed yellow: warm like a
    * small lamp, but muted and unglowing so it informs rather than alerts.
