@@ -26,8 +26,9 @@ function dots(radius: number, centers: [x: number, y: number][]): string {
 }
 
 /*
- * One pet per colour, the same on every level, like the shapes. The most
- * popular pet comes first in rainbow order, so every palette is sorted (0004).
+ * One pet per colour, the same on every level, like the shapes. They run from
+ * most to least popular in rainbow order, except that the guinea pig and the
+ * turtle trade places (0004).
  */
 const PETS: Record<Color, PetArt> = {
   // Dog: ears that hang down beside a long muzzle.
@@ -70,18 +71,18 @@ const PETS: Record<Color, PetArt> = {
     ])}M10.8 17.3h2.4L12 18.7z`,
     nudge: [0, 0.4],
   },
-  // Turtle: a dome on two feet, head out in front.
+  // Guinea pig: a long loaf from the side, nose in front, on two short feet.
   blue: {
+    strokes:
+      "M2.4 13.4C2.8 10.4 5 8 8.2 7.2 14.4 5.4 21.8 7.6 21.8 13.6c0 3-1.6 4.8-4.2 4.8H6.6c-2.6 0-4.6-2-4.2-5zM8 7.2C7.4 4 10 2.2 13.4 3.2c1 1.4.8 2.6-.2 3.4M7.4 18.6v1.6M16.8 18.6v1.6",
+    fills: `${dot(6.8, 12, 1.3)}${dot(2.5, 13, 1.5)}`,
+  },
+  // Turtle: a dome on two feet, head out in front.
+  purple: {
     strokes:
       "M2.5 16a7.3 7.8 0 0 1 14.6 0zM17.1 16h1.7c3.7 0 3.7-5.5.7-5.5-1.6 0-2.4 1-2.6 2.3M6 16v3.5M13.5 16v3.5",
     fills: "M9.8 10.5l2.6 2.8h-5.2z",
     nudge: [0, -1.8],
-  },
-  // Guinea pig: a long loaf from the side, nose in front, on two short feet.
-  purple: {
-    strokes:
-      "M2.4 13.4C2.8 10.4 5 8 8.2 7.2 14.4 5.4 21.8 7.6 21.8 13.6c0 3-1.6 4.8-4.2 4.8H6.6c-2.6 0-4.6-2-4.2-5zM8 7.2C7.4 4 10 2.2 13.4 3.2c1 1.4.8 2.6-.2 3.4M7.4 18.6v1.6M16.8 18.6v1.6",
-    fills: `${dot(6.8, 12, 1.3)}${dot(2.5, 13, 1.5)}`,
   },
   // Hamster: one pear-shaped face, widest at its full cheeks.
   pink: {
