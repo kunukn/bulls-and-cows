@@ -19,9 +19,6 @@ type Props = {
   onChange: (pegStyle: PegStyle) => void;
 };
 
-// Every level starts with these three, so the sample is true on all of them.
-const SAMPLE_COLORS = paletteFor("easy4").slice(0, 3);
-
 /*
  * A peg style is a mark with or without colour, so it is picked in two parts:
  * a native radio group of tiles for the mark, like BoardThemePicker, and a
@@ -36,6 +33,8 @@ export function PegStylePicker({ value, onChange }: Props) {
   const mark = getPegMark(value);
   const isColored = !isNeutralPegStyle(value);
   const difficulty = useGameSelector((snapshot) => snapshot.context.difficulty);
+  // The level's own first three, so Numbers shows 1, 2, 3 on every level.
+  const sampleColors = paletteFor(difficulty).slice(0, 3);
 
   return (
     <fieldset className="flex flex-col gap-2" aria-describedby={descriptionId}>
@@ -61,7 +60,7 @@ export function PegStylePicker({ value, onChange }: Props) {
                 aria-hidden
                 className="flex h-9 items-center justify-center gap-1.5"
               >
-                {SAMPLE_COLORS.map((color) => {
+                {sampleColors.map((color) => {
                   const fill = getPegFill(color, tileStyle, difficulty);
 
                   return (

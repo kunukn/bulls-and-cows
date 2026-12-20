@@ -81,7 +81,8 @@ only if this skill started it.
 ### 3. Interact with the game
 
 - **Input:** number keys add a colour, in the palette's left-to-right order.
-  Easy and Classic have 6 colours: `1` red, `2` orange, `3` yellow, `4` green,
+  Easy 4 and Classic 4 have 4 colours: `1` red, `2` yellow, `3` cyan, `4` purple.
+  Easy and Classic have 6: `1` red, `2` orange, `3` yellow, `4` green,
   `5` cyan, `6` purple. Classic 7 adds `7` pink. Classic 8 and Hard have 8: `1` red, `2` orange,
   `3` yellow, `4` green, `5` cyan, `6` blue, `7` purple, `8` pink. Each palette
   button's name states its key (`Add cyan (key 5)`), so read the snapshot when

@@ -66,6 +66,10 @@ describe("paletteFor", () => {
     ]);
   });
 
+  it("gives Easy 4 the four colours that are easiest to tell apart", () => {
+    expect(paletteFor("easy4")).toEqual(["red", "yellow", "cyan", "purple"]);
+  });
+
   it("leaves blue out of six-colour palettes", () => {
     expect(paletteFor("easy")).toEqual(paletteFor("classic6"));
     expect(paletteFor("classic6")).not.toContain("blue");
@@ -100,7 +104,7 @@ describe("generateSecret", () => {
   it("uses each of the four colours once on Easy 4", () => {
     for (let run = 0; run < 50; run++) {
       expect(generateSecret("easy4").toSorted()).toEqual(
-        codeOf("ROYG").toSorted(),
+        codeOf("RYCP").toSorted(),
       );
     }
   });

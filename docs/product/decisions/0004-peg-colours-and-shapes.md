@@ -13,20 +13,19 @@ Rules, in priority order:
 1. **A colour always has the same shape**, on every difficulty.
 2. **The six-colour set (Easy, Classic) is one colour-blind players tell apart well, with no pair that looks alike to players with typical vision.**
 3. **The seventh colour (Classic 7) is pink, not blue.** Blue would bring in blue/purple, the worst pair in the palette, a level sooner than it has to come. Blue is the eighth colour (Classic 8, Hard). Pink's close pairs (purple, orange) already have the most different outlines.
-4. **Every palette is sorted like a rainbow**, so a colour's digit can differ between difficulties.
+4. **The four-colour set (Easy 4, Classic 4) is the one that is easiest to tell apart:** red, yellow, cyan and purple. All four are in the six-colour set, so the step up to Easy or Classic only adds colours.
+5. **Every palette is sorted like a rainbow**, so a colour's digit can differ between difficulties.
 
-Easy 4 and Classic 4 use the first four, red, orange, yellow and green, with the same digits as Easy.
-
-| Colour | Shape    | Easy / Classic | Classic 7 | Classic 8 / Hard |
-| ------ | -------- | -------------- | --------- | ---------------- |
-| red    | triangle | 1              | 1         | 1                |
-| orange | square   | 2              | 2         | 2                |
-| yellow | star     | 3              | 3         | 3                |
-| green  | plus     | 4              | 4         | 4                |
-| cyan   | heart    | 5              | 5         | 5                |
-| blue   | diamond  | —              | —         | 6                |
-| purple | crescent | 6              | 6         | 7                |
-| pink   | drop     | —              | 7         | 8                |
+| Colour | Shape    | Easy 4 / Classic 4 | Easy / Classic | Classic 7 | Classic 8 / Hard 8 |
+| ------ | -------- | ------------------ | -------------- | --------- | ------------------ |
+| red    | triangle | 1                  | 1              | 1         | 1                  |
+| orange | square   | —                  | 2              | 2         | 2                  |
+| yellow | star     | 2                  | 3              | 3         | 3                  |
+| green  | plus     | —                  | 4              | 4         | 4                  |
+| cyan   | heart    | 3                  | 5              | 5         | 5                  |
+| blue   | diamond  | —                  | —              | —         | 6                  |
+| purple | crescent | 4                  | 6              | 6         | 7                  |
+| pink   | drop     | —                  | —              | 7         | 8                  |
 
 Worst pair per vision type for the candidate six-colour sets (OKLab distance ×100, Machado 2009 at full severity; higher is easier to tell apart):
 
@@ -39,6 +38,15 @@ Worst pair per vision type for the candidate six-colour sets (OKLab distance ×1
 
 Orange/green is the worst pair in every top set: dropping green or orange forces pink and cyan in together (6.2). Cyan/purple is ≥ 24 under every vision type.
 
+The same for four-colour sets. The chosen one has the best worst pair of all 70:
+
+| Vision       | Red, yellow, cyan, purple (chosen) | Red, yellow, cyan, blue | Red, yellow, green, cyan | Red, orange, yellow, green |
+| ------------ | ---------------------------------- | ----------------------- | ------------------------ | -------------------------- |
+| Typical      | yellow/cyan 27.5                   | cyan/blue 23.0          | green/cyan 18.6          | red/orange 16.1            |
+| Protanopia   | yellow/cyan 22.6                   | yellow/cyan 22.6        | yellow/green 11.4        | orange/green 9.7           |
+| Deuteranopia | cyan/purple 24.3                   | cyan/blue 23.2          | red/green 8.3            | orange/green 7.9           |
+| Tritanopia   | yellow/cyan 21.6                   | cyan/blue 18.3          | green/cyan 9.3           | red/orange 11.2            |
+
 **Pegs** in Settings is picked in two parts: a **mark** (**Plain**, the default, **Shape**, **Numbers** or **Pets**) and a **Colour** switch, on by default. The marks are tiles that each show three real pegs as the switch leaves them, so the player sees the combination before choosing it. Every combination can be played.
 
 **Plain pegs without Colour are greys**, told apart only by how light they are. The level's palette runs from dark to light in even steps, so Easy 4 gets four greys far apart and Hard 8 eight close ones. A colour's grey can therefore differ between levels, like its number. A thin mid-grey ring keeps the darkest peg from reading as an empty hole on dark boards, and the lightest from fading into light ones. The greys are the same in both Appearances.
@@ -49,7 +57,7 @@ With Colour off, every marked peg is the same neutral plastic with a thin dark r
 - **Pegs stay round; only the head carries the shape.** The shape is moulded, not printed (0001): a recess drawn as a fill with a lower lip that catches the light. On colour pegs and ivory the fill is 72% black and the lip light: at 55% the shape read as faded print, and purple, red and blue fell to about 3:1 against the peg (purple 2.8). At 72% every colour clears 3:1 (purple 3.7, red 4.1, blue 4.2). On slate the fill is ivory and the lip dark, since a light lip under a light fill merges into it. It adds no motion.
 - **A number is the colour's shortcut digit on that level**, so it can differ between levels like the digit does (pink is 7 on Classic 7, 8 on Classic 8). Digits are Western in every language, like the timer.
 - **Digits are drawn, not typeset:** one pen stroke each with round ends, in a neat school hand, with a stick 1, an open 4 and a 7 without a crossbar. A font would be the device's own, so the digits would differ between phones and their centring with them. Drawn, they match the pets and look the same everywhere. The pen is wider than the pets' (3 to their 2): a digit has far less ink, so their pen looks thin on it.
-- **A pet belongs to a colour on every level**, like a shape: red dog, orange cat, yellow fish, green budgie, cyan rabbit, blue guinea pig, purple turtle, pink hamster. They are the eight most popular pets, most popular first ([research](../../research/2026-12-20-popular-pets.md)), along the rainbow, with one exception: the turtle (6th) and the guinea pig (7th) trade places. Purple is on every level from six colours up and blue only on those with eight, so this way the more popular of the two is seen more. Levels without blue or pink skip the guinea pig or the hamster.
+- **A pet belongs to a colour on every level**, like a shape: red dog, orange cat, yellow fish, green budgie, cyan rabbit, blue guinea pig, purple turtle, pink hamster. They are the eight most popular pets, most popular first ([research](../../research/2026-12-20-popular-pets.md)), along the rainbow, with one exception: the turtle (6th) and the guinea pig (7th) trade places. Purple is on every level and blue only on those with eight colours, so this way the more popular of the two is seen more. Levels without a colour skip its pet, so the four-colour levels have the dog, fish, rabbit and turtle.
 - **Every pet has its own outline**, so no two look alike on a 32px peg without colour, and all eight are drawn with the same pen: only eyes, noses, beaks and the turtle's shell mark are filled. The hamster's face is a pear, widest at its full cheeks, unlike the cat's shield, and the guinea pig is a long loaf with its eye and nose inside the outline, unlike the turtle, whose head sticks out from its dome. Blue and purple, the hardest colours to tell apart, both get a body from the side, so the two face opposite ways: the guinea pig left, the turtle right.
 - **Pets are line drawings** at 7/10 of the peg, where shapes take 3/5: at 3/5 the lines get too thin on a phone's 32px peg, and at 4/5 they crowd the rim. Each is centred by eye, not on its box: a box-centred turtle sits low, because its shell is all at the top.
 - **The palette keeps its shortcut digit** in a corner badge when shapes or pets show. Number pegs don't need it.
@@ -58,6 +66,10 @@ With Colour off, every marked peg is the same neutral plastic with a thin dark r
 
 - **Blue + purple in the six-colour set.** Blue/purple is the worst pair in the palette (1.9 under deuteranopia).
 - **Cyan + blue in the six-colour set.** Ties cyan + purple for colour-blind players, but the two look alike side by side to players with typical vision.
+- **Red, orange, yellow and green on the four-colour levels.** Keeps Easy's digits and the four most popular pets, the cat included, but orange/green is 7.9 under deuteranopia, on the levels meant for kids and learners.
+- **Red, yellow, green and cyan there.** Looks more varied than the set above, but trades orange/green for red/green, which is hardly better (8.3).
+- **Red, yellow, cyan and blue there.** Nearly as good as purple, but blue is not in the six-colour set, so a player moving up to Easy would lose a colour they know.
+- **Starting the rainbow at another colour.** Changes the digits, not which colours look alike.
 - **Blue as the seventh colour.** It came next in the old tier order, but blue/purple is 1.9 under deuteranopia.
 - **The extra colours at the end** so digits 1–6 match on every difficulty. Rainbow order on every level reads better than stable digits.
 - **Reassign every shape** to maximise silhouette difference on confusable pairs. Pixel overlap found a slightly better mapping, but it moves almost every shape, and overlap underrates the difference between angular and curved outlines (◆ vs ☾).
@@ -69,7 +81,7 @@ With Colour off, every marked peg is the same neutral plastic with a thin dark r
 - **Fruit.** Several are round and look alike without colour: apple, pear, strawberry.
 - **Solid areas on the guinea pig and hamster** (a coat patch, ears and cheeks). Easy to tell apart, but the two look heavier than the six line drawings beside them.
 - **A snail, a snake or a mouse.** They draw well, and the snake's S looks like no other outline, but none of them is among the eight most popular pets.
-- **The pets that are easiest to tell apart on Easy 4.** Leaves the rest in no order a player can see. Dog, cat, fish and budgie are easy to tell apart as well.
+- **The pets that are easiest to tell apart on Easy 4.** Leaves the rest in no order a player can see. Dog, fish, rabbit and turtle are easy to tell apart as well.
 - **A fixed number per colour.** Stays the same across levels, but then a peg's number and its key disagree, and a level's numbers can skip one.
 - **Two switches (Shapes, Colours).** Have no room for a third or fourth mark. The marks are one native radio group, like Board theme (0007).
 - **Plain pegs that lock Colour on.** Needed when every peg without colour was the same plastic, but the greys give plain pegs something to tell them apart, and a switch that can't be moved looks broken.
@@ -85,7 +97,7 @@ With Colour off, every marked peg is the same neutral plastic with a thin dark r
 
 ## Consequences
 
-- `COLORS` in `src/features/game/logic.ts` is in tier order (a difficulty with N colours uses the first N: pink 7th, blue 8th); `paletteFor()` sorts each palette by `RAINBOW_ORDER`.
+- `COLORS` in `src/features/game/logic.ts` is in tier order (a difficulty with N colours uses the first N: orange and green 5th and 6th, pink 7th, blue 8th); `paletteFor()` sorts each palette by `RAINBOW_ORDER`.
 - Saved games are checked against their difficulty's palette, so a game holding a colour its palette doesn't offer starts fresh instead of becoming unwinnable.
 - Blue/purple (Classic 8 and Hard only) is the hardest pair; the ◆/☾ outlines carry it.
 - The greys are worked out in `getPegFill()` from the level's palette, so a new level size needs no new paints. `Peg.test.ts` fails when two neighbouring greys come too close.

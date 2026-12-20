@@ -1,16 +1,17 @@
 /*
- * Tier order: a difficulty with N colours uses the first N. Six-colour modes
- * leave out blue, which colour-blind players confuse with purple (decision
- * 0004); Classic 7 adds pink, and the eight-colour levels (Classic 8, Hard 8)
- * add blue too.
+ * Tier order, not display order: a difficulty with N colours uses the first N.
+ * The first four are the easiest to tell apart, colour-blind players included.
+ * Six-colour modes leave out blue, which colour-blind players confuse with
+ * purple (decision 0004); Classic 7 adds pink, and the eight-colour levels
+ * (Classic 8, Hard 8) add blue too.
  */
 export const COLORS = [
   "red",
-  "orange",
   "yellow",
-  "green",
   "cyan",
   "purple",
+  "orange",
+  "green",
   "pink",
   "blue",
 ] as const;
