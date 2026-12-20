@@ -5,7 +5,7 @@
       .tile { fill: #f1f5f9; }
       .edge { stroke: #cbd5e1; }
       .line { stroke: #0f172a; }
-      .f-red { fill: #ee0f1f; }
+      .f-red { fill: #e42a2b; }
       .f-blue { fill: #0568e9; }
       .f-green { fill: #009d3a; }
       .f-yellow { fill: #ebb500; }
@@ -14,7 +14,7 @@
   <rect class="tile" width="32" height="32" rx="7" fill="#0f172a"/>
   <rect class="edge" x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#334155"/>
   <svg class="line" x="3" y="3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle class="f-red" cx="7" cy="7" r="4" fill="#f9262a" stroke="none"/>
+    <circle class="f-red" cx="7" cy="7" r="4" fill="#e42a2b" stroke="none"/>
     <circle class="f-blue" cx="17" cy="7" r="4" fill="#3581f6" stroke="none"/>
     <circle class="f-green" cx="7" cy="17" r="4" fill="#20c45f" stroke="none"/>
     <circle class="f-yellow" cx="17" cy="17" r="4" fill="#fdd506" stroke="none"/>

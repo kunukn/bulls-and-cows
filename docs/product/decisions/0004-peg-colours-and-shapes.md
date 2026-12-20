@@ -31,7 +31,7 @@ Worst pair per vision type for the candidate six-colour sets (OKLab distance ×1
 
 | Vision       | Cyan + purple (chosen) | Blue + purple    | Cyan + blue      |
 | ------------ | ---------------------- | ---------------- | ---------------- |
-| Typical      | red/orange 16.1        | blue/purple 14.8 | red/orange 16.1  |
+| Typical      | red/orange 17.9        | blue/purple 14.8 | red/orange 17.9  |
 | Protanopia   | orange/green 9.7       | blue/purple 6.7  | orange/green 9.7 |
 | Deuteranopia | orange/green 7.9       | blue/purple 1.9  | orange/green 7.9 |
 | Tritanopia   | green/cyan 9.3         | green/blue 10.6  | green/cyan 9.3   |
@@ -42,10 +42,12 @@ The same for four-colour sets. The chosen one has the best worst pair of all 70:
 
 | Vision       | Red, yellow, cyan, purple (chosen) | Red, yellow, cyan, blue | Red, yellow, green, cyan | Red, orange, yellow, green |
 | ------------ | ---------------------------------- | ----------------------- | ------------------------ | -------------------------- |
-| Typical      | yellow/cyan 27.5                   | cyan/blue 23.0          | green/cyan 18.6          | red/orange 16.1            |
+| Typical      | yellow/cyan 27.5                   | cyan/blue 23.0          | green/cyan 18.6          | red/orange 17.9            |
 | Protanopia   | yellow/cyan 22.6                   | yellow/cyan 22.6        | yellow/green 11.4        | orange/green 9.7           |
-| Deuteranopia | cyan/purple 24.3                   | cyan/blue 23.2          | red/green 8.3            | orange/green 7.9           |
-| Tritanopia   | yellow/cyan 21.6                   | cyan/blue 18.3          | green/cyan 9.3           | red/orange 11.2            |
+| Deuteranopia | cyan/purple 24.3                   | cyan/blue 23.2          | red/green 11.3           | orange/green 7.9           |
+| Tritanopia   | yellow/cyan 21.6                   | cyan/blue 18.3          | green/cyan 9.3           | red/orange 11.5            |
+
+**Red is toned down a little** (`oklch(0.595 0.22 27)`). A fully strong red outshone the other pegs, most of all on the four-colour levels. Slightly darker is also easier to tell from orange, and from green under deuteranopia (11.3, up from 8.3).
 
 **Pegs** in Settings is picked in two parts: a **mark** (**Plain**, the default, **Shape**, **Numbers** or **Pets**) and a **Colour** switch, on by default. The marks are tiles that each show three real pegs as the switch leaves them, so the player sees the combination before choosing it. Every combination can be played.
 
@@ -54,7 +56,7 @@ The same for four-colour sets. The chosen one has the best worst pair of all 70:
 With Colour off, every marked peg is the same neutral plastic with a thin dark ring, and only the moulded mark tells the pegs apart, on the board, in the revealed code, on the palette buttons and in hints (0011). The plastic follows the Appearance (0006), on the board too: **ivory with a dark recess in Light, slate with an ivory recess in Dark.**
 
 - **The pairs people confuse most get the most different outlines:** red ▲ / green ✚, cyan ♥ / blue ◆, blue ◆ / purple ☾, purple ☾ / pink 💧, orange ■ / pink 💧 (the closest pair under tritanopia).
-- **Pegs stay round; only the head carries the shape.** The shape is moulded, not printed (0001): a recess drawn as a fill with a lower lip that catches the light. On colour pegs and ivory the fill is 72% black and the lip light: at 55% the shape read as faded print, and purple, red and blue fell to about 3:1 against the peg (purple 2.8). At 72% every colour clears 3:1 (purple 3.7, red 4.1, blue 4.2). On slate the fill is ivory and the lip dark, since a light lip under a light fill merges into it. It adds no motion.
+- **Pegs stay round; only the head carries the shape.** The shape is moulded, not printed (0001): a recess drawn as a fill with a lower lip that catches the light. On colour pegs and ivory the fill is 72% black and the lip light: at 55% the shape read as faded print, and purple, red and blue fell to about 3:1 against the peg (purple 2.8). At 72% every colour clears 3:1 (purple 3.7, red 3.7, blue 4.2). On slate the fill is ivory and the lip dark, since a light lip under a light fill merges into it. It adds no motion.
 - **A number is the colour's shortcut digit on that level**, so it can differ between levels like the digit does (pink is 7 on Classic 7, 8 on Classic 8). Digits are Western in every language, like the timer.
 - **Digits are drawn, not typeset:** one pen stroke each with round ends, in a neat school hand, with a stick 1, an open 4 and a 7 without a crossbar. A font would be the device's own, so the digits would differ between phones and their centring with them. Drawn, they match the pets and look the same everywhere. The pen is wider than the pets' (3 to their 2): a digit has far less ink, so their pen looks thin on it.
 - **A pet belongs to a colour on every level**, like a shape: red dog, orange cat, yellow fish, green budgie, cyan rabbit, blue guinea pig, purple turtle, pink hamster. They are the eight most popular pets, most popular first ([research](../../research/2026-12-20-popular-pets.md)), along the rainbow, with one exception: the turtle (6th) and the guinea pig (7th) trade places. Purple is on every level and blue only on those with eight colours, so this way the more popular of the two is seen more. Levels without a colour skip its pet, so the four-colour levels have the dog, fish, rabbit and turtle.
@@ -67,9 +69,12 @@ With Colour off, every marked peg is the same neutral plastic with a thin dark r
 - **Blue + purple in the six-colour set.** Blue/purple is the worst pair in the palette (1.9 under deuteranopia).
 - **Cyan + blue in the six-colour set.** Ties cyan + purple for colour-blind players, but the two look alike side by side to players with typical vision.
 - **Red, orange, yellow and green on the four-colour levels.** Keeps Easy's digits and the four most popular pets, the cat included, but orange/green is 7.9 under deuteranopia, on the levels meant for kids and learners.
-- **Red, yellow, green and cyan there.** Looks more varied than the set above, but trades orange/green for red/green, which is hardly better (8.3).
+- **Red, yellow, green and cyan there.** Looks more varied than the set above, but green/cyan is 9.3 under tritanopia and red/green 11.3 under deuteranopia.
 - **Red, yellow, cyan and blue there.** Nearly as good as purple, but blue is not in the six-colour set, so a player moving up to Easy would lose a colour they know.
 - **Starting the rainbow at another colour.** Changes the digits, not which colours look alike.
+- **A softer red of the same lightness, or a tomato red.** Both calm the peg, but move it closer to orange (14.3 and 11.7).
+- **A darker red** (`oklch(0.56 0.2 27)`). The easiest to tell from orange and green, but a bigger change than needed, and the mark on the peg gets fainter (3.3:1).
+- **A raspberry red.** Leans towards the pink peg.
 - **Blue as the seventh colour.** It came next in the old tier order, but blue/purple is 1.9 under deuteranopia.
 - **The extra colours at the end** so digits 1–6 match on every difficulty. Rainbow order on every level reads better than stable digits.
 - **Reassign every shape** to maximise silhouette difference on confusable pairs. Pixel overlap found a slightly better mapping, but it moves almost every shape, and overlap underrates the difference between angular and curved outlines (◆ vs ☾).
@@ -85,7 +90,7 @@ With Colour off, every marked peg is the same neutral plastic with a thin dark r
 - **A fixed number per colour.** Stays the same across levels, but then a peg's number and its key disagree, and a level's numbers can skip one.
 - **Two switches (Shapes, Colours).** Have no room for a third or fourth mark. The marks are one native radio group, like Board theme (0007).
 - **Plain pegs that lock Colour on.** Needed when every peg without colour was the same plastic, but the greys give plain pegs something to tell them apart, and a switch that can't be moved looks broken.
-- **The colours' real brightness for the greys.** Red, blue and purple are almost equally bright (OKLCH lightness 0.63, 0.62 and 0.60), so they would look the same.
+- **The colours' real brightness for the greys.** Red, blue and purple are almost equally bright (OKLCH lightness 0.595, 0.62 and 0.60), so they would look the same.
 - **One fixed grey per colour.** Stays the same across levels, but Easy 4 would get greys as close together as Hard 8's.
 - **One tile per combination.** Shows all eight choices at once, but takes four rows of a phone's drawer, and every new mark adds two more tiles.
 - **A grid of marks by colour.** Any combination in one tap, but two columns of three pegs beside the marks' names are cramped at 320px.

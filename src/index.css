@@ -24,7 +24,7 @@
 @custom-variant narrow (@media (width < 22.5rem));
 
 @theme {
-  --color-peg-red: oklch(0.63 0.24 27);
+  --color-peg-red: oklch(0.595 0.22 27);
   --color-peg-blue: oklch(0.62 0.19 259);
   --color-peg-green: oklch(0.72 0.19 150);
   --color-peg-yellow: oklch(0.88 0.18 95);

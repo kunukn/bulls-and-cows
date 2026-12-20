@@ -8,7 +8,7 @@
       .f-blue { fill: #0568e9; }
       .f-green { fill: #009d3a; }
       .f-yellow { fill: #ebb500; }
-      .f-red { fill: #ee0f1f; }
+      .f-red { fill: #e42a2b; }
     }
   </style>
   <rect class="tile" width="32" height="32" rx="7" fill="#0f172a"/>
@@ -18,6 +18,6 @@
     <circle class="f-blue" cx="6.5" cy="12.5" r="1.5" fill="#3581f6" stroke="none"/>
     <circle class="f-green" cx="8.5" cy="7.5" r="1.5" fill="#20c45f" stroke="none"/>
     <circle class="f-yellow" cx="13.5" cy="6.5" r="1.5" fill="#fdd506" stroke="none"/>
-    <circle class="f-red" cx="17.5" cy="10.5" r="1.5" fill="#f9262a" stroke="none"/>
+    <circle class="f-red" cx="17.5" cy="10.5" r="1.5" fill="#e42a2b" stroke="none"/>
   </svg>
 </svg>
