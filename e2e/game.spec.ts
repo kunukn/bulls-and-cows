@@ -550,11 +550,12 @@ test("plain pegs turn into different greys without colour, and the choice is kep
   await page.goto("/");
   const red = page.getByRole("button", { name: "Add red" });
   const orange = page.getByRole("button", { name: "Add orange" });
-  const colorSwitch = page
-    .getByRole("group", { name: "Pegs" })
-    .getByRole("switch", { name: "Colour" });
+  const pegs = page.getByRole("group", { name: "Pegs" });
+  const colorSwitch = pegs.getByRole("switch", { name: "Colour" });
 
   await page.getByRole("button", { name: "Settings" }).click();
+  // The radio input is visually hidden; click its label like a player would.
+  await pegs.getByText("Plain", { exact: true }).click();
   await colorSwitch.click();
   await page.reload();
 
