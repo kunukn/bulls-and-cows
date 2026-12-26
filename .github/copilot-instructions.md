@@ -58,7 +58,7 @@ React 19 + TypeScript + Vite. Styling: Tailwind CSS 4 (peg colours and the shadc
 - `pnpm itch:cover` — render the itch.io cover image (630×500: logo, name and a close-up of the real board) into `.temp/itch-cover.png` for the hand upload; run after visible changes to the board or logo
 - `pnpm itch:zip` — build for the itch.io iframe (relative paths, hash routing, noindex) into `.temp/itch/dist/` and zip it as `.temp/tyrko-itch-<commit>.zip` for the hand upload
 
-Vitest is wired up (`vitest.config.ts`, jsdom + Testing Library, setup in `src/vitest.setup.ts`). Unit tests live alongside source as `*.test.ts(x)`. Note `pnpm check` runs only typecheck + lint, not tests — run tests separately. Rules for writing tests (no tautologies, behaviour over structure, fixtures that match reality, store isolation): [`.github/instructions/testing.instructions.md`](instructions/testing.instructions.md).
+Vitest is wired up (`vitest.config.ts`, jsdom + Testing Library, setup in `src/vitest.setup.ts`). Unit tests live alongside source as `*.test.ts(x)`. Note `pnpm check` runs only typecheck + lint, not tests — run tests separately. The pre-push hook runs both. Rules for writing tests (no tautologies, behaviour over structure, fixtures that match reality, store isolation): [`.github/instructions/testing.instructions.md`](instructions/testing.instructions.md).
 
 ## Conventions
 

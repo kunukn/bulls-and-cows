@@ -1,1 +1,2 @@
+pnpm test:run
 node scripts/pre-push-checks.js
