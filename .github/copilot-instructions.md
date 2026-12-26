@@ -27,7 +27,7 @@ right spot) and **cows** (white: right colour, wrong spot).
   decision 0017).
 - **Daily code:** one code per local calendar day, the same for every player, seeded from the date (no server). Classic codes with 8 rows (`DAILY_MAX_GUESSES`), 7 on a streak (`STREAK_MAX_GUESSES`), 6 after 10 wins in a row (`LONG_STREAK_MAX_GUESSES`); fixed from the first guess, one attempt, its own save and stats. Lives in [`src/features/daily/`](../src/features/daily/daily.ts); rules in decision 0012. Played on every site (tyrko.app, the GitHub Pages mirror, the itch.io embed), each with its own save; a shared result always links to tyrko.app (`SHARE_DAILY_URL`).
 - **Streak challenge:** an opt-in Settings switch: in practice, 3 wins in a row on a level cap one row on its next board, 10 cap two (one at most against the Sneaky computer); a loss gives them back. Every capped board stays winnable. Rule in [`src/features/game/streakRows.ts`](../src/features/game/streakRows.ts); decision 0019.
-- **Pages:** game (`/`), daily code (`/daily`) and high scores (`/highscores`; `?view=daily` lists the finished daily codes). History routing (`createBrowserRouter`); the GitHub Pages mirror builds with hash routing (`VITE_USE_HISTORY_ROUTING=0` in `deploy.yml`) because it has no SPA fallback.
+- **Pages:** game (`/`), daily code (`/daily`) and high scores (`/highscores`; `?view=daily` lists the finished daily codes). History routing (`createBrowserRouter`); the GitHub Pages mirror builds with hash routing (`VITE_USE_HISTORY_ROUTING=0` in `pnpm build:pages`) because it has no SPA fallback.
 
 Pure rules (secret generation, scoring) live in `logic.ts`. The XState machine
 in [`src/features/game/machine.ts`](../src/features/game/machine.ts) owns game
@@ -42,6 +42,7 @@ React 19 + TypeScript + Vite. Styling: Tailwind CSS 4 (peg colours and the shadc
 
 - `pnpm dev` — Vite dev server
 - `pnpm build` — typechecks (`tsc -b`) then Vite production build
+- `pnpm build:pages` — build the GitHub Pages mirror into `dist/` (subfolder base path, hash routing, noindex)
 - `pnpm format` — Oxfmt write (whole repo)
 - `pnpm format:check` — Oxfmt check (CI-style)
 - `pnpm lint` — Oxlint (whole repo)
@@ -49,6 +50,7 @@ React 19 + TypeScript + Vite. Styling: Tailwind CSS 4 (peg colours and the shadc
 - `pnpm test:run` — Vitest single run (CI-style)
 - `pnpm test:coverage` — Vitest run with v8 coverage
 - `pnpm e2e` — Playwright E2E tests in `e2e/` (headless Chromium; starts Vite or reuses a running `pnpm dev`)
+- `pnpm e2e:pages` — Playwright test of the GitHub Pages build (`e2e/pages/`); run `pnpm build:pages` first
 - `pnpm e2e:ui` — Playwright UI mode
 - `pnpm licenses:update` — regenerate `THIRD-PARTY-LICENSES.md` from the production bundle; run after dependency changes (CI fails if it's stale or a license isn't allow-listed)
 - `pnpm social-preview` — regenerate `public/social-preview.png` (the 1280×640 link-share card) from the real app via Vite + headless Chromium; run after visible changes to the header, board or shield

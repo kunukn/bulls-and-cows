@@ -35,7 +35,7 @@ async function codeInspector(isEnabled: boolean): Promise<PluginOption> {
 
 /*
  * The GitHub Pages build mirrors tyrko.app. `noindex` keeps it from competing
- * with the main domain in search; deploy.yml sets VITE_ROBOTS_NOINDEX=1.
+ * with the main domain in search; `pnpm build:pages` sets VITE_ROBOTS_NOINDEX=1.
  */
 function robotsNoindex(isEnabled: boolean): PluginOption {
   if (!isEnabled) return null;
@@ -191,7 +191,7 @@ export default defineConfig(async ({ command, mode }) => {
       ),
       /*
        * "1" = history routing (default: dev, preview, Vercel). The GitHub
-       * Pages workflow sets "0" for hash routing. Inlined as a literal so the
+       * Pages build sets "0" for hash routing. Inlined as a literal so the
        * router choice is fixed at build time.
        */
       "import.meta.env.VITE_USE_HISTORY_ROUTING":
@@ -200,7 +200,7 @@ export default defineConfig(async ({ command, mode }) => {
     /*
      * Local dev/preview and Vercel use base `/` with history routing. The
      * GitHub Pages deploy serves under `/bulls-and-cows/` with hash routing;
-     * the deploy workflow sets VITE_BASE_PATH and VITE_USE_HISTORY_ROUTING=0.
+     * `pnpm build:pages` sets VITE_BASE_PATH and VITE_USE_HISTORY_ROUTING=0.
      */
     base: process.env.VITE_BASE_PATH ?? "/",
     cacheDir: "node_modules/.vite",

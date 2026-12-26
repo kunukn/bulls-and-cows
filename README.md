@@ -72,8 +72,8 @@ Built with React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui and XState.
 
 Every push to `main` deploys to Vercel ([www.tyrko.app](https://www.tyrko.app))
 through its GitHub integration; pull requests get preview URLs.
-`.github/workflows/deploy.yml` also publishes a hash-routed mirror to GitHub
-Pages.
+`.github/workflows/ci.yml` runs the checks and tests on every push and pull
+request; on `main` it then publishes a hash-routed mirror to GitHub Pages.
 
 The [itch.io page](https://kunukn.itch.io/tyr-and-ko) is uploaded by hand as
 a ZIP. itch serves the game from a subfolder inside an iframe, so it needs

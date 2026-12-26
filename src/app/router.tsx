@@ -102,8 +102,8 @@ const routes: RouteObject[] = [
 /*
  * History routing (`/highscores`) by default: Vercel (vercel.json rewrite)
  * and the Vite dev server answer every path with index.html. GitHub Pages has
- * no such fallback, so a reload on a path would 404; deploy.yml sets
- * VITE_USE_HISTORY_ROUTING=0 to build the mirror with hash routing instead.
+ * no such fallback, so a reload on a path would 404; `pnpm build:pages`
+ * sets VITE_USE_HISTORY_ROUTING=0 to build the mirror with hash routing.
  */
 const isHistoryRouting = import.meta.env.VITE_USE_HISTORY_ROUTING === "1";
 
