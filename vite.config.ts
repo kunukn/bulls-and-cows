@@ -54,7 +54,9 @@ function robotsNoindex(isEnabled: boolean): PluginOption {
 
 /*
  * sitemap.xml for www.tyrko.app, one entry per public route in paths.ts
- * (private pages start with "/_", like the debug pages). History
+ * (private pages start with "/_", like the debug pages). High scores are left
+ * out: they live in each player's browser, so a crawler only sees an empty
+ * list, and the page's canonical link is the homepage. History
  * routing builds only: the GitHub Pages mirror uses hash URLs, which search
  * engines don't treat as separate pages, and is noindex anyway.
  * public/robots.txt points crawlers here.
@@ -68,7 +70,9 @@ function sitemap(isEnabled: boolean): PluginOption {
     generateBundle() {
       const lastmod = new Date().toISOString().slice(0, 10);
       const urls = Object.values(paths)
-        .filter((route) => !route.startsWith("/_"))
+        .filter(
+          (route) => !route.startsWith("/_") && route !== paths.highScores,
+        )
         .map(
           (route) =>
             `  <url>\n    <loc>${SITE_ORIGIN}${route}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
@@ -291,6 +295,11 @@ export default defineConfig(async ({ command, mode }) => {
            * offline, every route opens index.html.
            */
           globIgnores: ["social-preview.png", "daily/index.html"],
+          /*
+           * Files for crawlers, not app routes: without this, opening one in
+           * a browser that has the service worker shows the game instead.
+           */
+          navigateFallbackDenylist: [/^\/(?:sitemap\.xml|robots\.txt)$/],
         },
       }),
     ],
