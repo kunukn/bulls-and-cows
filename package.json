@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite --port 5180",
     "build": "tsc -b && vite build",
+    "build:pages": "VITE_BASE_PATH=/bulls-and-cows/ VITE_ROBOTS_NOINDEX=1 VITE_USE_HISTORY_ROUTING=0 pnpm build",
     "preview": "vite preview",
     "icons": "node scripts/generate-icons.ts",
     "social-preview": "playwright install chromium && node scripts/generate-social-preview.ts",
@@ -19,6 +20,7 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "e2e": "playwright install chromium && playwright test",
+    "e2e:pages": "playwright install chromium && playwright test --config playwright.pages.config.ts",
     "e2e:ui": "playwright install chromium && playwright test --ui",
     "check": "node scripts/pre-push-checks.js",
     "prepare": "husky",

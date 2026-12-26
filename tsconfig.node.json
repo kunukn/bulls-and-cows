@@ -30,6 +30,7 @@
     "oxfmt.config.mts",
     "oxlint.config.mts",
     "playwright.config.ts",
+    "playwright.pages.config.ts",
     "e2e/**/*.ts"
   ]
 }
